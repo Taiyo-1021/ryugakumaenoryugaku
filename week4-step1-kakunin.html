@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week4 確認問題プラス</title>
+<style>
+  :root{
+    --pink:#cc007e; --pink-light:#ff66c4; --pink-bg:#fff0f8;
+    --gray:#6b7280; --bg:#f6f4f5; --card:#ffffff; --text:#1f2937;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px;}
+  header{background:var(--card);border-radius:16px;padding:20px 20px 16px;
+    border-top:6px solid var(--pink);box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  .week{color:var(--pink);font-weight:800;letter-spacing:2px;font-size:14px;}
+  h1{margin:4px 0 12px;font-size:22px;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .tab{flex:1 1 0;min-width:56px;border:2px solid var(--pink);background:#fff;color:var(--pink);
+    border-radius:10px;padding:8px 4px;font-size:15px;font-weight:800;cursor:pointer;}
+  .tab.active{background:var(--pink);color:#fff;}
+  .theme{color:var(--gray);font-size:14px;margin-bottom:12px;}
+  .howto{background:var(--pink-bg);border-radius:10px;padding:12px 14px;font-size:14px;}
+  .howto ol{margin:4px 0 0;padding-left:20px;}
+  .q{background:var(--card);border-radius:14px;margin:12px 0;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .q-head{background:var(--pink);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:baseline;font-weight:700;}
+  .q-num{background:rgba(255,255,255,.25);border-radius:6px;padding:0 8px;font-size:14px;flex-shrink:0;}
+  .q-a{font-size:16px;word-break:break-word;}
+  .q-body{padding:12px 16px 14px;}
+  .b-jp{font-size:16px;margin-bottom:8px;}
+  .b-label{color:var(--gray);font-size:13px;overflow:hidden;white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="week">WEEK 4</div>
+    <h1>確認問題プラス（各Day 20問）</h1>
+    <div class="tabs" id="tabs"></div>
+    <div class="theme" id="theme"></div>
+    <div class="howto">
+      <b>やり方</b>
+      <ol>
+        <li>AさんとBさんのセリフを読み、場面を想像する。</li>
+        <li>Grammar Focusで学んだ表現から、場面に合う文法を選ぶ。</li>
+        <li>Bさんの返事を英訳し、ノートに書く。</li>
+      </ol>
+    </div>
+  </header>
+  <div id="list"></div>
+</div>
+<script>
+const DAYS = {
+ "22": {
+  "theme": "can・be able to・could・canの意味（可能性・許可・依頼）",
+  "qs": [
+   {
+    "a": "Can you play the guitar?",
+    "b": "はい、少し弾けます。"
+   },
+   {
+    "a": "Can your son ride a bike?",
+    "b": "はい、先月から乗れるようになりました。"
+   },
+   {
+    "a": "Can you read Korean?",
+    "b": "いいえ、読めません。でも少し話せます。"
+   },
+   {
+    "a": "How did the test go?",
+    "b": "がんばったので、全部の問題に答えることができました。"
+   },
+   {
+    "a": "Did you finish the report?",
+    "b": "はい、昨日の夜なんとか終わらせることができました。"
+   },
+   {
+    "a": "Did you see the fireworks?",
+    "b": "はい、ホテルの部屋から見ることができました。"
+   },
+   {
+    "a": "Could you swim when you were a kid?",
+    "b": "はい、5歳のときには泳げました。"
+   },
+   {
+    "a": "Did you find a seat on the train?",
+    "b": "いいえ、混んでいて座れませんでした。"
+   },
+   {
+    "a": "What's your goal for this year?",
+    "b": "英語で電話ができるようになりたいです。"
+   },
+   {
+    "a": "Will you be able to come tomorrow?",
+    "b": "はい、たぶん行けると思います。"
+   },
+   {
+    "a": "Why are you practicing so hard?",
+    "b": "来月までに10キロ走れるようになりたいんです。"
+   },
+   {
+    "a": "I couldn't sleep well last night.",
+    "b": "私もです。最近よく眠れないんです。"
+   },
+   {
+    "a": "Can I use your pen?",
+    "b": "もちろん、どうぞ。"
+   },
+   {
+    "a": "Can I sit here?",
+    "b": "すみません、そこは友達の席なんです。"
+   },
+   {
+    "a": "I'm going to the store.",
+    "b": "牛乳を買ってきてくれる？"
+   },
+   {
+    "a": "I can't open this jar.",
+    "b": "私がやりましょうか？"
+   },
+   {
+    "a": "Could you tell me the way to the station?",
+    "b": "はい、この道をまっすぐ行ってください。"
+   },
+   {
+    "a": "Is it really that cold in Hokkaido?",
+    "b": "冬はマイナス10度になることもあります。"
+   },
+   {
+    "a": "Who's at the door?",
+    "b": "宅配便かもしれません。"
+   },
+   {
+    "a": "Is that Mr. Sato over there?",
+    "b": "まさか。彼は今日、大阪にいるはずがありません。"
+   }
+  ]
+ },
+ "23": {
+  "theme": "should・had better・be supposed to",
+  "qs": [
+   {
+    "a": "I have a headache.",
+    "b": "今日は早く寝たほうがいいですよ。"
+   },
+   {
+    "a": "I'm going to Kyoto next month.",
+    "b": "金閣寺には絶対行くべきですよ。"
+   },
+   {
+    "a": "This shirt is too big for me.",
+    "b": "お店で交換してもらったほうがいいですよ。"
+   },
+   {
+    "a": "I want to save money.",
+    "b": "毎月いくら使ったか書いておくべきですね。"
+   },
+   {
+    "a": "I'm nervous about my speech.",
+    "b": "鏡の前で練習したほうがいいかもね。"
+   },
+   {
+    "a": "Should I bring anything to the party?",
+    "b": "飲み物を持ってきてくれると助かります。"
+   },
+   {
+    "a": "When will the package arrive?",
+    "b": "明日の午前中には届くはずです。"
+   },
+   {
+    "a": "Is the meeting room free now?",
+    "b": "はい、もう空いているはずです。"
+   },
+   {
+    "a": "The bus is late again.",
+    "b": "もうすぐ来るはずですよ。"
+   },
+   {
+    "a": "It's going to rain later.",
+    "b": "傘を持っていったほうがいいよ。濡れるよ。"
+   },
+   {
+    "a": "I think I left the door open.",
+    "b": "すぐに戻って閉めたほうがいいよ。"
+   },
+   {
+    "a": "I feel sick after lunch.",
+    "b": "今日はもう帰ったほうがいいですよ。無理しないで。"
+   },
+   {
+    "a": "Can I park here?",
+    "b": "ここには停めないほうがいいですよ。すぐにレッカーされます。"
+   },
+   {
+    "a": "Where's Ken? It's already 10.",
+    "b": "9時に来ることになっているんですけど。"
+   },
+   {
+    "a": "Can I take pictures here?",
+    "b": "ここは写真を撮ってはいけないことになっています。"
+   },
+   {
+    "a": "What time does the party start?",
+    "b": "7時に始まることになっています。"
+   },
+   {
+    "a": "Why are you still here?",
+    "b": "本当は今ごろ空港にいるはずだったんです。"
+   },
+   {
+    "a": "Is this medicine safe for kids?",
+    "b": "子どもは飲んではいけないことになっています。"
+   },
+   {
+    "a": "Did you call the client?",
+    "b": "電話するはずだったんですが、忘れていました。"
+   },
+   {
+    "a": "Should I tell my boss about the mistake?",
+    "b": "言うべきだと思います。早いほうがいいですよ。"
+   }
+  ]
+ },
+ "24": {
+  "theme": "might・may・will・would・be going to（未来と可能性）",
+  "qs": [
+   {
+    "a": "Are you coming to the party?",
+    "b": "行くかもしれませんが、まだわかりません。"
+   },
+   {
+    "a": "Where's your sister?",
+    "b": "たぶん部屋で寝ているのかもしれません。"
+   },
+   {
+    "a": "Is Tom coming today?",
+    "b": "風邪をひいているので、来ないかもしれません。"
+   },
+   {
+    "a": "What are you doing this weekend?",
+    "b": "天気がよければ、ハイキングに行くかもしれません。"
+   },
+   {
+    "a": "Do you think it will snow?",
+    "b": "夜には雪になるかもしれませんね。"
+   },
+   {
+    "a": "Is the shop open on Sunday?",
+    "b": "開いているかもしれませんが、念のため電話してみます。"
+   },
+   {
+    "a": "Who will win the game?",
+    "b": "たぶん日本が勝つでしょう。"
+   },
+   {
+    "a": "Will you be OK alone?",
+    "b": "大丈夫です。すぐ慣れると思います。"
+   },
+   {
+    "a": "Do you think she'll like this present?",
+    "b": "きっと喜ぶと思いますよ。"
+   },
+   {
+    "a": "What would you do with a million yen?",
+    "b": "世界一周旅行に行くだろうな。"
+   },
+   {
+    "a": "Would your boss agree to this plan?",
+    "b": "たぶん賛成しないだろうと思います。"
+   },
+   {
+    "a": "Do you have plans after graduation?",
+    "b": "海外で働くつもりです。"
+   },
+   {
+    "a": "What are you going to make for dinner?",
+    "b": "カレーを作るつもりです。"
+   },
+   {
+    "a": "Can I leave early today?",
+    "b": "いいですよ。今日はもう帰ってもいいです。"
+   },
+   {
+    "a": "Would you like some tea?",
+    "b": "はい、いただきます。ありがとう。"
+   },
+   {
+    "a": "Would you open the window, please?",
+    "b": "はい、もちろん。"
+   },
+   {
+    "a": "My car won't start.",
+    "b": "バッテリーが切れているのかもしれませんね。"
+   },
+   {
+    "a": "When I was a kid, my grandma would often take me to the park.",
+    "b": "私の祖父も、よく釣りに連れていってくれました。"
+   },
+   {
+    "a": "The train is delayed. What should we do?",
+    "b": "タクシーに乗ったほうがいいかもしれませんね。"
+   },
+   {
+    "a": "Do you think we can finish this by Friday?",
+    "b": "金曜までに終わらせることができるかもしれません。"
+   }
+  ]
+ },
+ "25": {
+  "theme": "must・have to・must not／don't have to・確信のmust・have got to",
+  "qs": [
+   {
+    "a": "Do you work this Saturday?",
+    "b": "はい、土曜日も働かなければなりません。"
+   },
+   {
+    "a": "Why are you leaving so early?",
+    "b": "明日の朝6時に起きないといけないんです。"
+   },
+   {
+    "a": "What do I need for the trip?",
+    "b": "パスポートを持っていかなければなりません。"
+   },
+   {
+    "a": "Do I need a ticket?",
+    "b": "はい、中に入る前に買わなければなりません。"
+   },
+   {
+    "a": "Why did you go home early yesterday?",
+    "b": "子どもを迎えに行かなければならなかったんです。"
+   },
+   {
+    "a": "Do you have to wear a suit at work?",
+    "b": "いいえ、スーツを着る必要はありません。"
+   },
+   {
+    "a": "Do I have to bring lunch?",
+    "b": "いいえ、お弁当は持ってこなくていいですよ。"
+   },
+   {
+    "a": "Should I pay now?",
+    "b": "いいえ、今払わなくても大丈夫です。"
+   },
+   {
+    "a": "Can I use my phone in the museum?",
+    "b": "館内では電話を使ってはいけません。"
+   },
+   {
+    "a": "Can I tell Mika about this?",
+    "b": "絶対に誰にも言ってはいけませんよ。"
+   },
+   {
+    "a": "Can I drink this water?",
+    "b": "それは飲んではいけません。掃除用なんです。"
+   },
+   {
+    "a": "I must finish this today.",
+    "b": "私も今日中にこれを終わらせなければなりません。"
+   },
+   {
+    "a": "I've been working for 12 hours.",
+    "b": "それは疲れているに違いないですね。"
+   },
+   {
+    "a": "Ken got the top score.",
+    "b": "彼はすごく勉強したに違いないですね。"
+   },
+   {
+    "a": "Someone is knocking on the door.",
+    "b": "きっと母です。今日来ると言っていました。"
+   },
+   {
+    "a": "Whose bag is this?",
+    "b": "佐藤さんのに違いありません。彼女の名前が書いてあります。"
+   },
+   {
+    "a": "It's already 11 p.m.",
+    "b": "もう行かなきゃ。終電に乗り遅れちゃう。"
+   },
+   {
+    "a": "Do you have to cook every day?",
+    "b": "いいえ、週末は夫が作るので、私は作らなくていいんです。"
+   },
+   {
+    "a": "Did you have to wait long at the hospital?",
+    "b": "はい、2時間も待たなければなりませんでした。"
+   },
+   {
+    "a": "Will I have to work overtime tomorrow?",
+    "b": "明日は残業しなければならないかもしれません。"
+   }
+  ]
+ },
+ "26": {
+  "theme": "助動詞でアドバイス（強さの違い・やわらかいアドバイスのチャンク）",
+  "qs": [
+   {
+    "a": "I can't sleep at night.",
+    "b": "寝る前はスマホを見ないようにしてみてください。"
+   },
+   {
+    "a": "I always feel tired in the morning.",
+    "b": "朝ごはんをしっかり食べてみるといいかもしれませんよ。"
+   },
+   {
+    "a": "I want to get better at English.",
+    "b": "毎日英語で日記を書いてみたらどうですか。"
+   },
+   {
+    "a": "I'm going to the beach tomorrow.",
+    "b": "日焼けしないように気をつけてね。"
+   },
+   {
+    "a": "My back hurts.",
+    "b": "一度病院で診てもらったほうがいいと思います。"
+   },
+   {
+    "a": "I'm worried about my presentation.",
+    "b": "心配しなくていいですよ。よく準備しているじゃないですか。"
+   },
+   {
+    "a": "I want to lose weight.",
+    "b": "エレベーターじゃなくて階段を使うといいかもしれません。"
+   },
+   {
+    "a": "I've had a cold for two weeks.",
+    "b": "絶対に病院に行ったほうがいいですよ。"
+   },
+   {
+    "a": "I'm going to drive in the snow.",
+    "b": "スピードを出しすぎないように気をつけてください。"
+   },
+   {
+    "a": "I forgot my friend's birthday.",
+    "b": "今からでもメッセージを送ってみたらどうかな。"
+   },
+   {
+    "a": "I don't know what to buy for my mom.",
+    "b": "花を贈るのもいいかもしれませんよ。"
+   },
+   {
+    "a": "I'm always late for work.",
+    "b": "目覚ましを2つかけてみたら？"
+   },
+   {
+    "a": "Should I bring a jacket?",
+    "b": "山の上は寒いので、持っていったほうがいいですよ。"
+   },
+   {
+    "a": "I want to make more friends here.",
+    "b": "地元のサークルに入ってみるといいかもしれません。"
+   },
+   {
+    "a": "I get nervous when I speak English.",
+    "b": "間違いを気にしすぎないようにしてみてください。"
+   },
+   {
+    "a": "I have a job interview tomorrow.",
+    "b": "早めに出たほうがいいと思いますよ。遅れたら大変なので。"
+   },
+   {
+    "a": "Do I need to bring a gift?",
+    "b": "いいえ、何も持ってくる必要はないですよ。"
+   },
+   {
+    "a": "My phone battery dies so fast.",
+    "b": "アプリをいくつか閉じてみるといいかもしれません。"
+   },
+   {
+    "a": "I want to start running.",
+    "b": "最初から無理しないようにしてね。"
+   },
+   {
+    "a": "I'm going to Tokyo for the first time.",
+    "b": "ラッシュアワーの電車は避けたほうがいいですよ。"
+   }
+  ]
+ }
+};
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys = Object.keys(DAYS);
+const tabs = document.getElementById('tabs');
+keys.forEach(d => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.textContent = 'Day' + d; b.dataset.day = d;
+  b.onclick = () => { location.hash = 'day' + d; };
+  tabs.appendChild(b);
+});
+function show(d){
+  if (!DAYS[d]) d = keys[0];
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.day === d));
+  document.getElementById('theme').textContent = 'Day' + d + ' の文法：' + DAYS[d].theme;
+  document.title = 'Week4 Day' + d + ' 確認問題プラス';
+  document.getElementById('list').innerHTML = DAYS[d].qs.map((q, i) => `
+    <div class="q">
+      <div class="q-head"><span class="q-num">Q${i+1}</span><span class="q-a">A: "${esc(q.a)}"</span></div>
+      <div class="q-body">
+        <div class="b-jp">B: 「${esc(q.b)}」</div>
+        <div class="b-label">B (English)：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+      </div>
+    </div>`).join('');
+  window.scrollTo(0, 0);
+}
+function fromHash(){ show((location.hash.match(/day(\d+)/) || [])[1]); }
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
