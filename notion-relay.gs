@@ -465,7 +465,15 @@ function publish(conf, body) {
     });
   }
   appendBlocks(target.id, blocks);
-  oldBlocks.forEach(function (b) { notion('delete', 'blocks/' + b.id); });
+  // すでに消えているブロックは飛ばす（Notion側のやり直しや、2人が同時に押したときに起きる。
+  // ここで止まると、新旧の中身が両方残って二重になる）
+  oldBlocks.forEach(function (b) {
+    try {
+      notion('delete', 'blocks/' + b.id);
+    } catch (e) {
+      if (!/archived/i.test(String(e.message))) throw e;
+    }
+  });
   return { url: target.url, studentUrl: sp.url, newStudent: sp.isNew, updated: !!existing, skipped: skipped.n, tasks: tasks };
 }
 
