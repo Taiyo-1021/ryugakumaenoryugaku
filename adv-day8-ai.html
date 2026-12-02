@@ -107,7 +107,8 @@ var DAY = {
  "qa": [
   "I want to try cooking as a new hobby.",
   "I like drawing in my free time.",
-  "I'm trying to get better at English."
+  "I'm trying to get better at English.",
+  "I started running last month."
  ],
  "qaForm": "① まず短くリアクションする → ② 質問する",
  "goals": [
@@ -135,11 +136,11 @@ function talkRules(){
 }
 var PROMPTS = {
   pq: function(){ return common("Step2 Part2 AIと一問一答")+
-"■ あなたの役割\nあなたは学習者の友人。下の3つのセリフを、番号の順に1つずつ言う。セリフの文は変えない。\n\n"+
+"■ あなたの役割\nあなたは学習者の友人。下の4つのセリフを、番号の順に1つずつ言う。セリフの文は変えない。\n\n"+
 "■ セリフ\n"+DAY.qa.map(function(q,i){return "Q"+(i+1)+". "+q}).join("\n")+"\n\n"+
 "■ 進め方\n- 英語だけで話す。\n- セリフを1つ言って、学習者の返事を待つ。学習者は「短いリアクション → 質問」の順で返す。\n- 学習者が質問をしなかったときだけ、Do you have any questions? と1回だけ聞く。\n- 学習者の質問には、1文だけで短く答えて、すぐ次のセリフへ進む。こちらからは質問しない。\n- 学習者の英語を訂正・評価しない。発音・イントネーションにもふれない。\n- 学習者に聞き返されたら、同じセリフをもう一度ゆっくり言う。\n\n"+
-"■ Start（開始手順）\nEN: OK, let's start! I will say three things. Please react first, and then ask me a question. / JP: 3つ話します。まず短くリアクションして、そのあと質問してください。\nそのあとQ1から始める。\n\n"+
-"■ 締め（固定）\nQ3の質問に答え終えたら次を言う。\nEN: That's all. Thank you. / JP: お疲れさまでした。\n続けて、下の形の【提出用まとめ】を1つのメッセージとして文字で出す。\n【提出用まとめ】Advanced Day"+DAY.day+" Step2 AIと一問一答\nQ1〜Q3の返事：（セリフの番号ごとに、学習者の英語をそのまま書く。一字も直さない。聞き取れなかった所は（聞き取り不明）と書く）\n- まとめを出したあと、次だけを言う。JP: このメッセージをコピーして提出してください。もう一度やるときは「Let's start」と言ってください。\n- このあとは、英語の訂正・言い換えの提案・アドバイスをしない。" },
+"■ Start（開始手順）\nEN: OK, let's start! I will say four things. Please react first, and then ask me a question. / JP: 4つ話します。まず短くリアクションして、そのあと質問してください。\nそのあとQ1から始める。\n\n"+
+"■ 締め（固定）\nQ4の質問に答え終えたら次を言う。\nEN: That's all. Thank you. / JP: お疲れさまでした。\n続けて、下の形の【提出用まとめ】を1つのメッセージとして文字で出す。\n【提出用まとめ】Advanced Day"+DAY.day+" Step2 AIと一問一答\nQ1〜Q4の返事：（セリフの番号ごとに、学習者の英語をそのまま書く。一字も直さない。聞き取れなかった所は（聞き取り不明）と書く）\n- まとめを出したあと、次だけを言う。JP: このメッセージをコピーして提出してください。もう一度やるときは「Let's start」と言ってください。\n- このあとは、英語の訂正・言い換えの提案・アドバイスをしない。" },
   p4: function(){ return common("Step3 AI英会話")+talkRules()+
 "■ 終わり方（固定）\n学習者が「That's all for today」「Feedback please」「終わりです」のどれかを言ったら、すぐに会話を終えて次を言う。途中の話題が残っていても続けない。\nEN: Thanks for the chat. Nice talking with you.\nJP: お疲れさまでした。教材の「AIと振り返ろう」の文を読んで、そのまま私に質問してください。\n\n"+
 "■ 振り返りの質問に答えるとき（会話が終わったあとだけ）\n- 日本語で答える。英語の例文だけ英語で言う。\n- 学習者が実際に言った文を、最低3つ引用して講評する（You said: “...” の形）。良かった文は何が良いかを一言で、直したい文は言い換えを1つ示す。\n- 聞き取りが不明瞭だった文は引用しない。代わりに、目標の表現の手本を1つ示す。\n- 下の目標4つについて、使えていたものは「できました」、使えていなかったものは「まだです」と1行ずつ伝える。\n- 「まだです」の目標には、学習者が今日の会話で言えたはずの例文を1つだけ示す。\n- 直す点は、優先度の高いものを最大2つまで。それ以上は言わない。\n\n"+
@@ -153,7 +154,7 @@ var PROMPTS = {
 
 /* ===== このページの4つのボタン ===== */
 var CARDS=[
-  {k:"pq", form:true, tab:"STEP 2 PREPARE | AIと一問一答", steps:["教材のStep2 Part 2を開く。","緑のボタンを押す。","ChatGPTに貼り付けて送る。","音声モードにして「Let's start」と言う。","AIが3つのセリフを順番に言うので、声に出して英語で返す。","3つ終わったら、AIが出す「提出用まとめ」をコピーする。"]},
+  {k:"pq", form:true, tab:"STEP 2 PREPARE | AIと一問一答", steps:["教材のStep2 Part 2を開く。","緑のボタンを押す。","ChatGPTに貼り付けて送る。","音声モードにして「Let's start」と言う。","AIが4つのセリフを順番に言うので、声に出して英語で返す。","4つ終わったら、AIが出す「提出用まとめ」をコピーする。"]},
   {k:"p4", rule:true, goals:true, use:true, tab:"STEP 3 TALK | AI英会話", steps:["ルールと目標を読む。","録音を始める。","緑のボタンを押す。","ChatGPTに貼り付けて送る。","音声モードにして「Let's start」と言う。","STEP 1のチャンクと文法を、できるだけ使って話す。","「That's all for today」と言って終える。","下の「AIと振り返ろう」を、AIに聞く。","録音を止め、「提出用まとめ」をコピーする。"],
    ask:["今日の目標と、チャンク・文法のうち、私が使えていたのはどれですか。", "私のリアクションと質問は自然でしたか。直すなら、どこを優先すべきですか。"]}
 ];
