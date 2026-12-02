@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>KONの言い換えメモ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="定番英語をネイティブがよく使う表現に言い換える100個のメモ。場面と語源つき、フラッシュカード付き。">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter:wght@500;700&display=swap">
+<style>
+/* Layout: dot-grid notebook page, one column of memo entries; flashcard mode swaps the list for one big index card */
+:root{
+  --paper:#f4f6f8; --dot:#e1e6ec; --ink:#16202b; --ink-soft:#46525f;
+  --pen:#1f4fbf; --red:#c22d36; --hl:#ffe45c; --hl-ink:#16202b;
+  --card:#ffffff; --line:#d9dfe6; --tape:rgba(120,170,220,.45); --ok:#1f7a40;
+  --f-hand:"Klee One","Zen Kaku Gothic New",system-ui,sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-en:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12161c; --dot:#1d232b; --ink:#eef2f6; --ink-soft:#b6c0cb;
+  --pen:#9dbaff; --red:#ff8a8f; --hl:rgba(255,214,0,.30); --hl-ink:#ffffff;
+  --card:#1b2129; --line:#2e3742; --tape:rgba(110,150,200,.35); --ok:#7fdc9c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12161c; --dot:#1d232b; --ink:#eef2f6; --ink-soft:#b6c0cb;
+  --pen:#9dbaff; --red:#ff8a8f; --hl:rgba(255,214,0,.30); --hl-ink:#ffffff;
+  --card:#1b2129; --line:#2e3742; --tape:rgba(110,150,200,.35); --ok:#7fdc9c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+header{position:relative;margin-bottom:22px}
+.tape{display:inline-block;background:var(--tape);padding:2px 14px;transform:rotate(-2deg);font-family:var(--f-hand);font-size:13px;color:var(--ink)}
+h1{font-family:var(--f-hand);font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.25;margin:10px 0 6px;text-wrap:balance}
+h1 .u{background:linear-gradient(transparent 62%,var(--hl) 62%);color:var(--ink)}
+.lead{font-family:var(--f-hand);font-size:16px;color:var(--ink-soft);margin:0;max-width:62ch}
+.lead b{color:var(--red);font-weight:400}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* toolbar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:10px;border-bottom:1.5px dashed var(--line);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.tabs{display:flex;gap:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{border:1.5px solid var(--ink);background:transparent;border-radius:6px;padding:5px 14px;font-family:var(--f-hand);font-size:15px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{flex:1 1 200px;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:6px;padding:6px 10px;font:inherit;color:var(--ink)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 11px;font-size:13px}
+.chip[aria-pressed="true"]{border-color:var(--pen);color:var(--pen);font-weight:700}
+.count{font-size:12.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-left:auto}
+:focus-visible{outline:2.5px solid var(--pen);outline-offset:2px}
+
+/* list */
+.list{display:grid;gap:14px}
+.memo{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px 14px 56px;position:relative;min-width:0}
+.memo .no{position:absolute;left:12px;top:14px;font-family:var(--f-hand);font-size:18px;color:var(--red);font-variant-numeric:tabular-nums}
+.memo .jp{font-family:var(--f-hand);font-size:14px;color:var(--ink-soft)}
+.pair{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:2px 0 8px}
+.basic{font-family:var(--f-en);font-weight:500;font-size:15px;color:var(--ink-soft)}
+.arrow{font-family:var(--f-hand);color:var(--red)}
+.c2{font-family:var(--f-en);font-weight:700;font-size:19px;line-height:1.35;background:linear-gradient(transparent 58%,var(--hl) 58%);color:var(--hl-ink);padding:0 2px}
+.notes{display:grid;gap:4px;font-size:14.5px;border-top:1px dashed var(--line);padding-top:8px}
+.notes p{margin:0}
+.notes .k{font-family:var(--f-hand);color:var(--pen);margin-right:6px;white-space:nowrap}
+.tag{display:inline-block;font-family:var(--f-hand);font-size:12px;border:1px solid var(--red);color:var(--red);border-radius:3px;padding:0 6px;transform:rotate(-3deg)}
+.known{position:absolute;right:10px;top:10px;border:1px solid var(--line);background:transparent;border-radius:99px;padding:1px 10px;font-size:12px;color:var(--ink-soft)}
+.known[aria-pressed="true"]{border-color:var(--ok);color:var(--ok)}
+.memo .pair{padding-right:70px}
+.empty{font-family:var(--f-hand);color:var(--ink-soft);text-align:center;padding:40px 0}
+
+/* flashcards */
+.fc{display:grid;gap:14px;justify-items:center}
+.fc-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:13px;color:var(--ink-soft)}
+.card{width:100%;max-width:560px;min-height:330px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 22px 22px 52px;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 var(--line)}
+.card::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.5px;background:var(--red);opacity:.35}
+.card .cn{font-family:var(--f-hand);color:var(--red);font-size:15px}
+.card .q{font-family:var(--f-hand);font-size:17px;color:var(--ink-soft)}
+.card .qen{font-family:var(--f-en);font-size:26px;font-weight:500;line-height:1.3}
+.card .ans{font-family:var(--f-en);font-weight:700;font-size:28px;line-height:1.3}
+.card .ans span{background:linear-gradient(transparent 58%,var(--hl) 58%);color:var(--hl-ink)}
+.card .hint{margin-top:auto;font-family:var(--f-hand);font-size:13px;color:var(--ink-soft)}
+.fc-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{border:1.5px solid var(--ink);background:var(--card);border-radius:6px;padding:7px 16px;font-family:var(--f-hand);font-size:15px}
+.btn.go{border-color:var(--ok);color:var(--ok)}
+.btn.no{border-color:var(--red);color:var(--red)}
+.kbd{font-size:12px;color:var(--ink-soft);font-family:var(--f-hand)}
+.theme{border:none;background:none;position:absolute;right:0;top:0;font-family:var(--f-hand);font-size:13px;color:var(--ink-soft);text-decoration:underline}
+@media (hover:none){.kbd{display:none}}
+@media (max-width:600px){.bar{position:static}.count{margin-left:0;width:100%}}
+@media (max-width:520px){.memo{padding-left:46px}.memo .no{left:10px}.c2{font-size:17.5px}.card .ans{font-size:24px}.card .qen{font-size:22px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
+</style>
+
+<div class="wrap">
+<header>
+  <button class="theme" id="themeBtn" type="button">ダーク/ライト</button>
+  <span class="tape">KON's notebook / p.1–100</span>
+  <h1>みんな知ってる英語を、<span class="u">ネイティブっぽく</span>言い換えるメモ</h1>
+  <p class="lead">ニュース、SNS、ネイティブとの会話で拾った表現を書きためてるノート。左が教科書で習うやつ、右が実際に聞くやつ。<b>「どこで使う？」</b>と<b>「なんでこうなった？」</b>も一緒にメモってる。覚えたらチェックしとくと、フラッシュカードで出てこなくなるよ。</p>
+  <div class="legend">
+    <span><span class="tag">英</span>イギリス・オーストラリアでよく聞く</span>
+    <span><span class="tag">硬め</span>会話だと少し硬い。面接・ビジネス向き</span>
+  </div>
+</header>
+
+<div class="bar" role="toolbar" aria-label="表示切り替え">
+  <div class="tabs">
+    <button class="tab" id="tabList" type="button" aria-pressed="true">一覧</button>
+    <button class="tab" id="tabCard" type="button" aria-pressed="false">フラッシュカード</button>
+  </div>
+  <input class="search" id="q" type="search" placeholder="日本語でも英語でも検索" aria-label="検索">
+  <div class="chips" id="filters">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">ぜんぶ</button>
+    <button class="chip" type="button" data-f="todo" aria-pressed="false">まだ</button>
+    <button class="chip" type="button" data-f="done" aria-pressed="false">覚えた</button>
+  </div>
+  <span class="count" id="count"></span>
+</div>
+
+<main id="listView"><div class="list" id="list"></div></main>
+
+<section id="cardView" hidden>
+  <div class="fc">
+    <div class="fc-top">
+      <button class="chip" type="button" id="dirBtn" aria-pressed="false">問題：日本語＋ふつうの英語</button>
+      <button class="chip" type="button" id="shufBtn" aria-pressed="false">シャッフル</button>
+      <span id="fcPos" style="font-variant-numeric:tabular-nums"></span>
+    </div>
+    <div class="card" id="card" tabindex="0" role="button" aria-label="カードをめくる"></div>
+    <div class="fc-btns">
+      <button class="btn" type="button" id="prevBtn">← 前</button>
+      <button class="btn no" type="button" id="againBtn">まだ</button>
+      <button class="btn go" type="button" id="gotBtn">覚えた！</button>
+      <button class="btn" type="button" id="nextBtn">次 →</button>
+    </div>
+    <div class="kbd">スペースでめくる ／ ←→で移動</div>
+  </div>
+</section>
+</div>
+
+<script>
+const D=[
+["ヘトヘト","I'm very tired.","I'm running on fumes.","残業終わりの深夜とか、徹夜明け。「もう限界」って言いたい時。","車のガソリンがほぼ空で、タンクに残った気化ガス（fumes）だけで走ってる状態。体力ゼロでギリ動いてる感じ。"],
+["楽勝","It's easy.","It's a breeze.","テストや作業が思ったより簡単だった時。「余裕だった」。","breeze＝そよ風。そよ風くらい軽くて抵抗ゼロ、ってイメージ。"],
+["さあね、知らん","I don't know.","Beats me.","友達に聞かれて全然わからない時。肩すくめながら。","It beats me＝「その質問が私を打ち負かす」→お手上げ。Itが省略されてる。"],
+["忙しい","I'm busy.","I'm swamped.","仕事や課題が山積みの時。「今週マジで無理」。","swamp＝沼。仕事の沼に沈んでるくらい埋もれてる。"],
+["頑張って","Good luck.","Knock 'em dead.","発表・面接・ライブの直前に送り出す時。","'em＝them（観客や面接官）。相手をノックアウトするくらいかましてこい、って意味。"],
+["結局","In the end","When all is said and done","話をまとめる時。「なんだかんだ言っても」。","全部言い終わって（said）、全部やり終わった（done）後に残るもの＝最終的な結論。"],
+["自分にがっかりしたくない","I don't want to disappoint myself.","I don't want to let myself down.","試験や本番の前に気合い入れる時。","let 〜 down＝下に降ろす。自分の期待より下に落としたくない。disappointより口語っぽい。"],
+["高すぎ","It's too expensive.","That's a rip-off.","観光地の値段見てキレてる時。","rip off＝ひったくる。お金をむしり取られてる＝ぼったくり。"],
+["ワクワクしてる","I'm excited.","I'm so pumped.","試合前、ライブ前、旅行前日。","ポンプで空気入れられてパンパンな状態。テンションMAX。"],
+["めっちゃ嬉しい","I'm very happy.","I'm over the moon.","合格・内定・プロポーズ成功レベルの嬉しさ。","月を飛び越えるくらい舞い上がってる。マザーグースの「牛が月を飛び越えた」が元って説が有名。","英"],
+["緊張してる","I'm nervous.","I've got butterflies.","本番直前のそわそわ。in my stomachを付けてもOK。","お腹の中で蝶がパタパタ飛んでる感じ。日本語の「胃がキュッとなる」に近い。"],
+["怒ってる","I'm angry.","I'm fuming.","マジでキレてる時。表に出てるタイプの怒り。","fume＝煙を出す。頭から湯気が出てる状態。","英"],
+["寝るわ","I'm going to bed.","I'm gonna crash.","眠すぎてもう倒れたい時。友達の家に泊まるのも crash at your place。","crash＝墜落。ベッドにバタンと倒れ込むイメージ。"],
+["やっとわかった","I get it now.","It finally clicked.","勉強してて急に理解できた瞬間。","パズルのピースがカチッ（click）とはまる音。"],
+["賛成","I agree.","I couldn't agree more.","相手の意見に全力で同意したい時。","「これ以上同意できない」＝もう最大限同意してる。否定なのに意味は超ポジティブ。"],
+["その通り","Exactly.","You hit the nail on the head.","相手がズバリ核心を言った時。","釘（nail）の頭をドンピシャで打った＝的確。"],
+["時間がかかる","It takes time.","Rome wasn't built in a day.","焦ってる人を落ち着かせる時。英語学習あるある。","「ローマは一日にして成らず」。日本語でも同じことわざあるから覚えやすい。"],
+["失敗しうる","That can go wrong.","That can go south.","計画にリスクがある時。ニュースで経済や交渉の話によく出てくる。","地図で下＝南。グラフが下がる＝悪くなる、のイメージ。"],
+["正直に言うと","To be honest","Truth be told","ちょっと言いにくい本音を言う前。","「真実が語られるとすれば」っていう古い言い方の名残。ちょっと大人っぽく聞こえる。"],
+["ところで","By the way","On a side note","本題からちょっと外れた話をする時。","本筋（main）の横（side）にある話。"],
+["実は","Actually","As it happens","「たまたまなんだけど実はさ」って時。","「実際そうなってるんだけど」→偶然にも実は。","英"],
+["もちろん","Of course.","By all means.","「どうぞどうぞ」って相手に許可する時。","あらゆる手段（means）を使っていい＝全然どうぞ。"],
+["とはいえ","But…","That said, …","前の話を認めた上で反対意見を言う時。","「それが言われた上で」→とはいえ。Butより丁寧で大人っぽい。"],
+["迷ってる","I haven't decided yet.","I'm on the fence.","AとBどっちにするか決めきれない時。","柵（fence）の上に座って、どっちの庭にも降りてない状態。"],
+["考えとく","I'll think about it.","Let me mull it over.","誘いや提案にすぐ答えたくない時。","mull＝じっくり考える。頭の中でぐるぐる煮込むイメージ。"],
+["忘れてた","I forgot.","It slipped my mind.","約束や頼まれごとを忘れてた言い訳。","頭からツルッと滑り落ちた。「自分のせいじゃない感」がちょっと出る。"],
+["喉まで出かかってる","I can't remember.","It's on the tip of my tongue.","名前が思い出せそうで出てこない時。","舌の先（tip）まで来てる。日本語は喉、英語は舌。場所違うだけで発想同じ。"],
+["重大なこと","It's important.","It's a big deal.","「これ結構大事だよ」って時。","deal＝取引。でかい取引＝重大。No big deal（大したことない）とセットで覚える。"],
+["君をがっかりさせたくない","I don't want to disappoint you.","I don't want to let you down.","期待してくれてる人に向けて。","7番と同じ let 〜 down。相手の期待より下に落としたくない。"],
+["要は","The main point is","The bottom line is","議論を一言でまとめる時。ビジネスでもよく聞く。","決算書の一番下の行（bottom line）＝最終利益。そこが一番大事だから。"],
+["要するに","In short","In a nutshell","長い話をギュッとまとめる時。","クルミの殻（nutshell）に収まるくらい短く。"],
+["基本的に","Basically","For the most part","「だいたいはそうなんだけど」って時。","大部分（most part）においては。Basicallyの連発を防げる。"],
+["突然","Suddenly","Out of the blue","前触れなく何か起きた時。急に連絡来た、とか。","青空（blue）から突然雷が落ちる、a bolt from the blue から。"],
+["時々","Sometimes","Every so often","頻度を言う時。Sometimesの言い換え。","「時々ごとに」くらいの意味。ちょっと会話がこなれて聞こえる。"],
+["めったにない","Rarely","Once in a blue moon","「何年かに一回」レベルのレアさ。","ひと月に満月が2回ある時の2回目をブルームーンと呼ぶ。数年に一回しかない。"],
+["即答でやる","I'd do it right away.","I'd do it in a heartbeat.","「誘われたら迷わず行く！」って時。","心臓が一回ドクンと打つ間に＝迷う時間ゼロ。"],
+["ギリギリ間に合った","Just in time","With seconds to spare","電車や締め切りに滑り込んだ時。","数秒を余らせて（spare）間に合った。ギリギリ感がリアル。"],
+["最初から","From the beginning","From the get-go","「最初からわかってたよ」みたいな時。","get going（始める）が名詞っぽくなった。アメリカの口語。"],
+["目安として","Generally","As a rule of thumb","「だいたいこのくらい」って経験則を言う時。","昔、親指（thumb）の幅で長さを測ってた大ざっぱなルールから。"],
+["総合的に見て","In conclusion","All things considered","いろいろあったけど、全体で見ると…って時。","全部のこと（all things）を考慮した上で。会話でも自然。"],
+["最初はわからなかった","I couldn't tell at first.","I couldn't tell right off the bat.","見た瞬間は気づかなかった時。right off the batだけで「いきなり」「最初から」の意味でもよく使う。","野球で打った瞬間、バットからボールが飛び出すくらい即座に、ってイメージ。"],
+["気にしないで","Don't worry.","Don't sweat it.","相手が謝ってきた時に軽く流す。","汗（sweat）かくほど悩まなくていいよ。"],
+["落ち着いて","Calm down.","Take it down a notch.","テンション上がりすぎてる友達に。Calm downより角が立たない。","notch＝目盛りの刻み。ボリュームを一個下げて、って感じ。"],
+["どうでもいい","I don't care.","I couldn't care less.","マジで1ミリも興味ない時。冷たく聞こえるから注意。","「これ以上気にしないことはできない」＝関心ゼロ。"],
+["関係ない","It doesn't matter.","That's beside the point.","話が本題からズレた時。","論点（point）の横（beside）にある＝ズレてる。"],
+["了解、任せて","No problem.","You got it.","頼まれごとを気持ちよく引き受ける時。カフェの店員も言う。","「（あなたの頼みを）手に入れたよ」→承りました。"],
+["どストライク","I like it.","It's right up my alley.","趣味や得意分野にハマってる時。","alley＝路地。自分ちの路地にある＝まさに自分の領域。"],
+["好みじゃない","I don't like it.","It's not my cup of tea.","やんわり「好きじゃない」って言いたい時。","イギリス人にとってのお気に入りの紅茶＝好きなもの。否定で使うのが基本。"],
+["水を得た魚","I'm good at it.","I'm in my element.","得意な場面で生き生きしてる時。","昔は世界は4つの元素でできてると考えてた。自分の元素の中にいる＝本領発揮。"],
+["苦手","I'm bad at it.","It's not my strong suit.","苦手なことを柔らかく言う時。","トランプで一番強いマーク（suit）。それじゃない＝得意じゃない。"],
+["全力でやる","I'll do my best.","I'll give it my all.","本気の意気込みを言う時。","自分の全部（all）をそれに与える。do my bestより熱量高め。"],
+["やってみる","I'll try.","I'll give it a shot.","初めてのことに挑戦する時。","shot＝一発撃つ。とりあえず一発撃ってみる。"],
+["たとえば","For example","Case in point","「まさにこれがいい例」って具体例を出す時。ディベートやニュース解説でよく聞く。","論点（point）にぴったりはまる事例（case）。議論っぽい場面で強い。"],
+["やめて","Stop it.","Knock it off.","兄弟や友達のちょっかいにイラッとした時。","叩き落とせ→今やってることやめろ。"],
+["諦める","I give up.","I'm throwing in the towel.","もう無理、降参って時。","ボクシングでセコンドがタオルを投げ入れて試合終了にすることから。"],
+["後回しにする","Let's postpone it.","Let's put it on the back burner.","今は優先度低いから置いとく時。仕事でよく使う。","コンロの奥の火口（back burner）でとろ火のまま置いとく。"],
+["うまくいった","It was successful.","It went off without a hitch.","イベントやプレゼンがトラブルなく終わった時。","hitch＝引っかかり。何も引っかからずスムーズに進んだ。"],
+["ヘマした","I failed.","I dropped the ball.","自分の担当なのにミスった時。","スポーツで、取るべきボールを落とした＝責任あるのにミス。"],
+["ミスった","I made a mistake.","I slipped up.","ちょっとした小さいミス。","足をツルッと滑らせた。軽めのミスに使う。"],
+["運よく","Luckily","Luckily enough, …","「ラッキーなことにさ」って話し始める時。","enoughを付けるだけで会話っぽくなる。一番気軽に使えるやつ。"],
+["まぐれ","It was by chance.","It was a total fluke.","たまたまうまくいった時。謙遜にも使える。","ビリヤードでまぐれで入るショットを fluke って呼んだのが元らしい。"],
+["ふと気づいた","I realized…","It dawned on me that…","後からじわじわ気づいた時。","夜明け（dawn）みたいに、頭の中がじわっと明るくなる。"],
+["驚いた","I was surprised.","I was taken aback.","予想外のことに一瞬固まった時。","帆船で風が急に正面から当たって、船が後ろ（aback）に押されることから。"],
+["〜だと思う","I think…","I reckon…","意見を言う時。I thinkの言い換え。","reckon＝計算する、見積もる。自分なりに見積もった感じ。","英"],
+["絶対そう","I'm sure.","I'd bet money on it.","自信満々で断言する時。","お金賭けてもいいくらい確信してる。"],
+["たぶん","Probably","Odds are, …","「たぶんこうなるよ」って予想する時。","odds＝賭けの確率。確率的にはこっち、って感じ。"],
+["ありえない","No way.","Not in a million years.","絶対やらない、絶対起きない時。","100万年経ってもない＝絶対ない。"],
+["マジで？","Are you serious?","You can't be serious.","信じられない話を聞いた時。","「本気なわけないよね」。テニス選手マッケンローの審判へのキレ芸で有名になった。"],
+["冗談だよ","I'm joking.","I'm just messing with you.","からかった後のネタばらし。","mess with＝ちょっかい出す。からかってただけ。"],
+["内緒ね","Don't tell anyone.","Keep it between us.","秘密を話した後に。","私たちの間（between us）に留めておいて。"],
+["話変わるけど","Let's change the subject.","On a different note, …","話題を切り替える時。","別の音（note）に切り替えるイメージ。On a side note（20番）の親戚。"],
+["本題に入ろう","Let's start.","Let's cut to the chase.","前置きが長い時に「で、要点は？」。","昔の映画で、退屈なシーンを飛ばして追いかけっこ（chase）のシーンにカットしたことから。"],
+["手伝って","Can you help me?","Could you lend me a hand?","ちょっと手を貸してほしい時。","手（hand）を貸す（lend）。日本語と同じ発想。"],
+["連絡する","I'll contact you.","I'll hit you up.","友達に「また連絡するわ」。DMとかLINE的なノリ。","ヒップホップ系のスラング発。今は普通にカジュアルで使う。仕事では使わない。"],
+["遅れてる","I'm late.","I'm running behind.","予定より押してる時。待ち合わせにも仕事にも。","スケジュールの後ろ（behind）を走ってる。"],
+["〜できる","I can…","I'm capable of…","面接や自己PRで「できます」を言う時。日常会話でI canの代わりに使うと少し硬い。","capable＝能力がある。履歴書っぽい硬さがあるから、場面を選ぶ。","硬め"],
+["金欠","I have no money.","I'm strapped for cash.","今月ピンチな時。","strap＝ベルトで縛る。お金に縛られて身動き取れない。"],
+["激安","It's cheap.","It's a steal.","セールでめっちゃ安く買えた時。","盗んだ（steal）みたいな値段。cheapと違って「安物」感がない。"],
+["大変だった","It was hard.","It was an uphill battle.","ずっと不利な状況で頑張った時。","坂の下から上の敵と戦う（uphill）＝ずっと不利。"],
+["面倒くさい","It's annoying.","It's a pain in the neck.","地味にずっとうざいこと・人。","首の痛みみたいに、致命的じゃないけどずっと鬱陶しい。"],
+["退屈","It's boring.","It's like watching paint dry.","授業や会議が退屈すぎる時。ちょっと大げさに言う用。","ペンキが乾くのを見てるくらい、何も起きない。"],
+["最高に楽しかった","I had fun.","I had a blast.","旅行やパーティーの感想。","blast＝爆発。爆発的に楽しかった。"],
+["絶品","It's delicious.","It's to die for.","食べ物、服、景色が最高な時。","死んでもいいくらい良い。"],
+["腹ペコ","I'm hungry.","I'm starving.","お腹空きすぎてる時。イラついてたら I'm hangry.","starve＝飢える。大げさに言うのが英語っぽい。hangry＝hungry＋angry。"],
+["めっちゃ怖かった","I was scared.","It scared me half to death.","ホラー映画やドッキリの後。","半分死ぬくらい怖かった。"],
+["絶好調","I feel good.","I feel like a million bucks.","体調も気分も最高な時。","buck＝ドルのスラング。100万ドル持ってる気分。"],
+["体調が悪い","I'm sick.","I'm under the weather.","軽く体調が悪い時。休む連絡にも使える。","船で具合が悪い人を、天候（weather）の影響が少ない甲板の下に休ませたことから、って説。"],
+["うまくいくといいな","I hope it goes well.","I'm keeping my fingers crossed.","誰かの結果を祈ってる時。SNSだと🤞の絵文字だけで済ませることも多い。","人差し指と中指をクロスする幸運のおまじない。ジェスチャー付きで言うと伝わる。"],
+["ちょっと時間ある？","Do you have time?","Can you spare a minute?","忙しそうな人に話しかける時。","spare＝余分に割く。1分だけ割いてもらえる？"],
+["急いで","Hurry up.","Get a move on.","ダラダラしてる人を急かす時。親が子どもに言うイメージ。","「動き（move）を始めろ」。"],
+["ちょっと休もう","Let's take a break.","Let's take five.","会議や練習の合間。","5分（five minutes）休憩取ろう。"],
+["今日は終わり","Let's finish.","Let's call it a day.","仕事や作業を切り上げる時。","「ここで1日と呼ぼう」＝今日はここまで。"],
+["わかりやすく言うと","Simply put","In plain English","専門用語を噛み砕く時。","plain＝飾りのない。専門用語抜きの普通の英語で言うと。"],
+["そっくり","They're similar.","They're basically twins.","似てる2人や2つを見た時。","ほぼ双子（twins）じゃん、ってノリ。"],
+["バズってほしい","I hope this video goes viral.","Here's hoping this video goes viral.","SNSに投稿する時の願掛け。I hope より軽くて、ちょっと冗談っぽい。","乾杯の Here's to 〜（〜に乾杯）と同じ形。「願いを込めて」。"],
+["最高","It's the best.","It doesn't get any better than this.","今この瞬間が最高な時。景色、ご飯、仲間。","これ以上良くなることはない＝今が最高。"],
+["悪影響が出る","It affects me badly.","It takes a toll on me.","ストレスや睡眠不足がじわじわ効いてる時。","toll＝通行料。毎回ダメージという料金を取られてる。"],
+["さっぱりわからない","I don't understand.","It went right over my head.","説明が難しすぎて全然入ってこない時。","話が頭の上（over my head）を通り過ぎていった。"],
+["コツをつかむ","I got used to it.","I got the hang of it.","やってるうちにできるようになった時。","hang＝扱い方、コツ。get the hang of＝コツをつかむ。"],
+["無理しすぎ","You're working too hard.","You're running yourself into the ground.","働きすぎの友達を心配する時。","自分を地面に倒れ込むまで走らせてる＝潰れるまで働いてる。"]
+];
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let known=new Set(store.get("kon-known",[]));
+let filter="all", query="", mode="list", reverse=false, order=[], pos=0, flipped=false;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const saveKnown=()=>store.set("kon-known",[...known]);
+
+function visible(){
+  const q=query.trim().toLowerCase();
+  return D.map((d,i)=>i).filter(i=>{
+    if(filter==="todo"&&known.has(i))return false;
+    if(filter==="done"&&!known.has(i))return false;
+    if(!q)return true;
+    return D[i].slice(0,5).join(" ").toLowerCase().includes(q);
+  });
+}
+function renderList(){
+  const ids=visible();
+  $("#count").textContent=`${ids.length}件 ／ 覚えた ${known.size}/100`;
+  if(!ids.length){$("#list").innerHTML='<p class="empty">該当なし。検索ワード変えてみて。</p>';return}
+  $("#list").innerHTML=ids.map(i=>{const[jp,b,c,sc,og,tag]=D[i];return `
+  <article class="memo">
+    <span class="no">${i+1}</span>
+    <button class="known" type="button" data-i="${i}" aria-pressed="${known.has(i)}">${known.has(i)?"✓ 覚えた":"覚えた？"}</button>
+    <div class="jp">${esc(jp)} ${tag?`<span class="tag">${tag}</span>`:""}</div>
+    <div class="pair"><span class="basic">${esc(b)}</span><span class="arrow">→</span><span class="c2">${esc(c)}</span></div>
+    <div class="notes"><p><span class="k">どこで？</span>${esc(sc)}</p><p><span class="k">なんで？</span>${esc(og)}</p></div>
+  </article>`}).join("");
+}
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".known");if(!b)return;const i=+b.dataset.i;known.has(i)?known.delete(i):known.add(i);saveKnown();renderList()});
+
+function buildOrder(){
+  order=visible();
+  if($("#shufBtn").getAttribute("aria-pressed")==="true"){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
+  pos=Math.min(pos,Math.max(order.length-1,0));flipped=false;
+}
+function renderCard(){
+  $("#count").textContent=`${order.length}枚 ／ 覚えた ${known.size}/100`;
+  const card=$("#card");
+  if(!order.length){card.innerHTML='<p class="q">このフィルターだとカードがないよ。「ぜんぶ」に戻してみて。</p>';$("#fcPos").textContent="";return}
+  const i=order[pos],[jp,b,c,sc,og,tag]=D[i];
+  $("#fcPos").textContent=`${pos+1} / ${order.length}`;
+  const t=tag?` <span class="tag">${tag}</span>`:"";
+  if(!flipped){
+    card.innerHTML=reverse
+      ?`<div class="cn">No.${i+1}${known.has(i)?" ✓":""}</div><div class="ans"><span>${esc(c)}</span></div><div class="q">これ、どういう意味？${t}</div><div class="hint">タップでめくる</div>`
+      :`<div class="cn">No.${i+1}${known.has(i)?" ✓":""}</div><div class="q">${esc(jp)}${t}</div><div class="qen">${esc(b)}</div><div class="q">ネイティブっぽく言うと？</div><div class="hint">タップでめくる</div>`;
+  }else{
+    card.innerHTML=`<div class="cn">No.${i+1}${known.has(i)?" ✓":""}</div><div class="q">${esc(jp)} ／ ${esc(b)}</div><div class="ans"><span>${esc(c)}</span></div><div class="notes"><p><span class="k">どこで？</span>${esc(sc)}</p><p><span class="k">なんで？</span>${esc(og)}</p></div>`;
+  }
+}
+function render(){mode==="list"?renderList():renderCard()}
+function setMode(m){mode=m;$("#tabList").setAttribute("aria-pressed",m==="list");$("#tabCard").setAttribute("aria-pressed",m==="card");$("#listView").hidden=m!=="list";$("#cardView").hidden=m!=="card";if(m==="card"){pos=0;buildOrder()}render()}
+const flip=()=>{if(!order.length)return;flipped=!flipped;renderCard()};
+const go=d=>{if(!order.length)return;pos=(pos+d+order.length)%order.length;flipped=false;renderCard()};
+function mark(isKnown){if(!order.length)return;const i=order[pos];isKnown?known.add(i):known.delete(i);saveKnown();
+  if(filter==="todo"&&isKnown){order.splice(pos,1);if(pos>=order.length)pos=0;flipped=false;renderCard()}else go(1)}
+
+$("#tabList").onclick=()=>setMode("list");
+$("#tabCard").onclick=()=>setMode("card");
+$("#q").addEventListener("input",e=>{query=e.target.value;if(mode==="card"){pos=0;buildOrder()}render()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;[...$("#filters").children].forEach(c=>c.setAttribute("aria-pressed",c===b));if(mode==="card"){pos=0;buildOrder()}render()});
+$("#card").onclick=flip;
+$("#prevBtn").onclick=()=>go(-1);$("#nextBtn").onclick=()=>go(1);
+$("#gotBtn").onclick=()=>mark(true);$("#againBtn").onclick=()=>mark(false);
+$("#shufBtn").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);pos=0;buildOrder();renderCard()};
+$("#dirBtn").onclick=e=>{reverse=!reverse;e.currentTarget.setAttribute("aria-pressed",reverse);e.currentTarget.textContent=reverse?"問題：ネイティブ表現":"問題：日本語＋ふつうの英語";flipped=false;renderCard()};
+document.addEventListener("keydown",e=>{if(mode!=="card"||e.target.matches("input"))return;if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+$("#themeBtn").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark"};
+render();
+</script>
+
+</body>
+</html>

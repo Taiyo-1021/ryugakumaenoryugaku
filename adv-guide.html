@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アドバンス版 土台トレーニングの使い方</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: follows the normal 土台トレーニング sheets — grey header band with a heavy title and pink WEEK/DAY badge, pink "PART" tabs, a pale-pink やり方 bar over a grey-bordered box. One narrow column. */
+:root{
+  --bg:#ffffff; --band:#f4f5f5; --box:#f8f9f9; --line:#e3e5e5; --ink:#4a4a4a; --title:#5c5c5c; --sub:#7b7b7b;
+  --pink:#0025cc; --pink-tab:#d1daff; --pink-soft:#eef1ff; --pink-line:#c9d3ff; --on-pink:#ffffff;
+  --ok:#1f7a4d;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1c1a1c; --band:#262326; --box:#242124; --line:#3d383c; --ink:#e6e1e4; --title:#f0ecee; --sub:#aaa2a7;
+  --pink:#9fb0ff; --pink-tab:#24306b; --pink-soft:#1e2238; --pink-line:#2f3a78; --on-pink:#0a1030; --ok:#7ad6a6; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#1c1a1c; --band:#262326; --box:#242124; --line:#3d383c; --ink:#e6e1e4; --title:#f0ecee; --sub:#aaa2a7;
+  --pink:#9fb0ff; --pink-tab:#24306b; --pink-soft:#1e2238; --pink-line:#2f3a78; --on-pink:#0a1030; --ok:#7ad6a6; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.7;font-weight:500}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+.band{background:var(--band);border-bottom:2px solid var(--line);padding-block:18px}
+.band .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,5.4vw,28px);font-weight:900;color:var(--title);margin:0;line-height:1.3;letter-spacing:.02em}
+.badge{background:var(--pink-tab);color:var(--pink);font-weight:900;font-size:12px;letter-spacing:.2em;line-height:1.3;text-align:center;border-radius:8px;padding:6px 14px;flex:none}
+main{padding-block:20px 64px}
+main .in{display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.sample{font-size:13px;color:var(--sub)}
+.goal{background:var(--pink-soft);border:2px solid var(--pink-line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.goal b{color:var(--pink);font-weight:900;font-size:17px}
+.goal span{font-size:14px}
+h2.tab{align-self:flex-start;background:var(--pink-tab);color:var(--pink);font-weight:900;font-size:17px;border-radius:10px;padding:8px 16px;margin:14px 0 0;line-height:1.4}
+h2.tab.done::after{content:"　✓";color:var(--ok)}
+.bar{background:var(--pink-soft);border:2px solid var(--pink-line);border-radius:6px;padding:2px 12px;color:var(--pink);font-weight:800;font-size:14px}
+.box{background:var(--box);border:2px solid var(--line);border-radius:6px;padding:10px 14px}
+ol.box{margin:0;padding-left:2.4em}
+a.go{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--pink);color:var(--on-pink);border-radius:10px;padding:14px 16px;font-weight:900;font-size:16px;text-decoration:none;min-height:52px}
+button{font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:transparent;color:var(--pink);border:2px solid var(--pink-line);border-radius:999px;padding:4px 14px}
+a.go:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.status{font-size:13px;color:var(--ok);font-weight:700}
+.rule{background:var(--pink);color:var(--on-pink);border-radius:8px;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rule b{font-size:12px;font-weight:800;letter-spacing:.08em}
+.rule .big{font-size:19px;font-weight:900}
+.lbl{display:block;color:var(--pink);font-weight:900;font-size:13px;margin-bottom:2px}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ask{border:2px dashed var(--pink-line);background:var(--pink-soft);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ask b{color:var(--pink);font-weight:900}
+details{font-size:13px}
+details summary{cursor:pointer;color:var(--sub)}
+pre.prompt{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:12px;white-space:pre-wrap;word-break:break-word;margin:8px 0 0;max-height:320px;overflow:auto}
+.note{font-size:13px;color:var(--sub)}
+</style>
+<style>
+.lead{font-size:15px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;background:var(--box);border:2px solid var(--line);border-radius:6px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th:has(+td){width:6em}
+table.t th{color:var(--pink);font-weight:900;font-size:13px;white-space:nowrap}
+table.t tr:last-child td{border-bottom:none}
+.scroll{overflow-x:auto}
+.ch{font-family:var(--mono);font-size:13px;background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:4px;padding:1px 6px;white-space:nowrap;color:var(--pink);font-weight:700}
+h3{margin:6px 0 0;font-size:15px;font-weight:900;color:var(--title)}
+ul.box{margin:0;padding-left:1.8em}
+</style>
+</head>
+<body style="margin:0">
+
+<header class="band gut"><div class="in"><h1>アドバンス版 土台トレーニングの使い方</h1><div class="badge">GUIDE</div></div></header>
+<main class="gut"><div class="in">
+<p class="lead">アドバンス版は、1日ぶんの教材が「STEP 1 知識を入れる」「STEP 2 準備する」「STEP 3 AIと話す」の3つに分かれています。上から順に進めて、それぞれの提出物をSlackの決まった部屋に出してください。提出したものは、すべて添削して返します。</p>
+
+<h2 class="tab">1日の流れ</h2>
+<div class="scroll"><table class="t">
+<tr><th>STEP</th><th>すること</th><th>提出</th></tr>
+<tr><td>STEP 1<br>INPUT</td><td>前回の復習テスト、表現インプット（チャンク10個）、文法インプット（確認問題4問）</td><td>3つ</td></tr>
+<tr><td>STEP 2<br>PREPARE</td><td>Q&amp;A英訳（4問）、AIと一問一答（4問）</td><td>2つ</td></tr>
+<tr><td>STEP 3<br>TALK</td><td>AI英会話、言い換えメモ</td><td>2つ</td></tr>
+</table></div>
+<p class="note">Day 1には、前回の復習テストはありません。</p>
+
+<h2 class="tab">STEP 1｜INPUT — 知識を入れる</h2>
+<h3>PART 0｜前回の復習テスト</h3>
+<div class="bar">やり方</div>
+<ol class="box"><li>シートのリンクからテストを受ける。</li><li>「結果をコピーする」を押す。</li><li>コピーしたテキストを提出する。</li></ol>
+<div class="scroll"><table class="t"><tr><th>提出物</th><td>復習テストの結果テキスト</td></tr><tr><th>出す部屋</th><td><span class="ch">#前回の復習テスト-提出</span></td></tr></table></div>
+<h3>PART 1｜表現インプット</h3>
+<div class="bar">やり方</div>
+<ol class="box"><li>重要表現（チャンク）10個を確認する。</li><li>意味と例文を確認する。</li><li>チャンクを使って自分の文を作り、ノートに書く。</li></ol>
+<div class="scroll"><table class="t"><tr><th>提出物</th><td>10個の例文が書かれたノートの写真</td></tr><tr><th>出す部屋</th><td><span class="ch">#表現インプット-提出</span></td></tr></table></div>
+<h3>PART 2｜文法インプット</h3>
+<div class="bar">やり方</div>
+<ol class="box"><li>Grammar Focusで今日使う文法を確認する。</li><li>確認問題4問を、指定された文法を使って英語にする。</li><li>英文をノートに書く。</li></ol>
+<div class="scroll"><table class="t"><tr><th>提出物</th><td>確認問題の回答が書かれたノートの写真</td></tr><tr><th>出す部屋</th><td><span class="ch">#文法インプット-提出</span></td></tr></table></div>
+
+<h2 class="tab">STEP 2｜PREPARE — 準備する</h2>
+<h3>PART 1｜Q&amp;A英訳</h3>
+<div class="bar">やり方</div>
+<ol class="box"><li>相手の発言への返事（日本語）を、英語に訳してノートに書く。</li><li>ヒントの表現と、STEP 1のフレーズ・文法を使う。</li></ol>
+<div class="scroll"><table class="t"><tr><th>提出物</th><td>ノートの写真（Q1〜Q4の英訳）</td></tr><tr><th>出す部屋</th><td><span class="ch">#qa英訳-提出</span></td></tr></table></div>
+<h3>PART 2｜AIと一問一答</h3>
+<div class="bar">やり方</div>
+<ol class="box"><li>シートのボタンから「今日のAI練習ページ」を開き、STEP 2のボタンを押す。</li><li>AIが4問を順番に聞くので、声に出して英語で答える。</li><li>「今週の型」の順で、PART 1の英文やSTEP 1のフレーズを使って話す。</li><li>迷ったら、シートの「話のネタカード」を見てよい。</li></ol>
+<div class="scroll"><table class="t"><tr><th>提出物</th><td>AIが出す「提出用まとめ」のコピー</td></tr><tr><th>出す部屋</th><td><span class="ch">#ai一問一答-提出</span></td></tr></table></div>
+
+<h2 class="tab">STEP 3｜TALK — AIと話す</h2>
+<h3>PART 1｜AI英会話</h3>
+<div class="bar">やり方</div>
+<ol class="box"><li>AI練習ページの「STEP 3」を開く。</li><li>ページの「やり方」どおりに、AIと話す。</li><li>STEP 1のチャンクと文法を、できるだけ使う。</li></ol>
+<div class="scroll"><table class="t"><tr><th>提出物</th><td>会話の録音、AIが出す「提出用まとめ」のコピー</td></tr><tr><th>出す部屋</th><td><span class="ch">#ai英会話-提出</span></td></tr></table></div>
+<h3>PART 2｜言い換えメモ</h3>
+<div class="bar">やり方</div>
+<ol class="box"><li>会話で言えなかったことを、3〜5個選ぶ。</li><li>簡単な英語に言い換えて、ノートに書く。</li></ol>
+<div class="scroll"><table class="t"><tr><th>提出物</th><td>ノートの写真（言い換えメモ）</td></tr><tr><th>出す部屋</th><td><span class="ch">#言い換えメモ-提出</span></td></tr></table></div>
+
+<h2 class="tab">補助教材｜リアクションフレーズ</h2>
+<p class="box">相づちや返しの言い方に迷ったときに使うフレーズ集です。STEP 3のシートにある「▶ リアクションフレーズを開く」から開けます。AIと話す前に目を通し、会話中も見ながら使ってかまいません。提出はありません。</p>
+
+<h2 class="tab">添削について</h2>
+<ul class="box">
+<li>提出したものは、すべて添削します。</li>
+<li>STEP 2とSTEP 3の添削は、提出した部屋と同じ名前の「-添削」の部屋に届きます（例：<span class="ch">#qa英訳-提出</span> に出したものは <span class="ch">#qa英訳-添削</span> に届きます）。</li>
+<li>STEP 1の添削は、通常版と同じ形で届きます。</li>
+<li>添削が届いたら、次の日のSTEPに進む前に目を通してください。</li>
+</ul>
+
+<h2 class="tab">困ったとき</h2>
+<p class="box">やり方が分からないときや、AI練習ページが開けないときは、<span class="ch">#相談部屋</span> に書いてください。</p>
+</div></main>
+
+</body>
+</html>

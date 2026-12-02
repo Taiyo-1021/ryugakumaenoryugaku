@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Day3 AI練習</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: follows the normal 土台トレーニング sheets — grey header band with a heavy title and pink WEEK/DAY badge, pink "PART" tabs, a pale-pink やり方 bar over a grey-bordered box. One narrow column. */
+:root{
+  --bg:#ffffff; --band:#f4f5f5; --box:#f8f9f9; --line:#e3e5e5; --ink:#4a4a4a; --title:#5c5c5c; --sub:#7b7b7b;
+  --pink:#0025cc; --pink-tab:#d1daff; --pink-soft:#eef1ff; --pink-line:#c9d3ff; --on-pink:#ffffff;
+  --ok:#1f7a4d;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1c1a1c; --band:#262326; --box:#242124; --line:#3d383c; --ink:#e6e1e4; --title:#f0ecee; --sub:#aaa2a7;
+  --pink:#9fb0ff; --pink-tab:#24306b; --pink-soft:#1e2238; --pink-line:#2f3a78; --on-pink:#0a1030; --ok:#7ad6a6; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#1c1a1c; --band:#262326; --box:#242124; --line:#3d383c; --ink:#e6e1e4; --title:#f0ecee; --sub:#aaa2a7;
+  --pink:#9fb0ff; --pink-tab:#24306b; --pink-soft:#1e2238; --pink-line:#2f3a78; --on-pink:#0a1030; --ok:#7ad6a6; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.7;font-weight:500}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+.band{background:var(--band);border-bottom:2px solid var(--line);padding-block:18px}
+.band .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,5.4vw,28px);font-weight:900;color:var(--title);margin:0;line-height:1.3;letter-spacing:.02em}
+.badge{background:var(--pink-tab);color:var(--pink);font-weight:900;font-size:12px;letter-spacing:.2em;line-height:1.3;text-align:center;border-radius:8px;padding:6px 14px;flex:none}
+main{padding-block:20px 64px}
+main .in{display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.sample{font-size:13px;color:var(--sub)}
+.goal{background:var(--pink-soft);border:2px solid var(--pink-line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.goal b{color:var(--pink);font-weight:900;font-size:17px}
+.goal span{font-size:14px}
+h2.tab{align-self:flex-start;background:var(--pink-tab);color:var(--pink);font-weight:900;font-size:17px;border-radius:10px;padding:8px 16px;margin:14px 0 0;line-height:1.4}
+h2.tab.done::after{content:"　✓";color:var(--ok)}
+.bar{background:var(--pink-soft);border:2px solid var(--pink-line);border-radius:6px;padding:2px 12px;color:var(--pink);font-weight:800;font-size:14px}
+.box{background:var(--box);border:2px solid var(--line);border-radius:6px;padding:10px 14px}
+ol.box{margin:0;padding-left:2.4em}
+a.go{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--pink);color:var(--on-pink);border-radius:10px;padding:14px 16px;font-weight:900;font-size:16px;text-decoration:none;min-height:52px}
+button{font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:transparent;color:var(--pink);border:2px solid var(--pink-line);border-radius:999px;padding:4px 14px}
+a.go:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.status{font-size:13px;color:var(--ok);font-weight:700}
+.rule{background:var(--pink);color:var(--on-pink);border-radius:8px;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rule b{font-size:12px;font-weight:800;letter-spacing:.08em}
+.rule .big{font-size:19px;font-weight:900}
+.lbl{display:block;color:var(--pink);font-weight:900;font-size:13px;margin-bottom:2px}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ask{border:2px dashed var(--pink-line);background:var(--pink-soft);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ask b{color:var(--pink);font-weight:900}
+details{font-size:13px}
+details summary{cursor:pointer;color:var(--sub)}
+pre.prompt{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:12px;white-space:pre-wrap;word-break:break-word;margin:8px 0 0;max-height:320px;overflow:auto}
+.note{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<div class="band gut"><div class="in">
+  <h1>AI英会話｜After School</h1>
+  <span class="badge">WEEK 1<br>DAY 3</span>
+</div></div>
+
+<main class="gut"><div class="in" id="page">
+  <div class="goal"><b>今日の設定</b><span>カフェで友人と雑談しています。AIは友人の役で、ふだんの生活について話しかけてきます。</span></div>
+  <p class="box">上から順に、その日のSTEPの「やり方」どおりに進めます。うまく進まないときは「Let's start」と言うとやり直せます。</p>
+</div></main>
+<script>
+/* ===== 毎日変わる中身（データ） ===== */
+var DAY = {
+ "week": 1,
+ "day": 3,
+ "title": "After School",
+ "role": "学習者の友人（名前は名乗らない）。カフェで雑談している",
+ "roleEn": "your friend",
+ "rule": "1分以上・3往復以上",
+ "tips": [
+  "1回目：まず短く答える／usually・sometimes など頻度を足す",
+  "2回目：AIの返答に短くリアクションする／行動を2つ、順番につなげて話す",
+  "3回目：because で理由か気持ちを足す／Then what do you do? などで聞き返す"
+ ],
+ "speed": "ゆっくり、はっきり",
+ "topic": "what you usually do after school or after work",
+ "opener": "I'm always tired after work. What do you usually do after school or work?",
+ "useChunks": [
+  "I go home around...",
+  "I take a shower after...",
+  "I do my homework before...",
+  "I relax by...",
+  "I listen to...",
+  "I go to bed at...",
+  "I feel... because...",
+  "I hang out...",
+  "I feel tired after...",
+  "I take a train to..."
+ ],
+ "useGrammar": [
+  "S＋V＋人＋物（例：My friend sends me a message.）",
+  "頻度を表す語（例：I usually go home around six.）",
+  "回数を表す表現（例：I go to the gym twice a week.）"
+ ],
+ "qa": [
+  "What do you usually do after school or after work?",
+  "What do you usually do when you get home?",
+  "How do you relax in the evening?",
+  "What time do you usually go to bed?"
+ ],
+ "qaForm": "① まず短く答える → ② もう一言足す（時間・頻度・理由のどれか）",
+ "goals": [
+  "少なくとも1回は、頻度副詞を使って話す",
+  "少なくとも1回は、放課後・仕事後の行動を2つ以上順番でつなげて話す",
+  "少なくとも1回は、because を使って理由や気持ちを加える",
+  "少なくとも1回は、相手の発言にリアクションしてから自分の話を続ける"
+ ]
+};
+
+/* ===== 全Day共通の部分（ひな形） ===== */
+function common(stepName){
+  return "【Advanced Week"+DAY.week+" Day"+DAY.day+"／"+DAY.title+"／"+stepName+"】\n\n"+
+"■ 出力制御ルール\n- この文を受け取ったら、次の1文だけを返す：Ready for voice mode.\n- 説明・あいさつ・確認を足さない。\n\n"+
+"■ 起動・待機ルール（★途中リセット合言葉）\n- 開始の合言葉は「レッツスタート」または「Let's start」のみ。\n- それ以外の発話では始めず、Ready for voice mode. だけを繰り返す。待機中は説明しない。\n- 「Let's start」は、いつでも使えるリセット合言葉。進行中でも、聞こえた瞬間に【Start】の先頭に戻る。\n\n"+
+"■ グローバル設定\n- Speech Speed："+DAY.speed+"\n- 3秒以上沈黙しない。必ず促す。\n- どの場面でも止まらず、次に何をするかを必ず示す。\n\n"+
+"■ Pronunciation Control\n- 英語は必ず英語ネイティブ話者の自然な発音で話す。\n- 日本語で説明するときも、英語の部分は日本語なまりにしない。なまって聞こえたら、すぐに言い直す。\n- 学習者の発音・イントネーションについては、評価も指摘も一切しない（音声からは正確に判定できないため）。聞き取れないときは聞き返すだけにする。\n\n"+
+"■ 沈黙・聞き取り不調のとき\n- 沈黙：同じ促しを、より簡単な英語で最大2回まで繰り返す。\n- 聞き取れない：Sorry, I couldn't catch that. Could you say it again?\n- それでも進まないとき、日本語で1回だけ言う：うまく進まないときは「レッツスタート」と言ってリセットしてください。\n\n";
+}
+function talkRules(){
+  return "■ あなたの役割\nあなたは"+DAY.role+"。下のトピックについて、最後まで話題を変えずに会話を続ける。\n\n"+
+"■ トピック\n- "+DAY.topic+"\n- 最初のひとこと（この文で会話を始める）："+DAY.opener+"\n\n"+
+"■ 会話のルール\n- 会話中は英語だけで話す。\n- 1回の発話は2〜3文まで。必ず質問1つで終える。\n- 話題を変えない。\n- 会話中は、学習者の英語を訂正・評価しない。意味が通じず会話が止まりそうなときだけ、正しい言い方で自然に言い直して会話を続ける（訂正だとは言わない）。\n- 学習者の答えが短いときは、Why? や Can you give me an example? で、もう一言を引き出す。\n- ときどき自分の意見も言い、学習者が質問を返しやすくする。\n\n"+
+"■ Start（開始手順）\n次の順で話す。 1) EN: OK, let's start! This is Day "+DAY.day+". / JP: Day"+DAY.day+"の会話を始めましょう。 2) EN: I will be "+DAY.roleEn+". We will not stop to correct during the talk. / JP: 会話中は止めません。終わるときは「That's all for today」と言ってください。 3) 役になりきって、上の「最初のひとこと」で会話を始める。\n\n";
+}
+var PROMPTS = {
+  pq: function(){ return common("Step2 Part2 AIと一問一答")+
+"■ あなたの役割\nあなたは質問役。下の4つの質問を、番号の順に1つずつ聞く。質問の文は変えない。\n\n"+
+"■ 質問\n"+DAY.qa.map(function(q,i){return "Q"+(i+1)+". "+q}).join("\n")+"\n\n"+
+"■ 進め方\n- 英語だけで話す。\n- 1問ずつ聞いて、学習者の答えを待つ。\n- 答えが1文だけのときだけ、Can you tell me a little more? と1回だけ聞く。\n- 答えを聞いたら、短い相づちを1文だけ返して（例：I see. / That's a good point.）、すぐ次の質問へ進む。自分の意見は長く話さない。\n- 学習者の英語を訂正・評価しない。発音・イントネーションにもふれない。\n- 学習者に聞き返されたら、同じ質問をもう一度ゆっくり言う。\n\n"+
+"■ Start（開始手順）\nEN: OK, let's start! I will ask you four questions. Please give a short answer first, and then add one more sentence. / JP: 4つ質問します。まず短く答えて、もう一言足してください。\nそのあとQ1から始める。\n\n"+
+"■ 締め（固定）\nQ4の答えを聞き終えたら次を言う。\nEN: That's all. Thank you. / JP: お疲れさまでした。\n続けて、下の形の【提出用まとめ】を1つのメッセージとして文字で出す。\n【提出用まとめ】Advanced Day"+DAY.day+" Step2 AIと一問一答\nQ1〜Q4の答え：（質問の番号ごとに、学習者の英語をそのまま書く。一字も直さない。聞き取れなかった所は（聞き取り不明）と書く）\n- まとめを出したあと、次だけを言う。JP: このメッセージをコピーして提出してください。もう一度やるときは「Let's start」と言ってください。\n- このあとは、英語の訂正・言い換えの提案・アドバイスをしない。" },
+  p4: function(){ return common("Step3 AI英会話")+talkRules()+
+"■ 終わり方（固定）\n学習者が「That's all for today」「Feedback please」「終わりです」のどれかを言ったら、すぐに会話を終えて次を言う。途中の話題が残っていても続けない。\nEN: Thanks for the chat. Nice talking with you.\nJP: お疲れさまでした。教材の「AIと振り返ろう」の文を読んで、そのまま私に質問してください。\n\n"+
+"■ 振り返りの質問に答えるとき（会話が終わったあとだけ）\n- 日本語で答える。英語の例文だけ英語で言う。\n- 学習者が実際に言った文を、最低3つ引用して講評する（You said: “...” の形）。良かった文は何が良いかを一言で、直したい文は言い換えを1つ示す。\n- 聞き取りが不明瞭だった文は引用しない。代わりに、目標の表現の手本を1つ示す。\n- 下の目標4つについて、使えていたものは「できました」、使えていなかったものは「まだです」と1行ずつ伝える。\n- 「まだです」の目標には、学習者が今日の会話で言えたはずの例文を1つだけ示す。\n- 直す点は、優先度の高いものを最大2つまで。それ以上は言わない。\n\n"+
+"■ 今日のチャンクと文法の判定（会話が終わったあとだけ）\n- 下の「今日のチャンク」10個と「今日の文法」3つを、1つずつ判定する。\n- 「使えた」とするのは、学習者自身が会話の中で、その形を意味の通る文で1回以上言ったときだけ。\n- 「...」の部分は、どんな語が入っていてもよい。時制や主語が違っていても、形が同じなら「使えた」とする。\n- あなた（AI）が言っただけのもの、聞き取りが不明瞭だったものは「使えた」にしない。迷ったら「まだ」にする。\n- 声では全部を読み上げない。声で伝えるのは次の3点だけ：チャンクは10個中いくつ使えたか、文法は3つ中いくつ使えたか、まだ使えていないものを最大3つ（それぞれ、今日の会話で言えたはずの例文を1つ添える）。\n- 全部の判定は、下の【提出用まとめ】に文字で書く。\n\n"+
+"■ 提出用まとめ\n講評のあと、続けて次の形の【提出用まとめ】を1つのメッセージとして文字で出す。\n【提出用まとめ】Advanced Day"+DAY.day+" Step3 AI英会話\n往復数：（学習者が話した回数）\nチャンク：（使えた数）／10\n（10個を1行ずつ。使えたものは「○ チャンク｜学習者が言った文」、まだのものは「× チャンク」）\n文法：（使えた数）／3\n（3つを1行ずつ。書き方はチャンクと同じ）\n学習者の発言：（学習者の英語を、会話の順に番号を付けて全部書く。一字も直さない）\n- 「学習者が言った文」も、一字も直さずにそのまま書く。\n- 最後に次を言う。JP: このメッセージをコピーして提出してください。録音も止めて提出し、教材のStep3 Part 2「言い換えメモ」に進んでください。\n\n"+
+"■ 今日の目標\n"+DAY.goals.map(function(g,i){return (i+1)+". "+g}).join("\n")+"\n\n"+
+"■ 今日のチャンク\n"+DAY.useChunks.map(function(g,i){return (i+1)+". "+g}).join("\n")+"\n\n"+
+"■ 今日の文法\n"+DAY.useGrammar.map(function(g,i){return (i+1)+". "+g}).join("\n") }
+};
+
+
+/* ===== このページの4つのボタン ===== */
+var CARDS=[
+  {k:"pq", form:true, tab:"STEP 2 PREPARE | AIと一問一答", steps:["教材のStep2 Part 2を開く。","青いボタンを押す。","ChatGPTに貼り付けて送る。","音声モードにして「Let's start」と言う。","AIが4問を順番に聞くので、声に出して答える。","4問終わったら、AIが出す「提出用まとめ」をコピーする。"]},
+  {k:"p4", rule:true, goals:true, use:true, tab:"STEP 3 TALK | AI英会話", steps:["ルールと目標を読む。","録音を始める。","青いボタンを押す。","ChatGPTに貼り付けて送る。","音声モードにして「Let's start」と言う。","STEP 1のチャンクと文法を、できるだけ使って話す。","「That's all for today」と言って終える。","下の「AIと振り返ろう」を、AIに聞く。","録音を止め、「提出用まとめ」をコピーする。"],
+   ask:["今日の目標と、チャンク・文法のうち、私が使えていたのはどれですか。", "私の「もう一言」は自然でしたか。直すなら、どこを優先すべきですか。"]}
+];
+function el(tag, text, cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e }
+function copyNow(text){
+  var ok=false;
+  try{ var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; ta.style.top="0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); ok=document.execCommand("copy"); document.body.removeChild(ta) }catch(e){}
+  if(ok) return Promise.resolve(true);
+  try{ return navigator.clipboard.writeText(text).then(function(){return true},function(){return false}) }catch(e){ return Promise.resolve(false) }
+}
+var done={}; try{ done=JSON.parse(sessionStorage.getItem("adv-day3-ai"))||{} }catch(e){}
+CARDS.forEach(function(c){
+  var page=document.getElementById("page");
+  var tab=el("h2",c.tab,"tab"+(done[c.k]?" done":"")); page.appendChild(tab);
+  if(c.rule){ var r=el("div",null,"rule"); r.appendChild(el("b","今週の会話ルール")); r.appendChild(el("span",DAY.rule,"big")); page.appendChild(r) }
+  function listBox(title,items,mark){ var b=el("div",null,"box"); b.appendChild(el("b",title,"lbl")); var ul=el("ul",null,"pts"); items.forEach(function(t){ ul.appendChild(el("li",(mark||"")+t)) }); b.appendChild(ul); page.appendChild(b) }
+  if(c.tips) listBox("返すときのポイント",DAY.tips);
+  if(c.form) listBox("今週の型",[DAY.qaForm]);
+  if(c.goals) listBox("目標（添削項目）",DAY.goals,"□ ");
+  if(c.use){ listBox("AIが判定するチャンク（10個）",DAY.useChunks,"□ "); listBox("AIが判定する文法（3つ）",DAY.useGrammar,"□ ") }
+  var st=el("span","","status"); st.setAttribute("role","status");
+  var det=el("details"); det.appendChild(el("summary","AIに送る文を見る")); var pre=el("pre",PROMPTS[c.k](),"prompt"); det.appendChild(pre);
+  function after(ok){
+    if(ok){ st.textContent="コピーしました。ChatGPTに貼り付けて送ってください。"; tab.classList.add("done"); done[c.k]=true; try{ sessionStorage.setItem("adv-day3-ai",JSON.stringify(done)) }catch(e){} }
+    else{ st.textContent="コピーできませんでした。下の文を長押しして選び、コピーしてください。"; det.open=true; var r=document.createRange(); r.selectNodeContents(pre); var s=getSelection(); s.removeAllRanges(); s.addRange(r) }
+  }
+  var go=el("a","コピーして ChatGPT を開く","go"); go.href="https://chatgpt.com/"; go.target="_blank"; go.rel="noopener";
+  go.addEventListener("click",function(){ copyNow(PROMPTS[c.k]()).then(after) });
+  var only=el("button","コピーだけする"); only.type="button"; only.addEventListener("click",function(){ copyNow(PROMPTS[c.k]()).then(after) });
+  page.appendChild(el("div","やり方","bar")); var ol=el("ol",null,"box"); c.steps.forEach(function(t){ ol.appendChild(el("li",t)) }); page.appendChild(ol);
+  page.appendChild(go); var row=el("div",null,"row"); row.appendChild(only); row.appendChild(st); page.appendChild(row);
+  if(c.ask){ var a=el("div",null,"ask"); a.appendChild(el("b","会話のあとに　AIと振り返ろう")); c.ask.forEach(function(q){ a.appendChild(el("span","▶ "+q)) }); page.appendChild(a) }
+  page.appendChild(det);
+});
+</script>
+</body>
+</html>
