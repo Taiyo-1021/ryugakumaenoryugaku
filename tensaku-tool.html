@@ -1253,13 +1253,13 @@ const WEEKS = {
       ]
     },
     // Part 3 2️⃣ リピート：発音リスニングトレーニング PART2（シャドーイング、自然な速さ）から各デイ1文。
-    // 本文と音声を自動で照らし合わせて（pocketsphinx）文の位置を決め、切り出した音声を本文なしの聞き取りでも確かめている
+    // 本文と音声を自動で照らし合わせて（pocketsphinx）位置を決めている。Week9 からは短くするため、カンマまでのかたまりで切り出している
     repeat: [
-      { day: "Day60", text: "That sentence was annoying because it was true.", chunks: ["That sentence was annoying", "because it was true."] },
-      { day: "Day61", text: "After that, I was asked to try making tea.", chunks: ["After that,", "I was asked to try making tea."] },
-      { day: "Day57", text: "At first, I was excited because everything felt new.", chunks: ["At first, I was excited", "because everything felt new."] },
-      { day: "Day58", text: "Since then, I have become a little more disciplined.", chunks: ["Since then,", "I have become a little more disciplined."] },
-      { day: "Day59", text: "First, I was standing near a temple with a map in my hand.", chunks: ["First, I was standing near a temple", "with a map in my hand."] }
+      { day: "Day61", text: "I tried to look calm,", chunks: ["I tried", "to look calm,"] },
+      { day: "Day58", text: "I was cheered on by my friend,", chunks: ["I was cheered on", "by my friend,"] },
+      { day: "Day60", text: "I would often make big plans,", chunks: ["I would often", "make big plans,"] },
+      { day: "Day57", text: "I was just happy to still be alive.", chunks: ["I was just happy", "to still be alive."] },
+      { day: "Day59", text: "I was asked some questions about history,", chunks: ["I was asked some questions", "about history,"] }
     ],
     repeatPage: "week9-kakunin-repeat.html",
     supportLine: { part2: 17, part3: 35 }, // 9割未満（Part 2：18/20未満、Part 3：音読＋リピートの合計 36/40未満）
