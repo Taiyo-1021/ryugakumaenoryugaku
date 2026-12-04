@@ -111,6 +111,16 @@
   .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   @media (max-width: 640px) { .summary { grid-template-columns: 1fr; } }
   .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat.fail { border: 2px solid var(--ng); background: var(--ng-bg); }
+  .stat.pass { border-color: var(--ok); }
+  .stat .p { font-size: 12px; font-weight: 700; margin-top: 4px; }
+  .stat.fail .p { color: var(--ng); }
+  .stat.pass .p { color: var(--ok); }
+  .verdict { border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px; border: 2px solid var(--line); }
+  .verdict b { font-size: 18px; display: block; margin-bottom: 2px; }
+  .verdict.pass { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .verdict.fail { border-color: var(--ng); background: var(--ng-bg); color: var(--ng); }
+  .verdict.wait { background: var(--warn-bg); color: #92400e; border-color: transparent; }
   .stat .k { font-size: 12px; color: var(--muted); }
   .stat .v { font-size: 20px; font-weight: 700; }
   .stat .j { font-size: 13px; margin-top: 2px; }
@@ -225,7 +235,8 @@
     <textarea id="aiReply" placeholder="AIの返事をここに貼る" style="min-height:140px"></textarea>
     <div class="msg" id="replyMsg"></div>
 
-    <div class="subhead">点数と補助教材（運営用）</div>
+    <div class="subhead">合否と点数・補助教材（運営用）</div>
+    <div class="verdict" id="verdict"></div>
     <div class="summary" id="summary"></div>
 
     <details style="margin-top:14px">
@@ -1175,6 +1186,9 @@ WEEKS["Week3（2回目）"] = Object.assign({}, WEEKS.Week3, { retakeOf: "Week3"
 // 補助教材のライン（この点数以下なら「あり」）
 // 新しい下書きの週：回答シートが決まっている一番新しい週（次の週のデータを先に入れても、フォームができるまでは前の週のまま。2回目の週は除く）
 const LATEST_WEEK = Object.keys(WEEKS).filter(k => WEEKS[k].part1SheetId && !WEEKS[k].retakeOf).pop() || Object.keys(WEEKS)[0];
+// 合格の最低点：Part 1・Part 2 のどちらかが5割を下回ったら、同じ Week をもう1周する
+const PASS_RATE = 0.5;
+const passLine = max => Math.ceil(max * PASS_RATE); // この点数以上で合格（24点満点なら12点、20点満点なら10点）
 const SUPPORT_LINE = { part2: 17, part3: 15 }; // 9割未満（Part 2：18/20未満、Part 3：15.3/17未満）
 const TYPE_NAMES = ["", "第1文型", "第2文型", "第3文型", "第4文型", "第5文型"];
 
@@ -2416,9 +2430,28 @@ function renderResults() {
     support2: p2total === null ? "" : (p2total <= SL().part2 ? "あり" : "なし"),
     support3: !p3.complete ? "" : (p3.total <= SL().part3 ? "あり" : "なし")
   };
+  // 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」
+  const line1 = p1max ? passLine(p1max) : null, line2 = passLine(20);
+  const ok1 = p1score === null ? null : p1score >= line1;
+  const ok2 = p2total === null ? null : p2total >= line2;
+  const failed = [ok1 === false ? `Part 1 が ${p1score} / ${p1max}（合格は${line1}点以上）` : "", ok2 === false ? `Part 2 が ${p2total} / 20（合格は${line2}点以上）` : ""].filter(Boolean);
+  const waiting = [ok1 === null ? "Part 1" : "", ok2 === null ? "Part 2" : ""].filter(Boolean);
+  const vd = $("verdict");
+  if (failed.length) {
+    vd.className = "verdict fail";
+    vd.innerHTML = `<b>もう1周（不合格）</b>${esc(failed.join("、"))}。次週も ${esc(state.week)} をもう1回やります。`;
+  } else if (waiting.length) {
+    vd.className = "verdict wait";
+    vd.innerHTML = `<b>合否：まだ出せません</b>${esc(waiting.join("・"))} の点数がそろうと出ます（Part 1 は${line1 === null ? "半分" : line1 + "点"}以上、Part 2 は${line2}点以上で合格）。`;
+  } else {
+    vd.className = "verdict pass";
+    vd.innerHTML = `<b>合格（次の Week へ）</b>Part 1 ${p1score} / ${p1max}・Part 2 ${p2total} / 20。どちらも合格の最低点（${line1}点・${line2}点）以上です。`;
+  }
+  const cls = ok => ok === null ? "" : ok ? " pass" : " fail";
+  const mark = (ok, line) => `<div class="p">${ok === null ? `合格は${line}点以上` : ok ? `合格（${line}点以上）` : `不合格（${line}点未満）`}</div>`;
   $("summary").innerHTML =
-    `<div class="stat"><div class="k">Part 1</div><div class="v">${p1score !== null ? `${p1score} / ${p1max}` : "―"}</div><div class="j">${tr && !tr.complete ? `AIの判定待ち（${tr.waiting}問）` : "判定には使わない"}</div></div>` +
-    `<div class="stat"><div class="k">Part 2（瞬発力 ${speedDone ? speed : "入力途中"} ＋ 正確性 ${acc === null ? "―" : acc}）</div><div class="v">${p2total === null ? "―" : `${p2total} / 20`}</div><div class="j">${support2}</div></div>` +
+    `<div class="stat${cls(ok1)}"><div class="k">Part 1</div><div class="v">${p1score !== null ? `${p1score} / ${p1max}` : "―"}</div><div class="j">${tr && !tr.complete ? `AIの判定待ち（${tr.waiting}問）` : ""}</div>${line1 === null ? "" : mark(ok1, line1)}</div>` +
+    `<div class="stat${cls(ok2)}"><div class="k">Part 2（瞬発力 ${speedDone ? speed : "入力途中"} ＋ 正確性 ${acc === null ? "―" : acc}）</div><div class="v">${p2total === null ? "―" : `${p2total} / 20`}</div><div class="j">${support2}</div>${mark(ok2, line2)}</div>` +
     `<div class="stat"><div class="k">Part 3${RS ? "（音読＋リピート）" : isReading() ? " 音読" : ""}</div><div class="v">${p3.complete ? `${p3.total} / ${p3.max}` : "―"}</div><div class="j">${support3}${RS ? `<br>音読 ${state.p3done ? `${p3.read} / ${p3.readMax}` : "―"}・リピート ${RS.complete ? `${RS.total} / ${RS.max}` : "―"}` : ""}</div></div>`;
 
   // 記録シート用（Part 1・3はツール、Part 2・4はAI）
