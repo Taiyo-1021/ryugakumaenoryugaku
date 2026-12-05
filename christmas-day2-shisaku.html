@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Day2 言い直しの地図（試作）</title>
+<style>
+  :root{
+    --red:#c0392b; --red-dark:#a93226; --green:#1e8449; --green-light:#e9f7ef;
+    --gold:#d4a017; --gray:#6b7280; --bg:#f7f3ee; --card:#fff; --text:#1f2937; --line:#e5e7eb;
+    --a:#2e86c1; --b:#8e44ad; --c:#d35400;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;}
+  #app{max-width:520px;margin:0 auto;min-height:100vh;padding:16px 14px 40px;}
+  .card{background:var(--card);border-radius:16px;padding:18px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px;}
+  h2{font-size:1.05rem;margin:0 0 10px;line-height:1.5;}
+  p{line-height:1.7;margin:0 0 10px;}
+  .muted{color:var(--gray);font-size:.88rem;}
+  .badge{display:inline-block;font-size:.75rem;font-weight:bold;padding:3px 10px;border-radius:999px;color:#fff;background:var(--red);margin-bottom:8px;}
+  .badge.green{background:var(--green);}
+  .big-btn{width:100%;padding:14px;font-size:1rem;font-weight:bold;border:none;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;margin-top:12px;font-family:inherit;}
+  .sub-btn{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer;font-family:inherit;color:var(--gray);}
+  .progress{font-size:.8rem;font-weight:bold;color:var(--gray);margin-bottom:8px;display:flex;justify-content:space-between;}
+
+  /* 地図 */
+  .sentence{text-align:center;font-size:1.15rem;font-weight:bold;line-height:1.8;}
+  .target{background:var(--red);color:#fff;border-radius:8px;padding:2px 10px;}
+  .trunk{width:3px;height:14px;background:#bbb;margin:6px auto 0;}
+  .ans{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;background:#fff;}
+  .ans.a{border-color:var(--a);} .ans.b{border-color:var(--b);} .ans.c{border-color:var(--c);}
+  .ans.star{box-shadow:0 0 0 3px #fde68a;}
+  .ans-head{display:flex;align-items:center;gap:6px;font-weight:bold;font-size:.9rem;margin-bottom:4px;}
+  .num{color:#fff;border-radius:999px;font-size:.72rem;padding:2px 8px;white-space:nowrap;}
+  .a .num{background:var(--a);} .b .num{background:var(--b);} .c .num{background:var(--c);}
+  .tag{margin-left:auto;font-size:.72rem;color:var(--gray);font-weight:normal;white-space:nowrap;}
+  .line{font-size:.95rem;line-height:1.6;}
+  .line .lab{display:inline-block;font-size:.72rem;color:var(--gray);min-width:6.5em;}
+  .line.wait{color:#bbb;}
+  .down{color:#bbb;font-size:.8rem;margin-left:1.2em;line-height:1;}
+
+  /* いまやること */
+  .now{border:2px solid var(--red);}
+  .choice{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin-top:8px;cursor:pointer;font-family:inherit;color:var(--text);font-size:1rem;font-weight:bold;}
+  .choice.a{border-left:6px solid var(--a);} .choice.b{border-left:6px solid var(--b);} .choice.c{border-left:6px solid var(--c);}
+  .choice span{display:block;font-size:.85rem;color:var(--gray);font-weight:normal;margin-top:2px;}
+  .choice:disabled{opacity:.4;cursor:not-allowed;}
+  input.txt,textarea{width:100%;padding:10px 11px;font-size:1rem;border:1px solid #d1d5db;border-radius:10px;font-family:inherit;}
+  .hintbox{background:#fffaf0;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:.88rem;line-height:1.7;margin-top:8px;}
+  .quote{background:#f3f4f6;border-radius:10px;padding:8px 10px;}
+  .ex{border-top:1px dashed #ddd;padding:8px 0;font-size:.92rem;line-height:1.6;}
+  .ex b{font-size:.8rem;color:var(--gray);display:block;}
+  .tally{font-size:.93rem;line-height:1.9;}
+  #copy-text{min-height:260px;font-size:.85rem;background:#fafafa;}
+  .mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="card" id="map"></div>
+  <div class="card now" id="now"></div>
+</div>
+
+<script>
+// 3つの質問（何の話をするかで分ける：いつもの行動／1回の出来事／まわりへの結果）
+const ASKS = [
+  { key:"a", short:"何をする人？", hint:"例（三日坊主）：何を始めても、数日でやめる" },
+  { key:"b", short:"たとえば？",   hint:"例（三日坊主）：月曜に走り始めて、木曜にはやめた" },
+  { key:"c", short:"それで？",     hint:"例（三日坊主）：途中でやめたものが、たくさんある" }
+];
+// 問題は仮（3問とも、人の性格やクセの言葉）
+const QUESTIONS = [
+  { pre:"私、", word:"方向音痴", post:"なんです。",
+    asks:["ふだん、何をする人？（何ができない人？）","たとえば、最近どんなことがあった？","それで、どうなる？　まわりはどうする？"],
+    ex:["いつも道に迷う → I always get lost.","きのう、駅の中で迷った → I got lost in the station yesterday.","友だちは私についてこない → My friends never follow me."] },
+  { pre:"あの人、", word:"口だけ", post:"なんだよね。",
+    asks:["ふだん、何をする人？（何をしない人？）","たとえば、どんなことがあった？","それで、どうなる？　まわりはどう思う？"],
+    ex:["たくさん話すけど、何もしない → He talks a lot, but he does nothing.","「手伝うよ」と言ったのに、来なかった → He said \"I'll help you,\" but he didn't come.","誰も彼を信じない → Nobody believes him."] },
+  { pre:"彼、", word:"人見知り", post:"なんです。",
+    asks:["ふだん、何をする人？（何ができない人？）","たとえば、どんなことがあった？","それで、どうなる？　まわりはどうする？"],
+    ex:["知らない人とうまく話せない → He can't talk well with new people.","パーティーで、ずっと1人でいた → He was alone at the party the whole time.","友だちを作るのに時間がかかる → It takes time for him to make friends."] }
+];
+const NEED = 2;
+const fresh = () => ({ step:"ask", answers:[], cur:null, pick:null });
+const data = QUESTIONS.map(fresh);
+let q = 0, finished = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const full = Q => Q.pre + Q.word + Q.post;
+
+function mapHTML(i, live){
+  const Q = QUESTIONS[i], d = data[i];
+  let h = `<div class="sentence">${esc(Q.pre)}<span class="target">${esc(Q.word)}</span>${esc(Q.post)}</div>`;
+  const all = d.answers.concat(live && d.cur ? [d.cur] : []);
+  if (all.length) h += `<div class="trunk"></div>`;
+  all.forEach((r,n) => {
+    const A = ASKS[r.ask];
+    h += `<div class="ans ${A.key} ${d.pick===n?"star":""}">
+      <div class="ans-head"><span class="num">${n+1}つ目</span>${esc(Q.asks[r.ask])}<span class="tag">${d.pick===n?"★会話で使う ":""}${r.hint?"ヒント":""}</span></div>
+      <div class="line ${r.ja?"":"wait"}"><span class="lab">やさしい日本語</span>${r.ja?esc(r.ja):"……"}</div>
+      <div class="down">↓</div>
+      <div class="line ${r.en?"":"wait"}"><span class="lab">英語</span>${r.en?esc(r.en):"……"}</div>
+    </div>`;
+  });
+  return h;
+}
+
+function drawMap(){
+  if (finished){ $("map").style.display = "none"; return; }
+  $("map").style.display = "";
+  $("map").innerHTML = `<div class="progress"><span>あなたの頭の中の地図</span><span>${q+1}問目 / ${QUESTIONS.length}問</span></div>` + mapHTML(q, true);
+}
+
+function drawNow(){
+  const Q = QUESTIONS[q], d = data[q];
+  let h = "";
+  if (finished){
+    const first = [0,0,0], used = [0,0,0]; let hints = 0;
+    data.forEach(x => { first[x.answers[0].ask]++; used[x.answers[x.pick].ask]++; x.answers.forEach(r => { if (r.hint) hints++; }); });
+    h = `<span class="badge green">3問 完了</span><h2>あなたの言い直し方</h2>
+      <div class="tally">
+        最初に使った質問：${ASKS.map((A,i)=>`${A.short} ${first[i]}回`).join("／")}<br>
+        会話で使うと選んだ質問：${ASKS.map((A,i)=>`${A.short} ${used[i]}回`).join("／")}<br>
+        ヒントを見た回数：${hints}回
+      </div>`;
+    QUESTIONS.forEach((_,i) => { h += `<div class="mini">${mapHTML(i,false)}</div>`; });
+    h += `<h2 style="margin-top:16px">この文をコピーして、公式LINEのトークに送ってください</h2>
+      <textarea id="copy-text" readonly>${esc(copyText())}</textarea>
+      <button class="big-btn" id="reset">最初からやり直す</button>`;
+  } else if (d.step === "ask"){
+    const n = d.answers.length + 1;
+    h = `<span class="badge">${n}つ目</span><h2>「${esc(Q.word)}」を、英語にする前に、日本語で言い直します</h2>
+      <p>${n===1?"答えやすい質問を1つ選んで、自分に聞いてみてください。":"今度は、別の質問で言い直してみてください。"}</p>`;
+    ASKS.forEach((A,i) => {
+      const done = d.answers.some(x => x.ask === i);
+      h += `<button class="choice ${A.key}" data-i="${i}" ${done?"disabled":""}>${esc(Q.asks[i])}${done?"<span>（答えた）</span>":""}</button>`;
+    });
+  } else if (d.step === "ja"){
+    h = `<span class="badge">日本語で答える</span><h2>${esc(Q.asks[d.cur.ask])}</h2>
+      <p>小学生にも分かる日本語で、短く答えてください。</p>
+      <input class="txt" id="inp" placeholder="やさしい日本語で" value="${esc(d.cur.ja)}">
+      <div style="margin-top:8px"><button class="sub-btn" id="hint">ヒントを見る</button> <button class="sub-btn" id="change">質問を変える</button></div>
+      ${d.cur.hint?`<div class="hintbox">${ASKS[d.cur.ask].hint}<br>むずかしい言葉を使わずに、見たままを言うのがコツです。</div>`:""}
+      <button class="big-btn" id="go">この日本語でいく</button>`;
+  } else if (d.step === "en"){
+    h = `<span class="badge">英語にする</span><h2>この日本語を、知っている単語だけで英語にしてください</h2>
+      <p class="quote">${esc(d.cur.ja)}</p>
+      <input class="txt" id="inp" placeholder="英語で" value="${esc(d.cur.en)}">
+      <p class="muted" style="margin-top:8px">単語は調べません。出てこなければ、日本語をもっとやさしく直してください。</p>
+      <button class="sub-btn" id="back">日本語を直す</button>
+      <button class="big-btn" id="go">できた</button>`;
+  } else if (d.step === "pick"){
+    h = `<span class="badge">選ぶ</span><h2>実際の会話なら、どっちを使いますか？</h2>`;
+    d.answers.forEach((r,n) => {
+      h += `<button class="choice ${ASKS[r.ask].key}" data-n="${n}">${n+1}つ目：${esc(r.en)}<span>${esc(r.ja)}</span></button>`;
+    });
+  } else if (d.step === "ex"){
+    h = `<span class="badge green">${q+1}問目 完了</span><h2>ほかの言い方の例</h2>
+      <p class="muted">正解ではなく、例です。自分の答えと比べてみてください。</p>`;
+    Q.asks.forEach((a,i) => { h += `<div class="ex"><b>${esc(a)}</b>${esc(Q.ex[i])}</div>`; });
+    h += `<button class="big-btn" id="next">${q < QUESTIONS.length-1 ? "次の問題へ" : "まとめを見る"}</button>`;
+  }
+  $("now").innerHTML = h;
+  bind();
+}
+
+function copyText(){
+  let t = "【Day2 言い直し】\n";
+  QUESTIONS.forEach((Q,i) => {
+    const d = data[i];
+    t += `\n${i+1}問目：${full(Q)}\n`;
+    d.answers.forEach((r,n) => {
+      t += `${n+1}つ目（${ASKS[r.ask].short}${r.hint?"・ヒントあり":""}）：${r.ja} → ${r.en}\n`;
+    });
+    t += `会話で使う：${d.pick+1}つ目\n`;
+  });
+  return t;
+}
+
+function bind(){
+  const d = data[q], go = $("go"), inp = $("inp");
+  if (finished){ $("reset").onclick = () => { data.forEach((_,i) => data[i] = fresh()); q = 0; finished = false; render(); }; return; }
+  if (d.step === "ask") $("now").querySelectorAll(".choice").forEach(b => b.onclick = () => {
+    d.cur = { ask:+b.dataset.i, ja:"", en:"", hint:false }; d.step = "ja"; render();
+  });
+  if (d.step === "ja"){
+    $("hint").onclick = () => { d.cur.ja = inp.value; d.cur.hint = true; render(); };
+    $("change").onclick = () => { d.cur = null; d.step = "ask"; render(); };
+    go.onclick = () => { if (!inp.value.trim()) return inp.focus(); d.cur.ja = inp.value.trim(); d.step = "en"; render(); };
+  }
+  if (d.step === "en"){
+    $("back").onclick = () => { d.cur.en = ""; d.step = "ja"; render(); };
+    go.onclick = () => {
+      if (!inp.value.trim()) return inp.focus();
+      d.cur.en = inp.value.trim(); d.answers.push(d.cur); d.cur = null;
+      d.step = d.answers.length >= NEED ? "pick" : "ask"; render();
+    };
+  }
+  if (d.step === "pick") $("now").querySelectorAll(".choice").forEach(b => b.onclick = () => { d.pick = +b.dataset.n; d.step = "ex"; render(); });
+  if (d.step === "ex") $("next").onclick = () => { if (q < QUESTIONS.length-1) q++; else finished = true; render(); window.scrollTo(0,0); };
+  if (inp) inp.focus();
+}
+function render(){ drawMap(); drawNow(); }
+render();
+</script>
+</body>
+</html>
