@@ -1544,6 +1544,7 @@ const STORE_KEY = "tensaku-tool-v2";      // { current: キー, drafts: { "週|�
 const OLD_STORE_KEY = "tensaku-tool-v1";  // 1人分だけ保存していたころの形
 const RELAY_KEY = "tensaku-tool-relay";
 let lastSummary = {};
+let lastAgain = false; // 今の生徒が「もう1周」か（下書きを作るときに保存し、公開時のSlackの文面に使う）
 
 function blankState() {
   return {
@@ -2464,6 +2465,17 @@ const taskLink = (wk, name) => {
   return "";
 };
 const nextWeekOf = wk => { const m = String(wk).match(/^(.*?Week)(\d+)/); return m ? `${m[1]}${Number(m[2]) + 1}` : "次週"; };
+// もとの週（「Week4（2回目）」→「Week4」）。もう1周のときは、この週の課題をもう一度やる
+const baseWeekOf = wk => (WEEKS[wk] && WEEKS[wk].retakeOf) || String(wk).replace(/（[^）]*）$/, "");
+// 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」。点数がそろうまでは null
+function verdictOf(p1score, p1max, p2total) {
+  const line1 = p1max ? passLine(p1max) : null, line2 = passLine(20);
+  const ok1 = p1score === null || p1score === undefined || !p1max ? null : p1score >= line1;
+  const ok2 = p2total === null || p2total === undefined ? null : p2total >= line2;
+  const failed = [ok1 === false ? `Part 1 が ${p1score} / ${p1max}（合格は${line1}点以上）` : "", ok2 === false ? `Part 2 が ${p2total} / 20（合格は${line2}点以上）` : ""].filter(Boolean);
+  const status = failed.length ? "fail" : ok1 === null || ok2 === null ? "wait" : "pass";
+  return { status, failed, line1, line2, ok1, ok2 };
+}
 const SPEAKING_PLACEHOLDER = "（ここに講師が書きます：スピーキングテストを受けて、次週の独り言で意識すること）";
 const SECTION_NAMES = ["診断", "重点1", "重点2", "よかったところ", "Part2の解説", "Part4の解説", "確認問題の答え"];
 
@@ -2494,6 +2506,15 @@ function buildStudentPage(d) {
   if (RS) L.push(`| 🔁 リピート | ${RS.complete ? `**${RS.total} / ${RS.max}**` : "―"} | ${RS.complete ? bar(RS.total, RS.max) : ""} | ↓ |`,
     `| 🎧 音読＋リピート | ${d.p3.complete ? `**${d.p3.total} / ${d.p3.max}**` : "―"} | ${d.p3.complete ? bar(d.p3.total, d.p3.max) : ""} | ${s3} |`);
   if (d.p2total !== null) L.push("", `瞬間英作文の内訳：すぐ言えた ${d.speed} / ${n2}・正しく言えた ${d.acc} / ${n2}`);
+  // もう1周（Part 1・Part 2 のどちらかが5割未満）
+  const again = verdictOf(p1s, p1m, d.p2total).status === "fail";
+  const base = baseWeekOf(state.week);
+  if (again) {
+    const why = [p1s !== null && p1m && p1s < passLine(p1m) ? `文法（和文英訳）が ${p1s} / ${p1m}` : "", d.p2total !== null && d.p2total < passLine(20) ? `瞬間英作文が ${d.p2total} / 20` : ""].filter(Boolean).join("、");
+    L.push("", `> 🔁 **次週も ${base} にもう一度取り組みます**`,
+      `> 今回は${why} で、合格の目安（どちらも半分以上）に届きませんでした。`,
+      `> 同じ内容をもう1周して、${base} の文法を「使える」ようにしてから、次の Week に進みましょう。`);
+  }
 
   const diag = get("診断");
   if (diag && diag.body) L.push("", "> 💡 **今週のひとこと診断**", ...diag.body.split("\n").filter(x => x.trim()).map(x => "> " + x.trim()));
@@ -2709,10 +2730,10 @@ function buildStudentPage(d) {
       ...w.speakingPoints.map((x, i) => `- [ ] ポイント${i + 1}　${x.title}：${x.detail}`), "");
   }
   L.push("**次週の独り言で意識すること**", SPEAKING_PLACEHOLDER, "");
-  L.push("---", `## 📚 ${nextWeekOf(state.week)}の課題`, "レッスンで相談して決めた課題です（✅ ＝ 今週取り組むもの）。",
+  L.push("---", again ? `## 📚 ${base}（もう1周）の課題` : `## 📚 ${nextWeekOf(state.week)}の課題`, "レッスンで相談して決めた課題です（✅ ＝ 今週取り組むもの）。",
     ...tasks.map(([n, on]) => `- [${on ? "x" : " "}] ${TASK_PREFIX}${n}`));
   // 教材リンク（チェック欄の文字は記録に使うので、リンクは別の行に出す）
-  const nw = nextWeekOf(state.week), links = [];
+  const nw = again ? base : nextWeekOf(state.week), links = [];
   [["Step1〜3", "Step1"], ["補助教材：瞬間英作文", "補助教材：瞬間英作文"], ["補助教材：発音", "補助教材：発音"]].forEach(([label, key]) => {
     const u = taskLink(nw, key);
     if (u) links.push(`- [${label}の教材](${u})`);
@@ -2801,15 +2822,13 @@ function renderResults() {
     support3: !p3.complete || isTalk() ? "" : (p3.total <= SL().part3 ? "あり" : "なし")
   };
   // 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」
-  const line1 = p1max ? passLine(p1max) : null, line2 = passLine(20);
-  const ok1 = p1score === null ? null : p1score >= line1;
-  const ok2 = p2total === null ? null : p2total >= line2;
-  const failed = [ok1 === false ? `Part 1 が ${p1score} / ${p1max}（合格は${line1}点以上）` : "", ok2 === false ? `Part 2 が ${p2total} / 20（合格は${line2}点以上）` : ""].filter(Boolean);
+  const { failed, line1, line2, ok1, ok2 } = verdictOf(p1score, p1max, p2total);
+  lastAgain = failed.length > 0;
   const waiting = [ok1 === null ? "Part 1" : "", ok2 === null ? "Part 2" : ""].filter(Boolean);
   const vd = $("verdict");
   if (failed.length) {
     vd.className = "verdict fail";
-    vd.innerHTML = `<b>もう1周（不合格）</b>${esc(failed.join("、"))}。次週も ${esc(state.week)} をもう1回やります。`;
+    vd.innerHTML = `<b>もう1周（不合格）</b>${esc(failed.join("、"))}。次週も ${esc(baseWeekOf(state.week))} をもう1回やります。生徒用ページの課題も「${esc(baseWeekOf(state.week))}（もう1周）」になります。`;
   } else if (waiting.length) {
     vd.className = "verdict wait";
     vd.innerHTML = `<b>合否：まだ出せません</b>${esc(waiting.join("・"))} の点数がそろうと出ます（Part 1 は${line1 === null ? "半分" : line1 + "点"}以上、Part 2 は${line2}点以上で合格）。`;
@@ -3241,7 +3260,7 @@ $("notionBtn").addEventListener("click", async () => {
     el.innerHTML = `記録シートに${json.rows || 0}行を記録し、Notionに下書きを作りました：<a href="${esc(json.url)}" target="_blank" rel="noopener">下書きを開く</a><br>` +
       `<strong>まだ生徒には見えません。</strong>Notionで内容を確認・修正してください。レッスンではこの下書きを画面共有し、スピーキングテストのあとに「スピーキングテストのフィードバック」を書いてから、手順7の「生徒に公開」を押してください。`;
     who = draftKey(state);
-    if (store.drafts[who]) { store.drafts[who].status = "notion"; if (who === draftKey(state)) state.status = "notion"; saveState(); }
+    if (store.drafts[who]) { store.drafts[who].status = "notion"; store.drafts[who].again = lastAgain; if (who === draftKey(state)) { state.status = "notion"; state.again = lastAgain; } saveState(); }
     loadPubList();
   } catch (e) {
     showMsg("notionMsg", "作成できませんでした：" + e.message, "err");
@@ -3295,9 +3314,11 @@ async function loadPubList() {
     showMsg("pubMsg", "下書きの一覧を読み込めませんでした：" + e.message, "err");
   }
 }
-function slackMessage(week, url, tasks) {
-  const lines = [`${week} 確認テストのフィードバックです！`, url, "", `【${nextWeekOf(week)}の課題】`];
-  const nw = nextWeekOf(week);
+function slackMessage(week, url, tasks, again) {
+  const nw = again ? baseWeekOf(week) : nextWeekOf(week);
+  const lines = [`${week} 確認テストのフィードバックです！`, url, ""];
+  if (again) lines.push(`今回は合格の目安（文法・瞬間英作文がどちらも半分以上）に届かなかったので、次週も ${nw} にもう一度取り組みます。`, "");
+  lines.push(again ? `【${nw}（もう1周）の課題】` : `【${nw}の課題】`);
   tasks.forEach(t => {
     if (t.on) lines.push(`✅ ${t.name}`);
     else if (/^Step/.test(t.name)) lines.push(`➖ ${t.name}（今週はお休みでOK）`);
@@ -3343,7 +3364,8 @@ $("pubBtn").addEventListener("click", async () => {
       (json.skipped ? `<br>※ 画像など${json.skipped}個はコピーできませんでした。必要なら生徒のページに直接入れてください。` : "");
     $("copyPubUrl").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(json.url));
     // 講師がSlackに送る文面（FBのリンク＋レッスンで確定した課題）
-    $("pubText").value = slackMessage(week, json.url, json.tasks || []);
+    const dr = store.drafts[week + "|" + student] || {};
+    $("pubText").value = slackMessage(week, json.url, json.tasks || [], !!dr.again);
     $("pubTextBox").style.display = "";
     if (json.newStudent) {
       const note = $("pubNote");
