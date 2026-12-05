@@ -206,10 +206,19 @@
     <div class="tbl-scroll"><table id="p3rep"></table></div>
     <label class="done-check"><input type="checkbox" id="p3repDone"><span>✅ リピートの録音を最後まで聞いて、採点を終えた<small>ここにチェックを入れるまで、リピートの点数は出ず、Notion にも送られません。</small></span></label>
     </div>
+    <div id="p3talk" style="display:none">
+    <p class="hint">AI英会話（一問一答×5問）の録音を聞き、各問で<strong>答えのあとに自分から質問を返せたか</strong>だけを○×で入れてください。<br>「文法」（2＝習った文法を自分から正しく使えた／1＝使おうとしたが形が崩れた／0＝使えていない・一言で終わった）と、下の13項目の「使えた単元」は、手順6でAIの返事を貼ると自動で入ります。違うと思ったら押して直してください。</p>
+    <div class="tbl-scroll"><table id="p3talkQs"></table></div>
+    <div class="subhead">Nottaの文字起こし（Part 3の録音）</div>
+    <textarea id="p3notta" placeholder="Nottaの文字起こし全文をここに貼る（AIの質問も入ったままでかまいません）"></textarea>
+    <div class="subhead">文法チェック（Week1〜8の13項目）：この会話で自分から使えたもの</div>
+    <p class="hint">記録シートに残り、生徒ごとの苦手な単元が分かるようになります。「使っていない」は減点ではありません。</p>
+    <div class="tbl-scroll"><table id="p3units"></table></div>
+    </div>
   </div>
 
   <!-- 4. Part 4 -->
-  <div class="card">
+  <div class="card" id="p4card">
     <h2><span class="step">4</span>Part 4：自由英作文</h2>
     <p class="hint">このツールへの入力はありません。ノートの英文はAIが写真から読み取ります。</p>
     <ol class="hint" style="padding-left:20px;margin-top:0">
@@ -223,7 +232,7 @@
   <!-- 5. AIへ -->
   <div class="card">
     <h2><span class="step">5</span>AIに渡す</h2>
-    <p class="hint">「AI用にコピー」を押してAIに貼り、Part 4のノートの写真を添付して送ってください。</p>
+    <p class="hint" id="p5hint">「AI用にコピー」を押してAIに貼り、Part 4のノートの写真を添付して送ってください。</p>
     <div class="btns"><button class="btn" id="copyPromptBtn" type="button">AI用にコピー</button></div>
     <div class="msg" id="copyMsg"></div>
   </div>
@@ -1296,6 +1305,83 @@ const WEEKS = {
 
 
 
+// ============================================================
+// アドバンス：週末テスト（テーマを「マイライフスタイル」に固定し、土台 Week1〜8 の文法を自然に使えるかを見る）
+// Part 1・Part 2 は土台と同じ形（問題だけ違う）。Part 3 は発音の代わりに AI 英会話（一問一答×5問）。Part 4 はない
+// ============================================================
+// 文法チェック（土台 Week1〜8 の単元を13項目に）。Part 3 で「どの単元を自分から使えたか」を記録する
+const ADV_UNITS = [
+  { name: "頻度副詞・時間表現", week: "W1", ex: "usually・often・after work・every morning" },
+  { name: "接続詞", week: "W1", ex: "when・because・so・before・but" },
+  { name: "不定詞・動名詞", week: "W2", ex: "want to relax・time to cook・I like cooking" },
+  { name: "make・let＋人＋動詞の原形", week: "W2", ex: "It makes me feel calm." },
+  { name: "want・tell＋人＋to＋動詞", week: "W2", ex: "He wants me to practice more." },
+  { name: "現在進行形・予定の進行形", week: "W3", ex: "I'm trying a new recipe this week. I'm meeting a friend today." },
+  { name: "未来の表現（will・be going to）", week: "W3", ex: "I'll probably relax. I'm going to watch a movie." },
+  { name: "used to（昔の習慣・状態）", week: "W3", ex: "I used to stay up late." },
+  { name: "助動詞（can・should・have to・might）", week: "W4", ex: "I have to get up early. I should sleep more." },
+  { name: "比較（比較級・最上級）", week: "W5", ex: "I'm busier on weekends than on weekdays." },
+  { name: "if（条件・仮定法）", week: "W6", ex: "If it rains, I'll stay home. If I had more time, I would cook." },
+  { name: "現在完了（経験・継続・完了）", week: "W7", ex: "I've lived here for five years. I've never been to …" },
+  { name: "関係詞（who・which・that・where・what）", week: "W8", ex: "I have a friend who plays tennis with me." }
+];
+WEEKS["アドバンス Week1"] = {
+  course: "advanced",
+  part1SheetId: "19h0ocPBZTk3hHSDWoJ5mWfThzccCgAmigjZYVGMZtjQ", // Part 1 のフォームの回答シート
+  focus: "マイライフスタイル（1日の流れ・1週間の習慣）を、土台 Week1〜8 の文法（頻度副詞・make＋人＋動詞・予定の進行形・will／be going to・used to・助動詞・比較・if・現在完了・関係詞など）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "私は仕事のあと、たいてい疲れています。でも、音楽を聴くと気分が落ち着きます。", target: "① 頻度副詞 usually（be動詞のあと） ② make＋人＋動詞の原形", en: "I'm usually tired after work, but listening to music makes me feel calm.", points: 2 },
+    { jp: "昨日は疲れていたので家にいましたが、今日は友達に会います。明日はたぶん家でゆっくりします。", target: "① 予定の現在進行形（I'm meeting） ② will（たぶん〜する）", en: "I was tired yesterday, so I stayed home, but today I'm meeting a friend. I'll probably relax at home tomorrow.", points: 2 },
+    { jp: "以前より通勤時間が短いので、家族と過ごす時間が増えました。", target: "① 比較級（shorter than before・more time） ② 不定詞（time to spend）", en: "My commute is shorter than before, so I have more time to spend with my family.", points: 2 },
+    { jp: "日曜日に雨が降ったら、出かける代わりに家で映画を見るつもりです。", target: "① if＋現在形（If it rains） ② be going to", en: "If it rains on Sunday, I'm going to watch a movie at home instead of going out.", points: 2 },
+    { jp: "私はこの町に5年間住んでいます。いちばん好きな場所は、毎朝散歩する川沿いの道です。", target: "① 現在完了・継続（have lived … for） ② 関係詞（where／that で場所を説明）", en: "I have lived in this town for five years. My favorite place is the path along the river where I walk every morning.", points: 2 },
+    { jp: "以前はよく夜ふかしをしていましたが、今は早く寝るようにしています。健康のために、もっと野菜を食べるべきだと思っています。", target: "① used to（昔の習慣） ② should", en: "I used to stay up late, but now I try to go to bed early. I think I should eat more vegetables for my health.", points: 2 },
+    { jp: "私には、毎週末いっしょにテニスをする友達がいます。彼は、私にもっと練習してほしいと思っています。", target: "① 関係代名詞 who ② want＋人＋to＋動詞", en: "I have a friend who plays tennis with me every weekend. He wants me to practice more.", points: 2 },
+    { jp: "もしもっと時間があれば、毎日料理をするのに。でも、料理教室には一度も行ったことがありません。", target: "① 仮定法過去（If I had …, I would …） ② 現在完了・経験（have never been to）", en: "If I had more time, I would cook every day. But I have never been to a cooking class.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "私は仕事のあとに料理をするのが好きです。今週は新しいレシピを試しています。", en: "I like cooking after work. This week, I'm trying a new recipe." },
+    { jp: "平日より週末のほうが忙しいけど、友達に会うと元気が出ます。", en: "I'm busier on weekends than on weekdays, but seeing my friends gives me energy." },
+    { jp: "私はたいてい7時に起きて、家を出る前にコーヒーを飲みます。", en: "I usually get up at seven and drink coffee before I leave home." },
+    { jp: "明日は早く起きなければならないので、今夜は早く寝るつもりです。", en: "I have to get up early tomorrow, so I'm going to go to bed early tonight." },
+    { jp: "疲れているときは、家でゆっくりしたいです。", en: "When I'm tired, I want to relax at home." },
+    { jp: "私は今年、本を3冊読みました。", en: "I have read three books this year." },
+    { jp: "明日晴れたら、公園に走りに行きます。", en: "If it's sunny tomorrow, I'll go running in the park." },
+    { jp: "これは、私が毎朝使っているマグカップです。", en: "This is the mug that I use every morning." },
+    { jp: "子どものころは、毎週末、祖母の家に行っていました。", en: "When I was a child, I used to go to my grandmother's house every weekend." },
+    { jp: "母はいつも、もっと早く寝なさいと私に言います。", en: "My mother always tells me to go to bed earlier." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week1-kakunin-ai.html",
+    questions: [
+      { q: "What do you usually do after work or school?", aim: "頻度副詞・接続詞・動名詞" },
+      { q: "How are your weekends different from your weekdays?", aim: "比較級" },
+      { q: "What helps you relax when you're tired? How does it make you feel?", aim: "make＋人＋動詞・when" },
+      { q: "Is there anything you've started doing recently?", aim: "現在完了・used to" },
+      { q: "If you had a free day tomorrow, what would you do?", aim: "仮定法・関係詞" }
+    ],
+    units: ADV_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "習った文法を入れる", detail: "1つの答えに、Week1〜8 の文法を1つ以上入れる" },
+    { title: "もう一言足す", detail: "短く答えたあと、理由・頻度・気持ちのどれかを足す" },
+    { title: "質問を返す", detail: "答えたら What about you? などで相手に質問を返す" },
+    { title: "リアクションする", detail: "相手の話に That sounds nice. などで一言反応してから話す" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目の受験：中身は元の週と同じ。週の名前を分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // （回答シートは元の週と同じ。同じ名前の回答は新しいほうが読み込まれる）
 // retakeFrom：2回目のテストを送った日。回答一覧の「2回目」には、この日以降の回答だけを出す
@@ -1306,7 +1392,7 @@ WEEKS["Week4（3回目）"] = Object.assign({}, WEEKS.Week4, { retakeOf: "Week4"
 
 // 補助教材のライン（この点数以下なら「あり」）
 // 新しい下書きの週：回答シートが決まっている一番新しい週（次の週のデータを先に入れても、フォームができるまでは前の週のまま。2回目の週は除く）
-const LATEST_WEEK = Object.keys(WEEKS).filter(k => WEEKS[k].part1SheetId && !WEEKS[k].retakeOf).pop() || Object.keys(WEEKS)[0];
+const LATEST_WEEK = Object.keys(WEEKS).filter(k => WEEKS[k].part1SheetId && !WEEKS[k].retakeOf && !WEEKS[k].course).pop() || Object.keys(WEEKS)[0];
 // 合格の最低点：Part 1・Part 2 のどちらかが5割を下回ったら、同じ Week をもう1周する
 const PASS_RATE = 0.5;
 const passLine = max => Math.ceil(max * PASS_RATE); // この点数以上で合格（24点満点なら12点、20点満点なら10点）
@@ -1470,6 +1556,8 @@ function blankState() {
     p3rep: {}, p3repq: {}, p3repDone: false,
     // Week2以降：Part 1 和文英訳の判定を講師が直したもの（問番号: 1 or 0）
     p1judge: {},
+    // アドバンス：Part 3 AI英会話（Nottaの文字起こし、問ごとの「質問を返せたか」、講師が直した文法の判定、講師が直した単元の判定）
+    p3notta: "", p3follow: {}, p3gram: {}, p3unit: {},
     p1from: "", // 回答シートに書かれていた名前（名簿の名前にそろえたとき、元の名前を覚えておく）
     aiReply: "", status: ""
   };
@@ -1540,6 +1628,8 @@ const W = () => WEEKS[state.week];
 // Week2以降の形かどうか（Week1は前の形のまま動かす）
 const isTranslate = () => W().part1Mode === "translate"; // Part 1 が和文英訳
 const isReading = () => !!W().reading;                    // Part 3 の音読が評価箇所の○×＋リピート
+const isTalk = () => !!W().talk;                          // Part 3 が AI 英会話（アドバンス）。Part 4 はない
+const qPoints = q => q.points || 1;                       // Part 1 の1問の点数（アドバンスは問う文法が2つで2点）
 const SL = () => W().supportLine || SUPPORT_LINE;          // 補助教材のライン（週ごとに変えられる）
 
 // AIの返事は何度も読むので、同じ文章なら1回だけ解析する
@@ -1635,18 +1725,19 @@ function translateItems(p1) {
   const items = W().part1.map((q, i) => {
     const r = rowOf(rows, "1", `Q${i + 1}`);
     const v = r ? String(r[8]).trim() : "";
-    const ai = v === "1" ? 1 : v === "0" ? 0 : null;
+    const pts = qPoints(q);
+    const ai = /^\d+$/.test(v) && Number(v) <= pts ? Number(v) : null;
     const ov = state.p1judge[i];
     const ans = p1.answers[i];
-    const edited = ov === 0 || ov === 1;
+    const edited = typeof ov === "number";
     const score = !ans ? 0 : edited ? ov : ai;
-    // 点数が1でも、問う文法以外のミスを直した文があれば、そのミスの弱点タイプを残す
-    const weak = !ans ? "未回答" : ((r && r[9]) || (score === 1 ? "正解" : ""));
-    return { no: i + 1, jp: q.jp, target: q.target, model: q.en, ans, fix: (r && r[6]) || "", ai, score, edited, weak };
+    // 満点でも、問う文法以外のミスを直した文があれば、そのミスの弱点タイプを残す
+    const weak = !ans ? "未回答" : ((r && r[9]) || (score === pts ? "正解" : ""));
+    return { no: i + 1, jp: q.jp, target: q.target, model: q.en, ans, fix: (r && r[6]) || "", ai, score, edited, weak, pts, full: score === pts };
   });
   const done = items.filter(x => x.score !== null);
   return {
-    items, score: done.reduce((s, x) => s + x.score, 0), max: items.length,
+    items, score: done.reduce((s, x) => s + x.score, 0), max: items.reduce((s, x) => s + x.pts, 0),
     complete: done.length === items.length, waiting: items.length - done.length
   };
 }
@@ -1710,10 +1801,13 @@ function renderPart1() {
       h += `<tr><td>Q${x.no}</td><td>${esc(x.jp)}<div class="model">${esc(x.target)}／${esc(x.model)}</div></td>` +
         `<td>${esc(x.ans || "（未回答）")}</td>` +
         `<td><div class="seg" data-p1j="${i}">` +
-        `<button type="button" data-v="1" class="${x.score === 1 ? "on-ok" : ""}">○</button>` +
-        `<button type="button" data-v="0" class="${x.score === 0 ? "on-ng" : ""}">×</button>` +
+        (x.pts > 1
+          ? Array.from({ length: x.pts + 1 }, (_, k) => x.pts - k).map(n =>
+            `<button type="button" data-v="${n}" class="${x.score === n ? (n === x.pts ? "on-ok" : n === 0 ? "on-ng" : "on") : ""}">${n}</button>`).join("")
+          : `<button type="button" data-v="1" class="${x.score === 1 ? "on-ok" : ""}">○</button>` +
+            `<button type="button" data-v="0" class="${x.score === 0 ? "on-ng" : ""}">×</button>`) +
         `</div><div class="model">${who}</div></td>` +
-        `<td>${esc(x.fix)}<div class="model">${esc(x.score === 1 ? "" : x.weak)}</div></td></tr>`;
+        `<td>${esc(x.fix)}<div class="model">${esc(x.full ? "" : x.weak)}</div></td></tr>`;
     });
     box.innerHTML = h + "</table>";
     return;
@@ -1823,8 +1917,69 @@ function readingScore() {
   return { views, total: views.reduce((s, v) => s + v.score, 0), max: views.reduce((s, v) => s + v.max, 0) };
 }
 
+// ============================================================
+// Part 3（アドバンス）：AI英会話（一問一答）
+// ============================================================
+// 文法の判定：2＝習った文法を自分から正しく使えた／1＝使おうとしたが形が崩れた／0＝使えていない・一言で終わった
+const GRAM_LABEL = ["使えていない", "形が崩れた", "使えた"];
+const UNIT_LABEL = ["使っていない", "形が崩れた", "使えた"];
+// AIの【A】の Part 3 の行に、講師が直した判定を重ねる
+function talkItems() {
+  const T = W().talk, rows = aiRowsNow();
+  const qs = T.questions.map((q, i) => {
+    const r = rowOf(rows, "3", `Q${i + 1}`);
+    const v = r ? String(r[8]).trim() : "";
+    const ai = /^[012]$/.test(v) ? Number(v) : null;
+    const ov = state.p3gram[i];
+    const edited = typeof ov === "number";
+    const gram = edited ? ov : ai;
+    const f = state.p3follow[i];
+    const follow = f === 0 || f === 1 ? f : null;
+    return { no: i + 1, q: q.q, aim: q.aim, ans: (r && r[5]) || "", fix: (r && r[6]) || "", unit: (r && r[9]) || "", memo: (r && r[10]) || "",
+      ai, gram, edited, follow, score: (gram || 0) + (follow || 0) };
+  });
+  // 単元：AIが「文法：単元名」の行で 2（使えた）・1（形が崩れた）を出す。行がなければ 0（使っていない）
+  const unitRow = name => rows.find(c => (c[3] || "").trim() === "3" && normHead(String(c[4] || "")).replace(/^文法[：:]/, "") === normHead(name));
+  const units = T.units.map((u, i) => {
+    const r = unitRow(u.name);
+    const v = r ? String(r[8]).trim() : "";
+    const ai = !rows.length ? null : /^[12]$/.test(v) ? Number(v) : 0;
+    const ov = state.p3unit[i];
+    const edited = typeof ov === "number";
+    return { i, u, ai, v: edited ? ov : ai, edited, ex: (r && r[5]) || "", fix: (r && r[6]) || "" };
+  });
+  const gramDone = qs.every(x => x.gram !== null), followDone = qs.every(x => x.follow !== null);
+  const missing = [followDone ? "" : "質問を返せたか（○×）", gramDone ? "" : "文法の判定（AIの返事）"].filter(Boolean);
+  return { qs, units, total: qs.reduce((s, x) => s + x.score, 0), max: qs.length * 3,
+    gram: qs.reduce((s, x) => s + (x.gram || 0), 0), follow: qs.reduce((s, x) => s + (x.follow || 0), 0),
+    complete: !missing.length, missing };
+}
+function renderTalk() {
+  const t = talkItems();
+  const seg = (attr, i, val, opts) => `<div class="seg" ${attr}="${i}">` + opts.map(([n, label, cls]) =>
+    `<button type="button" data-v="${n}" class="${val === n ? cls : ""}">${label}</button>`).join("") + "</div>";
+  let h = "<tr><th>問</th><th>AIの質問</th><th>質問を返せた</th><th>文法</th><th>生徒の答え・直した文</th></tr>";
+  t.qs.forEach((x, i) => {
+    const who = x.edited ? "講師" : x.ai === null ? "AIの返事待ち" : "AI";
+    h += `<tr><td>Q${x.no}</td><td>${esc(x.q)}<div class="model">ねらい：${esc(x.aim)}</div></td>` +
+      `<td>${seg("data-p3f", i, x.follow, [[1, "○", "on-ok"], [0, "×", "on-ng"]])}</td>` +
+      `<td>${seg("data-p3g", i, x.gram, [[2, "2", "on-ok"], [1, "1", "on"], [0, "0", "on-ng"]])}<div class="model">${who}</div></td>` +
+      `<td>${esc(x.ans)}${x.fix ? `<div class="model">→ ${esc(x.fix)}</div>` : ""}${x.unit || x.memo ? `<div class="model">${esc([x.unit, x.memo].filter(Boolean).join("／"))}</div>` : ""}</td></tr>`;
+  });
+  $("p3talkQs").innerHTML = h;
+  h = "<tr><th>単元</th><th>使えたか</th><th>生徒の英文</th></tr>";
+  t.units.forEach(x => {
+    h += `<tr><td>${esc(x.u.name)}<div class="model">${esc(x.u.week)}：${esc(x.u.ex)}</div></td>` +
+      `<td>${seg("data-p3u", x.i, x.v, [[2, "使えた", "on-ok"], [1, "崩れた", "on"], [0, "使っていない", "on-ng"]])}<div class="model">${x.edited ? "講師" : x.ai === null ? "AIの返事待ち" : "AI"}</div></td>` +
+      `<td>${esc(x.ex)}${x.fix ? `<div class="model">→ ${esc(x.fix)}</div>` : ""}</td></tr>`;
+  });
+  $("p3units").innerHTML = h;
+}
+
 function renderPart3() {
   const w = W();
+  $("p3talk").style.display = isTalk() ? "" : "none";
+  if (isTalk()) { $("p3old").style.display = "none"; $("p3new").style.display = "none"; renderTalk(); return; }
   $("p3old").style.display = isReading() ? "none" : "";
   $("p3new").style.display = isReading() ? "" : "none";
   if (isReading()) { renderReading(); return; }
@@ -1864,6 +2019,10 @@ function renderPart3() {
 
 function part3Score() {
   const w = W();
+  if (isTalk()) {
+    const t = talkItems();
+    return { talk: t, total: t.total, max: t.max, complete: t.complete, missing: t.missing };
+  }
   if (isReading()) {
     // 音読（とリピート）の採点を終えたと講師がチェックするまでは点数を出さない（最初は全部「できた」になっているため）。
     // 補助教材の判定は、音読とリピートの合計で行う
@@ -1911,10 +2070,14 @@ ${isTranslate()
     : `- Part 1 の正解：${w.part1.map((q, i) => `Q${i + 1} ${TYPE_NAMES[q.type]}・${q.split}`).join("／")}`}
 - Part 2 の問題と模範解答：
 ${w.part2.map((q, i) => `Q${i + 1} ${q.jp} → ${q.en}`).join("\n")}
-${isReading() ? "" : `- Part 3 2️⃣ の正解：${w.part3ipa.map(x => `${x.ipa} ${x.word}`).join("／")}\n`}- Part 4 のテーマ：${w.part4theme}
-- 弱点タイプのリスト（この中から選ぶ）：
+${isTalk() ? `- Part 3（AI英会話・一問一答）の質問：
+${w.talk.questions.map((q, i) => `Q${i + 1} ${q.q}`).join("\n")}
+- 文法チェックの13項目（Part 3 で使う。この名前のまま書く）：
+${w.talk.units.map(u => `${u.name}（${u.week}。例：${u.ex}）`).join("\n")}
+` : `${isReading() ? "" : `- Part 3 2️⃣ の正解：${w.part3ipa.map(x => `${x.ipa} ${x.word}`).join("／")}\n`}- Part 4 のテーマ：${w.part4theme}
+`}- 弱点タイプのリスト（この中から選ぶ）：
 文法：${w.weakTypes.grammar}
-${w.weakTypes.pattern ? `文型：${w.weakTypes.pattern}\n` : ""}発音：${w.weakTypes.sound}
+${w.weakTypes.pattern ? `文型：${w.weakTypes.pattern}\n` : ""}${w.weakTypes.sound ? `発音：${w.weakTypes.sound}` : ""}
 
 # 生徒
 - 生徒：${state.student || "（未入力）"}　担当：${state.teacher || "（未入力）"}`);
@@ -1946,7 +2109,15 @@ ${w.part2.map((_, i) => `Q${i + 1}：${state.p2speed[i] === 1 ? 1 : state.p2spee
 ${state.p2notta.trim() || "（未入力）"}`);
 
   // Part 3
-  if (isReading()) {
+  if (isTalk()) {
+    lines.push(`
+# Part 3（AI英会話・一問一答×5問）
+- 質問を返せたか（講師が判定済み。1＝答えのあとに自分から質問を返せた、0＝返せなかった）：
+${w.talk.questions.map((_, i) => `Q${i + 1}：${state.p3follow[i] === 1 ? 1 : state.p3follow[i] === 0 ? 0 : "未入力"}`).join("\n")}
+
+# Part 3 の録音をNottaで文字起こししたもの（AIの質問も入っている）
+${state.p3notta.trim() || "（未入力）"}`);
+  } else if (isReading()) {
     const bad = readBadList();
     const RS = repeatScore();
     lines.push(`
@@ -1977,10 +2148,14 @@ ${state.p2notta.trim() || "（未入力）"}`);
   lines.push(`
 # 作業のルール${tr ? `
 ## Part 1（和文英訳）
-- 点数：その問題の「問う文法」が正しく使えていれば1、使えていない・形が間違っていれば0。模範解答と違う表現でも、問う文法が正しく使えていれば1。
+${w.part1.some(q => qPoints(q) > 1)
+    ? "- 点数：1問に「問う文法」が①②の2つある。正しく使えたものの数（0〜2）を点数にする。使えていない・形が間違っているものは数えない。模範解答と違う表現でも、問う文法が正しく使えていれば数える。"
+    : "- 点数：その問題の「問う文法」が正しく使えていれば1、使えていない・形が間違っていれば0。模範解答と違う表現でも、問う文法が正しく使えていれば1。"}
 - 単語・スペル・冠詞・時制など、問う文法以外のミスは点数に影響させない。ただし「直した文」では直す。
 - 未回答は0、弱点タイプは「未回答」。
-- 点数が0の問題は、直した文と弱点タイプ（リストから1つ）を書く。点数が1でも問う文法以外のミスがあれば、直した文を書き、弱点タイプはそのミスのものにする。ミスがなければ直した文は空欄、弱点タイプは「正解」。
+${w.part1.some(q => qPoints(q) > 1)
+    ? "- 満点でない問題は、直した文と弱点タイプ（リストから1つ）を書く。満点でも問う文法以外のミスがあれば、直した文を書き、弱点タイプはそのミスのものにする。ミスがなければ直した文は空欄、弱点タイプは「正解」。"
+    : "- 点数が0の問題は、直した文と弱点タイプ（リストから1つ）を書く。点数が1でも問う文法以外のミスがあれば、直した文を書き、弱点タイプはそのミスのものにする。ミスがなければ直した文は空欄、弱点タイプは「正解」。"}
 - 回答に書かれている通りに判定する。推測で誤りを作らない。
 ` : ""}
 ## Part 2（瞬間英作文）
@@ -1992,30 +2167,39 @@ ${state.p2notta.trim() || "（未入力）"}`);
 - 瞬発力は上の値をそのまま写す。変えない。
 - 文字起こしに書かれている通りに判定する。推測で誤りを作らない。
 
-## Part 4（自由英作文）
+${isTalk() ? `## Part 3（AI英会話・一問一答）
+- 文字起こしから、Q1〜Q5の質問それぞれへの生徒の答え（質問を返した部分も含む）を切り出す。AIの発話は答えに入れない。
+- 文法の点数（1問ごと）：2＝13項目のどれかを、自分から正しく使えた／1＝使おうとしたことは分かるが、形が崩れた／0＝13項目をどれも使っていない、または一言・単語だけで終わった。
+- 頻度副詞（usually など）や接続詞（because・so）だけでも、使えていれば2にしてよい。ただし質問の文をそのまま繰り返しただけのものは数えない。
+- 誤りがあれば、直した文を書く。直すのは13項目に関わる誤りと、意味が通じない誤りだけ。
+- 13項目のそれぞれについて、会話全体で使ったかを見る。正しく使えたものは2、使おうとして形が崩れたものは1。使っていない項目は行を出さない。
+- チャンク（I usually … など決まった言い方）、型（短く答える → もう一言足す → 質問を返す）、リアクションの一言（That sounds nice. など）が使えていたかも見て、【B】に書く。
+- 質問を返せたかは上の値を使う。変えない。
+- 文字起こしに書かれている通りに判定する。推測で誤りを作らない。` : `## Part 4（自由英作文）
 - 写真から英文を1文ずつ読み取る。読めない語は「[?]」と書く。
 - 読み取りでは、スペルや文法の誤りも直さず、書いてある通りに書き写す（これを「生徒の回答」の列に入れる）。直すのは「直した文」の列だけ。
 - 直すもの：①今週の学習項目に関わる誤りはすべて ②それ以外は、意味が通じない誤りと、同じ誤りの繰り返しだけ。それ以外は直さない。
 - 誤りではないがもっと自然な言い方があるものは、直した文には入れず、【B】の「もっと自然な言い方」に書く。
-- 今週の学習項目を一度も使っていない場合は、それも弱点として扱い、使った文の例を示す。
+- 今週の学習項目を一度も使っていない場合は、それも弱点として扱い、使った文の例を示す。`}
 
 ## 総合診断
-- Part 1〜4で同じ弱点タイプが出ているものを、ひとつの弱点にまとめる。
+- Part 1〜${isTalk() ? 3 : 4}で同じ弱点タイプが出ているものを、ひとつの弱点にまとめる。
 - 優先順位：①2つ以上のPartに出ている ②今週の学習項目に関わる ③意味が通じなくなる ④その他。上位2つを「今週の重点」にする。
-- Part 2で「瞬発力0・正確性1」が多い場合は「知っているが、まだ口からすぐ出ない」状態として伝える。Part 4で正しく書けているのにPart 2で間違えている場合も同じ。
+- Part 2で「瞬発力0・正確性1」が多い場合は「知っているが、まだ口からすぐ出ない」状態として伝える。${isTalk() ? "Part 1で正しく書けているのにPart 2やPart 3の会話で使えていない場合も同じ。" : "Part 4で正しく書けているのにPart 2で間違えている場合も同じ。"}
 
 # 出力（この2つだけを、この見出しで出す）
 ## 【A】
-- ${tr ? "Part 1・Part 2・Part 4" : "Part 2とPart 4"}の行だけを、1行に1つずつ、列を「｜」（全角の縦線）で区切って、見出し行なしでコードブロックに出す。空欄の列も「｜」は省かない。
+- ${isTalk() ? "Part 1・Part 2・Part 3" : tr ? "Part 1・Part 2・Part 4" : "Part 2とPart 4"}の行だけを、1行に1つずつ、列を「｜」（全角の縦線）で区切って、見出し行なしでコードブロックに出す。空欄の列も「｜」は省かない。
 - 例：${state.week}｜田中｜佐藤｜2｜Q2｜She plays often the piano.｜She often plays the piano.｜1｜0｜頻度副詞の位置｜
 - 列の順：週、生徒、担当、Part、問、生徒の回答、直した文、瞬発力、点数、弱点タイプ、講師メモ${tr ? `
-- Part 1：Q1〜Q${w.part1.length}の${w.part1.length}行。Partは「1」、問は「Q1」の形、瞬発力は空欄、点数＝問う文法が正しく使えていれば1・そうでなければ0。` : ""}
+- Part 1：Q1〜Q${w.part1.length}の${w.part1.length}行。Partは「1」、問は「Q1」の形、瞬発力は空欄、点数＝${w.part1.some(q => qPoints(q) > 1) ? "問う文法のうち正しく使えた数（0〜2）" : "問う文法が正しく使えていれば1・そうでなければ0"}。` : ""}
 - Part 2：Q1〜Q10の10行。Partは「2」、問は「Q1」の形、点数＝正確性。
-- Part 4：1文を1行。Partは「4」、問は「1文目」の形、瞬発力と点数は空欄。誤りのない文は弱点タイプを「正解」にする。
+${isTalk() ? `- Part 3（問ごと）：Q1〜Q5の5行。Partは「3」、問は「Q1」の形、生徒の回答＝その質問への生徒の答え（文字起こしのまま）、直した文、瞬発力＝質問を返せたか（上の値）、点数＝文法の点数（2・1・0）、弱点タイプ＝使った単元の名前（13項目から。形が崩れたときはその単元、使っていなければ「使っていない」）、講師メモ＝チャンク・型・リアクションで気づいたことを短く。
+- Part 3（単元ごと）：使った単元だけ1行ずつ。Partは「3」、問は「文法：単元名」（13項目の名前のまま）、生徒の回答＝その単元を使った生徒の英文、直した文（崩れたときだけ）、瞬発力は空欄、点数＝2（使えた）か1（形が崩れた）、弱点タイプ＝その単元名。` : "- Part 4：1文を1行。Partは「4」、問は「1文目」の形、瞬発力と点数は空欄。誤りのない文は弱点タイプを「正解」にする。"}
 - 講師メモは空欄（要確認の場合のみ「要確認」）。
 
 ## 【B】
-生徒が読むNotionページのうち、解説の部分を書く。点数・${tr ? "" : "Part 1・"}Part 3・表・模範解答はツールが自動で入れるので書かない。
+生徒が読むNotionページのうち、解説の部分を書く。点数・${tr ? "" : "Part 1・"}${isTalk() ? "" : "Part 3・"}表・模範解答はツールが自動で入れるので書かない。
 次の見出し（### から始まる${tr ? "8" : "7"}つ）を、この順番・この名前のまま出す（コードブロックには入れない）。
 
 ### 診断
@@ -2049,16 +2233,19 @@ ${state.p2notta.trim() || "（未入力）"}`);
 ${tr ? `
 ### Part1の解説
 **分かったこと**：（今週の文法をどれだけ使えていたか、全体の傾向を2文で）
-- **Q○**：（点数0の問題と、直した文がある問題ごとに、何がどう違うか・どう直すかを2〜3文で。重点で詳しく説明した問題は「重点①を見てください」と1文でよい）
+- **Q○**：（${w.part1.some(q => qPoints(q) > 1) ? "満点でない" : "点数0の"}問題と、直した文がある問題ごとに、何がどう違うか・どう直すかを2〜3文で。重点で詳しく説明した問題は「重点①を見てください」と1文でよい）
 ` : ""}
 ### Part 2の解説
 **分かったこと**：（Part 2全体の傾向を2文で。瞬発力0・正確性1の問題があれば「知っているが、まだ口からすぐ出ない」状態として触れる）
 - **Q○**：（正確性0の問題ごとに、何がどう違うか・どう直すかを2〜3文で。重点で詳しく説明した問題は「重点①を見てください」と1文でよい）
 
-### Part 4の解説
+${isTalk() ? `### Part 3の解説
+**分かったこと**：（会話の中で Week1〜8 の文法をどれだけ自分から使えていたか、質問を返せていたか、全体の傾向を2文で）
+- **Q○**：（直した文がある問題と、文法が2点でない問題ごとに、どう言えばよかったかを、生徒の答えを使って2〜3文で。もう一言足すなら、習ったどの文法が使えるかの例も1文）
+- **型・チャンク・リアクション**：（短く答える → もう一言足す → 質問を返す、の型や、決まった言い方、リアクションの一言について、できていたこと・次に意識することを2〜3文で）` : `### Part 4の解説
 **分かったこと**：（今週の学習項目をどれだけ使えていたか、全体の傾向を2文で）
 - **○文目**：（直した文ごとに、何がどう違うかを2〜3文で）
-- **○文目（もっと自然に）**：（誤りではないが、もっと自然な言い方があるもの。「◯◯ → ◯◯」と理由1文）
+- **○文目（もっと自然に）**：（誤りではないが、もっと自然な言い方があるもの。「◯◯ → ◯◯」と理由1文）`}
 
 ### 確認問題の答え
 - 重点1：1. （英文）／2. （英文）／3. （英文）
@@ -2068,7 +2255,7 @@ ${tr ? `
 - 中高生にも分かるやさしい日本語で書く。専門用語（症状・原因・対策など）は使わない。文法用語（主語・動詞・接続詞など）は使ってよい。
 - 弱点は必ず生徒の実際の英文を「✕」で見せ、すぐ横に「◯」を置く。
 - 解説は、生徒が読んで「なぜ間違えたか」「次にどうすればいいか」が分かる量を書く。短くしすぎない。
-- 正解した問題について「${tr ? "Part1の解説」「" : ""}Part 2の解説」「Part 4の解説」には書かない。
+- 正解した問題について「${tr ? "Part1の解説」「" : ""}Part 2の解説」「Part ${isTalk() ? 3 : 4}の解説」には書かない。
 - 「不合格」「ダメ」など合否を感じさせる言葉は使わない。
 - 渡された情報にないことを推測で書かない。`);
 
@@ -2165,7 +2352,7 @@ function part1Rows(p1) {
   if (p1.mode === "translate") {
     const t = translateItems(p1);
     return t.items.map(x => [state.week, state.student, state.teacher, "1", `Q${x.no}`,
-      x.ans || "未回答", x.fix || (x.score === 0 ? x.model : ""), "", x.score === null ? "" : String(x.score), x.weak, x.edited ? "講師が判定を変更" : ""]);
+      x.ans || "未回答", x.fix || (x.score !== null && !x.full ? x.model : ""), "", x.score === null ? "" : String(x.score), x.weak, x.edited ? "講師が判定を変更" : ""]);
   }
   return p1.items.map(x => [
     state.week, state.student, state.teacher, "1", `Q${x.no}`,
@@ -2184,6 +2371,15 @@ function checkDesc(c, s) {
 function part3Rows() {
   const w = W();
   const rows = [];
+  if (isTalk()) {
+    // 問ごと（点数＝文法 2/1/0、瞬発力の列＝質問を返せたか）と、13項目の単元ごと（2＝使えた／1＝崩れた／0＝使っていない）
+    const t = talkItems(), base = [state.week, state.student, state.teacher, "3"];
+    t.qs.forEach(x => rows.push([...base, `Q${x.no}`, x.ans, x.fix, x.follow === null ? "" : String(x.follow),
+      x.gram === null ? "" : String(x.gram), x.gram === 0 ? "使っていない" : x.unit, [x.memo, x.edited ? "講師が判定を変更" : ""].filter(Boolean).join("／")]));
+    t.units.forEach(x => rows.push([...base, `文法：${x.u.name}`, x.ex, x.fix, "", x.v === null ? "" : String(x.v),
+      x.v === 2 ? "正解" : x.v === 1 ? x.u.name : "使っていない", x.edited ? "講師が判定を変更" : ""]));
+    return rows;
+  }
   if (isReading()) {
     const R = w.reading, base = [state.week, state.student, state.teacher, "3"];
     readingScore().views.forEach(v => rows.push([...base, `音読：${v.name}`, "", "", "", String(v.score), "", ""]));
@@ -2243,7 +2439,7 @@ const taskLink = (wk, name) => {
   if (/発音/.test(name)) return l.hatsuon || "";
   return "";
 };
-const nextWeekOf = wk => { const n = Number((String(wk).match(/\d+/) || [])[0]); return n ? `Week${n + 1}` : "次週"; };
+const nextWeekOf = wk => { const m = String(wk).match(/^(.*?Week)(\d+)/); return m ? `${m[1]}${Number(m[2]) + 1}` : "次週"; };
 const SPEAKING_PLACEHOLDER = "（ここに講師が書きます：スピーキングテストを受けて、次週の独り言で意識すること）";
 const SECTION_NAMES = ["診断", "重点1", "重点2", "よかったところ", "Part2の解説", "Part4の解説", "確認問題の答え"];
 
@@ -2266,7 +2462,9 @@ function buildStudentPage(d) {
     "| | 点数 | 達成度 | 次週の補助教材 |", "|---|---|---|---|",
     `| 📘 ${isTranslate() ? "文法（和文英訳）" : "文型"} | ${p1s === null ? (hasP1 ? "―" : "未提出") : `**${p1s} / ${p1m}**`} | ${p1s === null ? "" : bar(p1s, p1m)} | ― |`,
     `| 🗣 瞬間英作文 | ${d.p2total === null ? "―" : `**${d.p2total} / 20**`} | ${d.p2total === null ? "" : bar(d.p2total, 20)} | ${s2} |`,
-    isReading()
+    isTalk()
+      ? `| 💬 AI英会話 | ${d.p3.complete ? `**${d.p3.total} / ${d.p3.max}**` : "―"} | ${d.p3.complete ? bar(d.p3.total, d.p3.max) : ""} | ― |`
+      : isReading()
       ? `| 🎙 音読 | ${state.p3done ? `**${d.p3.read} / ${d.p3.readMax}**` : "―"} | ${state.p3done ? bar(d.p3.read, d.p3.readMax) : ""} | ${RS ? "↓" : s3} |`
       : `| 🎧 発音 | ${d.p3.complete ? `**${d.p3.total} / ${d.p3.max}**` : "―"} | ${d.p3.complete ? bar(d.p3.total, d.p3.max) : ""} | ${s3} |`);
   if (RS) L.push(`| 🔁 リピート | ${RS.complete ? `**${RS.total} / ${RS.max}**` : "―"} | ${RS.complete ? bar(RS.total, RS.max) : ""} | ↓ |`,
@@ -2291,8 +2489,11 @@ function buildStudentPage(d) {
   if (tr) {
     L.push(`▶ **Part 1　文法チェック（和文英訳）　${p1s === null ? "―" : p1s} / ${p1m}**`,
       "| 問 | 日本語 | あなたの英文 | 正しい英文 | |", "|---|---|---|---|---|");
-    tr.items.forEach(x => L.push(`| Q${x.no} | ${cell(x.jp)} | ${cell(x.ans) || "（未回答）"} | ${x.score === 1 && !x.fix ? "◯" : cell(x.fix || x.model)} | ${x.score === 1 ? "◯" : x.score === 0 ? "✕" : ""} |`));
-    L.push("", "◯✕は、その問題で確認している今週の文法が正しく使えたかどうかです。それ以外の小さなミスは「正しい英文」で直しています。");
+    const multi = tr.items.some(x => x.pts > 1);
+    tr.items.forEach(x => L.push(`| Q${x.no} | ${cell(x.jp)} | ${cell(x.ans) || "（未回答）"} | ${x.full && !x.fix ? "◯" : cell(x.fix || x.model)} | ${x.score === null ? "" : multi ? `${x.full ? "◯" : x.score === 0 ? "✕" : "△"} ${x.score}/${x.pts}` : x.full ? "◯" : "✕"} |`));
+    L.push("", multi
+      ? "1問に、確認している文法が2つあります。正しく使えた数が点数です（◯＝2つとも、△＝1つ、✕＝0）。それ以外の小さなミスは「正しい英文」で直しています。"
+      : "◯✕は、その問題で確認している今週の文法が正しく使えたかどうかです。それ以外の小さなミスは「正しい英文」で直しています。");
     const ex = get("Part1の解説");
     if (ex && ex.body) L.push("", ex.body);
     L.push("◀", "");
@@ -2392,7 +2593,7 @@ function buildStudentPage(d) {
       L.push("", "**ペア練習**", "- " + ((w.drills || {})["リピート"] || DRILLS["リピート"]));
       L.push("◀", "");
     }
-  } else if (d.p3.complete) {
+  } else if (d.p3.complete && !isTalk()) {
     L.push(`▶ **Part 3　発音チェック　${d.p3.total} / ${d.p3.max}**`, "| 観点 | 点数 |", "|---|---|");
     w.part3viewpoints.forEach((n, i) => { const v = state.p3view[i]; L.push(`| ${n} | ${"●".repeat(v)}${"○".repeat(2 - v)} ${v} / 2 |`); });
     L.push(`| 発音記号 | ${d.p3.ipa} / ${w.part3ipa.length} |`);
@@ -2443,6 +2644,23 @@ function buildStudentPage(d) {
     L.push("◀", "");
   }
 
+  // Part 3（アドバンス）：AI英会話
+  if (isTalk() && d.p3.complete) {
+    const t = d.p3.talk;
+    L.push(`▶ **Part 3　AI英会話（一問一答）　${t.total} / ${t.max}**`,
+      "| 問 | AIの質問 | あなたの答え | 直した文 | 文法 | 質問を返せた |", "|---|---|---|---|---|---|");
+    t.qs.forEach(x => L.push(`| Q${x.no} | ${cell(x.q)} | ${cell(x.ans) || "（なし）"} | ${cell(x.fix) || "◯"} | ${["✕", "△", "◯"][x.gram]} | ${x.follow ? "◯" : "✕"} |`));
+    L.push("", "文法：◯＝習った文法を自分から正しく使えた／△＝使おうとしたが形が崩れた／✕＝使えていない（1問2点）。質問を返せた：答えのあとに自分から質問できたか（1問1点）。");
+    const used = t.units.filter(x => x.v === 2), broke = t.units.filter(x => x.v === 1), not = t.units.filter(x => !x.v);
+    L.push("", "**会話の中で使えた文法（Week1〜8の13項目）**",
+      `- ✅ 使えた：${used.length ? used.map(x => x.u.name).join("／") : "まだありません"}`,
+      `- 🔺 形が崩れた：${broke.length ? broke.map(x => x.u.name + (x.fix ? `（→ ${cell(x.fix)}）` : "")).join("／") : "なし"}`,
+      `- ➖ まだ使っていない：${not.length ? not.map(x => x.u.name).join("／") : "なし（全部使えました！）"}`);
+    const ex = get("Part3の解説");
+    if (ex && ex.body) L.push("", ex.body);
+    L.push("◀", "");
+  }
+
   // Part 4
   const p4rows = d.aiRows.filter(c => (c[3] || "").trim() === "4");
   if (p4rows.length) {
@@ -2457,8 +2675,8 @@ function buildStudentPage(d) {
   // 次週の課題：Step1〜3は全員に、補助教材はテスト結果で最初からチェックを入れておく。
   // 講師がレッスンで生徒の生活に合わせて付け外しし、「生徒に公開」で確定する（記録シートにも入る）
   const need2 = d.p2total !== null && d.p2total <= SL().part2;
-  const need3 = d.p3.complete && d.p3.total <= SL().part3;
-  const tasks = [...TASKS_BASE.map(n => [n, true]), ["補助教材：瞬間英作文", need2], ["補助教材：発音", need3]];
+  const need3 = !isTalk() && d.p3.complete && d.p3.total <= SL().part3;
+  const tasks = [...TASKS_BASE.map(n => [n, true]), ["補助教材：瞬間英作文", need2], ...(isTalk() ? [] : [["補助教材：発音", need3]])];
   // スピーキングテスト（レッスン中）のFB。講師がNotionの下書きに書く
   L.push("---", "## 🗣 スピーキングテストのフィードバック");
   if ((w.speakingPoints || []).length) {
@@ -2485,7 +2703,9 @@ function buildStudentPage(d) {
       ? w.part1.map((q, i) => `${i + 1}. ${q.jp} → ${q.en}`)
       : w.part1.map((q, i) => `- Q${i + 1} ${q.q} → ${TYPE_NAMES[q.type]}・${q.split}`)),
     "", "**Part 2**", ...w.part2.map((q, i) => `${i + 1}. ${q.jp} → ${q.en}`));
-  if (isReading()) {
+  if (isTalk()) {
+    L.push("", "**Part 3 AI英会話の質問**", ...w.talk.questions.map((q, i) => `${i + 1}. ${q.q}`));
+  } else if (isReading()) {
     if (w.repeat) L.push("", "**Part 3② リピートの英文**", ...w.repeat.map((q, i) => `${i + 1}. ${q.text}（${q.day}）`));
   } else {
     L.push("", "**Part 3 発音記号**", ...w.part3ipa.map(x => `- ${x.ipa} → ${x.word}`));
@@ -2517,10 +2737,15 @@ function renderResults() {
       if (p2rows.length !== W().part2.length) {
         showMsg("replyMsg", `Part 2の行が${p2rows.length}行しかありません（${W().part2.length}行のはず）。` + (p2rows.length ? "AIの返事を確認してください。" : "【A】の列の区切り（｜）が読めませんでした。AIに「【A】を｜区切りで出し直して」と頼んでください。"), "warn");
       } else {
-        const names = isTranslate() ? [...SECTION_NAMES.slice(0, 4), "Part1の解説", ...SECTION_NAMES.slice(4)] : SECTION_NAMES;
+        const names = (isTranslate() ? [...SECTION_NAMES.slice(0, 4), "Part1の解説", ...SECTION_NAMES.slice(4)] : SECTION_NAMES)
+          .map(n => isTalk() && n === "Part4の解説" ? "Part3の解説" : n);
         const p1n = aiRows.filter(c => (c[3] || "").trim() === "1").length;
         const lack = names.filter(n => !findSection(sections, n));
         if (isTranslate() && p1 && !p1.error && p1n !== W().part1.length) lack.push(`Part 1の行（${p1n}行。${W().part1.length}行のはず）`);
+        if (isTalk()) {
+          const p3n = W().talk.questions.filter((_, i) => rowOf(aiRows, "3", `Q${i + 1}`)).length;
+          if (p3n !== W().talk.questions.length) lack.push(`Part 3の行（${p3n}問分。${W().talk.questions.length}問分のはず）`);
+        }
         // 回答を読み込む前に作った依頼文をAIに送ると、書いてある英文まで「未回答」にされる
         const stale = isTranslate() && p1 && !p1.error && p1.answers.filter((a, i) => {
           const r = rowOf(aiRows, "1", `Q${i + 1}`);
@@ -2537,8 +2762,8 @@ function renderResults() {
   const p2total = acc === null ? null : speed + acc;
   const support2 = p2total === null ? "AIの返事待ち" : (p2total <= SL().part2 ? "瞬間英作文：あり" : "瞬間英作文：なし");
   // 音読の採点がそろうまでは点数を出さない（初期値だけで点数が見えてしまうため）
-  const p3started = isReading() ? false : p3.missing.length < W().part3viewpoints.length;
-  const support3 = !p3.complete ? (isReading() ? `${p3.missing.join("・")}の採点待ち（手順3のチェック）` : p3started ? `音読があと${p3.missing.length}項目` : "音読の採点待ち") : (p3.total <= SL().part3 ? "発音：あり" : "発音：なし");
+  const p3started = isReading() || isTalk() ? false : p3.missing.length < W().part3viewpoints.length;
+  const support3 = isTalk() ? (!p3.complete ? `${p3.missing.join("・")}の入力待ち` : `文法 ${p3.talk.gram} / 10・質問を返せた ${p3.talk.follow} / 5`) : !p3.complete ? (isReading() ? `${p3.missing.join("・")}の採点待ち（手順3のチェック）` : p3started ? `音読があと${p3.missing.length}項目` : "音読の採点待ち") : (p3.total <= SL().part3 ? "発音：あり" : "発音：なし");
   // Part 1 の点数（和文英訳はAIと講師の判定から）
   const tr = p1 && !p1.error && p1.mode === "translate" ? translateItems(p1) : null;
   const p1score = !p1 || p1.error ? null : tr ? (tr.complete ? tr.score : null) : p1.score;
@@ -2549,7 +2774,7 @@ function renderResults() {
     part2: p2total,
     part3: p3.complete ? p3.total : null,
     support2: p2total === null ? "" : (p2total <= SL().part2 ? "あり" : "なし"),
-    support3: !p3.complete ? "" : (p3.total <= SL().part3 ? "あり" : "なし")
+    support3: !p3.complete || isTalk() ? "" : (p3.total <= SL().part3 ? "あり" : "なし")
   };
   // 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」
   const line1 = p1max ? passLine(p1max) : null, line2 = passLine(20);
@@ -2573,12 +2798,12 @@ function renderResults() {
   $("summary").innerHTML =
     `<div class="stat${cls(ok1)}"><div class="k">Part 1</div><div class="v">${p1score !== null ? `${p1score} / ${p1max}` : "―"}</div><div class="j">${tr && !tr.complete ? `AIの判定待ち（${tr.waiting}問）` : ""}</div>${line1 === null ? "" : mark(ok1, line1)}</div>` +
     `<div class="stat${cls(ok2)}"><div class="k">Part 2（瞬発力 ${speedDone ? speed : "入力途中"} ＋ 正確性 ${acc === null ? "―" : acc}）</div><div class="v">${p2total === null ? "―" : `${p2total} / 20`}</div><div class="j">${support2}</div>${mark(ok2, line2)}</div>` +
-    `<div class="stat"><div class="k">Part 3${RS ? "（音読＋リピート）" : isReading() ? " 音読" : ""}</div><div class="v">${p3.complete ? `${p3.total} / ${p3.max}` : "―"}</div><div class="j">${support3}${RS ? `<br>音読 ${state.p3done ? `${p3.read} / ${p3.readMax}` : "―"}・リピート ${RS.complete ? `${RS.total} / ${RS.max}` : "―"}` : ""}</div></div>`;
+    `<div class="stat"><div class="k">Part 3${isTalk() ? " AI英会話" : RS ? "（音読＋リピート）" : isReading() ? " 音読" : ""}</div><div class="v">${p3.complete ? `${p3.total} / ${p3.max}` : "―"}</div><div class="j">${support3}${RS ? `<br>音読 ${state.p3done ? `${p3.read} / ${p3.readMax}` : "―"}・リピート ${RS.complete ? `${RS.total} / ${RS.max}` : "―"}` : ""}</div></div>`;
 
   // 記録シート用（Part 1・3はツール、Part 2・4はAI）
   // 記録シート用の行は、AIの返事を読み取れてから出す（それまでは入力途中で、Part 3の初期値などが混ざるため）
   const all = aiRows.length
-    ? [...part1Rows(p1), ...aiRows.filter(c => (c[3] || "").trim() === "2"), ...part3Rows(), ...aiRows.filter(c => (c[3] || "").trim() === "4")]
+    ? [...part1Rows(p1), ...aiRows.filter(c => (c[3] || "").trim() === "2"), ...part3Rows(), ...(isTalk() ? [] : aiRows.filter(c => (c[3] || "").trim() === "4"))]
     : [];
   $("recordOut").textContent = all.map(c => c.join("\t")).join("\n");
   $("fbOut").textContent = sections ? buildStudentPage({ p1, p3, speed, acc, p2total, aiRows, sections }) : "";
@@ -2615,11 +2840,16 @@ function renderAll() {
   $("p2notta").value = state.p2notta;
   $("aiReply").value = state.aiReply;
   $("p4theme").textContent = "テーマ：" + W().part4theme;
+  $("p3notta").value = state.p3notta || "";
+  $("p4card").style.display = isTalk() ? "none" : "";
+  $("p5hint").textContent = isTalk()
+    ? "「AI用にコピー」を押してAIに貼って送ってください（写真の添付はいりません）。"
+    : "「AI用にコピー」を押してAIに貼り、Part 4のノートの写真を添付して送ってください。";
   $("p1title").textContent = isTranslate() ? "Part 1：文法チェック（和文英訳）" : "Part 1：文型チェック";
   $("p1hint").textContent = isTranslate()
     ? "フォームに回答した生徒を選ぶと、英文が出ます。○×（その問題の文法が正しく使えたか）は、手順6でAIの返事を貼ると自動で入ります。違うと思ったら押して直してください。生徒名も自動で入ります。"
     : "フォームに回答した生徒を選ぶと、点数と弱点タイプが出ます。生徒名も自動で入ります。";
-  $("p3title").textContent = isReading() ? "Part 3：音読・リピート" : "Part 3：発音チェック";
+  $("p3title").textContent = isTalk() ? "Part 3：AI英会話（一問一答）" : isReading() ? "Part 3：音読・リピート" : "Part 3：発音チェック";
   renderDrafts();
   if (typeof renderRoster === "function") renderRoster();
   if (typeof markP1Select === "function" && p1Students.length) markP1Select();
@@ -2739,7 +2969,8 @@ $("studentSel").addEventListener("change", e => {
 
 $("p1paste").addEventListener("input", e => { state.p1paste = e.target.value; saveState(); renderPart1(); renderPart3(); renderResults(); });
 $("p2notta").addEventListener("input", e => { state.p2notta = e.target.value; saveState(); });
-$("aiReply").addEventListener("input", e => { state.aiReply = e.target.value; saveState(); if (isTranslate()) renderPart1(); renderResults(); });
+$("p3notta").addEventListener("input", e => { state.p3notta = e.target.value; saveState(); });
+$("aiReply").addEventListener("input", e => { state.aiReply = e.target.value; saveState(); if (isTranslate()) renderPart1(); if (isTalk()) renderPart3(); renderResults(); });
 // Part 3（Week2以降）：評価箇所のほかの気づき・採点を終えたチェック
 $("p3addExtra").addEventListener("click", () => { state.p3extra.push({ text: "", sym: "", note: "" }); saveState(); renderPart3(); });
 $("p3done").addEventListener("change", e => { state.p3done = e.target.checked; saveState(); renderResults(); });
@@ -2768,6 +2999,18 @@ document.addEventListener("click", e => {
     const i = seg.dataset.p2;
     state.p2speed[i] = state.p2speed[i] === v ? undefined : v;
     saveState(); renderPart2(); renderResults();
+  } else if (seg.dataset.p3f !== undefined) {
+    // AI英会話：質問を返せたか（講師が入れる）
+    const i = seg.dataset.p3f;
+    if (state.p3follow[i] === v) delete state.p3follow[i]; else state.p3follow[i] = v;
+    saveState(); renderPart3(); renderResults();
+  } else if (seg.dataset.p3g !== undefined || seg.dataset.p3u !== undefined) {
+    // AI英会話：文法・単元の判定を講師が直す。AIと同じ判定に戻したら、直した記録は消す
+    const isG = seg.dataset.p3g !== undefined, i = isG ? seg.dataset.p3g : seg.dataset.p3u;
+    const box = isG ? state.p3gram : state.p3unit, t = talkItems();
+    const ai = isG ? t.qs[i].ai : t.units[i].ai;
+    if (box[i] === v || ai === v) delete box[i]; else box[i] = v;
+    saveState(); renderPart3(); renderResults();
   } else if (seg.dataset.p3v !== undefined) {
     const i = seg.dataset.p3v;
     state.p3view[i] = state.p3view[i] === v ? undefined : v;
@@ -2869,9 +3112,12 @@ $("copyPromptBtn").addEventListener("click", () => {
   if (!state.student) missing.push("生徒名");
   if (!W().part2.every((_, i) => state.p2speed[i] === 0 || state.p2speed[i] === 1)) missing.push("Part 2の瞬発力");
   if (!state.p2notta.trim()) missing.push("Nottaの文字起こし");
-  if (!part3Score().complete) missing.push("Part 3の音読（" + part3Score().missing.join("、") + "）");
+  if (isTalk()) {
+    if (!W().talk.questions.every((_, i) => state.p3follow[i] === 0 || state.p3follow[i] === 1)) missing.push("Part 3の「質問を返せた」");
+    if (!state.p3notta.trim()) missing.push("Part 3の文字起こし");
+  } else if (!part3Score().complete) missing.push("Part 3の音読（" + part3Score().missing.join("、") + "）");
   copyText(buildPrompt(), "copyMsg",
-    missing.length ? `コピーしました。ただし未入力があります：${missing.join("、")}` : "コピーしました。AIに貼って、Part 4の写真を添付して送ってください。");
+    missing.length ? `コピーしました。ただし未入力があります：${missing.join("、")}` : isTalk() ? "コピーしました。AIに貼って送ってください。" : "コピーしました。AIに貼って、Part 4の写真を添付して送ってください。");
 });
 $("copyRecordBtn").addEventListener("click", () => copyText($("recordOut").textContent, "outMsg", "記録シート用をコピーしました。記録シートの一番下の行に貼ってください。"));
 // ============================================================
@@ -2919,7 +3165,9 @@ $("notionBtn").addEventListener("click", async () => {
   }
   // Part 3 の「採点を終えた」がないと、発音の点数・結果・補助教材の判定が入らない
   const p3 = part3Score();
-  if (!p3.complete && !confirm(`Part 3 の採点が終わっていません（${(p3.missing || []).join("・") || "未入力"}）。\n手順3の「採点を終えた」にチェックを入れないと、発音の点数・結果・補助教材の判定がNotionに入りません。\n\nこのまま作りますか？`)) return;
+  if (!p3.complete && !confirm(isTalk()
+    ? `Part 3 の入力が終わっていません（${(p3.missing || []).join("・") || "未入力"}）。\nこのままだと、AI英会話の点数と結果がNotionに入りません。\n\nこのまま作りますか？`
+    : `Part 3 の採点が終わっていません（${(p3.missing || []).join("・") || "未入力"}）。\n手順3の「採点を終えた」にチェックを入れないと、発音の点数・結果・補助教材の判定がNotionに入りません。\n\nこのまま作りますか？`)) return;
   if ((state.status === "notion" || state.status === "published") &&
       !confirm("この生徒のNotionの下書きはすでにあります。作り直すと、Notionで直した内容とスピーキングテストのフィードバックは消えます（公開済みのページはそのままです）。作り直しますか？")) return;
   if (!confirm(`【${state.week}】${state.student}さんの下書きをNotionに作ります。\n\n週と生徒は合っていますか？`)) return;
