@@ -1672,10 +1672,34 @@ function parseSplit(text) {
 }
 
 
+// 回答シートの1行を、貼り付け欄の形（タブ区切りの1行）にする。
+// 回答の中の改行やタブは空白にする（長い回答を改行して書くと、行がそこで切れて「列の数が足りません」になるため）
+const rowText = row => row.map(c => String(c == null ? "" : c).replace(/[\r\n\t]+/g, " ").trim()).join("\t");
+// 貼り付けた文字から最初の1行分のセルを取り出す。スプレッドシートからコピーすると、
+// 改行を含むセルは "…" で囲まれるので、囲みの中の改行では行を切らない
+function firstRowCells(raw) {
+  const cells = [];
+  let cur = "", i = 0, quoted = false;
+  const startCell = () => { quoted = raw[i] === '"'; if (quoted) i++; };
+  startCell();
+  for (; i < raw.length; i++) {
+    const ch = raw[i];
+    if (quoted) {
+      if (ch === '"' && raw[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"' && (i + 1 === raw.length || raw[i + 1] === "\t" || raw[i + 1] === "\n" || raw[i + 1] === "\r")) quoted = false;
+      else cur += ch;
+    } else if (ch === "\t") { cells.push(cur); cur = ""; i++; startCell(); i--; }
+    else if (ch === "\n") break;
+    else if (ch !== "\r") cur += ch;
+  }
+  cells.push(cur);
+  return cells.map(c => c.replace(/[\r\n]+/g, " "));
+}
+
 function analyzePart1() {
   const raw = state.p1paste.trim();
   if (!raw) return null;
-  const cells = raw.split("\n")[0].split("\t");
+  const cells = firstRowCells(raw);
   const qs = W().part1;
   if (isTranslate()) {
     // 和文英訳：タイムスタンプ・名前・Q1〜Qn の順（後ろに前のリスニングの列が残っていても使わない）
@@ -2913,7 +2937,7 @@ function markP1Select() {
   const cur = state.p1paste.trim() ? analyzePart1() : null;
   if (i >= 0 && (!cur || cur.error)) {
     state.p1from = p1Students[i].name;
-    state.p1paste = p1Students[i].row.join("\t");
+    state.p1paste = rowText(p1Students[i].row);
     $("p1paste").value = state.p1paste;
     saveState(); renderPart1(); renderPart3(); renderResults();
   }
@@ -2934,7 +2958,7 @@ $("p1student").addEventListener("change", e => {
     else renameDraft(name);
   }
   state.p1from = s.name;
-  state.p1paste = s.row.join("\t");
+  state.p1paste = rowText(s.row);
   $("p1paste").value = state.p1paste;
   $("student").value = state.student;
   saveState(); renderPart1(); renderPart3(); renderResults(); markP1Select(); renderRoster();
