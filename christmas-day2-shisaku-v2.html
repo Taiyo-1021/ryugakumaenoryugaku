@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Day2 言い換えワーク（試作2）</title>
+<style>
+  :root{ --red:#c0392b; --green:#1e8449; --gold:#d4a017; --gray:#8a8f98; --bg:#f7f3ee; --text:#1f2937; --line:#e5e7eb; --blue:#2e86c1; }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;padding:20px 16px 40px;}
+  .card{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  h1{font-size:1.3rem;margin:0 0 16px;text-align:center;}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .top .n{font-size:.8rem;color:var(--gray);font-weight:bold;white-space:nowrap;}
+  .dots{display:flex;gap:6px;flex:1;}
+  .dots span{flex:1;height:6px;border-radius:3px;background:#eee;}
+  .dots span.on{background:var(--red);}
+  .scene{color:var(--gray);font-size:.9rem;text-align:center;}
+  .say{text-align:center;font-size:1.05rem;margin:4px 0 18px;}
+  .want{text-align:center;font-size:1.25rem;font-weight:bold;padding:16px 8px;background:#fdf1ef;border-radius:14px;}
+  .target{color:var(--red);border-bottom:3px solid var(--red);}
+  .q{font-weight:bold;font-size:1.05rem;margin:26px 0 10px;text-align:center;}
+  input.txt{width:100%;padding:14px;font-size:1.05rem;border:2px solid #e2e2e2;border-radius:12px;font-family:inherit;text-align:center;}
+  input.txt:focus{outline:none;border-color:var(--red);}
+  .err{color:var(--red);font-size:.85rem;margin-top:6px;min-height:1.2em;text-align:center;}
+  .big{width:100%;padding:15px;font-size:1.05rem;font-weight:bold;border:none;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;margin-top:10px;font-family:inherit;}
+  .link{display:block;margin:12px auto 0;border:none;background:none;color:var(--gray);font-size:.88rem;text-decoration:underline;cursor:pointer;font-family:inherit;}
+  .hint{background:#fffaf0;border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.6;margin-top:8px;text-align:center;}
+  .mine{text-align:center;color:var(--gray);font-size:.95rem;margin-top:22px;}
+  .mine b{color:var(--text);}
+  .answer{text-align:center;font-size:1.2rem;font-weight:bold;margin:6px 0 0;}
+  .ex{padding:10px 0;border-top:1px solid #f0f0f0;text-align:center;}
+  .ex:first-of-type{border-top:none;}
+  .ex .en{font-weight:bold;}
+  .ex .ja{font-size:.8rem;color:var(--gray);}
+  textarea{width:100%;min-height:220px;padding:10px;font-size:.85rem;border:1px solid #e2e2e2;border-radius:10px;font-family:inherit;background:#fafafa;}
+  .flow{list-style:none;padding:0;margin:0 0 8px;}
+  .flow li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:1rem;}
+  .flow b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:.9rem;flex:none;}
+  .center{text-align:center;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const QUESTIONS = [
+  { scene:"初めての街で、友だちに", say:"「地図見て、案内してくれへん？」",
+    pre:"ごめん、私、", word:"方向音痴", post:"やねん。",
+    hint:"方向音痴だと、実際にどうなる？",
+    ex:[["すぐ道に迷う","I get lost easily."],["地図が苦手","I'm not good with maps."],["案内はできない","I can't show you the way."]] },
+  { scene:"留学先の授業の初日、隣の人に", say:"「静かだね。緊張してる？」",
+    pre:"うん、ちょっと", word:"人見知り", post:"でさ。",
+    hint:"人見知りだと、初めての人の前でどうなる？",
+    ex:[["初めての人と話すのが苦手","I'm not good at talking to new people."],["慣れるまで時間がかかる","I need time to get used to people."],["ちょっと緊張してる","I'm a little nervous."]] },
+  { scene:"友だちに", say:"「朝のジョギング、続いてる？」",
+    pre:"いや、", word:"三日坊主", post:"でさ。",
+    hint:"実際には、何日くらいでどうなった？",
+    ex:[["3日でやめた","I stopped after three days."],["続かなかった","I didn't keep going."],["いつもすぐやめちゃう","I always give up quickly."]] }
+];
+let q = -1, step = "intro";
+const data = QUESTIONS.map(() => ({ ja:"", en:"", hint:false, redo:0 }));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function header(){
+  const idx = ["ja","en","ex"].indexOf(step);
+  return `<div class="top"><span class="n">${q+1} / ${QUESTIONS.length}</span>
+    <div class="dots">${[0,1,2].map(i=>`<span class="${i<=idx?"on":""}"></span>`).join("")}</div></div>`;
+}
+function sceneHTML(){
+  const Q = QUESTIONS[q];
+  return `<div class="scene">${esc(Q.scene)}</div><div class="say">${esc(Q.say)}</div>
+  <div class="want">「${esc(Q.pre)}<span class="target">${esc(Q.word)}</span>${esc(Q.post)}」</div>`;
+}
+function render(){
+  const app = $("app");
+  if (step === "intro"){
+    app.innerHTML = `<div class="card"><h1>Day2 言い換えワーク</h1>
+      <ul class="flow"><li><b>1</b>相手に伝わればいいことを、簡単な日本語で</li>
+      <li><b>2</b>知っている英語で一言</li><li><b>3</b>ほかの言い方を見る</li></ul>
+      <p class="center" style="color:var(--gray);font-size:.88rem;margin:6px 0 0">これを3問やります。単語は調べなくてOK</p>
+      <button class="big" id="go">はじめる</button></div>`;
+    $("go").onclick = () => { q = 0; step = "ja"; render(); };
+  } else if (step === "ja"){
+    const d = data[q], Q = QUESTIONS[q];
+    app.innerHTML = `<div class="card">${header()}${sceneHTML()}
+      <div class="q">相手に、何が伝わればいい？</div>
+      <input class="txt" id="ja" placeholder="「${esc(Q.word)}」を使わずに日本語で" value="${esc(d.ja)}">
+      <div class="err" id="err"></div>
+      ${d.hint?`<div class="hint">${esc(Q.hint)}</div>`:""}
+      <button class="big" id="next">次へ</button>
+      ${d.hint?"":`<button class="link" id="hint">ヒント</button>`}</div>`;
+    $("ja").oninput = () => { $("err").textContent = ""; };
+    if (!d.hint) $("hint").onclick = () => { d.ja = $("ja").value; d.hint = true; render(); };
+    $("next").onclick = () => {
+      const v = $("ja").value.trim();
+      if (!v){ $("err").textContent = "日本語を書いてね"; return; }
+      if (v.includes(Q.word)){ $("err").textContent = `「${Q.word}」を使わずに`; return; }
+      d.ja = v; step = "en"; render();
+    };
+  } else if (step === "en"){
+    const d = data[q];
+    app.innerHTML = `<div class="card">${header()}${sceneHTML()}
+      <div class="mine">伝わればいいこと：<b>${esc(d.ja)}</b></div>
+      <div class="q">知っている英語で、一言</div>
+      <input class="txt" id="en" placeholder="英語で" value="${esc(d.en)}" autocapitalize="off">
+      <div class="err" id="err"></div>
+      <button class="big" id="done">できた</button>
+      <button class="link" id="back">止まったら → 日本語を直す</button></div>`;
+    $("en").oninput = () => { $("err").textContent = ""; };
+    $("back").onclick = () => { d.en = $("en").value; d.redo++; step = "ja"; render(); };
+    $("done").onclick = () => {
+      const v = $("en").value.trim();
+      if (!v){ $("err").textContent = "英語を書いてね"; return; }
+      if (!/[A-Za-z]/.test(v)){ $("err").textContent = "英語で書いてね"; return; }
+      d.en = v; step = "ex"; render();
+    };
+  } else if (step === "ex"){
+    const d = data[q], Q = QUESTIONS[q], last = q === QUESTIONS.length - 1;
+    app.innerHTML = `<div class="card">${header()}${sceneHTML()}
+      <div class="mine">あなたの答え</div><div class="answer">${esc(d.en)}</div>
+      <div class="q">ほかの言い方</div>
+      ${Q.ex.map(e=>`<div class="ex"><div class="en">${esc(e[1])}</div><div class="ja">${esc(e[0])}</div></div>`).join("")}
+      <button class="big" id="next">${last?"まとめを見る":"次の問題へ"}</button></div>`;
+    $("next").onclick = () => { if (last){ step = "sum"; } else { q++; step = "ja"; } render(); };
+  } else if (step === "sum"){
+    let t = "【Day2 言い換えワーク】\n";
+    QUESTIONS.forEach((Q,i) => { const d = data[i];
+      t += `\n${i+1}問目「${Q.pre}${Q.word}${Q.post}」\n伝わればいいこと：${d.ja}${d.redo?`（日本語を${d.redo}回直した）`:""}\n英語：${d.en}\n`; });
+    app.innerHTML = `<div class="card"><h1>3問できました！</h1>
+      <p class="center" style="margin:0 0 12px">コピーして、オープンチャットに送ってね</p>
+      <textarea id="out" readonly>${esc(t)}</textarea>
+      <div class="err" id="msg" style="color:var(--green)"></div>
+      <button class="big" id="copy">コピーする</button>
+      <button class="link" id="again">最初からやり直す</button></div>`;
+    $("copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(t); } catch(e){ $("out").select(); document.execCommand("copy"); }
+      $("msg").textContent = "コピーしました";
+    };
+    $("again").onclick = () => { data.forEach(d => Object.assign(d,{ja:"",en:"",hint:false,redo:0})); q = -1; step = "intro"; render(); };
+  }
+  window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
