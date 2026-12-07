@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Day3 鳥の視点ワーク</title>
+<style>
+  :root{ --red:#c0392b; --green:#1e8449; --gray:#8a8f98; --bg:#f7f3ee; --text:#1f2937; --org:#e67e22; --orgbg:#fff1e0; --sky:#e8f3fb; --sky2:#6b93c4; }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;padding:20px 16px 40px;}
+  .card{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  h1{font-size:1.3rem;margin:0 0 16px;text-align:center;}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .top .n{font-size:.8rem;color:var(--gray);font-weight:bold;white-space:nowrap;}
+  .dots{display:flex;gap:6px;flex:1;}
+  .dots span{flex:1;height:6px;border-radius:3px;background:#eee;}
+  .dots span.on{background:var(--red);}
+  .say{font-weight:bold;font-size:1.12rem;text-align:center;line-height:1.6;margin:0 0 12px;}
+  /* 上から見た場面 */
+  .scene{background:var(--sky);border:1px solid var(--sky2);border-radius:14px;padding:12px 12px 14px;}
+  .scene .cap{font-size:.75rem;color:var(--sky2);font-weight:bold;margin-bottom:4px;}
+  .scene .sc{font-size:.9rem;line-height:1.6;margin-bottom:12px;}
+  /* 3Dの場面：床をななめ上から見下ろす。物は床の上に立っていて、タップでえらぶ */
+  .stage{height:250px;perspective:800px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:linear-gradient(#cfe6f7,#eaf4fb);}
+  .floor{width:200px;height:200px;position:relative;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-45deg);border-radius:8px;
+    background:#f3e2c7 repeating-conic-gradient(#ecd6b4 0 25%, #f6e8d2 0 50%) 0 0/50px 50px;box-shadow:0 0 0 6px #d8bf96;}
+  .floor.rise{animation:rise 1.4s ease-out;}
+  .stage.out{background:linear-gradient(#bfe3ff,#e9f7ff);}
+  .stage.out .floor{background:#bfe0a8 repeating-conic-gradient(#b3d79b 0 25%, #c9e6b4 0 50%) 0 0/50px 50px;box-shadow:0 0 0 6px #8fbf78;}
+  .stage.work{background:linear-gradient(#dfe6ee,#f3f6f9);}
+  .stage.work .floor{background:#dfe5ec repeating-conic-gradient(#d3dbe4 0 25%, #e8edf2 0 50%) 0 0/50px 50px;box-shadow:0 0 0 6px #aab7c6;}
+  .stage.shop{background:linear-gradient(#fde8e4,#fff6f3);}
+  .stage.shop .floor{background:#f7ddd6 repeating-conic-gradient(#f1cfc6 0 25%, #fbe9e4 0 50%) 0 0/50px 50px;box-shadow:0 0 0 6px #dfa99b;}
+  .stage.small{height:210px;}
+  .beam{position:absolute;left:50%;top:50%;width:64px;height:12px;margin:-6px 0 0 -38px;background:var(--org);border-radius:6px;transform:rotate(45deg);}
+  .beam::after{content:"";position:absolute;right:-16px;top:-9px;border-left:20px solid var(--org);border-top:15px solid transparent;border-bottom:15px solid transparent;}
+  .qm{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;}
+  .qm span{position:absolute;left:-16px;bottom:8px;width:32px;height:32px;line-height:32px;border-radius:50%;background:#fff;color:var(--org);font-weight:bold;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25);transform-origin:50% 100%;transform:rotateZ(45deg) rotateX(-56deg);}
+  @keyframes rise{from{transform:rotateX(84deg) rotateZ(-45deg) translateZ(-40px);}to{transform:rotateX(56deg) rotateZ(-45deg);}}
+  .obj{position:absolute;width:0;height:0;transform-style:preserve-3d;}
+  .obj .ring{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.13);}
+  .obj.on .ring{background:rgba(230,126,34,.55);box-shadow:0 0 0 5px rgba(230,126,34,.9);}
+  .obj .up{position:absolute;left:-45px;bottom:0;width:90px;transform-origin:50% 100%;transform:rotateZ(45deg) rotateX(-56deg);border:none;background:none;padding:0;font-family:inherit;cursor:pointer;text-align:center;color:var(--text);}
+  .obj .up .e{display:block;font-size:2.6rem;line-height:1.1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));}
+  .obj .up .n{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:10px;background:#fff;font-size:.72rem;font-weight:bold;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+  .obj.on .up .n{background:var(--org);color:#fff;}
+  .obj.me .up{cursor:default;}
+  .obj.me .up .n{background:#eef1f4;color:var(--gray);}
+  /* 物 → 人 の絵 */
+  .pic{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+  .pic .box{flex:1;max-width:140px;border-radius:12px;padding:10px 4px 8px;text-align:center;font-size:.82rem;font-weight:bold;background:#fff;border:2px solid #d9e3ec;}
+  .pic .box .e{display:block;font-size:2.1rem;line-height:1.2;}
+  .pic .box.th{border-color:var(--org);background:var(--orgbg);}
+  .pic .box.me{border-style:dashed;}
+  .pic .arr{font-size:1.6rem;color:var(--org);font-weight:bold;text-align:center;line-height:1;}
+  .pic .arr small{display:block;font-size:.8rem;color:var(--gray);}
+  .q{font-weight:bold;font-size:1.05rem;margin:22px 0 10px;text-align:center;}
+  .sub{text-align:center;color:var(--gray);font-size:.82rem;margin:-4px 0 10px;}
+  input.txt, textarea.txt{width:100%;padding:14px;font-size:1.05rem;border:2px solid #e2e2e2;border-radius:12px;font-family:inherit;}
+  input.txt{text-align:center;}
+  textarea.txt{min-height:90px;resize:vertical;}
+  .txt:focus{outline:none;border-color:var(--red);}
+  .err{color:var(--red);font-size:.85rem;margin-top:6px;min-height:1.2em;text-align:center;}
+  .big{width:100%;padding:15px;font-size:1.05rem;font-weight:bold;border:none;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;margin-top:10px;font-family:inherit;}
+  .link{display:block;margin:12px auto 0;border:none;background:none;color:var(--gray);font-size:.88rem;text-decoration:underline;cursor:pointer;font-family:inherit;}
+  .hint{background:#fffaf0;border:1px solid #f3dfb2;border-radius:10px;padding:10px 12px;font-size:.92rem;line-height:1.8;margin-top:10px;}
+  .hint b{display:block;font-size:.8rem;color:#b9770e;margin-bottom:2px;}
+  .mine{text-align:center;color:var(--gray);font-size:.95rem;margin-top:16px;}
+  .mine b{color:var(--text);}
+  .answer{text-align:center;font-size:1.15rem;font-weight:bold;margin:6px 0 0;white-space:pre-wrap;}
+  .kon{margin-top:22px;background:#eef7f1;border-radius:12px;padding:14px;text-align:center;font-size:.95rem;line-height:1.7;}
+  .kon b{color:var(--green);}
+  textarea.out{width:100%;min-height:240px;padding:10px;font-size:.85rem;border:1px solid #e2e2e2;border-radius:10px;font-family:inherit;background:#fafafa;}
+  .flow{list-style:none;padding:0;margin:0 0 8px;}
+  .flow li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:1rem;}
+  .flow b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:.9rem;flex:none;}
+  .center{text-align:center;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// 問題100問。f=床の種類（in=家 out=外 work=職場・学校 shop=お店） ja=言いたい日本語 sc=場面 who=右側の人（省略時「あなた」） st=右側の人の今の状態（ヒントで出す）
+// items=場面にある物（e=絵文字 n=名前）。どれを選んでもよい。正解・回答例は出さない
+const BANK = [
+ {ja:"この曲聞いたら、テンション上がるわ。",sc:"自分の部屋。イヤホンをつけて、お気に入りの曲を流している。",st:"ノリノリで、楽しい気分",f:"in",items:[{e:"🎧",n:"曲"},{e:"🛋️",n:"ソファ"},{e:"🪴",n:"植物"}]},
+ {ja:"このマフラーしてたら、首あったかいわ。",sc:"冬のバス停。冷たい風がふいている。首にはマフラー。",st:"首があったかい",f:"out",items:[{e:"🧣",n:"マフラー"},{e:"🚏",n:"バス停"},{e:"🌬️",n:"風"}]},
+ {ja:"この写真見たら、笑ってまうわ。",sc:"カフェ。友だちが、昔の変な顔の写真を見せてくれた。",st:"笑っている",f:"shop",items:[{e:"🖼️",n:"写真"},{e:"☕",n:"コーヒー"},{e:"🪑",n:"イス"}]},
+ {ja:"このアラームのせいで、毎朝イライラするわ。",sc:"朝のベッド。枕もとで、うるさいアラームが鳴っている。",st:"イライラしている",f:"in",items:[{e:"⏰",n:"アラーム"},{e:"🛏️",n:"ベッド"},{e:"🪟",n:"窓"}]},
+ {ja:"この薬飲んだら、眠くなるねん。",sc:"リビング。風邪薬を飲んで、テレビの前に座っている。",st:"眠い",f:"in",items:[{e:"💊",n:"薬"},{e:"🥛",n:"水"},{e:"📺",n:"テレビ"}]},
+ {ja:"この電車乗ったら、京都まで行けるで。",sc:"駅のホーム。スーツケースを持った友だちに、京都への行き方を聞かれた。目の前に電車が止まっている。",who:"友だち",st:"京都に着く",f:"out",items:[{e:"🚃",n:"電車"},{e:"🚉",n:"ホーム"},{e:"🧳",n:"スーツケース"}]},
+ {ja:"この地図あったら、迷わへんわ。",sc:"初めて来た町。手には、ホテルでもらった地図。",st:"迷わずに歩けている",f:"out",items:[{e:"🗺️",n:"地図"},{e:"🏢",n:"ビル"},{e:"🚦",n:"信号"}]},
+ {ja:"母からの電話で、元気出たわ。",sc:"一人暮らしの部屋。仕事で疲れて帰ってきたら、母から電話がかかってきた。",st:"元気が出た",f:"in",items:[{e:"📞",n:"母からの電話"},{e:"🍱",n:"コンビニ弁当"},{e:"💻",n:"パソコン"}]},
+ {ja:"テストの結果見て、落ち込んだわ。",sc:"教室。返ってきたテストが、机の上にある。",st:"落ち込んでいる",f:"work",items:[{e:"📄",n:"テストの結果"},{e:"✏️",n:"ペン"},{e:"🎒",n:"カバン"}]},
+ {ja:"この本読んで、新しいアイデア浮かんだわ。",sc:"図書館。たまたま手に取った本を読んでいる。",st:"新しいアイデアを持っている",f:"work",items:[{e:"📕",n:"本"},{e:"🪑",n:"イス"},{e:"💡",n:"ライト"}]},
+ {ja:"このエアコンのおかげで、ずっと涼しいわ。",sc:"真夏の部屋。外は35度。エアコンがついている。",st:"涼しい",f:"in",items:[{e:"❄️",n:"エアコン"},{e:"🧊",n:"麦茶"},{e:"🪟",n:"窓"}]},
+ {ja:"このコーヒー飲んだら、目ぇ覚めるわ。",sc:"朝の机。まだ眠い。いれたてのコーヒーを一口飲んだ。",st:"目が覚めた",f:"in",items:[{e:"☕",n:"コーヒー"},{e:"📓",n:"ノート"},{e:"💡",n:"ライト"}]},
+ {ja:"友だちのひと言で、気が楽になったわ。",sc:"カフェ。仕事のミスを話したら、友だちが「大丈夫やって」と言ってくれた。",st:"気が楽になった",f:"shop",items:[{e:"💬",n:"友だちのひと言"},{e:"🍵",n:"お茶"},{e:"🪑",n:"イス"}]},
+ {ja:"このメモあったら、忘れへんわ。",sc:"スーパーの入り口。手には、買う物を書いたメモ。",st:"買う物を覚えている",f:"shop",items:[{e:"📝",n:"メモ"},{e:"🛒",n:"カート"},{e:"🥕",n:"野菜"}]},
+ {ja:"この坂のぼったら、毎回ヘトヘトやわ。",sc:"家に帰る道。最後に、長い坂がある。",st:"ヘトヘトに疲れている",f:"out",items:[{e:"⛰️",n:"坂"},{e:"🚲",n:"自転車"},{e:"🏠",n:"家"}]},
+ {ja:"この匂いかいだら、お腹すいてくるわ。",sc:"駅前の通り。パン屋さんから、焼きたての匂いがしてくる。",st:"お腹がすいた",f:"out",items:[{e:"🍞",n:"パンの匂い"},{e:"🏪",n:"お店"},{e:"🚶",n:"歩いている人"}]},
+ {ja:"この毛布あったら、朝までぬくぬくやわ。",sc:"冬の夜のベッド。ふわふわの毛布をかけている。",st:"あったかい",f:"in",items:[{e:"🛌",n:"毛布"},{e:"🌙",n:"月"},{e:"🪟",n:"窓"}]},
+ {ja:"雨のせいで、家から出られへんかったわ。",sc:"日曜日の家。朝からずっと、強い雨がふっていた。",st:"家の中にいる",f:"in",items:[{e:"🌧️",n:"雨"},{e:"☂️",n:"傘"},{e:"🚪",n:"ドア"}]},
+ {ja:"このアプリ使ったら、道すぐ分かるで。",sc:"知らない町。道に迷っている友だちに、スマホの地図アプリを見せている。",who:"友だち",st:"道が分かった",f:"out",items:[{e:"📱",n:"アプリ"},{e:"🪧",n:"看板"},{e:"🏢",n:"ビル"}]},
+ {ja:"部長の長い話で、疲れたわ。",sc:"会議室。部長の話が、もう1時間つづいている。",st:"疲れている",f:"work",items:[{e:"🗣️",n:"部長の話"},{e:"💻",n:"パソコン"},{e:"☕",n:"コーヒー"}]},
+ {ja:"合格のメール見て、泣きそうになったわ。",sc:"自分の部屋。スマホに、合格を知らせるメールが届いた。",st:"泣きそうなくらい嬉しい",f:"in",items:[{e:"📧",n:"合格のメール"},{e:"🛏️",n:"ベッド"},{e:"🧸",n:"ぬいぐるみ"}]},
+ {ja:"このお茶飲んだら、落ち着くわ。",sc:"夜のリビング。あったかいお茶を、ゆっくり飲んでいる。",st:"落ち着いている",f:"in",items:[{e:"🍵",n:"お茶"},{e:"📚",n:"本"},{e:"🕯️",n:"ろうそく"}]},
+ {ja:"このエレベーター乗ったら、屋上まで行けるで。",sc:"デパートの1階。お客さんに「屋上はどう行けばいいですか」と聞かれた。",who:"お客さん",st:"屋上に着く",f:"shop",items:[{e:"🛗",n:"エレベーター"},{e:"🪜",n:"階段"},{e:"🪴",n:"植物"}]},
+ {ja:"このイス座ってたら、腰痛なるねん。",sc:"オフィス。古くて固いイスに、朝から座っている。",st:"腰が痛い",f:"work",items:[{e:"🪑",n:"イス"},{e:"💻",n:"パソコン"},{e:"☕",n:"コーヒー"}]},
+ {ja:"あの映画見て、海外行きたくなったわ。",sc:"リビング。外国の町を旅する映画を、見終わったところ。",st:"海外に行きたい気持ち",f:"in",items:[{e:"🎬",n:"映画"},{e:"🍿",n:"ポップコーン"},{e:"🛋️",n:"ソファ"}]},
+ {ja:"この音のせいで、寝られへんわ。",sc:"夜中のベッド。外から、工事の大きな音が聞こえてくる。",st:"目が覚めたまま",f:"in",items:[{e:"🔊",n:"工事の音"},{e:"🛏️",n:"ベッド"},{e:"🪟",n:"窓"}]},
+ {ja:"宿題多すぎて、遊ぶ時間ないわ。",sc:"勉強机。目の前に、宿題が山のように積んである。",st:"ずっと忙しい",f:"in",items:[{e:"📚",n:"宿題"},{e:"🎮",n:"ゲーム"},{e:"⏰",n:"時計"}]},
+ {ja:"このスープ飲んだら、体あったまるわ。",sc:"寒い日のお昼。湯気の立つスープを飲んでいる。",st:"体があったかい",f:"in",items:[{e:"🍲",n:"スープ"},{e:"🥄",n:"スプーン"},{e:"🍞",n:"パン"}]},
+ {ja:"あの子の笑顔見たら、疲れ吹っ飛ぶわ。",sc:"仕事から帰ってきた玄関。小さな子どもが、笑顔で走ってきた。",st:"元気になった",f:"in",items:[{e:"😊",n:"あの子の笑顔"},{e:"🚪",n:"玄関のドア"},{e:"👞",n:"くつ"}]},
+ {ja:"この歌聞いたら、高校のとき思い出すわ。",sc:"ドライブ中。ラジオから、高校生のころによく聞いた歌が流れてきた。",st:"高校のころを思い出している",f:"out",items:[{e:"🎵",n:"歌"},{e:"🚗",n:"車"},{e:"🛣️",n:"道"}]},
+ {ja:"この手袋してたら、手ぇ冷たならへんわ。",sc:"冬の朝、駅のホーム。雪がふっている。手には手袋。",st:"手があったかい",f:"out",items:[{e:"🧤",n:"手袋"},{e:"🚉",n:"ホーム"},{e:"⛄",n:"雪"}]},
+ {ja:"このサングラスかけてたら、まぶしないわ。",sc:"夏の海辺。太陽がぎらぎらしている。",st:"まぶしくない",f:"out",items:[{e:"🕶️",n:"サングラス"},{e:"🏖️",n:"砂浜"},{e:"☀️",n:"太陽"}]},
+ {ja:"この傘あったら、濡れへんわ。",sc:"雨の帰り道。大きな傘をさしている。",st:"濡れていない",f:"out",items:[{e:"☂️",n:"傘"},{e:"🌧️",n:"雨"},{e:"👟",n:"くつ"}]},
+ {ja:"このヘルメットかぶってたら、安心やわ。",sc:"自転車で、長い坂道をくだっている。",st:"安心している",f:"out",items:[{e:"⛑️",n:"ヘルメット"},{e:"🚲",n:"自転車"},{e:"🛣️",n:"坂道"}]},
+ {ja:"この時計のおかげで、遅刻せえへんわ。",sc:"朝の玄関。出かける前に、腕時計を見た。",st:"時間どおりに動けている",f:"in",items:[{e:"⌚",n:"時計"},{e:"🚪",n:"ドア"},{e:"👜",n:"カバン"}]},
+ {ja:"このカレンダー見たら、予定すぐ分かるわ。",sc:"リビング。壁に、予定を書きこんだカレンダーがある。",st:"予定が分かっている",f:"in",items:[{e:"📅",n:"カレンダー"},{e:"📺",n:"テレビ"},{e:"🛋️",n:"ソファ"}]},
+ {ja:"この動画見て、料理したくなったわ。",sc:"ベッドの上。スマホで料理の動画を見ていた。",st:"料理したい気持ち",f:"in",items:[{e:"🎞️",n:"動画"},{e:"🛏️",n:"ベッド"},{e:"🍪",n:"おやつ"}]},
+ {ja:"このゲームやってたら、時間忘れるわ。",sc:"夜の部屋。気づいたら、もう3時間たっている。",st:"時間を忘れている",f:"in",items:[{e:"🎮",n:"ゲーム"},{e:"⏰",n:"時計"},{e:"🥤",n:"ジュース"}]},
+ {ja:"先生の言葉で、自信ついたわ。",sc:"放課後の教室。先生が「よくできてるよ」と言ってくれた。",st:"自信がある",f:"work",items:[{e:"💬",n:"先生の言葉"},{e:"📓",n:"ノート"},{e:"🪑",n:"机"}]},
+ {ja:"このメール見て、びっくりしたわ。",sc:"オフィス。昔の友だちから、とつぜんメールが届いた。",st:"びっくりしている",f:"work",items:[{e:"📧",n:"メール"},{e:"☕",n:"コーヒー"},{e:"🖨️",n:"プリンター"}]},
+ {ja:"この締め切りのせいで、今週ずっと忙しいわ。",sc:"オフィス。金曜日が、大きな仕事の締め切り。",st:"ずっと忙しい",f:"work",items:[{e:"📆",n:"締め切り"},{e:"💻",n:"パソコン"},{e:"📞",n:"電話"}]},
+ {ja:"この階段のぼったら、息切れるわ。",sc:"駅。ホームまで、長い階段がつづいている。",st:"息が切れている",f:"out",items:[{e:"🪜",n:"階段"},{e:"🚉",n:"駅"},{e:"🎒",n:"リュック"}]},
+ {ja:"このケーキ食べたら、幸せな気分になるわ。",sc:"カフェ。大好きなケーキを一口食べた。",st:"幸せな気分",f:"shop",items:[{e:"🍰",n:"ケーキ"},{e:"☕",n:"紅茶"},{e:"🍴",n:"フォーク"}]},
+ {ja:"このラーメン食べたら、汗出てくるわ。",sc:"ラーメン屋。真っ赤な、辛いラーメンを食べている。",st:"汗をかいている",f:"shop",items:[{e:"🍜",n:"ラーメン"},{e:"🥢",n:"おはし"},{e:"💧",n:"水"}]},
+ {ja:"このレシートあったら、返品できるで。",sc:"お店のカウンター。友だちが、買った服を返したがっている。",who:"友だち",st:"返品できる",f:"shop",items:[{e:"🧾",n:"レシート"},{e:"🛍️",n:"買い物袋"},{e:"💳",n:"カード"}]},
+ {ja:"この割引券あったら、安く買えるわ。",sc:"スーパーのレジ。財布に割引券が入っている。",st:"安く買える",f:"shop",items:[{e:"🎟️",n:"割引券"},{e:"🛒",n:"カート"},{e:"🥫",n:"缶詰"}]},
+ {ja:"この行列見たら、帰りたなるわ。",sc:"人気のお店の前。長い行列ができている。",st:"帰りたい気持ち",f:"out",items:[{e:"👥",n:"行列"},{e:"🏪",n:"お店"},{e:"⌚",n:"時計"}]},
+ {ja:"この橋わたったら、向こうの町に行けるで。",sc:"川のそば。旅行者に、向こうの町への行き方を聞かれた。",who:"旅行者",st:"向こうの町に着く",f:"out",items:[{e:"🌉",n:"橋"},{e:"🏞️",n:"川"},{e:"🚲",n:"自転車"}]},
+ {ja:"このタクシー乗ったら、ホテルまですぐやで。",sc:"駅前。旅行者に、ホテルへの行き方を聞かれた。",who:"旅行者",st:"ホテルに着く",f:"out",items:[{e:"🚕",n:"タクシー"},{e:"🏨",n:"ホテル"},{e:"🧳",n:"スーツケース"}]},
+ {ja:"この鍵あったら、部屋入れるで。",sc:"ホテルのフロント。あとから来た友だちに、鍵をわたす。",who:"友だち",st:"部屋に入れる",f:"shop",items:[{e:"🔑",n:"鍵"},{e:"🚪",n:"ドア"},{e:"🛎️",n:"ベル"}]},
+ {ja:"このチケットあったら、中入れるで。",sc:"ライブ会場の前。友だちの分のチケットも持っている。",who:"友だち",st:"中に入れる",f:"out",items:[{e:"🎫",n:"チケット"},{e:"🎸",n:"ステージ"},{e:"🚪",n:"入口"}]},
+ {ja:"この雪のせいで、会社行かれへんわ。",sc:"大雪の朝。家の前は、雪で真っ白。",st:"家にいるまま",f:"out",items:[{e:"❄️",n:"雪"},{e:"🚃",n:"電車"},{e:"🧥",n:"コート"}]},
+ {ja:"この暑さで、やる気出えへんわ。",sc:"真夏の部屋。じっとしていても汗が出る。",st:"だるい",f:"in",items:[{e:"☀️",n:"暑さ"},{e:"🥤",n:"麦茶"},{e:"📚",n:"宿題"}]},
+ {ja:"この風で、髪ぼさぼさやわ。",sc:"海辺の道。強い風がふいている。",st:"髪がぼさぼさ",f:"out",items:[{e:"🌬️",n:"風"},{e:"🌊",n:"海"},{e:"🧢",n:"ぼうし"}]},
+ {ja:"この天気やったら、気分ええわ。",sc:"朝の公園。雲ひとつない青空。",st:"気分がいい",f:"out",items:[{e:"☀️",n:"天気"},{e:"🌳",n:"木"},{e:"🪑",n:"ベンチ"}]},
+ {ja:"この夕日見たら、心落ち着くわ。",sc:"海辺のベンチ。空がオレンジ色になっている。",st:"落ち着いている",f:"out",items:[{e:"🌇",n:"夕日"},{e:"🌊",n:"海"},{e:"🪑",n:"ベンチ"}]},
+ {ja:"この犬見てたら、癒されるわ。",sc:"公園。小さな犬が、ボールを追いかけている。",st:"癒されている",f:"out",items:[{e:"🐶",n:"犬"},{e:"🌳",n:"木"},{e:"⚽",n:"ボール"}]},
+ {ja:"この猫のせいで、仕事進まへんわ。",sc:"家の机。猫が、キーボードの上で寝ている。",st:"仕事が止まっている",f:"in",items:[{e:"🐱",n:"猫"},{e:"💻",n:"パソコン"},{e:"☕",n:"コーヒー"}]},
+ {ja:"赤ちゃんの泣き声で、目ぇ覚めたわ。",sc:"夜中の寝室。となりの部屋から泣き声が聞こえた。",st:"目が覚めた",f:"in",items:[{e:"👶",n:"赤ちゃんの泣き声"},{e:"🛏️",n:"ベッド"},{e:"🌙",n:"月"}]},
+ {ja:"この香水の匂いで、頭痛なるわ。",sc:"満員の電車の中。となりの人の香水が強い。",st:"頭が痛い",f:"out",items:[{e:"🧴",n:"香水の匂い"},{e:"🚃",n:"電車"},{e:"💺",n:"座席"}]},
+ {ja:"この花見たら、元気出るわ。",sc:"玄関。きれいな花がかざってある。",st:"元気が出た",f:"in",items:[{e:"💐",n:"花"},{e:"🚪",n:"ドア"},{e:"👟",n:"くつ"}]},
+ {ja:"この日記読んだら、恥ずかしなるわ。",sc:"実家の部屋。中学生のころの日記が出てきた。",st:"恥ずかしい",f:"in",items:[{e:"📔",n:"日記"},{e:"📦",n:"段ボール"},{e:"🧸",n:"ぬいぐるみ"}]},
+ {ja:"この手紙読んで、泣いてもうたわ。",sc:"一人の部屋。おばあちゃんから手紙が届いた。",st:"泣いている",f:"in",items:[{e:"✉️",n:"手紙"},{e:"💡",n:"ライト"},{e:"🍵",n:"お茶"}]},
+ {ja:"この通知音で、集中切れるわ。",sc:"勉強中の机。スマホが何度も鳴っている。",st:"集中が切れた",f:"in",items:[{e:"🔔",n:"通知音"},{e:"📓",n:"ノート"},{e:"✏️",n:"ペン"}]},
+ {ja:"このタイマーあったら、だらだらせえへんわ。",sc:"勉強机。25分のタイマーをセットした。",st:"集中している",f:"in",items:[{e:"⏲️",n:"タイマー"},{e:"📚",n:"本"},{e:"🍵",n:"お茶"}]},
+ {ja:"このメガネかけたら、字ぃよう見えるわ。",sc:"本屋。小さい字の本を手に取った。",st:"字がよく見える",f:"shop",items:[{e:"👓",n:"メガネ"},{e:"📖",n:"本"},{e:"💡",n:"ライト"}]},
+ {ja:"この靴はいたら、長い距離も歩けるわ。",sc:"旅行先。今日は一日中、町を歩く予定。",st:"楽に歩けている",f:"out",items:[{e:"👟",n:"靴"},{e:"🗺️",n:"地図"},{e:"🎒",n:"リュック"}]},
+ {ja:"このリュックのおかげで、両手使えるわ。",sc:"旅行先の市場。食べ歩きをしている。",st:"両手が空いている",f:"out",items:[{e:"🎒",n:"リュック"},{e:"🍎",n:"りんご"},{e:"📷",n:"カメラ"}]},
+ {ja:"このカメラあったら、ええ写真撮れるわ。",sc:"山の上。目の前に、きれいな景色が広がっている。",st:"いい写真が撮れる",f:"out",items:[{e:"📷",n:"カメラ"},{e:"⛰️",n:"山"},{e:"🌤️",n:"空"}]},
+ {ja:"このグラフ見たら、売上すぐ分かるわ。",sc:"会議室。スクリーンにグラフが出ている。",st:"売上が分かった",f:"work",items:[{e:"📊",n:"グラフ"},{e:"💻",n:"パソコン"},{e:"☕",n:"コーヒー"}]},
+ {ja:"上司のひと言で、やる気なくなったわ。",sc:"オフィス。がんばった資料に「やり直し」と言われた。",st:"やる気がない",f:"work",items:[{e:"💬",n:"上司のひと言"},{e:"📄",n:"資料"},{e:"⌨️",n:"キーボード"}]},
+ {ja:"同僚が手伝ってくれて、早よ帰れたわ。",sc:"オフィス。山ほどあった仕事を、同僚が半分やってくれた。",st:"早く帰れた",f:"work",items:[{e:"🤝",n:"同僚の手伝い"},{e:"📄",n:"書類"},{e:"🕔",n:"時計"}]},
+ {ja:"この会議のせいで、昼ごはん食べられへんかったわ。",sc:"会議室。12時からの会議が、2時までつづいた。",st:"お腹がすいたまま",f:"work",items:[{e:"🗓️",n:"会議"},{e:"🍱",n:"お弁当"},{e:"⌚",n:"時計"}]},
+ {ja:"この資格あったら、ええ仕事見つかるで。",sc:"カフェ。仕事を探している後輩と話している。",who:"後輩",st:"いい仕事が見つかる",f:"work",items:[{e:"📜",n:"資格"},{e:"💼",n:"カバン"},{e:"🏢",n:"会社"}]},
+ {ja:"この試験のせいで、毎日寝不足やわ。",sc:"夜中の勉強机。試験は来週。",st:"寝不足",f:"in",items:[{e:"📝",n:"試験"},{e:"☕",n:"コーヒー"},{e:"🛏️",n:"ベッド"}]},
+ {ja:"この点数見て、ほっとしたわ。",sc:"教室。心配していたテストが返ってきた。",st:"ほっとしている",f:"work",items:[{e:"💯",n:"点数"},{e:"✏️",n:"ペン"},{e:"🎒",n:"カバン"}]},
+ {ja:"この筋トレのおかげで、体軽いわ。",sc:"ジム。3か月、毎週通っている。",st:"体が軽い",f:"shop",items:[{e:"🏋️",n:"筋トレ"},{e:"🥤",n:"プロテイン"},{e:"🪞",n:"鏡"}]},
+ {ja:"このヨガやったら、よう寝れるわ。",sc:"夜のリビング。寝る前にヨガをしている。",st:"よく眠れる",f:"in",items:[{e:"🧘",n:"ヨガ"},{e:"🕯️",n:"ろうそく"},{e:"🛏️",n:"ベッド"}]},
+ {ja:"朝のランニングのおかげで、一日スッキリやわ。",sc:"朝の川ぞいの道。走り終わったところ。",st:"スッキリしている",f:"out",items:[{e:"🏃",n:"朝のランニング"},{e:"🌅",n:"朝日"},{e:"🌉",n:"橋"}]},
+ {ja:"このお風呂入ったら、疲れ取れるわ。",sc:"家のお風呂。熱いお湯につかっている。",st:"疲れが取れた",f:"in",items:[{e:"🛁",n:"お風呂"},{e:"🧴",n:"シャンプー"},{e:"🧼",n:"せっけん"}]},
+ {ja:"このマッサージで、肩軽なったわ。",sc:"マッサージのお店。1時間やってもらった。",st:"肩が軽い",f:"shop",items:[{e:"💆",n:"マッサージ"},{e:"🛏️",n:"ベッド"},{e:"🕯️",n:"ろうそく"}]},
+ {ja:"このベッドにしてから、よう寝れるわ。",sc:"寝室。先月、新しいベッドを買った。",st:"ぐっすり眠れている",f:"in",items:[{e:"🛏️",n:"ベッド"},{e:"🌙",n:"月"},{e:"⏰",n:"時計"}]},
+ {ja:"このドラマ見て、韓国語勉強したなったわ。",sc:"リビング。韓国のドラマを最後まで見た。",st:"韓国語を勉強したい気持ち",f:"in",items:[{e:"📺",n:"ドラマ"},{e:"🍿",n:"ポップコーン"},{e:"🛋️",n:"ソファ"}]},
+ {ja:"このポスター見て、ライブ行きたなったわ。",sc:"駅の通路。好きなバンドのポスターがはってある。",st:"ライブに行きたい気持ち",f:"out",items:[{e:"🖼️",n:"ポスター"},{e:"🚉",n:"駅"},{e:"🎧",n:"イヤホン"}]},
+ {ja:"この広告見て、お腹すいてきたわ。",sc:"電車の中。ハンバーガーの広告が目の前にある。",st:"お腹がすいた",f:"out",items:[{e:"🍔",n:"広告"},{e:"🚃",n:"電車"},{e:"📱",n:"スマホ"}]},
+ {ja:"友だちの写真見て、旅行行きたなったわ。",sc:"家のソファ。友だちが南の島の写真を送ってきた。",st:"旅行に行きたい気持ち",f:"in",items:[{e:"🏝️",n:"友だちの写真"},{e:"🛋️",n:"ソファ"},{e:"☕",n:"コーヒー"}]},
+ {ja:"このレビュー読んで、買うのやめたわ。",sc:"家でネットショッピング。星1つのレビューを見つけた。",st:"買う気がなくなった",f:"in",items:[{e:"⭐",n:"レビュー"},{e:"🛒",n:"カート"},{e:"💳",n:"カード"}]},
+ {ja:"この値段見て、びっくりしたわ。",sc:"デパート。気になったカバンの値札を見た。",st:"びっくりしている",f:"shop",items:[{e:"🏷️",n:"値段"},{e:"👜",n:"カバン"},{e:"🪞",n:"鏡"}]},
+ {ja:"このセールのせいで、つい買いすぎてまうわ。",sc:"服屋さん。全品半額のセールをやっている。",st:"買いすぎている",f:"shop",items:[{e:"🛍️",n:"セール"},{e:"👕",n:"服"},{e:"💳",n:"カード"}]},
+ {ja:"このお土産、お母さん絶対喜ぶわ。",sc:"空港のお店。お母さんの好きなお菓子を見つけた。",who:"お母さん",st:"喜んでいる",f:"shop",items:[{e:"🍡",n:"お土産"},{e:"✈️",n:"飛行機"},{e:"🧳",n:"スーツケース"}]},
+ {ja:"この道具あったら、すぐ直せるで。",sc:"公園。友だちの自転車が、こわれてしまった。",who:"友だち",st:"自転車を直せる",f:"out",items:[{e:"🔧",n:"道具"},{e:"🚲",n:"自転車"},{e:"🌳",n:"木"}]},
+ {ja:"この説明書読んだら、作り方分かるで。",sc:"友だちの部屋。友だちが、家具を組み立てられずに困っている。",who:"友だち",st:"作り方が分かる",f:"in",items:[{e:"📄",n:"説明書"},{e:"🪑",n:"組み立て中のイス"},{e:"🔩",n:"ネジ"}]},
+ {ja:"このマスクしてたら、のど痛ならへんわ。",sc:"冬の電車の中。空気がかわいている。",st:"のどが楽",f:"out",items:[{e:"😷",n:"マスク"},{e:"🚃",n:"電車"},{e:"🧣",n:"マフラー"}]},
+ {ja:"この日焼け止めぬってたら、焼けへんわ。",sc:"夏の海。朝、日焼け止めをしっかりぬってきた。",st:"日焼けしていない",f:"out",items:[{e:"🧴",n:"日焼け止め"},{e:"🏖️",n:"砂浜"},{e:"☀️",n:"太陽"}]},
+ {ja:"このライトあったら、夜道も怖ないわ。",sc:"夜の帰り道。手には小さなライト。",st:"安心している",f:"out",items:[{e:"🔦",n:"ライト"},{e:"🌙",n:"月"},{e:"🏠",n:"家"}]},
+ {ja:"この扇風機のおかげで、よう寝れたわ。",sc:"夏の夜の寝室。一晩中、扇風機をつけていた。",st:"よく眠れた",f:"in",items:[{e:"🌀",n:"扇風機"},{e:"🛏️",n:"ベッド"},{e:"🪟",n:"窓"}]},
+ {ja:"この布団、気持ちよすぎて起きられへんわ。",sc:"冬の朝。目覚ましは鳴ったけど、布団の中があったかい。",st:"布団の中にいるまま",f:"in",items:[{e:"🛌",n:"布団"},{e:"⏰",n:"目覚まし"},{e:"🪟",n:"窓"}]},
+ {ja:"この渋滞のせいで、遅刻しそうやわ。",sc:"車の中。もう20分、ほとんど進んでいない。",st:"遅刻しそう",f:"out",items:[{e:"🚗",n:"渋滞"},{e:"🚦",n:"信号"},{e:"⌚",n:"時計"}]},
+ {ja:"このWi-Fi遅すぎて、イライラするわ。",sc:"カフェ。動画がぜんぜん進まない。",st:"イライラしている",f:"shop",items:[{e:"📶",n:"Wi-Fi"},{e:"💻",n:"パソコン"},{e:"☕",n:"コーヒー"}]},
+ {ja:"この質問、ほんま困るわ。",sc:"面接の部屋。「あなたを動物にたとえると？」と聞かれた。",st:"困っている",f:"work",items:[{e:"❓",n:"質問"},{e:"🪑",n:"イス"},{e:"📄",n:"履歴書"}]}
+];
+const N = 3, KEY = "day3-tori-set";
+// 3問の選び方：100問からランダム。一度選んだら、この端末では同じ3問のまま
+// 動画の画面収録用：URLの最後に ?demo をつけると、1問目が「この曲聞いたら」になる
+function pick(){
+  const demo = /[?&]demo/.test(location.search);
+  if (!demo){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length === N && s.every(i => BANK[i])) return s; } catch(e){} }
+  const idx = BANK.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  let set = idx.slice(0, N);
+  if (demo){ set = [0].concat(idx.filter(i => i !== 0).slice(0, N - 1)); }
+  else { try { localStorage.setItem(KEY, JSON.stringify(set)); } catch(e){} }
+  return set;
+}
+const SET = pick();
+const QUESTIONS = SET.map(i => BANK[i]);
+let q = -1, step = "intro";
+const data = QUESTIONS.map(() => ({ pick:-1, ja:"", en:"", hint:false, redo:0 }));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const who = Q => Q.who || "あなた";
+// 物の並び順は問題ごとにずらす（いつも同じ場所に同じ役の物が来ないように）
+// 床の上の置き場所（左%・上%）。4つ目は人
+const SLOT = [[22,22],[78,24],[24,78],[76,76]];
+const order = i => { const r = SET[i] % 3; return [0,1,2].map(k => (k + r) % 3); };
+
+function header(){
+  const idx = ["pick","ja","en","done"].indexOf(step);
+  return `<div class="top"><span class="n">${q+1} / ${N}</span>
+    <div class="dots">${[0,1,2,3].map(i=>`<span class="${i<=idx?"on":""}"></span>`).join("")}</div></div>`;
+}
+function sayHTML(){ return `<div class="say">「${esc(QUESTIONS[q].ja)}」</div>`; }
+function picHTML(){
+  const Q = QUESTIONS[q], t = Q.items[data[q].pick];
+  return `<div class="scene"><div class="cap">上から見た絵</div>
+    <div class="stage small ${Q.f||"in"}"><div class="floor">
+    <div class="beam"></div><div class="qm"><span>？</span></div>
+    <div class="obj on" style="left:20%;top:20%"><div class="ring"></div><div class="up"><span class="e">${t.e}</span><span class="n">${esc(t.n)}</span></div></div>
+    <div class="obj me" style="left:80%;top:80%"><div class="ring"></div><div class="up"><span class="e">🙂</span><span class="n">${esc(who(Q))}</span></div></div>
+    </div></div></div>`;
+}
+function render(){
+  const app = $("app");
+  if (step === "intro"){
+    app.innerHTML = `<div class="card"><h1>Day3 鳥の視点ワーク</h1>
+      <ul class="flow"><li><b>1</b>場面を上から眺めて、話し始める物をえらぶ</li>
+      <li><b>2</b>その物が、何をしているかを日本語で</li>
+      <li><b>3</b>その物から、英語で一文</li>
+      <li><b>4</b>オープンチャットに送る → KONが添削</li></ul>
+      <p class="center" style="color:var(--gray);font-size:.88rem;margin:6px 0 0">問題は3問。一人ひとり違う問題が出ます<br>単語は調べなくてOK</p>
+      <button class="big" id="go">はじめる</button></div>`;
+    $("go").onclick = () => { q = 0; step = "pick"; render(); };
+  } else if (step === "pick"){
+    const d = data[q], Q = QUESTIONS[q];
+    app.innerHTML = `<div class="card">${header()}${sayHTML()}
+      <div class="scene"><div class="cap">上から見た場面</div><div class="sc">${esc(Q.sc)}</div>
+      <div class="stage ${Q.f||"in"}"><div class="floor ${d.seen?"":"rise"}">${order(q).map((k,i)=>`<div class="obj ${d.pick===k?"on":""}" style="left:${SLOT[i][0]}%;top:${SLOT[i][1]}%"><div class="ring"></div><button class="up" data-k="${k}"><span class="e">${Q.items[k].e}</span><span class="n">${esc(Q.items[k].n)}</span></button></div>`).join("")}
+      <div class="obj me" style="left:${SLOT[3][0]}%;top:${SLOT[3][1]}%"><div class="ring"></div><div class="up"><span class="e">🙂</span><span class="n">${esc(who(Q))}</span></div></div></div></div></div>
+      <div class="q">そうしてくれているのは、何？</div>
+      <div class="sub">話し始める物を、1つタップ</div>
+      <div class="err" id="err"></div>
+      <button class="big" id="next">次へ</button></div>`;
+    d.seen = true;
+    app.querySelectorAll(".up[data-k]").forEach(b => b.onclick = () => { d.pick = +b.dataset.k; render(); });
+    $("next").onclick = () => { if (d.pick < 0){ $("err").textContent = "物を1つえらんでね"; return; } step = "ja"; render(); };
+  } else if (step === "ja"){
+    const d = data[q], Q = QUESTIONS[q], t = Q.items[d.pick], w = who(Q);
+    app.innerHTML = `<div class="card">${header()}${sayHTML()}${picHTML()}
+      <div class="q">${esc(t.n)}は、${esc(w)}に何をしてる？</div>
+      <div class="sub">英語を探す前に、絵を見て、簡単な日本語で</div>
+      <input class="txt" id="ja" placeholder="${esc(t.n)}が、${w==="あなた"?"私":esc(w)}に（を）…" value="${esc(d.ja)}">
+      <div class="err" id="err"></div>
+      ${d.hint?`<div class="hint"><b>絵の右側を見てみよう</b>右側の${esc(w)}は今：「${esc(Q.st)}」<br>・何かを、くれている？<br>・今の状態を、保ってくれている？<br>・どこかへ、連れていってくれる？<br>・その状態に、変えた？</div>`:""}
+      <button class="big" id="next">次へ</button>
+      ${d.hint?"":`<button class="link" id="hint">ヒント：絵の右側を見る</button>`}
+      <button class="link" id="back">物をえらび直す</button></div>`;
+    $("ja").oninput = () => { $("err").textContent = ""; };
+    if (!d.hint) $("hint").onclick = () => { d.ja = $("ja").value; d.hint = true; render(); };
+    $("back").onclick = () => { d.ja = $("ja").value; d.redo++; step = "pick"; render(); };
+    $("next").onclick = () => {
+      const v = $("ja").value.trim();
+      if (!v){ $("err").textContent = "日本語を書いてね"; return; }
+      d.ja = v; step = "en"; render();
+    };
+  } else if (step === "en"){
+    const d = data[q], Q = QUESTIONS[q], t = Q.items[d.pick];
+    app.innerHTML = `<div class="card">${header()}${sayHTML()}${picHTML()}
+      <div class="mine">絵で見えたこと：<b>${esc(d.ja)}</b></div>
+      <div class="q">「${esc(t.n)}」から、英語で話し始めよう</div>
+      <div class="sub">絵の左から順に。知っている英語でOK</div>
+      <textarea class="txt" id="en" placeholder="英語で一文" autocapitalize="off">${esc(d.en)}</textarea>
+      <div class="err" id="err"></div>
+      <button class="big" id="done">できた</button>
+      <button class="link" id="back">止まったら → 絵にもどる</button></div>`;
+    $("en").oninput = () => { $("err").textContent = ""; };
+    $("back").onclick = () => { d.en = $("en").value; d.redo++; step = "ja"; render(); };
+    $("done").onclick = () => {
+      const v = $("en").value.trim();
+      if (!v){ $("err").textContent = "英語を書いてね"; return; }
+      if (!/[A-Za-z]/.test(v)){ $("err").textContent = "英語で書いてね"; return; }
+      d.en = v; step = "done"; render();
+    };
+  } else if (step === "done"){
+    const d = data[q], last = q === N - 1;
+    app.innerHTML = `<div class="card">${header()}${sayHTML()}${picHTML()}
+      <div class="mine">あなたの答え</div><div class="answer">${esc(d.en)}</div>
+      <div class="kon">回答例は、ここでは出しません。<br>オープンチャットに送ると、<b>KONが添削</b>します。</div>
+      <button class="big" id="next">${last?"送る文章を作る":"次の問題へ"}</button></div>`;
+    $("next").onclick = () => { if (last){ step = "sum"; } else { q++; step = "pick"; } render(); };
+  } else if (step === "sum"){
+    let t = "【Day3 鳥の視点ワーク】\n";
+    QUESTIONS.forEach((Q,i) => { const d = data[i];
+      t += `\n${i+1}問目「${Q.ja}」\n話し始める物：${Q.items[d.pick].n}\n絵で見えたこと：${d.ja}${d.redo?`（${d.redo}回もどって直した）`:""}\n英語：${d.en}\n`; });
+    app.innerHTML = `<div class="card"><h1>3問できました！</h1>
+      <p class="center" style="margin:0 0 12px">コピーして、オープンチャットに送ってね<br><span style="color:var(--gray);font-size:.88rem">KONが添削して返します</span></p>
+      <textarea class="out" id="out" readonly>${esc(t)}</textarea>
+      <div class="err" id="msg" style="color:var(--green)"></div>
+      <button class="big" id="copy">コピーする</button>
+      <button class="link" id="again">答えを書き直す</button></div>`;
+    $("copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(t); } catch(e){ $("out").select(); document.execCommand("copy"); }
+      $("msg").textContent = "コピーしました";
+    };
+    $("again").onclick = () => { q = 0; step = "pick"; render(); };
+  }
+  window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
