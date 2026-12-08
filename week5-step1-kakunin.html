@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week5 確認問題プラス</title>
+<style>
+  :root{
+    --pink:#cc007e; --pink-light:#ff66c4; --pink-bg:#fff0f8;
+    --gray:#6b7280; --bg:#f6f4f5; --card:#ffffff; --text:#1f2937;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px;}
+  header{background:var(--card);border-radius:16px;padding:20px 20px 16px;
+    border-top:6px solid var(--pink);box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  .week{color:var(--pink);font-weight:800;letter-spacing:2px;font-size:14px;}
+  h1{margin:4px 0 12px;font-size:22px;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .tab{flex:1 1 0;min-width:56px;border:2px solid var(--pink);background:#fff;color:var(--pink);
+    border-radius:10px;padding:8px 4px;font-size:15px;font-weight:800;cursor:pointer;}
+  .tab.active{background:var(--pink);color:#fff;}
+  .theme{color:var(--gray);font-size:14px;margin-bottom:12px;}
+  .howto{background:var(--pink-bg);border-radius:10px;padding:12px 14px;font-size:14px;}
+  .howto ol{margin:4px 0 0;padding-left:20px;}
+  .q{background:var(--card);border-radius:14px;margin:12px 0;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .q-head{background:var(--pink);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:baseline;font-weight:700;}
+  .q-num{background:rgba(255,255,255,.25);border-radius:6px;padding:0 8px;font-size:14px;flex-shrink:0;}
+  .q-a{font-size:16px;word-break:break-word;}
+  .q-body{padding:12px 16px 14px;}
+  .b-jp{font-size:16px;margin-bottom:8px;}
+  .b-label{color:var(--gray);font-size:13px;overflow:hidden;white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="week">WEEK 5</div>
+    <h1>確認問題プラス（各Day 20問）</h1>
+    <div class="tabs" id="tabs"></div>
+    <div class="theme" id="theme"></div>
+    <div class="howto">
+      <b>やり方</b>
+      <ol>
+        <li>AさんとBさんのセリフを読み、場面を想像する。</li>
+        <li>Grammar Focusで学んだ表現から、場面に合う文法を選ぶ。</li>
+        <li>Bさんの返事を英訳し、ノートに書く。</li>
+      </ol>
+    </div>
+  </header>
+  <div id="list"></div>
+</div>
+<script>
+const DAYS = {
+ "29": {
+  "theme": "比較級の基本（-er / more・不規則な比較級・more＋名詞・a little / much / far）",
+  "qs": [
+   {
+    "a": "Is Tokyo big?",
+    "b": "はい、大阪より大きいです。"
+   },
+   {
+    "a": "Is your new phone light?",
+    "b": "はい、前の携帯より軽いです。"
+   },
+   {
+    "a": "Is the red bag cheap?",
+    "b": "はい、でも青いバッグのほうがもっと安いですよ。"
+   },
+   {
+    "a": "Which is faster, the bus or the train?",
+    "b": "電車のほうが速いです。"
+   },
+   {
+    "a": "How's your new apartment?",
+    "b": "前のアパートより広いです。"
+   },
+   {
+    "a": "Is this book interesting?",
+    "b": "はい、映画よりおもしろいです。"
+   },
+   {
+    "a": "Which is more expensive, sushi or ramen?",
+    "b": "寿司のほうが高いです。"
+   },
+   {
+    "a": "Is English difficult?",
+    "b": "はい、でも数学のほうがもっと難しいです。"
+   },
+   {
+    "a": "How's your cold?",
+    "b": "昨日よりよくなりました。"
+   },
+   {
+    "a": "How was the weather today?",
+    "b": "昨日より悪かったです。一日中雨でした。"
+   },
+   {
+    "a": "Do you need anything for the party?",
+    "b": "もっと椅子が必要です。"
+   },
+   {
+    "a": "Do you want more coffee?",
+    "b": "はい、もう少しください。"
+   },
+   {
+    "a": "Is your new job busy?",
+    "b": "はい、前より仕事が多いです。"
+   },
+   {
+    "a": "Is Ken taller than you?",
+    "b": "はい、私より少しだけ高いです。"
+   },
+   {
+    "a": "Is the new store big?",
+    "b": "はい、前の店よりずっと大きいです。"
+   },
+   {
+    "a": "Is today warm?",
+    "b": "はい、昨日よりはるかに暖かいです。"
+   },
+   {
+    "a": "Is this road safe?",
+    "b": "はい、あっちの道よりずっと安全です。"
+   },
+   {
+    "a": "Do you like summer or winter?",
+    "b": "夏のほうが好きです。冬より明るいので。"
+   },
+   {
+    "a": "Is your sister older than you?",
+    "b": "はい、私より3歳年上です。"
+   },
+   {
+    "a": "Is the test easy?",
+    "b": "前のテストより少し簡単でした。"
+   }
+  ]
+ },
+ "30": {
+  "theme": "形容詞・副詞の比較級・比較級の否定・better at / worse at",
+  "qs": [
+   {
+    "a": "Is your brother tall?",
+    "b": "はい、父より背が高いです。"
+   },
+   {
+    "a": "Is the city quiet?",
+    "b": "いいえ、私の町のほうが静かです。"
+   },
+   {
+    "a": "Is your new desk big?",
+    "b": "はい、前の机より大きいです。"
+   },
+   {
+    "a": "Is coffee cheaper than tea here?",
+    "b": "いいえ、紅茶のほうが安いです。"
+   },
+   {
+    "a": "Can Mika run fast?",
+    "b": "はい、私より速く走ります。"
+   },
+   {
+    "a": "Do you get up early?",
+    "b": "はい、夫より早く起きます。"
+   },
+   {
+    "a": "Does your son study hard?",
+    "b": "はい、去年よりも一生懸命勉強しています。"
+   },
+   {
+    "a": "Can you speak English well?",
+    "b": "前よりはうまく話せるようになりました。"
+   },
+   {
+    "a": "Does Ken drive carefully?",
+    "b": "はい、私より慎重に運転します。"
+   },
+   {
+    "a": "Can you talk a little slower?",
+    "b": "はい、もっとゆっくり話しますね。"
+   },
+   {
+    "a": "Is this hotel more expensive than that one?",
+    "b": "いいえ、あのホテルほど高くありません。"
+   },
+   {
+    "a": "Is your English worse than before?",
+    "b": "いいえ、前より悪くはありません。"
+   },
+   {
+    "a": "Is the new phone heavier?",
+    "b": "いいえ、前の携帯より重くはありません。"
+   },
+   {
+    "a": "Is Osaka colder than Tokyo?",
+    "b": "いいえ、東京より寒くはないですよ。"
+   },
+   {
+    "a": "Are you good at cooking?",
+    "b": "夫のほうが私より料理が上手です。"
+   },
+   {
+    "a": "Are you good at singing?",
+    "b": "兄のほうが私より歌がうまいです。"
+   },
+   {
+    "a": "Are you better at English or Chinese?",
+    "b": "英語のほうが得意です。"
+   },
+   {
+    "a": "Is your daughter good at sports?",
+    "b": "はい、私よりずっとスポーツが得意です。"
+   },
+   {
+    "a": "Are you bad at waking up early?",
+    "b": "はい、妻より早起きが苦手です。"
+   },
+   {
+    "a": "Do you write emails fast?",
+    "b": "はい、前より速く書けるようになりました。"
+   }
+  ]
+ },
+ "31": {
+  "theme": "比べる対象（than before / than I expected / than usual）・more / less の量・much / a little / far",
+  "qs": [
+   {
+    "a": "How was the exam?",
+    "b": "思ったより簡単でした。"
+   },
+   {
+    "a": "How was the movie?",
+    "b": "思っていたよりずっと長かったです。"
+   },
+   {
+    "a": "Is the station crowded today?",
+    "b": "はい、いつもより混んでいます。"
+   },
+   {
+    "a": "Did you get up early today?",
+    "b": "はい、いつもより1時間早く起きました。"
+   },
+   {
+    "a": "How's your English these days?",
+    "b": "前よりたくさん話せるようになりました。"
+   },
+   {
+    "a": "Was the trip expensive?",
+    "b": "思ったより安かったです。"
+   },
+   {
+    "a": "Is the traffic bad?",
+    "b": "はい、いつもよりひどいです。"
+   },
+   {
+    "a": "How's your new job?",
+    "b": "思っていたより楽しいです。"
+   },
+   {
+    "a": "Do you sleep well these days?",
+    "b": "はい、前よりよく眠れています。"
+   },
+   {
+    "a": "Was the restaurant good?",
+    "b": "期待していたよりずっとおいしかったです。"
+   },
+   {
+    "a": "Do you drink a lot of coffee?",
+    "b": "最近は前よりコーヒーを飲む量が減りました。"
+   },
+   {
+    "a": "How can I save money?",
+    "b": "外食を減らしたほうがいいですよ。"
+   },
+   {
+    "a": "Do you have free time these days?",
+    "b": "去年より自由な時間が多いです。"
+   },
+   {
+    "a": "Do you use your phone a lot?",
+    "b": "はい、前よりたくさん使っています。"
+   },
+   {
+    "a": "Is there more rain this year?",
+    "b": "はい、去年より雨が多いです。"
+   },
+   {
+    "a": "Should I add more sugar?",
+    "b": "いいえ、もう少し少なくしてください。"
+   },
+   {
+    "a": "Do you spend a lot of money on clothes?",
+    "b": "前より服にお金を使わなくなりました。"
+   },
+   {
+    "a": "Was it cold this morning?",
+    "b": "はい、昨日より少し寒かったです。"
+   },
+   {
+    "a": "Is your new house far from the station?",
+    "b": "前の家より駅からずっと遠いです。"
+   },
+   {
+    "a": "Is your work stressful?",
+    "b": "はい、去年よりずっとストレスが多いです。"
+   }
+  ]
+ },
+ "32": {
+  "theme": "最上級（the＋最上級 in / of・不規則な最上級・by far / I have ever / one of / the second・than any other / No other）",
+  "qs": [
+   {
+    "a": "Who is the tallest in your family?",
+    "b": "兄がいちばん背が高いです。"
+   },
+   {
+    "a": "What's the biggest city in Japan?",
+    "b": "東京がいちばん大きな都市です。"
+   },
+   {
+    "a": "Which season do you like the best?",
+    "b": "春がいちばん好きです。"
+   },
+   {
+    "a": "What's the most popular food in your country?",
+    "b": "カレーがいちばん人気がある食べ物です。"
+   },
+   {
+    "a": "Who runs the fastest in your class?",
+    "b": "ケンがクラスでいちばん速く走ります。"
+   },
+   {
+    "a": "What's the best restaurant in this town?",
+    "b": "駅の前のイタリアンがいちばんいいですよ。"
+   },
+   {
+    "a": "What was the worst day of your trip?",
+    "b": "最終日がいちばんひどかったです。雨が降りました。"
+   },
+   {
+    "a": "Which month is the busiest for you?",
+    "b": "12月がいちばん忙しいです。"
+   },
+   {
+    "a": "Who gets up the earliest in your family?",
+    "b": "母がいちばん早く起きます。"
+   },
+   {
+    "a": "What's the hottest month in Japan?",
+    "b": "8月がいちばん暑いです。"
+   },
+   {
+    "a": "Is this a good movie?",
+    "b": "今まで見た中でいちばんいい映画です。"
+   },
+   {
+    "a": "How was the concert?",
+    "b": "今まで行った中でいちばん楽しいコンサートでした。"
+   },
+   {
+    "a": "Is Mt. Fuji high?",
+    "b": "はい、日本でダントツに高い山です。"
+   },
+   {
+    "a": "Is Kyoto a nice city?",
+    "b": "はい、日本でいちばん美しい都市の一つです。"
+   },
+   {
+    "a": "Is Osaka big?",
+    "b": "はい、日本で2番目に大きい都市です。"
+   },
+   {
+    "a": "Is she a good singer?",
+    "b": "はい、クラスのほかのだれよりも歌がうまいです。"
+   },
+   {
+    "a": "Is this the cheapest bag?",
+    "b": "はい、この店でいちばん安いバッグです。"
+   },
+   {
+    "a": "Is Lake Biwa big?",
+    "b": "はい、日本のほかのどの湖よりも大きいです。"
+   },
+   {
+    "a": "Is Tokyo crowded?",
+    "b": "はい、日本でこれほど混んでいる都市はほかにありません。"
+   },
+   {
+    "a": "What's the most difficult part of English for you?",
+    "b": "発音がいちばん難しいです。"
+   }
+  ]
+ },
+ "33": {
+  "theme": "比較級で成長を語る（前より〇〇・I became / I have become / I feel more・Before, I... / Now, I...・未来の自分）",
+  "qs": [
+   {
+    "a": "How's your English these days?",
+    "b": "前より上手に話せるようになりました。"
+   },
+   {
+    "a": "Are you still nervous when you speak English?",
+    "b": "前ほど緊張しなくなりました。"
+   },
+   {
+    "a": "How do you feel about your job now?",
+    "b": "前より自信がつきました。"
+   },
+   {
+    "a": "Has your cooking improved?",
+    "b": "はい、前より料理が上手になりました。"
+   },
+   {
+    "a": "How's your health?",
+    "b": "前より健康になりました。毎日歩いています。"
+   },
+   {
+    "a": "Do you like vegetables now?",
+    "b": "はい、子どものころより野菜が好きになりました。"
+   },
+   {
+    "a": "How has your life changed?",
+    "b": "前より忙しくなりましたが、もっと楽しいです。"
+   },
+   {
+    "a": "Do you feel more relaxed these days?",
+    "b": "はい、前よりリラックスしています。"
+   },
+   {
+    "a": "Have you become more active?",
+    "b": "はい、前より積極的になりました。"
+   },
+   {
+    "a": "Do you read more now?",
+    "b": "はい、去年より本を読むようになりました。"
+   },
+   {
+    "a": "Were you shy as a child?",
+    "b": "昔は人見知りでしたが、今は人と話すのが好きです。"
+   },
+   {
+    "a": "Did you like studying before?",
+    "b": "前は勉強が嫌いでしたが、今は楽しいです。"
+   },
+   {
+    "a": "Did you drink a lot of coffee before?",
+    "b": "前は1日5杯飲んでいましたが、今は1杯だけです。"
+   },
+   {
+    "a": "Why do you study English?",
+    "b": "海外の人ともっと話せるようになりたいからです。"
+   },
+   {
+    "a": "Why did you start running?",
+    "b": "もっと健康になりたかったからです。"
+   },
+   {
+    "a": "What do you want to do next year?",
+    "b": "もっと英語が上手になりたいです。"
+   },
+   {
+    "a": "What's your goal?",
+    "b": "来年はもっと自信を持って話せるようになりたいです。"
+   },
+   {
+    "a": "Are you going to keep studying?",
+    "b": "はい、毎日英語の勉強を続けます。"
+   },
+   {
+    "a": "What will you do to get better?",
+    "b": "毎日英語で独り言を言い続けるつもりです。"
+   },
+   {
+    "a": "How do you feel now compared to three months ago?",
+    "b": "3か月前より英語を話すのが楽しくなりました。"
+   }
+  ]
+ }
+};
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys = Object.keys(DAYS);
+const tabs = document.getElementById('tabs');
+keys.forEach(d => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.textContent = 'Day' + d; b.dataset.day = d;
+  b.onclick = () => { location.hash = 'day' + d; };
+  tabs.appendChild(b);
+});
+function show(d){
+  if (!DAYS[d]) d = keys[0];
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.day === d));
+  document.getElementById('theme').textContent = 'Day' + d + ' の文法：' + DAYS[d].theme;
+  document.title = 'Week5 Day' + d + ' 確認問題プラス';
+  document.getElementById('list').innerHTML = DAYS[d].qs.map((q, i) => `
+    <div class="q">
+      <div class="q-head"><span class="q-num">Q${i+1}</span><span class="q-a">A: "${esc(q.a)}"</span></div>
+      <div class="q-body">
+        <div class="b-jp">B: 「${esc(q.b)}」</div>
+        <div class="b-label">B (English)：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+      </div>
+    </div>`).join('');
+  window.scrollTo(0, 0);
+}
+function fromHash(){ show((location.hash.match(/day(\d+)/) || [])[1]); }
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
