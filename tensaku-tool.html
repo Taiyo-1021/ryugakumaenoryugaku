@@ -168,6 +168,7 @@
       <textarea id="p1paste" placeholder="回答シートの行をここに貼る（タイムスタンプの列から最後の列まで）" style="margin-top:6px"></textarea>
     </details>
     <div class="msg" id="p1msg"></div>
+    <div class="msg" id="p1attempt"></div>
     <div class="tbl-scroll" id="p1result"></div>
   </div>
 
@@ -1382,13 +1383,17 @@ WEEKS["アドバンス Week1"] = {
   }
 };
 
-// 2回目の受験：中身は元の週と同じ。週の名前を分けて、1回目の Notion・記録シート・生徒ページを上書きしない
-// （回答シートは元の週と同じ。同じ名前の回答は新しいほうが読み込まれる）
-// retakeFrom：2回目のテストを送った日。回答一覧の「2回目」には、この日以降の回答だけを出す
-WEEKS["Week2（2回目）"] = Object.assign({}, WEEKS.Week2, { retakeOf: "Week2", retakeFrom: "2026-10-23" });
-WEEKS["Week4（2回目）"] = Object.assign({}, WEEKS.Week4, { retakeOf: "Week4", retakeFrom: "2026-11-08" });
-WEEKS["Week3（2回目）"] = Object.assign({}, WEEKS.Week3, { retakeOf: "Week3", retakeFrom: "2026-11-20" });
-WEEKS["Week4（3回目）"] = Object.assign({}, WEEKS.Week4, { retakeOf: "Week4", retakeFrom: "2026-12-04" });
+// 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
+// 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
+// （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
+const RETAKE_GAP_DAYS = 3;
+function ensureRetakeWeek(name) {
+  if (WEEKS[name]) return true;
+  const m = String(name || "").match(/^(.+)（(\d+)回目）$/);
+  if (!m || !WEEKS[m[1]] || WEEKS[m[1]].retakeOf) return false;
+  WEEKS[name] = Object.assign({}, WEEKS[m[1]], { retakeOf: m[1], attempt: Number(m[2]) });
+  return true;
+}
 
 // 補助教材のライン（この点数以下なら「あり」）
 // 新しい下書きの週：回答シートが決まっている一番新しい週（次の週のデータを先に入れても、フォームができるまでは前の週のまま。2回目の週は除く）
@@ -1544,6 +1549,8 @@ const STORE_KEY = "tensaku-tool-v2";      // { current: キー, drafts: { "週|�
 const OLD_STORE_KEY = "tensaku-tool-v1";  // 1人分だけ保存していたころの形
 const RELAY_KEY = "tensaku-tool-relay";
 let lastSummary = {};
+const waiting0 = (ok1, ok2) => ok1 === null || ok2 === null;
+let lastAgain = false; // 今の生徒が「もう1周」か（下書きを作るときに保存し、公開時のSlackの文面に使う）
 
 function blankState() {
   return {
@@ -1621,6 +1628,8 @@ function renderDrafts() {
   if (!state.student) sel.value = "";
 }
 let store = loadStore();
+// 保存してある下書きの「〇回目」の週を先に作っておく（回答の読み込みを待たずに開けるように）
+Object.values(store.drafts).forEach(d => ensureRetakeWeek(d.week));
 let state = Object.assign(blankState(), store.drafts[store.current] || {});
 
 const $ = id => document.getElementById(id);
@@ -2464,6 +2473,19 @@ const taskLink = (wk, name) => {
   return "";
 };
 const nextWeekOf = wk => { const m = String(wk).match(/^(.*?Week)(\d+)/); return m ? `${m[1]}${Number(m[2]) + 1}` : "次週"; };
+// もとの週（「Week4（2回目）」→「Week4」）。もう1周のときは、この週の課題をもう一度やる
+const baseWeekOf = wk => (WEEKS[wk] && WEEKS[wk].retakeOf) || String(wk).replace(/（[^）]*）$/, "");
+// 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」。点数がそろうまでは null
+// 次週もう1周するか：点数で自動に決まる。講師が「次の Week へ」「もう1周」を選んだら、そちらを使う（例外を認める）
+const againOf = auto => state.againChoice === "again" ? true : state.againChoice === "next" ? false : auto;
+function verdictOf(p1score, p1max, p2total) {
+  const line1 = p1max ? passLine(p1max) : null, line2 = passLine(20);
+  const ok1 = p1score === null || p1score === undefined || !p1max ? null : p1score >= line1;
+  const ok2 = p2total === null || p2total === undefined ? null : p2total >= line2;
+  const failed = [ok1 === false ? `Part 1 が ${p1score} / ${p1max}（合格は${line1}点以上）` : "", ok2 === false ? `Part 2 が ${p2total} / 20（合格は${line2}点以上）` : ""].filter(Boolean);
+  const status = failed.length ? "fail" : ok1 === null || ok2 === null ? "wait" : "pass";
+  return { status, failed, line1, line2, ok1, ok2 };
+}
 const SPEAKING_PLACEHOLDER = "（ここに講師が書きます：スピーキングテストを受けて、次週の独り言で意識すること）";
 const SECTION_NAMES = ["診断", "重点1", "重点2", "よかったところ", "Part2の解説", "Part4の解説", "確認問題の答え"];
 
@@ -2494,6 +2516,15 @@ function buildStudentPage(d) {
   if (RS) L.push(`| 🔁 リピート | ${RS.complete ? `**${RS.total} / ${RS.max}**` : "―"} | ${RS.complete ? bar(RS.total, RS.max) : ""} | ↓ |`,
     `| 🎧 音読＋リピート | ${d.p3.complete ? `**${d.p3.total} / ${d.p3.max}**` : "―"} | ${d.p3.complete ? bar(d.p3.total, d.p3.max) : ""} | ${s3} |`);
   if (d.p2total !== null) L.push("", `瞬間英作文の内訳：すぐ言えた ${d.speed} / ${n2}・正しく言えた ${d.acc} / ${n2}`);
+  // もう1周（Part 1・Part 2 のどちらかが5割未満）
+  const again = againOf(verdictOf(p1s, p1m, d.p2total).status === "fail");
+  const base = baseWeekOf(state.week);
+  if (again) {
+    const why = [p1s !== null && p1m && p1s < passLine(p1m) ? `文法（和文英訳）が ${p1s} / ${p1m}` : "", d.p2total !== null && d.p2total < passLine(20) ? `瞬間英作文が ${d.p2total} / 20` : ""].filter(Boolean).join("、");
+    L.push("", `> 🔁 **次週も ${base} にもう一度取り組みます**`,
+      why ? `> 今回は${why} で、合格の目安（どちらも半分以上）に届きませんでした。` : `> レッスンで相談して、もう1周することにしました。`,
+      `> 同じ内容をもう1周して、${base} の文法を「使える」ようにしてから、次の Week に進みましょう。`);
+  }
 
   const diag = get("診断");
   if (diag && diag.body) L.push("", "> 💡 **今週のひとこと診断**", ...diag.body.split("\n").filter(x => x.trim()).map(x => "> " + x.trim()));
@@ -2709,10 +2740,10 @@ function buildStudentPage(d) {
       ...w.speakingPoints.map((x, i) => `- [ ] ポイント${i + 1}　${x.title}：${x.detail}`), "");
   }
   L.push("**次週の独り言で意識すること**", SPEAKING_PLACEHOLDER, "");
-  L.push("---", `## 📚 ${nextWeekOf(state.week)}の課題`, "レッスンで相談して決めた課題です（✅ ＝ 今週取り組むもの）。",
+  L.push("---", again ? `## 📚 ${base}（もう1周）の課題` : `## 📚 ${nextWeekOf(state.week)}の課題`, "レッスンで相談して決めた課題です（✅ ＝ 今週取り組むもの）。",
     ...tasks.map(([n, on]) => `- [${on ? "x" : " "}] ${TASK_PREFIX}${n}`));
   // 教材リンク（チェック欄の文字は記録に使うので、リンクは別の行に出す）
-  const nw = nextWeekOf(state.week), links = [];
+  const nw = again ? base : nextWeekOf(state.week), links = [];
   [["Step1〜3", "Step1"], ["補助教材：瞬間英作文", "補助教材：瞬間英作文"], ["補助教材：発音", "補助教材：発音"]].forEach(([label, key]) => {
     const u = taskLink(nw, key);
     if (u) links.push(`- [${label}の教材](${u})`);
@@ -2801,21 +2832,26 @@ function renderResults() {
     support3: !p3.complete || isTalk() ? "" : (p3.total <= SL().part3 ? "あり" : "なし")
   };
   // 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」
-  const line1 = p1max ? passLine(p1max) : null, line2 = passLine(20);
-  const ok1 = p1score === null ? null : p1score >= line1;
-  const ok2 = p2total === null ? null : p2total >= line2;
-  const failed = [ok1 === false ? `Part 1 が ${p1score} / ${p1max}（合格は${line1}点以上）` : "", ok2 === false ? `Part 2 が ${p2total} / 20（合格は${line2}点以上）` : ""].filter(Boolean);
+  const { failed, line1, line2, ok1, ok2 } = verdictOf(p1score, p1max, p2total);
+  lastAgain = againOf(failed.length > 0);
+  const auto = failed.length ? "again" : "next";
+  const choice = (failed.length || !waiting0(ok1, ok2)) ? `<div style="margin-top:8px">次週の課題：<select id="againSel">
+    <option value="" ${!state.againChoice ? "selected" : ""}>点数どおり（${failed.length ? "もう1周" : "次の Week へ"}）</option>
+    <option value="${auto === "again" ? "next" : "again"}" ${state.againChoice && state.againChoice !== auto ? "selected" : ""}>例外：${auto === "again" ? "次の Week へ進む" : "もう1周する"}</option>
+  </select>　生徒用ページと Slack の文面は、ここで選んだほうになります。</div>` : "";
   const waiting = [ok1 === null ? "Part 1" : "", ok2 === null ? "Part 2" : ""].filter(Boolean);
   const vd = $("verdict");
+  const exc = state.againChoice && state.againChoice !== auto ? `<br><b>例外：</b>講師の判断で「${lastAgain ? `もう1周（${esc(baseWeekOf(state.week))}）` : "次の Week へ"}」にしています。` : "";
   if (failed.length) {
     vd.className = "verdict fail";
-    vd.innerHTML = `<b>もう1周（不合格）</b>${esc(failed.join("、"))}。次週も ${esc(state.week)} をもう1回やります。`;
+    vd.innerHTML = lastAgain ? `<b>もう1周（不合格）</b>${esc(failed.join("、"))}。次週も ${esc(baseWeekOf(state.week))} をもう1回やります。生徒用ページの課題も「${esc(baseWeekOf(state.week))}（もう1周）」になります。${exc}${choice}`
+      : `<b>不合格ですが、次の Week へ</b>${esc(failed.join("、"))}。${exc}${choice}`;
   } else if (waiting.length) {
     vd.className = "verdict wait";
     vd.innerHTML = `<b>合否：まだ出せません</b>${esc(waiting.join("・"))} の点数がそろうと出ます（Part 1 は${line1 === null ? "半分" : line1 + "点"}以上、Part 2 は${line2}点以上で合格）。`;
   } else {
     vd.className = "verdict pass";
-    vd.innerHTML = `<b>合格（次の Week へ）</b>Part 1 ${p1score} / ${p1max}・Part 2 ${p2total} / 20。どちらも合格の最低点（${line1}点・${line2}点）以上です。`;
+    vd.innerHTML = `<b>合格（次の Week へ）</b>Part 1 ${p1score} / ${p1max}・Part 2 ${p2total} / 20。どちらも合格の最低点（${line1}点・${line2}点）以上です。${exc}${choice}`;
   }
   const cls = ok => ok === null ? "" : ok ? " pass" : " fail";
   const mark = (ok, line) => `<div class="p">${ok === null ? `合格は${line}点以上` : ok ? `合格（${line}点以上）` : `不合格（${line}点未満）`}</div>`;
@@ -2885,6 +2921,11 @@ function renderAll() {
 }
 
 $("week").addEventListener("change", e => switchDraft(e.target.value, state.student));
+$("verdict").addEventListener("change", e => {
+  if (e.target.id !== "againSel") return;
+  state.againChoice = e.target.value || "";
+  saveState(); renderResults();
+});
 $("student").addEventListener("change", e => { const n = normalizeName(e.target.value); e.target.value = n; renameDraft(n); renderRoster(); });
 $("draftSel").addEventListener("change", e => {
   const d = store.drafts[e.target.value];
@@ -2904,38 +2945,86 @@ async function loadPart1() {
     sel.innerHTML = '<option value="">（先に手順6の「Notion連携の設定」を入れてください）</option>';
     return;
   }
-  const weeks = Object.keys(WEEKS).filter(k => WEEKS[k].part1SheetId).reverse(); // 新しい週から
+  const weeks = Object.keys(WEEKS).filter(k => WEEKS[k].part1SheetId && !WEEKS[k].retakeOf).reverse(); // 新しい週から
   sel.innerHTML = '<option value="">（回答を読み込んでいます…）</option>';
-  const list = [], fails = [], bySheet = {}; // 2回目の週は元の週と同じ回答シートなので、1回だけ読む
+  const list = [], fails = [], groups = [];
+  let oldRelay = false;
+  const nameKey = n => String(n || "").replace(/[\s　]/g, "");
+  const timeOf = s => { const t = new Date(String(s.row[0] || "")).getTime(); return isNaN(t) ? 0 : t; };
   for (const wk of weeks) {
     try {
       const sid = WEEKS[wk].part1SheetId;
-      const json = bySheet[sid] || (bySheet[sid] = await (await fetch(relay.url, { method: "POST", body: JSON.stringify({ pass: relay.pass, action: "part1", sheetId: sid }) })).json());
+      const json = await (await fetch(relay.url, { method: "POST", body: JSON.stringify({ pass: relay.pass, action: "part1", sheetId: sid }) })).json();
       if (json.error) throw new Error(json.error);
       if (json.known) roster = json.known;
-      const from = WEEKS[wk].retakeFrom ? new Date(WEEKS[wk].retakeFrom + "T00:00:00") : null;
-      (json.students || []).forEach(s => {
-        if (from && !(new Date(s.row[0]) >= from)) return;
-        list.push(Object.assign({ week: wk }, s));
+      if (!json.allRows) oldRelay = true;
+      // 生徒ごとに古い順に並べて、何回目の回答かを決める
+      const byName = {};
+      (json.students || []).forEach(s => (byName[nameKey(s.name)] = byName[nameKey(s.name)] || []).push(s));
+      const labels = {};
+      Object.values(byName).forEach(rows => {
+        rows.sort((a, b) => timeOf(a) - timeOf(b));
+        let k = 1, start = null;
+        rows.forEach(s => {
+          const t = timeOf(s);
+          if (start === null) start = t;
+          else if (t && t - start >= RETAKE_GAP_DAYS * 864e5) { k++; start = t; }
+          const label = k === 1 ? wk : `${wk}（${k}回目）`;
+          ensureRetakeWeek(label);
+          labels[label] = Math.max(labels[label] || 0, k);
+          list.push(Object.assign({ week: label, attempt: k }, s));
+        });
       });
+      // 一覧の並び：同じ週の中は、回数の多いほう（新しいほう）が上
+      Object.keys(labels).sort((a, b) => labels[b] - labels[a]).forEach(l => groups.push(l));
     } catch (e) { fails.push(`${wk}：${e.message}`); }
   }
+  // 同じ生徒・同じ回の中は、新しい回答を上に
+  list.sort((a, b) => timeOf(b) - timeOf(a));
   p1Students = list;
   const opt = (s, i) => `<option value="${i}">${esc(s.week)}　${esc(s.name)}（${esc(String(s.row[0] || "").replace(/^\d{4}\//, "").replace(/:\d{2}$/, ""))}回答）${s.known === false ? "　※名簿にない名前" : ""}</option>`;
   sel.innerHTML = `<option value="">回答を選ぶ（${list.length}件）</option>` +
-    weeks.map(wk => `<optgroup label="${esc(wk)}">` + list.map((s, i) => s.week === wk ? opt(s, i) : "").join("") + "</optgroup>").join("");
+    groups.map(wk => `<optgroup label="${esc(wk)}">` + list.map((s, i) => s.week === wk ? opt(s, i) : "").join("") + "</optgroup>").join("");
+  // 新しくできた「〇回目」の週を、週の選択欄にも出す
+  if ([...$("week").options].length !== Object.keys(WEEKS).length) {
+    $("week").innerHTML = Object.keys(WEEKS).map(k => `<option ${k === state.week ? "selected" : ""}>${k}</option>`).join("");
+  }
   markP1Select();
   renderRoster();
+  if (oldRelay && !fails.length) showMsg("p1msg", "中継（Apps Script）が古いため、同じ週をもう一度受けた生徒の回答を「〇回目」に分けられません（各生徒の最後の回答だけが出ます）。notion-relay.gs を新しいものにして、デプロイし直してください。", "warn");
   if (fails.length) showMsg("p1msg", "読み込めなかった回答シートがあります：" + fails.join("／") + "　下の「手で貼る」も使えます。", list.length ? "warn" : "err");
 }
+// 同じ生徒・同じ Week のいちばん新しい回答（一覧は新しい順なので、最初に見つかったもの）
+const latestAttemptOf = s => p1Students.find(x => x.name === s.name && baseWeekOf(x.week) === baseWeekOf(s.week)) || s;
 function markP1Select() {
   const i = p1Students.findIndex(s => s.week === state.week && (s.name === state.student || s.name === state.p1from));
+  // 「Week2」を開いても、その生徒が2回目以降を受けていれば、いちばん新しい回の下書きに自動で切り替える
+  // （講師は「何回目か」を気にせず、週と生徒を選ぶだけでよい）
+  if (i >= 0) {
+    const last = latestAttemptOf(p1Students[i]);
+    if (last !== p1Students[i] && last.attempt > (p1Students[i].attempt || 1)) {
+      const from = state.week, prev = state;
+      const carry = !store.drafts[last.week + "|" + state.student] && prev.status !== "published";
+      switchDraft(last.week, state.student);
+      // 前の回の下書きで、公開前に Part 2〜4 を入れていたときは、それを引き継ぐ（Part 1 と AI の返事は新しい回答でやり直す）
+      if (carry) {
+        Object.keys(prev).forEach(k => { if (!["week", "student", "p1paste", "p1from", "p1judge", "aiReply", "status", "again", "againChoice"].includes(k)) state[k] = prev[k]; });
+        saveState(); renderAll();
+      }
+      showMsg("p1attempt", `${state.student}さんは ${baseWeekOf(from)} を${last.attempt}回目として受けているので、「${last.week}」（${last.row[0]} の回答）を開きました。`, "ok");
+      return;
+    }
+  }
   $("p1student").value = i >= 0 ? String(i) : "";
   // 名簿や下書き一覧から生徒を選んだときも、その生徒の回答があれば読み込む
   // （一覧に名前が選ばれて見えるのに、回答が入っておらず「未提出」になるのを防ぐ）
   // 貼り付け欄に読めない内容（途中までの貼り付けなど）が残っているときも、回答で置きかえる
   const cur = state.p1paste.trim() ? analyzePart1() : null;
-  if (i >= 0 && (!cur || cur.error)) {
+  // 下書きに入っている回答が、一覧の回答より古い（同じ回に出し直した、前の回の回答が残っていた）ときも、新しい回答で置きかえる
+  const tOf = v => { const t = new Date(String(v || "").split("\t")[0]).getTime(); return isNaN(t) ? 0 : t; };
+  const older = i >= 0 && cur && !cur.error && tOf(state.p1paste) && tOf(state.p1paste) < tOf(p1Students[i].row[0]);
+  if (older) showMsg("p1msg", `この下書きに入っていた回答（${state.p1paste.split("\t")[0]}）より新しい回答（${p1Students[i].row[0]}）があったので、新しいほうに入れかえました。`, "warn");
+  if (i >= 0 && (!cur || cur.error || older)) {
     state.p1from = p1Students[i].name;
     state.p1paste = rowText(p1Students[i].row);
     $("p1paste").value = state.p1paste;
@@ -2948,8 +3037,15 @@ function rosterName(s) {
   return askSameStudent(s.name, s.similar || []) === null ? null : (askSameStudent.last || s.name);
 }
 $("p1student").addEventListener("change", e => {
-  const s = p1Students[Number(e.target.value)];
+  hideMsg("p1attempt");
+  let s = p1Students[Number(e.target.value)];
   if (!s) return;
+  // 前の回の回答を選んでも、あとの回があれば、そちらを採点する
+  const last = latestAttemptOf(s);
+  if (last !== s && last.attempt > (s.attempt || 1)) {
+    showMsg("p1attempt", `${s.name}さんは ${baseWeekOf(s.week)} を${last.attempt}回目として受けているので、「${last.week}」（${last.row[0]} の回答）を開きました。`, "ok");
+    s = last; e.target.value = String(p1Students.indexOf(last));
+  }
   const name = rosterName(s);
   if (name === null) { markP1Select(); return; }
   // 選んだ回答の週と生徒の下書きに切り替える（前の生徒の入力が混ざらないように）
@@ -3241,7 +3337,7 @@ $("notionBtn").addEventListener("click", async () => {
     el.innerHTML = `記録シートに${json.rows || 0}行を記録し、Notionに下書きを作りました：<a href="${esc(json.url)}" target="_blank" rel="noopener">下書きを開く</a><br>` +
       `<strong>まだ生徒には見えません。</strong>Notionで内容を確認・修正してください。レッスンではこの下書きを画面共有し、スピーキングテストのあとに「スピーキングテストのフィードバック」を書いてから、手順7の「生徒に公開」を押してください。`;
     who = draftKey(state);
-    if (store.drafts[who]) { store.drafts[who].status = "notion"; if (who === draftKey(state)) state.status = "notion"; saveState(); }
+    if (store.drafts[who]) { store.drafts[who].status = "notion"; store.drafts[who].again = lastAgain; if (who === draftKey(state)) { state.status = "notion"; state.again = lastAgain; } saveState(); }
     loadPubList();
   } catch (e) {
     showMsg("notionMsg", "作成できませんでした：" + e.message, "err");
@@ -3295,9 +3391,11 @@ async function loadPubList() {
     showMsg("pubMsg", "下書きの一覧を読み込めませんでした：" + e.message, "err");
   }
 }
-function slackMessage(week, url, tasks) {
-  const lines = [`${week} 確認テストのフィードバックです！`, url, "", `【${nextWeekOf(week)}の課題】`];
-  const nw = nextWeekOf(week);
+function slackMessage(week, url, tasks, again) {
+  const nw = again ? baseWeekOf(week) : nextWeekOf(week);
+  const lines = [`${week} 確認テストのフィードバックです！`, url, ""];
+  if (again) lines.push(`今回は合格の目安（文法・瞬間英作文がどちらも半分以上）に届かなかったので、次週も ${nw} にもう一度取り組みます。`, "");
+  lines.push(again ? `【${nw}（もう1周）の課題】` : `【${nw}の課題】`);
   tasks.forEach(t => {
     if (t.on) lines.push(`✅ ${t.name}`);
     else if (/^Step/.test(t.name)) lines.push(`➖ ${t.name}（今週はお休みでOK）`);
@@ -3343,7 +3441,8 @@ $("pubBtn").addEventListener("click", async () => {
       (json.skipped ? `<br>※ 画像など${json.skipped}個はコピーできませんでした。必要なら生徒のページに直接入れてください。` : "");
     $("copyPubUrl").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(json.url));
     // 講師がSlackに送る文面（FBのリンク＋レッスンで確定した課題）
-    $("pubText").value = slackMessage(week, json.url, json.tasks || []);
+    const dr = store.drafts[week + "|" + student] || {};
+    $("pubText").value = slackMessage(week, json.url, json.tasks || [], !!dr.again);
     $("pubTextBox").style.display = "";
     if (json.newStudent) {
       const note = $("pubNote");
