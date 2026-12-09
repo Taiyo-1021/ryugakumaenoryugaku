@@ -1549,6 +1549,7 @@ const STORE_KEY = "tensaku-tool-v2";      // { current: キー, drafts: { "週|�
 const OLD_STORE_KEY = "tensaku-tool-v1";  // 1人分だけ保存していたころの形
 const RELAY_KEY = "tensaku-tool-relay";
 let lastSummary = {};
+const waiting0 = (ok1, ok2) => ok1 === null || ok2 === null;
 let lastAgain = false; // 今の生徒が「もう1周」か（下書きを作るときに保存し、公開時のSlackの文面に使う）
 
 function blankState() {
@@ -2475,6 +2476,8 @@ const nextWeekOf = wk => { const m = String(wk).match(/^(.*?Week)(\d+)/); return
 // もとの週（「Week4（2回目）」→「Week4」）。もう1周のときは、この週の課題をもう一度やる
 const baseWeekOf = wk => (WEEKS[wk] && WEEKS[wk].retakeOf) || String(wk).replace(/（[^）]*）$/, "");
 // 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」。点数がそろうまでは null
+// 次週もう1周するか：点数で自動に決まる。講師が「次の Week へ」「もう1周」を選んだら、そちらを使う（例外を認める）
+const againOf = auto => state.againChoice === "again" ? true : state.againChoice === "next" ? false : auto;
 function verdictOf(p1score, p1max, p2total) {
   const line1 = p1max ? passLine(p1max) : null, line2 = passLine(20);
   const ok1 = p1score === null || p1score === undefined || !p1max ? null : p1score >= line1;
@@ -2514,12 +2517,12 @@ function buildStudentPage(d) {
     `| 🎧 音読＋リピート | ${d.p3.complete ? `**${d.p3.total} / ${d.p3.max}**` : "―"} | ${d.p3.complete ? bar(d.p3.total, d.p3.max) : ""} | ${s3} |`);
   if (d.p2total !== null) L.push("", `瞬間英作文の内訳：すぐ言えた ${d.speed} / ${n2}・正しく言えた ${d.acc} / ${n2}`);
   // もう1周（Part 1・Part 2 のどちらかが5割未満）
-  const again = verdictOf(p1s, p1m, d.p2total).status === "fail";
+  const again = againOf(verdictOf(p1s, p1m, d.p2total).status === "fail");
   const base = baseWeekOf(state.week);
   if (again) {
     const why = [p1s !== null && p1m && p1s < passLine(p1m) ? `文法（和文英訳）が ${p1s} / ${p1m}` : "", d.p2total !== null && d.p2total < passLine(20) ? `瞬間英作文が ${d.p2total} / 20` : ""].filter(Boolean).join("、");
     L.push("", `> 🔁 **次週も ${base} にもう一度取り組みます**`,
-      `> 今回は${why} で、合格の目安（どちらも半分以上）に届きませんでした。`,
+      why ? `> 今回は${why} で、合格の目安（どちらも半分以上）に届きませんでした。` : `> レッスンで相談して、もう1周することにしました。`,
       `> 同じ内容をもう1周して、${base} の文法を「使える」ようにしてから、次の Week に進みましょう。`);
   }
 
@@ -2830,18 +2833,25 @@ function renderResults() {
   };
   // 合否：Part 1・Part 2 のどちらかが合格の最低点を下回ったら「もう1周」
   const { failed, line1, line2, ok1, ok2 } = verdictOf(p1score, p1max, p2total);
-  lastAgain = failed.length > 0;
+  lastAgain = againOf(failed.length > 0);
+  const auto = failed.length ? "again" : "next";
+  const choice = (failed.length || !waiting0(ok1, ok2)) ? `<div style="margin-top:8px">次週の課題：<select id="againSel">
+    <option value="" ${!state.againChoice ? "selected" : ""}>点数どおり（${failed.length ? "もう1周" : "次の Week へ"}）</option>
+    <option value="${auto === "again" ? "next" : "again"}" ${state.againChoice && state.againChoice !== auto ? "selected" : ""}>例外：${auto === "again" ? "次の Week へ進む" : "もう1周する"}</option>
+  </select>　生徒用ページと Slack の文面は、ここで選んだほうになります。</div>` : "";
   const waiting = [ok1 === null ? "Part 1" : "", ok2 === null ? "Part 2" : ""].filter(Boolean);
   const vd = $("verdict");
+  const exc = state.againChoice && state.againChoice !== auto ? `<br><b>例外：</b>講師の判断で「${lastAgain ? `もう1周（${esc(baseWeekOf(state.week))}）` : "次の Week へ"}」にしています。` : "";
   if (failed.length) {
     vd.className = "verdict fail";
-    vd.innerHTML = `<b>もう1周（不合格）</b>${esc(failed.join("、"))}。次週も ${esc(baseWeekOf(state.week))} をもう1回やります。生徒用ページの課題も「${esc(baseWeekOf(state.week))}（もう1周）」になります。`;
+    vd.innerHTML = lastAgain ? `<b>もう1周（不合格）</b>${esc(failed.join("、"))}。次週も ${esc(baseWeekOf(state.week))} をもう1回やります。生徒用ページの課題も「${esc(baseWeekOf(state.week))}（もう1周）」になります。${exc}${choice}`
+      : `<b>不合格ですが、次の Week へ</b>${esc(failed.join("、"))}。${exc}${choice}`;
   } else if (waiting.length) {
     vd.className = "verdict wait";
     vd.innerHTML = `<b>合否：まだ出せません</b>${esc(waiting.join("・"))} の点数がそろうと出ます（Part 1 は${line1 === null ? "半分" : line1 + "点"}以上、Part 2 は${line2}点以上で合格）。`;
   } else {
     vd.className = "verdict pass";
-    vd.innerHTML = `<b>合格（次の Week へ）</b>Part 1 ${p1score} / ${p1max}・Part 2 ${p2total} / 20。どちらも合格の最低点（${line1}点・${line2}点）以上です。`;
+    vd.innerHTML = `<b>合格（次の Week へ）</b>Part 1 ${p1score} / ${p1max}・Part 2 ${p2total} / 20。どちらも合格の最低点（${line1}点・${line2}点）以上です。${exc}${choice}`;
   }
   const cls = ok => ok === null ? "" : ok ? " pass" : " fail";
   const mark = (ok, line) => `<div class="p">${ok === null ? `合格は${line}点以上` : ok ? `合格（${line}点以上）` : `不合格（${line}点未満）`}</div>`;
@@ -2911,6 +2921,11 @@ function renderAll() {
 }
 
 $("week").addEventListener("change", e => switchDraft(e.target.value, state.student));
+$("verdict").addEventListener("change", e => {
+  if (e.target.id !== "againSel") return;
+  state.againChoice = e.target.value || "";
+  saveState(); renderResults();
+});
 $("student").addEventListener("change", e => { const n = normalizeName(e.target.value); e.target.value = n; renameDraft(n); renderRoster(); });
 $("draftSel").addEventListener("change", e => {
   const d = store.drafts[e.target.value];
@@ -2993,7 +3008,7 @@ function markP1Select() {
       switchDraft(last.week, state.student);
       // 前の回の下書きで、公開前に Part 2〜4 を入れていたときは、それを引き継ぐ（Part 1 と AI の返事は新しい回答でやり直す）
       if (carry) {
-        Object.keys(prev).forEach(k => { if (!["week", "student", "p1paste", "p1from", "p1judge", "aiReply", "status"].includes(k)) state[k] = prev[k]; });
+        Object.keys(prev).forEach(k => { if (!["week", "student", "p1paste", "p1from", "p1judge", "aiReply", "status", "again", "againChoice"].includes(k)) state[k] = prev[k]; });
         saveState(); renderAll();
       }
       showMsg("p1attempt", `${state.student}さんは ${baseWeekOf(from)} を${last.attempt}回目として受けているので、「${last.week}」（${last.row[0]} の回答）を開きました。`, "ok");
