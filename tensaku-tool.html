@@ -168,6 +168,7 @@
       <textarea id="p1paste" placeholder="回答シートの行をここに貼る（タイムスタンプの列から最後の列まで）" style="margin-top:6px"></textarea>
     </details>
     <div class="msg" id="p1msg"></div>
+    <div class="msg" id="p1attempt"></div>
     <div class="tbl-scroll" id="p1result"></div>
   </div>
 
@@ -2966,7 +2967,7 @@ async function loadPart1() {
   // 同じ生徒・同じ回の中は、新しい回答を上に
   list.sort((a, b) => timeOf(b) - timeOf(a));
   p1Students = list;
-  const opt = (s, i) => `<option value="${i}">${esc(s.week)}　${esc(s.name)}（${esc(String(s.row[0] || "").replace(/^\d{4}\//, "").replace(/:\d{2}$/, ""))}回答）${s.known === false ? "　※名簿にない名前" : ""}</option>`;
+  const opt = (s, i) => `<option value="${i}">${esc(s.week)}　${esc(s.name)}（${esc(String(s.row[0] || "").replace(/^\d{4}\//, "").replace(/:\d{2}$/, ""))}回答）${s.known === false ? "　※名簿にない名前" : ""}${latestAttemptOf(s) !== s && latestAttemptOf(s).attempt > (s.attempt || 1) ? `　※前の回（最新は${esc(latestAttemptOf(s).week)}）` : ""}</option>`;
   sel.innerHTML = `<option value="">回答を選ぶ（${list.length}件）</option>` +
     groups.map(wk => `<optgroup label="${esc(wk)}">` + list.map((s, i) => s.week === wk ? opt(s, i) : "").join("") + "</optgroup>").join("");
   // 新しくできた「〇回目」の週を、週の選択欄にも出す
@@ -2984,6 +2985,11 @@ function markP1Select() {
   // 名簿や下書き一覧から生徒を選んだときも、その生徒の回答があれば読み込む
   // （一覧に名前が選ばれて見えるのに、回答が入っておらず「未提出」になるのを防ぐ）
   // 貼り付け欄に読めない内容（途中までの貼り付けなど）が残っているときも、回答で置きかえる
+  hideMsg("p1attempt");
+  if (i >= 0) {
+    const last = latestAttemptOf(p1Students[i]);
+    if (last !== p1Students[i] && last.attempt > (p1Students[i].attempt || 1)) showMsg("p1attempt", `注意：${p1Students[i].name}さんは「${last.week}」も受けています（${last.row[0]} 回答）。今開いているのは前の回（${state.week}）です。2回目以降を採点するときは、上の一覧で「${last.week}」の回答を選んでください。`, "warn");
+  }
   const cur = state.p1paste.trim() ? analyzePart1() : null;
   // 下書きに入っている回答が、一覧の回答より古い（同じ回に出し直した、前の回の回答が残っていた）ときも、新しい回答で置きかえる
   const tOf = v => { const t = new Date(String(v || "").split("\t")[0]).getTime(); return isNaN(t) ? 0 : t; };
@@ -3001,9 +3007,18 @@ function rosterName(s) {
   if (!roster || s.known !== false) return s.name;
   return askSameStudent(s.name, s.similar || []) === null ? null : (askSameStudent.last || s.name);
 }
+// 同じ生徒・同じ Week のいちばん新しい回答（一覧は新しい順なので、最初に見つかったもの）
+const latestAttemptOf = s => p1Students.find(x => x.name === s.name && baseWeekOf(x.week) === baseWeekOf(s.week)) || s;
 $("p1student").addEventListener("change", e => {
-  const s = p1Students[Number(e.target.value)];
+  let s = p1Students[Number(e.target.value)];
   if (!s) return;
+  // 前の回の回答を選んだとき：あとの回があることを知らせて、ふつうは新しいほうを採点する
+  const last = latestAttemptOf(s);
+  if (last !== s && last.attempt > (s.attempt || 1)) {
+    if (confirm(`${s.name}さんは、このあと「${last.week}」も受けています（${last.row[0]} 回答）。\n\nOK：${last.week} を採点する（ふつうはこちら）\nキャンセル：前の回（${s.week}）の回答を開く`)) {
+      s = last; e.target.value = String(p1Students.indexOf(last));
+    }
+  }
   const name = rosterName(s);
   if (name === null) { markP1Select(); return; }
   // 選んだ回答の週と生徒の下書きに切り替える（前の生徒の入力が混ざらないように）
