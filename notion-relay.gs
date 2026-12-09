@@ -85,6 +85,7 @@ function doPost(e) {
         notion('patch', 'pages/' + p.id, { archived: true });
         conf.deleteProperty('DRAFT_DONE_' + p.id);
       });
+      ensureWeekOption(conf.getProperty('NOTION_DB_ID'), body.week);
       created = notion('post', 'pages', {
         parent: { database_id: conf.getProperty('NOTION_DB_ID') },
         icon: { type: 'emoji', emoji: '📝' },
@@ -111,16 +112,13 @@ function readPart1(sheetId) {
   }
   const values = ss.getSheets()[0].getDataRange().getDisplayValues();
   const header = values.shift() || [];
-  // 同じ名前で複数回答があれば、最後の回答を使う
-  const byName = {};
+  // すべての回答を返す（同じ生徒が同じ週をもう一度受けたときに、ツール側で「〇回目」に分けるため）
+  const students = [];
   values.forEach(function (r) {
     const name = normalizeName(r[1]);
-    if (name) byName[name] = r;
+    if (name) students.push({ name: name, row: r });
   });
-  return {
-    header: header,
-    students: Object.keys(byName).map(function (name) { return { name: name, row: byName[name] }; })
-  };
+  return { header: header, students: students, allRows: true };
 }
 
 // 記録シートのA〜K列だけを読み書きする（M列から右の集計の数式には触らない）
@@ -195,11 +193,33 @@ function notion(method, path, payload) {
 // ============================================================
 function findDrafts(dbId, week, student) {
   if (!week || !student) return [];
-  const res = notion('post', 'databases/' + dbId + '/query', {
+  const res = queryByWeek(dbId, {
     filter: { and: [{ property: '週', select: { equals: week } }, { property: '生徒', rich_text: { equals: student } }] },
     sorts: [{ timestamp: 'created_time', direction: 'descending' }]
   });
   return res.results;
+}
+
+// 「週」で絞って探す。まだNotionにない週（「Week2（2回目）」が初めて出たときなど）は、下書きがないとみなす
+// （ページを作るときに、その週の選択肢はNotionが自動で足す）
+function queryByWeek(dbId, q) {
+  try { return notion('post', 'databases/' + dbId + '/query', q); }
+  catch (e) {
+    if (/select|option/i.test(String(e.message)) && /not found|does not exist|invalid/i.test(String(e.message))) return { results: [], has_more: false };
+    throw e;
+  }
+}
+
+// 「週」の選択肢にない週（「Week2（2回目）」が初めて出たときなど）は、選択肢に足してからページを作る
+function ensureWeekOption(dbId, week) {
+  if (!week) return;
+  const prop = (notion('get', 'databases/' + dbId).properties || {})['週'];
+  if (!prop || !prop.select) return;
+  const options = prop.select.options || [];
+  if (options.some(function (o) { return o.name === week; })) return;
+  notion('patch', 'databases/' + dbId, {
+    properties: { '週': { select: { options: options.map(function (o) { return { id: o.id, name: o.name, color: o.color }; }).concat([{ name: week }]) } } }
+  });
 }
 
 function listDrafts(dbId, week) {
@@ -208,7 +228,7 @@ function listDrafts(dbId, week) {
   do {
     const q = { filter: { property: '週', select: { equals: week || '' } }, page_size: 100 };
     if (cursor) q.start_cursor = cursor;
-    const res = notion('post', 'databases/' + dbId + '/query', q);
+    const res = queryByWeek(dbId, q);
     res.results.forEach(function (p) {
       const name = ((p.properties['生徒'] || {}).rich_text || []).map(function (t) { return t.plain_text; }).join('');
       if (name && names.indexOf(name) < 0) names.push(name);

@@ -1382,13 +1382,17 @@ WEEKS["アドバンス Week1"] = {
   }
 };
 
-// 2回目の受験：中身は元の週と同じ。週の名前を分けて、1回目の Notion・記録シート・生徒ページを上書きしない
-// （回答シートは元の週と同じ。同じ名前の回答は新しいほうが読み込まれる）
-// retakeFrom：2回目のテストを送った日。回答一覧の「2回目」には、この日以降の回答だけを出す
-WEEKS["Week2（2回目）"] = Object.assign({}, WEEKS.Week2, { retakeOf: "Week2", retakeFrom: "2026-10-23" });
-WEEKS["Week4（2回目）"] = Object.assign({}, WEEKS.Week4, { retakeOf: "Week4", retakeFrom: "2026-11-08" });
-WEEKS["Week3（2回目）"] = Object.assign({}, WEEKS.Week3, { retakeOf: "Week3", retakeFrom: "2026-11-20" });
-WEEKS["Week4（3回目）"] = Object.assign({}, WEEKS.Week4, { retakeOf: "Week4", retakeFrom: "2026-12-04" });
+// 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
+// 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
+// （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
+const RETAKE_GAP_DAYS = 3;
+function ensureRetakeWeek(name) {
+  if (WEEKS[name]) return true;
+  const m = String(name || "").match(/^(.+)（(\d+)回目）$/);
+  if (!m || !WEEKS[m[1]] || WEEKS[m[1]].retakeOf) return false;
+  WEEKS[name] = Object.assign({}, WEEKS[m[1]], { retakeOf: m[1], attempt: Number(m[2]) });
+  return true;
+}
 
 // 補助教材のライン（この点数以下なら「あり」）
 // 新しい下書きの週：回答シートが決まっている一番新しい週（次の週のデータを先に入れても、フォームができるまでは前の週のまま。2回目の週は除く）
@@ -1622,6 +1626,8 @@ function renderDrafts() {
   if (!state.student) sel.value = "";
 }
 let store = loadStore();
+// 保存してある下書きの「〇回目」の週を先に作っておく（回答の読み込みを待たずに開けるように）
+Object.values(store.drafts).forEach(d => ensureRetakeWeek(d.week));
 let state = Object.assign(blankState(), store.drafts[store.current] || {});
 
 const $ = id => document.getElementById(id);
@@ -2923,28 +2929,53 @@ async function loadPart1() {
     sel.innerHTML = '<option value="">（先に手順6の「Notion連携の設定」を入れてください）</option>';
     return;
   }
-  const weeks = Object.keys(WEEKS).filter(k => WEEKS[k].part1SheetId).reverse(); // 新しい週から
+  const weeks = Object.keys(WEEKS).filter(k => WEEKS[k].part1SheetId && !WEEKS[k].retakeOf).reverse(); // 新しい週から
   sel.innerHTML = '<option value="">（回答を読み込んでいます…）</option>';
-  const list = [], fails = [], bySheet = {}; // 2回目の週は元の週と同じ回答シートなので、1回だけ読む
+  const list = [], fails = [], groups = [];
+  let oldRelay = false;
+  const nameKey = n => String(n || "").replace(/[\s　]/g, "");
+  const timeOf = s => { const t = new Date(String(s.row[0] || "")).getTime(); return isNaN(t) ? 0 : t; };
   for (const wk of weeks) {
     try {
       const sid = WEEKS[wk].part1SheetId;
-      const json = bySheet[sid] || (bySheet[sid] = await (await fetch(relay.url, { method: "POST", body: JSON.stringify({ pass: relay.pass, action: "part1", sheetId: sid }) })).json());
+      const json = await (await fetch(relay.url, { method: "POST", body: JSON.stringify({ pass: relay.pass, action: "part1", sheetId: sid }) })).json();
       if (json.error) throw new Error(json.error);
       if (json.known) roster = json.known;
-      const from = WEEKS[wk].retakeFrom ? new Date(WEEKS[wk].retakeFrom + "T00:00:00") : null;
-      (json.students || []).forEach(s => {
-        if (from && !(new Date(s.row[0]) >= from)) return;
-        list.push(Object.assign({ week: wk }, s));
+      if (!json.allRows) oldRelay = true;
+      // 生徒ごとに古い順に並べて、何回目の回答かを決める
+      const byName = {};
+      (json.students || []).forEach(s => (byName[nameKey(s.name)] = byName[nameKey(s.name)] || []).push(s));
+      const labels = {};
+      Object.values(byName).forEach(rows => {
+        rows.sort((a, b) => timeOf(a) - timeOf(b));
+        let k = 1, start = null;
+        rows.forEach(s => {
+          const t = timeOf(s);
+          if (start === null) start = t;
+          else if (t && t - start >= RETAKE_GAP_DAYS * 864e5) { k++; start = t; }
+          const label = k === 1 ? wk : `${wk}（${k}回目）`;
+          ensureRetakeWeek(label);
+          labels[label] = Math.max(labels[label] || 0, k);
+          list.push(Object.assign({ week: label, attempt: k }, s));
+        });
       });
+      // 一覧の並び：同じ週の中は、回数の多いほう（新しいほう）が上
+      Object.keys(labels).sort((a, b) => labels[b] - labels[a]).forEach(l => groups.push(l));
     } catch (e) { fails.push(`${wk}：${e.message}`); }
   }
+  // 同じ生徒・同じ回の中は、新しい回答を上に
+  list.sort((a, b) => timeOf(b) - timeOf(a));
   p1Students = list;
   const opt = (s, i) => `<option value="${i}">${esc(s.week)}　${esc(s.name)}（${esc(String(s.row[0] || "").replace(/^\d{4}\//, "").replace(/:\d{2}$/, ""))}回答）${s.known === false ? "　※名簿にない名前" : ""}</option>`;
   sel.innerHTML = `<option value="">回答を選ぶ（${list.length}件）</option>` +
-    weeks.map(wk => `<optgroup label="${esc(wk)}">` + list.map((s, i) => s.week === wk ? opt(s, i) : "").join("") + "</optgroup>").join("");
+    groups.map(wk => `<optgroup label="${esc(wk)}">` + list.map((s, i) => s.week === wk ? opt(s, i) : "").join("") + "</optgroup>").join("");
+  // 新しくできた「〇回目」の週を、週の選択欄にも出す
+  if ([...$("week").options].length !== Object.keys(WEEKS).length) {
+    $("week").innerHTML = Object.keys(WEEKS).map(k => `<option ${k === state.week ? "selected" : ""}>${k}</option>`).join("");
+  }
   markP1Select();
   renderRoster();
+  if (oldRelay && !fails.length) showMsg("p1msg", "中継（Apps Script）が古いため、同じ週をもう一度受けた生徒の回答を「〇回目」に分けられません（各生徒の最後の回答だけが出ます）。notion-relay.gs を新しいものにして、デプロイし直してください。", "warn");
   if (fails.length) showMsg("p1msg", "読み込めなかった回答シートがあります：" + fails.join("／") + "　下の「手で貼る」も使えます。", list.length ? "warn" : "err");
 }
 function markP1Select() {
