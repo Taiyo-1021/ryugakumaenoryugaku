@@ -59,12 +59,19 @@
 <script>
   const COUNT = 5;
   // 再生したかはこのブラウザに残す（ページを開き直しても、もう一度聞けないように）
-  // 2回目の受験は ?try=2 のリンクで開く（1回目の「再生しました」の記録とは別に数える）
+  // 2回目の受験は、前に聞いてから3日たてば同じリンクで開ける（急ぐときは ?try=2 のリンクでも開ける）
   const TRY = (new URLSearchParams(location.search).get('try') || '').replace(/\D/g, '');
   const PLAY_KEY = 'week5-kakunin-repeat-played' + (TRY && TRY !== '1' ? '-try' + TRY : '');
   let played = [];
-  try { const v = JSON.parse(localStorage.getItem(PLAY_KEY)); if (Array.isArray(v)) played = v; } catch (e) { /* 保存できない環境でも動かす */ }
-  const savePlayed = () => { try { localStorage.setItem(PLAY_KEY, JSON.stringify(played)); } catch (e) { /* 無視 */ } };
+  // 同じWeekをもう一度受けるとき：最初に聞いた日から3日以上たっていれば、同じリンクのまま最初から聞ける
+  const AT_KEY = PLAY_KEY + '-at', AGAIN_MS = 3 * 864e5;
+  try {
+    const v = JSON.parse(localStorage.getItem(PLAY_KEY)); if (Array.isArray(v)) played = v;
+    const at = Number(localStorage.getItem(AT_KEY));
+    if (played.length && !at) localStorage.setItem(AT_KEY, String(Date.now())); // 前の作りで聞いた記録は、今日から数える
+    else if (at && Date.now() - at >= AGAIN_MS) { played = []; localStorage.removeItem(PLAY_KEY); localStorage.removeItem(AT_KEY); }
+  } catch (e) { /* 保存できない環境でも動かす */ }
+  const savePlayed = () => { try { localStorage.setItem(PLAY_KEY, JSON.stringify(played)); if (!localStorage.getItem(AT_KEY)) localStorage.setItem(AT_KEY, String(Date.now())); } catch (e) { /* 無視 */ } };
 
   // 音声の中の並び：0.6秒 → 英文 → ピッ＋ポーズ → 英文 → ピッ＋ポーズ。ポーズ中は「あなたの番」と出す
   const audios = [];

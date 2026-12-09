@@ -168,6 +168,7 @@
       <textarea id="p1paste" placeholder="回答シートの行をここに貼る（タイムスタンプの列から最後の列まで）" style="margin-top:6px"></textarea>
     </details>
     <div class="msg" id="p1msg"></div>
+    <div class="msg" id="p1attempt"></div>
     <div class="tbl-scroll" id="p1result"></div>
   </div>
 
@@ -2978,8 +2979,27 @@ async function loadPart1() {
   if (oldRelay && !fails.length) showMsg("p1msg", "中継（Apps Script）が古いため、同じ週をもう一度受けた生徒の回答を「〇回目」に分けられません（各生徒の最後の回答だけが出ます）。notion-relay.gs を新しいものにして、デプロイし直してください。", "warn");
   if (fails.length) showMsg("p1msg", "読み込めなかった回答シートがあります：" + fails.join("／") + "　下の「手で貼る」も使えます。", list.length ? "warn" : "err");
 }
+// 同じ生徒・同じ Week のいちばん新しい回答（一覧は新しい順なので、最初に見つかったもの）
+const latestAttemptOf = s => p1Students.find(x => x.name === s.name && baseWeekOf(x.week) === baseWeekOf(s.week)) || s;
 function markP1Select() {
   const i = p1Students.findIndex(s => s.week === state.week && (s.name === state.student || s.name === state.p1from));
+  // 「Week2」を開いても、その生徒が2回目以降を受けていれば、いちばん新しい回の下書きに自動で切り替える
+  // （講師は「何回目か」を気にせず、週と生徒を選ぶだけでよい）
+  if (i >= 0) {
+    const last = latestAttemptOf(p1Students[i]);
+    if (last !== p1Students[i] && last.attempt > (p1Students[i].attempt || 1)) {
+      const from = state.week, prev = state;
+      const carry = !store.drafts[last.week + "|" + state.student] && prev.status !== "published";
+      switchDraft(last.week, state.student);
+      // 前の回の下書きで、公開前に Part 2〜4 を入れていたときは、それを引き継ぐ（Part 1 と AI の返事は新しい回答でやり直す）
+      if (carry) {
+        Object.keys(prev).forEach(k => { if (!["week", "student", "p1paste", "p1from", "p1judge", "aiReply", "status"].includes(k)) state[k] = prev[k]; });
+        saveState(); renderAll();
+      }
+      showMsg("p1attempt", `${state.student}さんは ${baseWeekOf(from)} を${last.attempt}回目として受けているので、「${last.week}」（${last.row[0]} の回答）を開きました。`, "ok");
+      return;
+    }
+  }
   $("p1student").value = i >= 0 ? String(i) : "";
   // 名簿や下書き一覧から生徒を選んだときも、その生徒の回答があれば読み込む
   // （一覧に名前が選ばれて見えるのに、回答が入っておらず「未提出」になるのを防ぐ）
@@ -3002,8 +3022,15 @@ function rosterName(s) {
   return askSameStudent(s.name, s.similar || []) === null ? null : (askSameStudent.last || s.name);
 }
 $("p1student").addEventListener("change", e => {
-  const s = p1Students[Number(e.target.value)];
+  hideMsg("p1attempt");
+  let s = p1Students[Number(e.target.value)];
   if (!s) return;
+  // 前の回の回答を選んでも、あとの回があれば、そちらを採点する
+  const last = latestAttemptOf(s);
+  if (last !== s && last.attempt > (s.attempt || 1)) {
+    showMsg("p1attempt", `${s.name}さんは ${baseWeekOf(s.week)} を${last.attempt}回目として受けているので、「${last.week}」（${last.row[0]} の回答）を開きました。`, "ok");
+    s = last; e.target.value = String(p1Students.indexOf(last));
+  }
   const name = rosterName(s);
   if (name === null) { markP1Select(); return; }
   // 選んだ回答の週と生徒の下書きに切り替える（前の生徒の入力が混ざらないように）
