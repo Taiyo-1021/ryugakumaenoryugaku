@@ -2985,7 +2985,11 @@ function markP1Select() {
   // （一覧に名前が選ばれて見えるのに、回答が入っておらず「未提出」になるのを防ぐ）
   // 貼り付け欄に読めない内容（途中までの貼り付けなど）が残っているときも、回答で置きかえる
   const cur = state.p1paste.trim() ? analyzePart1() : null;
-  if (i >= 0 && (!cur || cur.error)) {
+  // 下書きに入っている回答が、一覧の回答より古い（同じ回に出し直した、前の回の回答が残っていた）ときも、新しい回答で置きかえる
+  const tOf = v => { const t = new Date(String(v || "").split("\t")[0]).getTime(); return isNaN(t) ? 0 : t; };
+  const older = i >= 0 && cur && !cur.error && tOf(state.p1paste) && tOf(state.p1paste) < tOf(p1Students[i].row[0]);
+  if (older) showMsg("p1msg", `この下書きに入っていた回答（${state.p1paste.split("\t")[0]}）より新しい回答（${p1Students[i].row[0]}）があったので、新しいほうに入れかえました。`, "warn");
+  if (i >= 0 && (!cur || cur.error || older)) {
     state.p1from = p1Students[i].name;
     state.p1paste = rowText(p1Students[i].row);
     $("p1paste").value = state.p1paste;
