@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Advanced 復習テスト</title>
+<style>
+  :root{
+    --blue:#cc007e;
+    --blue-dark:#a30064;
+    --green:#16a34a;
+    --red:#dc2626;
+    --gray:#6b7280;
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --text:#1f2937;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+  }
+  #app{
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    padding:20px 16px 40px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:24px 20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  }
+  h1{
+    font-size:1.4rem;
+    margin:0 0 8px;
+  }
+  h2{
+    font-size:1.1rem;
+    margin:0 0 12px;
+  }
+  p{
+    line-height:1.6;
+  }
+  .muted{color:var(--gray);font-size:0.9rem;}
+
+  /* start screen */
+  #start-screen ul{
+    padding-left:1.2em;
+    line-height:1.8;
+    color:var(--text);
+  }
+  .big-btn{
+    width:100%;
+    padding:16px;
+    font-size:1.1rem;
+    font-weight:bold;
+    border:none;
+    border-radius:12px;
+    background:var(--blue);
+    color:#fff;
+    cursor:pointer;
+    margin-top:20px;
+    transition:background 0.15s;
+  }
+  .big-btn:active{background:var(--blue-dark);}
+  .big-btn:disabled{background:#9ca3af;cursor:not-allowed;}
+
+  /* progress */
+  .progress-wrap{
+    margin-bottom:16px;
+  }
+  .progress-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.85rem;
+    color:var(--gray);
+    margin-bottom:6px;
+  }
+  .progress-bar-bg{
+    width:100%;
+    height:8px;
+    background:#e5e7eb;
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .progress-bar-fill{
+    height:100%;
+    background:var(--blue);
+    transition:width 0.2s;
+  }
+  .timer-bar-bg{
+    width:100%;
+    height:5px;
+    background:#e5e7eb;
+    border-radius:3px;
+    overflow:hidden;
+    margin-top:8px;
+  }
+  .timer-bar-fill{
+    height:100%;
+    background:var(--green);
+    transition:width 1s linear;
+  }
+  .section-tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:bold;
+    padding:3px 10px;
+    border-radius:999px;
+    margin-bottom:10px;
+    color:#fff;
+  }
+  .tag-pattern{background:#7c3aed;}
+  .tag-chunk{background:#16a34a;}
+  .tag-grammar{background:#ea580c;}
+  .day-tag{
+    display:inline-block;
+    font-size:0.7rem;
+    font-weight:bold;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-left:6px;
+    background:#e5e7eb;
+    color:var(--gray);
+  }
+
+  .question-text{
+    font-size:1.15rem;
+    line-height:1.7;
+    margin:0 0 20px;
+    white-space:pre-wrap;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .option-btn{
+    text-align:left;
+    padding:16px;
+    font-size:1rem;
+    border:2px solid #e5e7eb;
+    border-radius:12px;
+    background:#fff;
+    cursor:pointer;
+    transition:border-color 0.15s, background 0.15s;
+    line-height:1.5;
+  }
+  .option-btn:active{background:#f3f4f6;}
+  .option-btn.selected-correct{
+    border-color:var(--green);
+    background:#f0fdf4;
+  }
+  .option-btn.selected-wrong{
+    border-color:var(--red);
+    background:#fef2f2;
+  }
+  .option-btn.reveal-correct{
+    border-color:var(--green);
+    background:#f0fdf4;
+  }
+  .option-btn:disabled{cursor:default;}
+
+  .feedback-box{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+  .feedback-correct{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;}
+  .feedback-wrong{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;}
+
+  /* result screen */
+  .score-circle{
+    text-align:center;
+    margin:10px 0 24px;
+  }
+  .score-num{
+    font-size:2.6rem;
+    font-weight:bold;
+    color:var(--blue);
+  }
+  .score-sub{
+    color:var(--gray);
+    font-size:0.95rem;
+  }
+  .result-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:16px;
+  }
+  .result-item-correct{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    background:#f0fdf4;
+    border-radius:10px;
+    font-size:0.9rem;
+    color:#166534;
+  }
+  .result-item-correct .mark{font-weight:bold;font-size:1.1rem;}
+  .result-item-wrong{
+    padding:14px 16px;
+    background:#fef2f2;
+    border:1px solid #fecaca;
+    border-radius:12px;
+  }
+  .result-item-wrong .q-num{
+    font-weight:bold;
+    color:var(--red);
+    margin-bottom:6px;
+    font-size:0.9rem;
+  }
+  .result-item-wrong .q-text{
+    margin:0 0 10px;
+    font-size:0.98rem;
+    line-height:1.6;
+    white-space:pre-wrap;
+  }
+  .answer-row{
+    font-size:0.9rem;
+    margin:4px 0;
+  }
+  .answer-row .label{
+    color:var(--gray);
+    margin-right:4px;
+  }
+  .your-answer{color:var(--red);font-weight:bold;}
+  .correct-answer{color:var(--green);font-weight:bold;}
+  .explain-box{
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px dashed #fecaca;
+    font-size:0.88rem;
+    color:#7f1d1d;
+    line-height:1.6;
+  }
+  .retry-btn{
+    margin-top:24px;
+  }
+  .copy-btn{
+    background:var(--green);
+    margin-top:16px;
+  }
+  .copy-btn:active{
+    background:#128a45;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const QUESTIONS = [
+  // ---- チャンク問題（10問：Day17 5問 ＋ Day18 5問） ----
+  { id:1, day:17, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「いつか海外で働くつもりだ」",
+    options:["I will work abroad someday.", "I will working abroad someday.", "I will work to abroad someday."], correct:0,
+    explanation:"will の後ろは動詞の原形。abroad の前に to はいらない。" },
+  { id:2, day:17, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「成長したいので、転職するかもしれない」",
+    options:["I might change jobs because I want to grow.", "I might changing jobs because I want to grow.", "I might change jobs because I want grow."], correct:0,
+    explanation:"might の後ろは動詞の原形。want to の後ろも原形。" },
+  { id:3, day:17, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「将来、自分の会社を始めるかもしれない」",
+    options:["In the future, I might start my own business.", "In the future, I might starting my own business.", "In the future, I might to start my own business."], correct:0,
+    explanation:"might の後ろは動詞の原形。to はいらない。" },
+  { id:4, day:17, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「来年ヨーロッパに旅行できたらいいなと思う」",
+    options:["I hope I can travel to Europe next year.", "I hope I can traveling to Europe next year.", "I hope I can travel Europe to next year."], correct:0,
+    explanation:"can の後ろは動詞の原形。「～へ旅行する」は travel to ～。" },
+  { id:5, day:17, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「ずっと練習してきたから、できる」",
+    options:["I can do it because I've been practicing.", "I can do it because I've been practice.", "I can do it because I'm been practicing."], correct:0,
+    explanation:"「ずっと～してきた」は have been＋-ing。" },
+  { id:6, day:18, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「集中するのに役立つから、運動したほうがいいよ」",
+    options:["You should exercise because it helps you focus.", "You should exercising because it helps you focus.", "You should exercise because it helps you focusing."], correct:0,
+    explanation:"should の後ろは動詞の原形。help＋人＋動詞の原形。" },
+  { id:7, day:18, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「先生に話してみてもいいかも」",
+    options:["You could try talking to your teacher.", "You could try talk to your teacher.", "You could to try talking to your teacher."], correct:0,
+    explanation:"could の後ろは動詞の原形。「試しに～してみる」は try -ing。" },
+  { id:8, day:18, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「少し休んだほうがいいと思う」",
+    options:["I think you should take a break.", "I think you should taking a break.", "I think you should to take a break."], correct:0,
+    explanation:"should の後ろは動詞の原形。to はいらない。" },
+  { id:9, day:18, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「できることのひとつは、それを書き出すことだ」",
+    options:["One thing you can do is write it down.", "One thing you can do is write down it.", "One thing you can do it is write it down."], correct:0,
+    explanation:"it は write と down の間に置く。thing you can do の後ろに it はいらない。" },
+  { id:10, day:18, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「ほかに試せることは、友だちに聞いてみることだ」",
+    options:["Another thing you could try is asking a friend.", "Another thing you could try is ask to a friend.", "Other thing you could try is asking a friend."], correct:0,
+    explanation:"「ほかのひとつ」は Another。is の後ろは -ing形で「～すること」。" },
+  // ---- 文法問題（10問：Day17 5問 ＋ Day18 5問） ----
+  { id:11, day:17, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「（その場で決めて）じゃあ、私が窓を開けますね。」\nOK, I (　) open the window.",
+    options:["will", "am going", "opened"], correct:0,
+    explanation:"その場で決めたことは will＋動詞の原形。" },
+  { id:12, day:17, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「明日は雨が降ると思う。」\nI think it (　) tomorrow.",
+    options:["will rain", "rains to", "raining"], correct:0,
+    explanation:"予測は will＋動詞の原形。" },
+  { id:13, day:17, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「来年、海外に引っ越すつもりだ（もう決めている）。」\nI'm (　) move abroad next year.",
+    options:["going to", "going", "go to"], correct:0,
+    explanation:"前から決めている予定は be going to＋動詞の原形。" },
+  { id:14, day:17, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「今週の土曜日、友だちと会うことになっている。」\nI (　) my friend this Saturday.",
+    options:["am meeting", "meeting", "am meet"], correct:0,
+    explanation:"予定が決まっている近い未来は現在進行形でも言える。" },
+  { id:15, day:17, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「彼女はきっと試験に合格するだろう。」\nShe (　) the exam.",
+    options:["will pass", "will passes", "wills pass"], correct:0,
+    explanation:"will の後ろは、主語が She でも動詞の原形。" },
+  { id:16, day:18, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「彼から電話があったとき、私は昼ご飯を食べていた。」\nI (　) lunch when he called.",
+    options:["was eating", "am eating", "ate eating"], correct:0,
+    explanation:"過去のある場面でしていたことは過去進行形 was＋-ing。" },
+  { id:17, day:18, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「母が料理をしている間、私は皿を洗っていた。」\n(　) my mother was cooking, I was washing the dishes.",
+    options:["While", "During", "When to"], correct:0,
+    explanation:"後ろに「主語＋動詞」が続く「～している間」は While。During の後ろは名詞。" },
+  { id:18, day:18, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「明日のこの時間、私は働いているだろう。」\nI (　) at this time tomorrow.",
+    options:["will be working", "will working", "am be working"], correct:0,
+    explanation:"未来のある時点でしていることは will be＋-ing。" },
+  { id:19, day:18, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「バスに乗ろうとしたそのとき、友だちに呼ばれた。」\nI was (　) get on the bus when my friend called me.",
+    options:["about to", "about", "just to"], correct:0,
+    explanation:"「ちょうど～するところ」は be about to＋動詞の原形。" },
+  { id:20, day:18, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「雨が降り始めたとき、私たちはテニスをしていた。」\nWe (　) tennis when it started to rain.",
+    options:["were playing", "was playing", "are playing"], correct:0,
+    explanation:"主語が We なので were＋-ing。" },
+];
+
+const TYPE_LABEL = { chunk:"チャンク", pattern:"文型", grammar:"文法" };
+const TYPE_TAGCLASS = { chunk:"tag-chunk", pattern:"tag-pattern", grammar:"tag-grammar" };
+
+const DAYS = Array.from(new Set(QUESTIONS.map(q => q.day))).sort((a,b)=>a-b);
+const DAY_LABEL = DAYS.map(d => "Day" + d).join("・");
+const CHUNK_COUNT = QUESTIONS.filter(q => q.type === "chunk").length;
+const PATTERN_COUNT = QUESTIONS.filter(q => q.type === "pattern").length;
+const GRAMMAR_COUNT = QUESTIONS.filter(q => q.type === "grammar").length;
+const TYPE_SUMMARY = [["チャンク問題", CHUNK_COUNT], ["文型判定問題", PATTERN_COUNT], ["文法問題", GRAMMAR_COUNT]]
+  .filter(([, n]) => n > 0);
+
+const TIME_PER_Q = 40; // seconds, visual only
+
+let state = {
+  screen: "start", // start | quiz | result
+  quizOrder: [],
+  current: 0,
+  answers: [], // { selected, isCorrect }
+  locked: false,
+  timeLeft: TIME_PER_Q,
+  timerId: null,
+};
+
+const app = document.getElementById("app");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function shuffleOptions(q){
+  const idxs = shuffle(q.options.map((_, i) => i));
+  return { ...q, options: idxs.map(i => q.options[i]), correct: idxs.indexOf(q.correct) };
+}
+
+function buildQuizOrder(){
+  const chunkQs = shuffle(QUESTIONS.filter(q => q.type === "chunk"));
+  const patternQs = shuffle(QUESTIONS.filter(q => q.type === "pattern"));
+  const grammarQs = shuffle(QUESTIONS.filter(q => q.type === "grammar"));
+  return [...chunkQs, ...patternQs, ...grammarQs].map(shuffleOptions);
+}
+
+function render(){
+  if(state.screen === "start") renderStart();
+  else if(state.screen === "quiz") renderQuiz();
+  else renderResult();
+}
+
+function renderStart(){
+  app.innerHTML = `
+    <div class="card" id="start-screen">
+      <h1>Advanced ${DAY_LABEL} STEP1 復習テスト</h1>
+      <p class="muted">教材に取り組んだ翌日に受けるテストです。${DAYS.length > 1 ? "直近2日分" : "前回"}（${DAY_LABEL}）の${TYPE_SUMMARY.map(([l]) => l.replace(/判定?問題$|問題$/, "")).join("・")}が身についているか確認します。</p>
+      <ul>
+        <li>${TYPE_SUMMARY.map(([l, n]) => l + " " + n + "問").join(" → ")} の順（合計${QUESTIONS.length}問・約10分）</li>
+        <li>1問ずつ進み、選んだらすぐ次に進みます</li>
+        <li>前の問題には戻れません</li>
+        <li>終了後、間違えた問題だけ解説つきで確認できます</li>
+      </ul>
+      <button class="big-btn" id="start-btn">テストを始める</button>
+    </div>
+  `;
+  document.getElementById("start-btn").onclick = () => {
+    state.screen = "quiz";
+    state.quizOrder = buildQuizOrder();
+    state.current = 0;
+    state.answers = [];
+    startQuestion();
+  };
+}
+
+function startQuestion(){
+  state.locked = false;
+  state.timeLeft = TIME_PER_Q;
+  clearInterval(state.timerId);
+  render();
+  state.timerId = setInterval(()=>{
+    state.timeLeft--;
+    updateTimerBar();
+    if(state.timeLeft <= 0){
+      clearInterval(state.timerId);
+    }
+  }, 1000);
+}
+
+function updateTimerBar(){
+  const fill = document.getElementById("timer-bar-fill");
+  const label = document.getElementById("timer-label");
+  if(!fill) return;
+  const pct = Math.max(0, (state.timeLeft / TIME_PER_Q) * 100);
+  fill.style.width = pct + "%";
+  if(label) label.textContent = Math.max(0, state.timeLeft) + "秒";
+}
+
+function renderQuiz(){
+  const q = state.quizOrder[state.current];
+  const total = state.quizOrder.length;
+  const idx = state.current + 1;
+
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>問題 ${idx} / ${total}</span>
+        <span id="timer-label">${state.timeLeft}秒</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width:${(state.current/total)*100}%"></div>
+      </div>
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" id="timer-bar-fill" style="width:100%"></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="section-tag ${TYPE_TAGCLASS[q.type]}">${TYPE_LABEL[q.type]}</span>
+      <p class="question-text">${escapeHtml(q.question)}</p>
+      <div class="options" id="options"></div>
+      <div id="feedback-area"></div>
+      <button class="big-btn" id="next-btn" style="display:none;">次へ</button>
+    </div>
+  `;
+
+  const optionsWrap = document.getElementById("options");
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = opt;
+    btn.onclick = () => selectOption(i);
+    optionsWrap.appendChild(btn);
+  });
+}
+
+function selectOption(i){
+  if(state.locked) return;
+  state.locked = true;
+  clearInterval(state.timerId);
+
+  const q = state.quizOrder[state.current];
+  const isCorrect = i === q.correct;
+  state.answers[state.current] = { selected: i, isCorrect };
+
+  const optionBtns = document.querySelectorAll("#options .option-btn");
+  optionBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === i && isCorrect) btn.classList.add("selected-correct");
+    else if(idx === i && !isCorrect) btn.classList.add("selected-wrong");
+    else if(idx === q.correct) btn.classList.add("reveal-correct");
+  });
+
+  const feedbackArea = document.getElementById("feedback-area");
+  feedbackArea.innerHTML = `
+    <div class="feedback-box ${isCorrect ? "feedback-correct" : "feedback-wrong"}">
+      ${isCorrect ? "○ 正解！" : "× 不正解"}　${escapeHtml(q.explanation)}
+    </div>
+  `;
+
+  const nextBtn = document.getElementById("next-btn");
+  nextBtn.style.display = "block";
+  nextBtn.textContent = (state.current === state.quizOrder.length - 1) ? "結果を見る" : "次へ";
+  nextBtn.onclick = goNext;
+}
+
+function goNext(){
+  if(state.current === state.quizOrder.length - 1){
+    state.screen = "result";
+    render();
+  } else {
+    state.current++;
+    startQuestion();
+  }
+}
+
+function renderResult(){
+  const total = state.quizOrder.length;
+  const correctCount = state.answers.filter(a => a && a.isCorrect).length;
+  const scorePct = Math.round((correctCount/total)*100);
+
+  const wrongItems = [];
+  const correctItems = [];
+  const wrongPhrases = [];
+
+  state.quizOrder.forEach((q, i) => {
+    const a = state.answers[i];
+    if(a && a.isCorrect){
+      correctItems.push(`
+        <div class="result-item-correct">
+          <span class="mark">○</span>
+          <span>${escapeHtml(shorten(q.question))}</span>
+        </div>
+      `);
+    } else {
+      wrongPhrases.push(q.options[q.correct]);
+      const yourAnswerText = a ? q.options[a.selected] : "(未回答)";
+      wrongItems.push(`
+        <div class="result-item-wrong">
+          <div class="q-num">${TYPE_LABEL[q.type]}<span class="day-tag">Day${q.day}</span></div>
+          <p class="q-text">${escapeHtml(q.question)}</p>
+          <div class="answer-row"><span class="label">あなたの回答：</span><span class="your-answer">${escapeHtml(yourAnswerText)}</span></div>
+          <div class="answer-row"><span class="label">正解：</span><span class="correct-answer">${escapeHtml(q.options[q.correct])}</span></div>
+          <div class="explain-box">${escapeHtml(q.explanation)}</div>
+        </div>
+      `);
+    }
+  });
+
+  app.innerHTML = `
+    <div class="card">
+      <h1>結果</h1>
+      <div class="score-circle">
+        <div class="score-num">${correctCount} / ${total}</div>
+        <div class="score-sub">正答率 ${scorePct}点</div>
+      </div>
+      <button class="big-btn copy-btn" id="copy-result-btn">結果をコピーする</button>
+
+      ${wrongItems.length > 0 ? `
+        <h2>間違えた問題（${wrongItems.length}問）</h2>
+        <div class="result-list">${wrongItems.join("")}</div>
+      ` : `<p>全問正解です！素晴らしいです。</p>`}
+
+      ${correctItems.length > 0 ? `
+        <h2 style="margin-top:24px;">正解した問題（${correctItems.length}問）</h2>
+        <div class="result-list">${correctItems.join("")}</div>
+      ` : ``}
+
+      <button class="big-btn retry-btn" id="retry-btn">もう一度挑戦する</button>
+    </div>
+  `;
+
+  document.getElementById("retry-btn").onclick = () => {
+    state = { screen:"start", quizOrder:[], current:0, answers:[], locked:false, timeLeft:TIME_PER_Q, timerId:null };
+    render();
+  };
+
+  document.getElementById("copy-result-btn").onclick = (e) => {
+    let text = `Advanced ${DAY_LABEL} STEP1復習テスト結果\n${correctCount} / ${total}（正答率${scorePct}点）`;
+    if(wrongPhrases.length > 0){
+      text += `\n\n復習が必要な項目：\n` + wrongPhrases.map(p => "・" + p).join("\n");
+    }
+    copyTextToClipboard(text, e.currentTarget);
+  };
+}
+
+function shorten(text){
+  const oneLine = text.replace(/\n/g, " ");
+  return oneLine.length > 40 ? oneLine.slice(0,40) + "…" : oneLine;
+}
+
+function copyTextToClipboard(text, btn){
+  function fallbackCopy(){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  fallbackCopy();
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(function(){}); } }catch(e){}
+  const original = btn.textContent;
+  btn.textContent = "コピーしました！";
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.disabled = false;
+  }, 2000);
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+render();
+</script>
+</body>
+</html>
