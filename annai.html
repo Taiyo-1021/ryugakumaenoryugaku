@@ -51,8 +51,10 @@
   <p class="lead">週と回数を選んで「コピー」を押すだけ。生徒にそのまま送れます。（講師用ページ）</p>
 
   <div class="card">
-    <p class="label">週</p>
+    <p class="label">週（通常コース）</p>
     <div class="chips" id="weeks"></div>
+    <p class="label" style="margin-top:14px">週（アドバンス）</p>
+    <div class="chips" id="advweeks"></div>
   </div>
 
   <div class="card row">
@@ -88,6 +90,10 @@ const WEEKS = [
   { week: "Week8",  topic: "関係詞",                          pdf: "1Z2rSdqFhs-wIOhfziBUfR7kO_vllXbBz" },
   { week: "Week9",  topic: "受け身・未来完了・used to など",  pdf: "16qXp9UeAmh_ti5CFTmVvqcKk9NHN0Xkj" },
   { week: "Week10", topic: "意見を言う・聞く",                pdf: "1Go-YaQMkOgkVP8mfd2gXuohImUbPA5cq" },
+  // アドバンス（topic は PDF のテーマ）
+  { week: "アドバンスWeek1", adv: true, topic: "マイライフスタイル",   pdf: "1GD0NcPNDbUtXRTL-ea8aCJL_eR9FgdW8" },
+  { week: "アドバンスWeek2", adv: true, topic: "趣味・夢・まわりの人", pdf: "1j6YiDVglRXEADZ8KG-WUN2q6iRgJF18O" },
+  { week: "アドバンスWeek9", adv: true, topic: "これまでの経験",       pdf: "1WTVux8Iw6nernYAjF6dRT5mHS07XLCLp" },
 ];
 const TRIES = ["1回目", "2回目以降"];
 
@@ -96,7 +102,7 @@ const store = {
   get(k) { try { return localStorage.getItem("annai-" + k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem("annai-" + k, v); } catch (e) {} },
 };
-let cur = WEEKS.find(w => w.week === store.get("week")) || WEEKS[WEEKS.length - 1];
+let cur = WEEKS.find(w => w.week === store.get("week")) || WEEKS.filter(w => !w.adv).pop();
 let tryIdx = 0;
 
 function nextSaturday() {
@@ -126,6 +132,17 @@ function build() {
     if (retake) L.push("・Part1のフォームは前回と同じものです。もう一度すべて回答してください（新しい回答で採点します）。");
     L.push("", `締め切り：${deadlineText()}`,
       "今の実力を知るためのテストなので、調べたりせず、気軽に取り組んでください！");
+  } else if (w.adv) {
+    L.push(`${retake ? "" : "今週の"}確認テスト（${w.week}：${w.topic}）です。`,
+      "", "▼ テスト（PDF）", pdf, "",
+      "PDFの中のリンクから、フォーム・瞬間英作文アプリ・AI英会話のページに進めます。", "",
+      "・所要時間：約1時間",
+      retake ? "・Part1：グーグルフォームで提出（前回と同じフォームです。もう一度すべて回答してください）"
+             : "・Part1：グーグルフォームで提出",
+      "・Part2：解いているところの録画（録音）をSlackで提出",
+      "・Part3：AIとの会話の録画（録音）と、AIが最後に出す「提出用まとめ」の文をSlackで提出",
+      "", `締め切り：${deadlineText()}`,
+      "わからないところも調べずに、今の自分の力で大丈夫です！");
   } else {
     L.push(`${retake ? "" : "今週の"}確認テスト（${w.week}：${w.topic}）です。`,
       "", "▼ テスト（PDF）", pdf, "",
@@ -145,13 +162,13 @@ function build() {
 }
 
 function renderChips() {
-  $("weeks").innerHTML = "";
+  $("weeks").innerHTML = ""; $("advweeks").innerHTML = "";
   WEEKS.forEach(w => {
     const b = document.createElement("button");
     b.className = "chip" + (w === cur ? " on" : "") + (w.pdf ? "" : " nopdf");
     b.textContent = w.week;
     b.onclick = () => { cur = w; store.set("week", w.week); renderChips(); build(); };
-    $("weeks").appendChild(b);
+    $(w.adv ? "advweeks" : "weeks").appendChild(b);
   });
   $("tries").innerHTML = "";
   TRIES.forEach((t, i) => {
