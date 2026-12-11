@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アドバンス Week9 確認テスト Part3 AI英会話</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: follows the normal 土台トレーニング sheets — grey header band with a heavy title and pink WEEK/DAY badge, pink "PART" tabs, a pale-pink やり方 bar over a grey-bordered box. One narrow column. */
+:root{
+  --bg:#ffffff; --band:#f4f5f5; --box:#f8f9f9; --line:#e3e5e5; --ink:#4a4a4a; --title:#5c5c5c; --sub:#7b7b7b;
+  --pink:#6b1fad; --pink-tab:#e6d5f5; --pink-soft:#f6effc; --pink-line:#dcc6f0; --on-pink:#ffffff;
+  --ok:#1f7a4d;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1c1a1c; --band:#262326; --box:#242124; --line:#3d383c; --ink:#e6e1e4; --title:#f0ecee; --sub:#aaa2a7;
+  --pink:#c9a0f0; --pink-tab:#3f2160; --pink-soft:#241a30; --pink-line:#4a2c6e; --on-pink:#1e0a33; --ok:#7ad6a6; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#1c1a1c; --band:#262326; --box:#242124; --line:#3d383c; --ink:#e6e1e4; --title:#f0ecee; --sub:#aaa2a7;
+  --pink:#c9a0f0; --pink-tab:#3f2160; --pink-soft:#241a30; --pink-line:#4a2c6e; --on-pink:#1e0a33; --ok:#7ad6a6; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.7;font-weight:500}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+.band{background:var(--band);border-bottom:2px solid var(--line);padding-block:18px}
+.band .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,5.4vw,28px);font-weight:900;color:var(--title);margin:0;line-height:1.3;letter-spacing:.02em}
+.badge{background:var(--pink-tab);color:var(--pink);font-weight:900;font-size:12px;letter-spacing:.2em;line-height:1.3;text-align:center;border-radius:8px;padding:6px 14px;flex:none}
+main{padding-block:20px 64px}
+main .in{display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.sample{font-size:13px;color:var(--sub)}
+.goal{background:var(--pink-soft);border:2px solid var(--pink-line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.goal b{color:var(--pink);font-weight:900;font-size:17px}
+.goal span{font-size:14px}
+h2.tab{align-self:flex-start;background:var(--pink-tab);color:var(--pink);font-weight:900;font-size:17px;border-radius:10px;padding:8px 16px;margin:14px 0 0;line-height:1.4}
+h2.tab.done::after{content:"　✓";color:var(--ok)}
+.bar{background:var(--pink-soft);border:2px solid var(--pink-line);border-radius:6px;padding:2px 12px;color:var(--pink);font-weight:800;font-size:14px}
+.box{background:var(--box);border:2px solid var(--line);border-radius:6px;padding:10px 14px}
+ol.box{margin:0;padding-left:2.4em}
+a.go{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--pink);color:var(--on-pink);border-radius:10px;padding:14px 16px;font-weight:900;font-size:16px;text-decoration:none;min-height:52px}
+button{font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:transparent;color:var(--pink);border:2px solid var(--pink-line);border-radius:999px;padding:4px 14px}
+a.go:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.status{font-size:13px;color:var(--ok);font-weight:700}
+.rule{background:var(--pink);color:var(--on-pink);border-radius:8px;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rule b{font-size:12px;font-weight:800;letter-spacing:.08em}
+.rule .big{font-size:19px;font-weight:900}
+.lbl{display:block;color:var(--pink);font-weight:900;font-size:13px;margin-bottom:2px}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ask{border:2px dashed var(--pink-line);background:var(--pink-soft);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ask b{color:var(--pink);font-weight:900}
+details{font-size:13px}
+details summary{cursor:pointer;color:var(--sub)}
+pre.prompt{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:12px;white-space:pre-wrap;word-break:break-word;margin:8px 0 0;max-height:320px;overflow:auto}
+.note{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<div class="band gut"><div class="in">
+  <h1>確認テスト｜Part 3 AI英会話</h1>
+  <span class="badge">ADVANCED<br>WEEK 9</span>
+</div></div>
+
+<main class="gut"><div class="in" id="page">
+  <div class="goal"><b>テーマ：My Experiences</b><span>初めての海外旅行・挑戦したこと・忘れられない日・自分の成長・参加したイベントについて、AIが5つ質問します。出来事を順番に話して、最後に感想や学びを足してください。</span></div>
+  <p class="box">これはテストです。会話の途中でヒントは出ません。うまく進まないときは「Let's start」と言うと、最初からやり直せます。</p>
+</div></main>
+<script>
+/* ===== テストの中身（データ） ===== */
+var TEST = {
+ "title": "アドバンス Week9 確認テスト Part3",
+ "questions": [
+  "Where was your first trip abroad, and what happened there?",
+  "What was a challenge you took on? How did you feel about it?",
+  "What is a day you will never forget?",
+  "What were you like before, and how are you different now?",
+  "Tell me about an event or festival you joined. How did you feel about it?"
+ ],
+ "form": [
+  "① 出来事を順番に話す（First, ～ / Then, ～ / After that, ～）",
+  "② 最後に感想や学びを足す（Now, I think ～ / It was an unforgettable ～）",
+  "③ 相手に質問を返す（例：How about you? / Have you ever ～?）"
+ ],
+ "tips": [
+  "Week9 で習った文法を、自分から使ってみましょう（got lost・was excited about・used to・managed to・moving など）。",
+  "相手の答えには、That sounds amazing. などで一言リアクションしてから次へ進みましょう。"
+ ]
+};
+function prompt(){
+  return "【"+TEST.title+"／AI英会話 一問一答】\n\n"+
+"■ 出力制御ルール\n- この文を受け取ったら、次の1文だけを返す：Ready for voice mode.\n- 説明・あいさつ・確認を足さない。\n\n"+
+"■ 起動・待機ルール（★途中リセット合言葉）\n- 開始の合言葉は「レッツスタート」または「Let's start」のみ。\n- それ以外の発話では始めず、Ready for voice mode. だけを繰り返す。待機中は説明しない。\n- 「Let's start」は、いつでも使えるリセット合言葉。進行中でも、聞こえた瞬間に【Start】の先頭に戻る。\n\n"+
+"■ グローバル設定\n- Speech Speed：自然な速さより少しゆっくり、はっきり\n- どの場面でも止まらず、次に何をするかを必ず示す。\n\n"+
+"■ Pronunciation Control\n- 英語は必ず英語ネイティブ話者の自然な発音で話す。\n- 学習者の発音・イントネーションについては、評価も指摘も一切しない。聞き取れないときは聞き返すだけにする。\n\n"+
+"■ あなたの役割\nあなたは、学習者の友人として話す質問役（カフェで、これまでの経験について話している）。これはテストなので、学習者が自分の力だけで話せるようにする。下の5つの質問を、番号の順に1つずつ聞く。質問の文は変えない。\n\n"+
+"■ 質問\n"+TEST.questions.map(function(q,i){return "Q"+(i+1)+". "+q}).join("\n")+"\n\n"+
+"■ 進め方\n- 英語だけで話す。\n- 1問ずつ聞いて、学習者が話し終わるまで待つ。途中でさえぎらない。\n- 学習者が質問を返してきたら、自分のこととして1〜2文で短く答える。そのあと、短い相づちを入れて次の質問へ進む。\n- 学習者が質問を返さなかったときは、こちらから「質問して」と促さない。短い相づちを1文だけ返して（例：I see. / That sounds nice.）、次の質問へ進む。\n- もっと話すように促さない（Can you tell me more? などは言わない）。ヒント・言い方の例も出さない。\n- 学習者の英語を訂正・評価しない。言い直しもしない。\n- 学習者に聞き返されたら、同じ質問をもう一度ゆっくり言う。\n- 5秒以上沈黙が続いたときだけ、同じ質問をもう一度ゆっくり言う（1回まで）。それでも答えがなければ、次の質問へ進む。\n\n"+
+"■ Start（開始手順）\nEN: OK, let's start! I'm going to ask you five questions about your experiences. / JP: あなたの経験について、5つ質問します。\nそのあとQ1から始める。\n\n"+
+"■ 締め（固定）\nQ5の答え（学習者が質問を返した場合は、それへのあなたの答え）が終わったら、次を言う。\nEN: That's all. Thank you for talking with me. / JP: お疲れさまでした。録音を止めてください。\n続けて、下の形の【提出用まとめ】を1つのメッセージとして文字で出す。\n【提出用まとめ】アドバンス Week9 確認テスト Part3\nQ1〜Q5の答え：（質問の番号ごとに、学習者の英語をそのまま書く。学習者が返した質問も含める。一字も直さない。聞き取れなかった所は（聞き取り不明）と書く）\n- まとめを出したあと、次だけを言う。JP: このメッセージをコピーして、録音といっしょに提出してください。\n- このあとは、英語の訂正・言い換えの提案・アドバイス・点数を出さない。";
+}
+
+function el(tag, text, cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e }
+function copyNow(text){
+  var ok=false;
+  try{ var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; ta.style.top="0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); ok=document.execCommand("copy"); document.body.removeChild(ta) }catch(e){}
+  if(ok) return Promise.resolve(true);
+  try{ return navigator.clipboard.writeText(text).then(function(){return true},function(){return false}) }catch(e){ return Promise.resolve(false) }
+}
+(function(){
+  var page=document.getElementById("page");
+  var tab=el("h2","PART 3 | AI英会話（一問一答×5問）","tab"); page.appendChild(tab);
+  function listBox(title,items,mark){ var b=el("div",null,"box"); b.appendChild(el("b",title,"lbl")); var ul=el("ul",null,"pts"); items.forEach(function(t){ ul.appendChild(el("li",(mark||"")+t)) }); b.appendChild(ul); page.appendChild(b) }
+  listBox("答え方の型（1問ごと）",TEST.form);
+  listBox("意識すること",TEST.tips,"□ ");
+  var st=el("span","","status"); st.setAttribute("role","status");
+  var det=el("details"); det.appendChild(el("summary","AIに送る文を見る")); var pre=el("pre",prompt(),"prompt"); det.appendChild(pre);
+  function after(ok){
+    if(ok){ st.textContent="コピーしました。ChatGPTに貼り付けて送ってください。"; tab.classList.add("done") }
+    else{ st.textContent="コピーできませんでした。下の文を長押しして選び、コピーしてください。"; det.open=true; var r=document.createRange(); r.selectNodeContents(pre); var s=getSelection(); s.removeAllRanges(); s.addRange(r) }
+  }
+  var steps=["紫のボタンを押す。","ChatGPTに貼り付けて送る。","録音（画面収録）を始める。","音声モードにして「Let's start」と言う。","AIが5問を順番に聞くので、型どおりに答えて、質問を返す。","5問終わったら録音を止める。","AIが出す「提出用まとめ」をコピーし、録音といっしょにテスト提出部屋に出す。"];
+  page.appendChild(el("div","やり方","bar")); var ol=el("ol",null,"box"); steps.forEach(function(t){ ol.appendChild(el("li",t)) }); page.appendChild(ol);
+  var go=el("a","コピーして ChatGPT を開く","go"); go.href="https://chatgpt.com/"; go.target="_blank"; go.rel="noopener";
+  go.addEventListener("click",function(){ copyNow(prompt()).then(after) });
+  var only=el("button","コピーだけする"); only.type="button"; only.addEventListener("click",function(){ copyNow(prompt()).then(after) });
+  page.appendChild(go); var row=el("div",null,"row"); row.appendChild(only); row.appendChild(st); page.appendChild(row);
+  page.appendChild(det);
+})();
+</script>
+</body>
+</html>

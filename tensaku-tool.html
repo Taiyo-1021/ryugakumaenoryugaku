@@ -1382,8 +1382,149 @@ WEEKS["アドバンス Week1"] = {
     sound: ""
   }
 };
-// アドバンス Week9：同じテスト（マイライフスタイル）。生徒によって進み方が違うため、週の名前だけ分けて記録する
-WEEKS["アドバンス Week9"] = Object.assign({}, WEEKS["アドバンス Week1"]);
+
+// アドバンス Week2（Day8〜12 趣味・夢・まわりの人）。テーマは今週の教材と同じで、今週の型「短くリアクションする → 質問する」と Week2 の文法を自然に使えるかを見る
+const ADV2_UNITS = [
+  { name: "短くリアクション＋質問を返す（今週の型）", week: "型", ex: "That sounds fun. What kind of cooking do you like?" },
+  { name: "want／try／hope to＋動詞", week: "D8", ex: "I want to learn the guitar. I try to run every morning." },
+  { name: "like／enjoy＋-ing", week: "D8", ex: "I like drawing. I enjoy teaching children." },
+  { name: "目的の to（〜するために）", week: "D9", ex: "I watch English videos to learn new words." },
+  { name: "名詞＋to（〜する…）", week: "D9", ex: "I need a friend to practice with." },
+  { name: "It is ～ for 人 to …", week: "D9", ex: "It is difficult for me to speak fast." },
+  { name: "tell／want＋人＋to＋動詞", week: "D10", ex: "They told me to try the local food." },
+  { name: "let／make／see＋人＋動詞の原形", week: "D10", ex: "He let me choose the restaurant. I saw people dance." },
+  { name: "動名詞の主語（〜すること）", week: "D11", ex: "Listening to people is important." },
+  { name: "動詞＋-ing（practice・give up・remember）", week: "D11・D12", ex: "I practice speaking in English. I won't give up trying." },
+  { name: "stop to／try＋-ing", week: "D12", ex: "I stopped to tell him the way." }
+];
+WEEKS["アドバンス Week2"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "趣味・英語の勉強・旅行・将来の夢・人を助けること（Day8〜12）について、短くリアクションして質問を返しながら話す。Week2 の文法（want／try／hope to・like／enjoy＋-ing・目的の to・名詞＋to・It is ～ for 人 to・tell＋人＋to・let／see＋人＋動詞・動名詞の主語・give up／remember＋-ing・stop to）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "私は今年、ギターを習いたいです。毎晩、練習するようにしています。", target: "① want to＋動詞 ② try to＋動詞", en: "I want to learn the guitar this year. I try to practice every night.", points: 2 },
+    { jp: "私は週末に絵を描くのが好きです。新しいことを学ぶために、オンラインの講座も受けています。", target: "① like＋-ing ② 目的の to（〜するために）", en: "I like drawing on weekends. I also take an online course to learn new things.", points: 2 },
+    { jp: "私には、一緒に英語を練習する友達が必要です。私にとって、速く話すのは難しいです。", target: "① 名詞＋to（〜する…） ② It is ～ for 人 to …", en: "I need a friend to practice English with. It is difficult for me to speak fast.", points: 2 },
+    { jp: "旅行中、ホストファミリーは私に地元の料理を試すように言いました。そして、私にレストランを選ばせてくれました。", target: "① tell＋人＋to＋動詞 ② let＋人＋動詞の原形", en: "During the trip, my host family told me to try the local food. And they let me choose the restaurant.", points: 2 },
+    { jp: "お祭りで、人々が通りで踊るのを見ました。みんなとても楽しそうに見えました。", target: "① see＋人＋動詞の原形 ② seem to＋動詞", en: "At the festival, I saw people dance in the street. Everyone seemed to be very happy.", points: 2 },
+    { jp: "人の話を聞くことは、私の仕事で大切です。私は毎日、英語で話す練習をしています。", target: "① 動名詞の主語（〜すること） ② practice＋-ing", en: "Listening to people is important in my job. I practice speaking in English every day.", points: 2 },
+    { jp: "間違いを恐れないことが大切です。私は夢を追いかけることをあきらめません。", target: "① not＋動名詞 ② give up＋-ing", en: "Not being afraid of mistakes is important. I won't give up chasing my dream.", points: 2 },
+    { jp: "私は初めてのボランティアの日に、たくさんの子どもたちに会ったことを覚えています。将来、困っている人を助けたいと思っています。", target: "① remember＋-ing ② hope to＋動詞", en: "I remember meeting many children on my first volunteer day. I hope to help people in need in the future.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（制限時間は10秒）
+  part2: [
+    { jp: "私は新しい趣味として、料理に挑戦したいです。", en: "I want to try cooking as a new hobby." },
+    { jp: "私はひまなときに、映画を見るのが好きです。", en: "I like watching movies in my free time." },
+    { jp: "新しい単語を覚えるために、英語の動画を見ています。", en: "I watch English videos to learn new words." },
+    { jp: "私にとって、毎日勉強するのは簡単ではありません。", en: "It isn't easy for me to study every day." },
+    { jp: "授業では、日本語を使わないようにしています。", en: "I try not to use Japanese in class." },
+    { jp: "母はいつも、私に早く寝るように言います。", en: "My mother always tells me to go to bed early." },
+    { jp: "父は私に車を運転させてくれました。", en: "My father let me drive his car." },
+    { jp: "私は子どもたちに教えることを楽しんでいます。", en: "I enjoy teaching children." },
+    { jp: "毎朝走ることは、私の健康にいいです。", en: "Running every morning is good for my health." },
+    { jp: "駅で、道をたずねるために立ち止まりました。", en: "I stopped to ask the way at the station." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week2-kakunin-ai.html",
+    questions: [
+      { q: "What new hobby do you want to try?", aim: "want／try to・like／enjoy＋-ing" },
+      { q: "How do you usually study English?", aim: "目的の to・It is ～ for 人 to" },
+      { q: "What do you remember about a trip or a festival you went to?", aim: "tell＋人＋to・let／see＋人＋動詞" },
+      { q: "What is important for your dream job?", aim: "動名詞の主語・practice／give up＋-ing" },
+      { q: "How do you like to help other people?", aim: "enjoy＋-ing・hope to・stop to" }
+    ],
+    units: ADV2_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "短くリアクションする", detail: "質問に答える前やあとに That sounds fun. / I see. などで一言反応する" },
+    { title: "理由か例を足す", detail: "because / for example で、理由か具体例を1つ以上足す" },
+    { title: "今週の文法を入れる", detail: "want to・like -ing・to＋動詞・let／tell＋人 など、Week2 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら How about you? などで相手に質問を返す" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV2_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
+// アドバンス Week9（Day57〜61 これまでの経験）。テーマは今週の教材と同じで、今週の型「順番に話す → 感想・学びを足す」と Week9 の文法を自然に使えるかを見る
+const ADV9_UNITS = [
+  { name: "順番に話す＋感想・学びを足す（今週の型）", week: "型", ex: "First, I got lost. After that, a local person helped me. Now, I think …" },
+  { name: "時の接続詞＋現在形（when・before・until）", week: "D57", ex: "I'll call you when I arrive at the airport." },
+  { name: "get＋過去分詞", week: "D57", ex: "I got lost at the airport. I got caught in the rain." },
+  { name: "今の気持ち・考えは現在形", week: "D57", ex: "I still think travel helps people grow." },
+  { name: "群動詞の受け身（spoken to・taken care of など）", week: "D58", ex: "I was spoken to by a stranger." },
+  { name: "be＋過去分詞＋前置詞（気持ち）", week: "D58", ex: "I was excited about the challenge." },
+  { name: "未来完了（will have＋過去分詞）", week: "D59", ex: "I will have graduated by next spring." },
+  { name: "whose", week: "D59", ex: "a person whose name I can't remember" },
+  { name: "used to／would often", week: "D60", ex: "I used to be shy. I would often read books alone." },
+  { name: "動詞＋to（decide・manage・start to）", week: "D60", ex: "I managed to catch the last train." },
+  { name: "分詞形容詞（-ing／-ed）", week: "D61", ex: "The speech was moving. I was moved by the dance." },
+  { name: "when／if＋現在完了", week: "D61", ex: "I'll lend you the book when I have finished it." }
+];
+WEEKS["アドバンス Week9"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "これまでの経験（初めての海外旅行・挑戦・忘れられない日・成長・文化イベント／Day57〜61）を、順番に話して感想・学びを足す。Week9 の文法（時の接続詞＋現在形・get＋過去分詞・今の気持ちの現在形・群動詞の受け身・be＋過去分詞＋前置詞・未来完了・whose・used to／would often・動詞＋to・分詞形容詞・when／if＋現在完了）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "初めての海外旅行で、私は空港で道に迷いました。次の旅行に行く前に、もっと英語を勉強するつもりです。", target: "① get＋過去分詞（got lost） ② 時の接続詞＋現在形（before I go）", en: "On my first trip abroad, I got lost at the airport. Before I go on my next trip, I'm going to study more English.", points: 2 },
+    { jp: "私は駅で、知らない人に英語で話しかけられました。最初は、その人が話す速さに驚きました。", target: "① 群動詞の受け身（was spoken to） ② be surprised at", en: "I was spoken to in English by a stranger at the station. At first, I was surprised at how fast he spoke.", points: 2 },
+    { jp: "私は新しい挑戦にわくわくしていましたが、結果にはがっかりしました。それでも、いい経験だったと今も思っています。", target: "① be＋過去分詞＋前置詞（excited about／disappointed with） ② 今の考えは現在形（I still think）", en: "I was excited about the new challenge, but I was disappointed with the result. I still think it was a good experience.", points: 2 },
+    { jp: "来年の春までに、私は大学を卒業しているでしょう。卒業式では、笑顔でいつも私を励ましてくれた先生にお礼を言いたいです。", target: "① 未来完了（will have graduated） ② whose＋名詞", en: "I will have graduated from college by next spring. At the ceremony, I want to thank a teacher whose smile always encouraged me.", points: 2 },
+    { jp: "私は昔、人前で話すのが苦手でした。子どものころは、よく一人で本を読んでいました。", target: "① used to（昔の状態） ② would often（昔よくした行動）", en: "I used to be bad at speaking in front of people. When I was a child, I would often read books alone.", points: 2 },
+    { jp: "去年、私は毎日日記を書くことにしました。そして、なんとか1年間続けることができました。", target: "① decide to＋動詞 ② manage to＋動詞", en: "Last year, I decided to write a diary every day. And I managed to keep it up for a year.", points: 2 },
+    { jp: "卒業式のスピーチはとても感動的でした。私は伝統的な踊りにも感動しました。", target: "① -ing の形容詞（moving） ② -ed の形容詞＋by（moved by）", en: "The speech at the graduation ceremony was very moving. I was also moved by the traditional dance.", points: 2 },
+    { jp: "その本を読み終えたら、あなたに貸します。宿題が終わっていたら、お祭りに行ってもいいですよ。", target: "① when＋現在完了 ② if＋現在完了", en: "I'll lend you the book when I have finished reading it. You can go to the festival if you have finished your homework.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（制限時間は10秒）
+  part2: [
+    { jp: "初めての海外旅行は、タイでした。", en: "My first trip abroad was to Thailand." },
+    { jp: "駅に着いたら、あなたに電話します。", en: "I'll call you when I arrive at the station." },
+    { jp: "旅行中、大雨に降られました。", en: "I got caught in heavy rain during the trip." },
+    { jp: "私は友達に応援されました。", en: "I was cheered on by my friends." },
+    { jp: "私は自分のスコアにがっかりしました。", en: "I was disappointed with my score." },
+    { jp: "来月までに、そのレポートを書き終えているでしょう。", en: "I will have finished the report by next month." },
+    { jp: "私は昔、とても内気でした。", en: "I used to be very shy." },
+    { jp: "私はなんとか終電に間に合いました。", en: "I managed to catch the last train." },
+    { jp: "そのお祭りは、とてもわくわくするものでした。", en: "The festival was very exciting." },
+    { jp: "今は、その経験が私を強くしてくれたと思っています。", en: "Now, I think the experience made me stronger." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week9-kakunin-ai.html",
+    questions: [
+      { q: "Where was your first trip abroad, and what happened there?", aim: "時の接続詞＋現在形・get＋過去分詞" },
+      { q: "What was a challenge you took on? How did you feel about it?", aim: "群動詞の受け身・be＋過去分詞＋前置詞" },
+      { q: "What is a day you will never forget?", aim: "未来完了・whose" },
+      { q: "What were you like before, and how are you different now?", aim: "used to／would often・動詞＋to" },
+      { q: "Tell me about an event or festival you joined. How did you feel about it?", aim: "分詞形容詞・when／if＋現在完了" }
+    ],
+    units: ADV9_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "順番に話す", detail: "First・Then・After that・Finally を使って、起きた順に話す" },
+    { title: "感想・学びを足す", detail: "最後に Now, I think ～ や I learned that ～ で、今の気持ちや学びを言う" },
+    { title: "今週の文法を入れる", detail: "got lost・was excited about・used to・managed to など、Week9 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら How about you? などで相手に質問を返す" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV9_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
 
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
