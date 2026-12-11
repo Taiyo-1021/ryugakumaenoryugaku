@@ -1382,13 +1382,13 @@ const WEEKS = {
       ]
     },
     // Part 3 2️⃣ リピート：発音リスニングトレーニング PART2（シャドーイング、自然な速さ）から各デイ1文。
-    // 音声をもらったら、本文と照らし合わせて切り出す（Week9 と同じく、カンマまでの短いかたまり）。下は仮
+    // 本文と音声を自動で照らし合わせて（pocketsphinx）位置を決めている。Week9 と同じく、2秒前後の短いかたまりで切り出している
     repeat: [
-      { day: "Day67", text: "However, this comfort can become dangerous.", chunks: ["However, this comfort", "can become dangerous."] },
-      { day: "Day65", text: "Some students might feel isolated at home,", chunks: ["Some students might feel", "isolated at home,"] },
       { day: "Day68", text: "Some people will welcome this", chunks: ["Some people", "will welcome this"] },
-      { day: "Day66", text: "Of course, I am not completely against smartphones.", chunks: ["Of course,", "I am not completely against smartphones."] },
-      { day: "Day64", text: "Life is more convenient than before", chunks: ["Life is more convenient", "than before"] }
+      { day: "Day66", text: "kids are supposed to follow them.", chunks: ["kids are supposed", "to follow them."] },
+      { day: "Day64", text: "Life is more convenient than before", chunks: ["Life is more convenient", "than before"] },
+      { day: "Day67", text: "social media is not the whole world,", chunks: ["social media", "is not the whole world,"] },
+      { day: "Day65", text: "we must use it in a balanced way.", chunks: ["we must use it", "in a balanced way."] }
     ],
     repeatPage: "week10-kakunin-repeat.html",
     supportLine: { part2: 17, part3: 35 }, // 9割未満（Part 2：18/20未満、Part 3：音読＋リピートの合計 36/40未満）
