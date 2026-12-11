@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>確認テスト案内文</title>
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --ink: #1f2937; --muted: #6b7280;
+    --line: #d1d5db; --accent: #374151; --ok: #15803d; --ok-bg: #dcfce7; --warn-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .label { font-size: 13px; font-weight: bold; color: var(--muted); margin: 0 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 8px 14px; font-size: 15px; cursor: pointer; font-family: inherit;
+  }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+  .chip.nopdf::after { content: " ⚠"; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .row > div { flex: 1 1 220px; }
+  input[type=date] { font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; width: 100%; }
+  textarea {
+    width: 100%; min-height: 420px; font-size: 15px; line-height: 1.7; padding: 12px;
+    border: 1px solid var(--line); border-radius: 8px; font-family: inherit; resize: vertical; background: #fafafa;
+  }
+  .copy {
+    display: block; width: 100%; margin-top: 12px; padding: 16px; font-size: 18px; font-weight: bold;
+    background: var(--accent); color: #fff; border: 0; border-radius: 10px; cursor: pointer; font-family: inherit;
+  }
+  .copy.done { background: var(--ok); }
+  .warn { background: var(--warn-bg); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>確認テスト 案内文</h1>
+  <p class="lead">週と回数を選んで「コピー」を押すだけ。生徒にそのまま送れます。（講師用ページ）</p>
+
+  <div class="card">
+    <p class="label">週</p>
+    <div class="chips" id="weeks"></div>
+  </div>
+
+  <div class="card row">
+    <div>
+      <p class="label">回数</p>
+      <div class="chips" id="tries"></div>
+    </div>
+    <div>
+      <p class="label">締め切り</p>
+      <input type="date" id="deadline">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="warn" id="nopdf" hidden>この週の PDF リンクがまだ登録されていません。「（ここにPDFのリンク）」を貼りかえてから送ってください。</div>
+    <textarea id="out" spellcheck="false"></textarea>
+    <button class="copy" id="copy">コピー</button>
+    <p class="note">文面はここで直接書きかえてからコピーしてもOKです（週・回数・締め切りを変えると元に戻ります）。</p>
+  </div>
+</div>
+
+<script>
+// ===== 週ごとのデータ（新しい週を作ったらここに1行足す） =====
+const DRIVE = id => id ? `https://drive.google.com/file/d/${id}/view` : "";
+const WEEKS = [
+  { week: "Week1",  topic: "",                               pdf: "10eC5Y_iJq1baCGSjNz5xB-GHgFC9infu", video: "1zN9ChnWyrOV4n0zcDze42g_a-Uls-q2B" },
+  { week: "Week2",  topic: "不定詞・動名詞",                  pdf: "1JRCZL9t997NuvVuuInflq0-_4jNg4YYd" },
+  { week: "Week3",  topic: "時制の使い分け",                  pdf: "1jxb32cayR2Q8kQUZd4Euc-haCx0_Qqs9" },
+  { week: "Week4",  topic: "助動詞",                          pdf: "1EG3t7TAUSXRGYUcNaHz70uG7Ut0FE-W3" },
+  { week: "Week5",  topic: "比較",                            pdf: "1pxkFCi7-y6GEAibT9ys39gJXiIHlLj0n" },
+  { week: "Week6",  topic: "仮定法",                          pdf: "1heveGRhW5Sh19hSfvSoxaRAmkhMjBzUW" },
+  { week: "Week7",  topic: "現在完了",                        pdf: "11msvUFFnZqWC6oQGDvILnfBesBwMOV1T" },
+  { week: "Week8",  topic: "関係詞",                          pdf: "1Z2rSdqFhs-wIOhfziBUfR7kO_vllXbBz" },
+  { week: "Week9",  topic: "受け身・未来完了・used to など",  pdf: "16qXp9UeAmh_ti5CFTmVvqcKk9NHN0Xkj" },
+  { week: "Week10", topic: "意見を言う・聞く",                pdf: "" },
+];
+const TRIES = ["1回目", "2回目以降"];
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem("annai-" + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem("annai-" + k, v); } catch (e) {} },
+};
+let cur = WEEKS.find(w => w.week === store.get("week")) || WEEKS[WEEKS.length - 1];
+let tryIdx = 0;
+
+function nextSaturday() {
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
+  return d;
+}
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function deadlineText() {
+  const v = $("deadline").value;
+  if (!v) return "";
+  const [y, m, d] = v.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${m}/${d}（${"日月火水木金土"[dt.getDay()]}）23:59`;
+}
+
+function build() {
+  const w = cur, retake = tryIdx > 0;
+  const pdf = DRIVE(w.pdf) || "（ここにPDFのリンク）";
+  const L = ["お疲れさまです！", "", `【${w.week} 確認テストのご案内】`];
+  if (w.week === "Week1") {
+    L.push(retake ? "Week1 の確認テストです。" : "はじめての確認テストです。");
+    if (!retake) L.push("まず説明動画を見て、やり方を確認してから取り組んでください。", "", "▼ 説明動画", DRIVE(w.video));
+    L.push("", "▼ テスト（PDF）", pdf, "",
+      "PDFの中のリンクから、フォームやアプリに進めます。提出方法もPDFに書いてあります。",
+      "・所要時間：約1時間");
+    if (retake) L.push("・Part1のフォームは前回と同じものです。もう一度すべて回答してください（新しい回答で採点します）。");
+    L.push("", `締め切り：${deadlineText()}`,
+      "今の実力を知るためのテストなので、調べたりせず、気軽に取り組んでください！");
+  } else {
+    L.push(`${retake ? "" : "今週の"}確認テスト（${w.week}：${w.topic}）です。`,
+      "", "▼ テスト（PDF）", pdf, "",
+      "PDFの中のリンクから、フォーム・瞬間英作文アプリ・リピート音声に進めます。", "",
+      "・所要時間：約1時間",
+      retake ? "・Part1：グーグルフォームで提出（前回と同じフォームです。もう一度すべて回答してください）"
+             : "・Part1：グーグルフォームで提出",
+      "・Part2・3：解いているところの録画（録音）をSlackで提出",
+      "・Part4：ノートに書いた英文の写真をSlackで提出",
+      "・リピート音声は各問1回しか再生できません。録画を始めてから再生してください。",
+      "", `締め切り：${deadlineText()}`,
+      "わからないところも調べずに、今の自分の力で大丈夫です！");
+  }
+  $("out").value = L.join("\n");
+  $("nopdf").hidden = !!w.pdf;
+  $("copy").textContent = "コピー"; $("copy").classList.remove("done");
+}
+
+function renderChips() {
+  $("weeks").innerHTML = "";
+  WEEKS.forEach(w => {
+    const b = document.createElement("button");
+    b.className = "chip" + (w === cur ? " on" : "") + (w.pdf ? "" : " nopdf");
+    b.textContent = w.week;
+    b.onclick = () => { cur = w; store.set("week", w.week); renderChips(); build(); };
+    $("weeks").appendChild(b);
+  });
+  $("tries").innerHTML = "";
+  TRIES.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (i === tryIdx ? " on" : "");
+    b.textContent = t;
+    b.onclick = () => { tryIdx = i; renderChips(); build(); };
+    $("tries").appendChild(b);
+  });
+}
+
+$("deadline").value = ymd(nextSaturday());
+$("deadline").onchange = build;
+$("copy").onclick = async () => {
+  const t = $("out").value;
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { $("out").select(); document.execCommand("copy"); }
+  $("copy").textContent = "✓ コピーしました"; $("copy").classList.add("done");
+};
+renderChips(); build();
+</script>
+</body>
+</html>
