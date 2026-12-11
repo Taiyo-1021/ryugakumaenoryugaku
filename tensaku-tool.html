@@ -1326,7 +1326,7 @@ const ADV_UNITS = [
   { name: "現在完了（経験・継続・完了）", week: "W7", ex: "I've lived here for five years. I've never been to …" },
   { name: "関係詞（who・which・that・where・what）", week: "W8", ex: "I have a friend who plays tennis with me." }
 ];
-WEEKS["アドバンス Week9"] = {
+WEEKS["アドバンス Week1"] = {
   course: "advanced",
   part1SheetId: "19h0ocPBZTk3hHSDWoJ5mWfThzccCgAmigjZYVGMZtjQ", // Part 1 のフォームの回答シート
   focus: "マイライフスタイル（1日の流れ・1週間の習慣）を、土台 Week1〜8 の文法（頻度副詞・make＋人＋動詞・予定の進行形・will／be going to・used to・助動詞・比較・if・現在完了・関係詞など）を使って話す・書く",
@@ -1382,6 +1382,8 @@ WEEKS["アドバンス Week9"] = {
     sound: ""
   }
 };
+// アドバンス Week9：同じテスト（マイライフスタイル）。生徒によって進み方が違うため、週の名前だけ分けて記録する
+WEEKS["アドバンス Week9"] = Object.assign({}, WEEKS["アドバンス Week1"]);
 
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
