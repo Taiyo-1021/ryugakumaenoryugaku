@@ -1385,6 +1385,77 @@ WEEKS["アドバンス Week1"] = {
 // アドバンス Week9：同じテスト（マイライフスタイル）。生徒によって進み方が違うため、週の名前だけ分けて記録する
 WEEKS["アドバンス Week9"] = Object.assign({}, WEEKS["アドバンス Week1"]);
 
+// アドバンス Week3（Day15〜19 仕事・成長・将来・アドバイス・生活のバランス）。テーマは今週の教材と同じで、今週の型「まず考えを言う → 理由や補足を足す」と Week3 の文法を自然に使えるかを見る
+const ADV3_UNITS = [
+  { name: "考え＋理由・補足（今週の型）", week: "型", ex: "I think I should rest more because I'm always tired." },
+  { name: "can・be able to・couldn't … but now I can", week: "D15", ex: "I couldn't speak in meetings before, but now I can." },
+  { name: "現在形と現在進行形", week: "D15", ex: "I usually take the train, but this week I'm going by bike." },
+  { name: "should・must・need to", week: "D15・D16", ex: "To grow, I need to get feedback." },
+  { name: "過去形・過去進行形・First／Then", week: "D16", ex: "First, I made a plan. Then, I started." },
+  { name: "will・might・could（将来の可能性）", week: "D17", ex: "I might change jobs in the future." },
+  { name: "be going to・現在進行形（予定）", week: "D17", ex: "I'm going to take a test. I'm meeting a friend on Friday." },
+  { name: "You should・You could・Maybe you could（アドバイス）", week: "D18", ex: "Maybe you could talk to your boss." },
+  { name: "過去進行形＋when／while・未来進行形・be about to", week: "D18", ex: "I was about to leave when my phone rang." },
+  { name: "have to・You must … because …（ルール）", week: "D19", ex: "I have to sleep early because I work tomorrow." },
+  { name: "used to・was able to・had to", week: "D19", ex: "I used to work late every night." }
+];
+WEEKS["アドバンス Week3"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "仕事や生活で今できること・成長のためにしていること・将来の可能性・人へのアドバイス・生活のルールとバランスについて、まず考えを言ってから理由や補足を足す。Week3 の文法（can（今できること・前はできなかったこと）・現在形と現在進行形・should／must／need to・過去形と過去進行形・will／might／could・be going to・You should／You could・be about to・未来進行形・have to・used to）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "以前は英語の会議で話せませんでしたが、今はできます。最近は毎朝、英語のニュースを聞いています。", target: "① couldn't … before, but now I can ② 現在進行形（最近していること）", en: "I couldn't speak in English meetings before, but now I can. These days, I'm listening to English news every morning.", points: 2 },
+    { jp: "先月、私は毎日日記を書き始めました。書いている間に、小さな一歩が大切だと気づきました。", target: "① started＋-ing（過去形） ② while＋過去進行形", en: "Last month, I started writing a diary every day. While I was writing it, I realized that small steps matter.", points: 2 },
+    { jp: "成長するためには、人から意見をもらう必要があります。まず上司に聞き、次に同僚に聞きました。", target: "① need to ② First / Then（順番）", en: "To grow, I need to get feedback from others. First, I asked my boss. Then, I asked my coworkers.", points: 2 },
+    { jp: "将来、私は自分の会社を始めるかもしれません。でも来年は、まず資格を取るつもりです。", target: "① might（可能性） ② be going to（決めている予定）", en: "In the future, I might start my own business. But next year, I'm going to get a certificate first.", points: 2 },
+    { jp: "今週の金曜日、私は昔の先生に会うことになっています。先生は私の成長に驚くと思います。", target: "① 現在進行形（近い未来の予定） ② will（予測）", en: "I'm meeting my old teacher this Friday. I think my teacher will be surprised by my progress.", points: 2 },
+    { jp: "疲れているなら、少し休んだほうがいいよ。散歩してみてもいいかもね。", target: "① You should（アドバイス） ② You could（別の案）", en: "If you're tired, you should take a short break. You could also go for a walk.", points: 2 },
+    { jp: "同僚が相談に来たとき、私はちょうど帰るところでした。明日のこの時間、私はその同僚の資料作りを手伝っているでしょう。", target: "① be about to ② 未来進行形（will be＋-ing）", en: "I was about to go home when my coworker came to ask for help. At this time tomorrow, I will be helping my coworker with the report.", points: 2 },
+    { jp: "以前は毎晩、寝る前にスマホを見ていましたが、やめました。健康のために、しっかり寝なければなりません。", target: "① used to ② have to", en: "I used to look at my phone before bed every night, but I stopped. I have to get enough sleep for my health.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "今は前より上手に時間を管理できます。", en: "I can manage my time better now." },
+    { jp: "最近、私は新しいことを学ぶのを楽しんでいます。", en: "These days, I'm enjoying learning new things." },
+    { jp: "先月、私はエレベーターを使うのをやめました。", en: "I stopped using the elevator last month." },
+    { jp: "友達から電話があったとき、私は夕食を作っていました。", en: "I was cooking dinner when my friend called me." },
+    { jp: "来年、私は英語の試験を受けるつもりです。", en: "I'm going to take an English test next year." },
+    { jp: "将来、私は田舎に引っ越すかもしれません。", en: "I might move to the countryside in the future." },
+    { jp: "明日の今ごろ、私は大阪へ移動しているでしょう。", en: "I will be traveling to Osaka at this time tomorrow." },
+    { jp: "上司にアドバイスをもらってみてもいいかもね。", en: "Maybe you could ask your boss for advice." },
+    { jp: "以前は、毎日コーヒーを3杯飲んでいました。", en: "I used to drink three cups of coffee every day." },
+    { jp: "バランスを保つために、週に1日は休まなければなりません。", en: "To stay balanced, I have to take a day off once a week." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week3-kakunin-ai.html",
+    questions: [
+      { q: "What can you do now that you couldn't do before?", aim: "can／couldn't … but now I can・現在進行形" },
+      { q: "What did you start or stop doing to grow?", aim: "過去形・過去進行形・First／Then" },
+      { q: "How do you think your life will change in the next five years?", aim: "will／might／could・be going to" },
+      { q: "A friend of yours is stressed at work. What advice would you give?", aim: "You should／You could＋理由" },
+      { q: "What rules do you have to keep a good balance in your life?", aim: "have to／must＋理由・used to" }
+    ],
+    units: ADV3_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "考えを先に言う", detail: "最初に I think … / I can … などで、自分の考えをはっきり言う" },
+    { title: "理由や補足を足す", detail: "because / so / For example で、理由か補足を1つ以上足す" },
+    { title: "今週の文法を入れる", detail: "can・should・might・used to・過去進行形など、Week3 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What about you? などで相手の考えを聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV3_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
