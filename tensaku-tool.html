@@ -1383,6 +1383,77 @@ WEEKS["アドバンス Week1"] = {
   }
 };
 
+// アドバンス Week10（Day64〜68 身近な社会の話題）。テーマは今週の教材と同じで、今週の型「賛成・反対 → 理由」と Week10 の文法を自然に使えるかを見る
+const ADV10_UNITS = [
+  { name: "賛成・反対＋理由（今週の型）", week: "型", ex: "I don't completely agree. One reason is that …" },
+  { name: "the＋比較級, the＋比較級", week: "D64", ex: "The more I use my phone, the less I read books." },
+  { name: "too ～ to … ／ ～ enough to …", week: "D64", ex: "too young to use・simple enough to use" },
+  { name: "might／should／must（意見の強さ）", week: "D65", ex: "Online classes might be useful for busy people." },
+  { name: "間接疑問", week: "D65", ex: "Could you tell me how you usually study?" },
+  { name: "had better／be supposed to／might as well", week: "D66", ex: "You had better set a time limit." },
+  { name: "if／whether（〜かどうか）", week: "D66", ex: "I'm not sure whether kids need a smartphone." },
+  { name: "疑問詞＋do you think＋主語＋動詞", week: "D67", ex: "How long do you think people spend on social media?" },
+  { name: "mustn't と don't have to", week: "D67", ex: "You mustn't share your password. You don't have to reply right away." },
+  { name: "will と would", week: "D68", ex: "AI will change our jobs. I would say it is a useful tool." },
+  { name: "助動詞＋have＋過去分詞", week: "D68", ex: "Someone might have used AI to write this." }
+];
+WEEKS["アドバンス Week10"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "身近な社会の話題（テクノロジー・オンライン学習・子どもとスマホ・SNS・AI）について、賛成・反対と理由を伝える。Week10 の文法（the＋比較級・too／enough・might／should／must・間接疑問・had better・whether・疑問詞＋do you think・mustn't／don't have to・will／would・助動詞＋have＋過去分詞）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "スマホを使えば使うほど、本を読む時間が減ると思います。それに、小さい子どもはSNSを安全に使うには幼すぎます。", target: "① the＋比較級, the＋比較級 ② too ～ to …", en: "I think the more we use smartphones, the less time we have for reading books. Also, small children are too young to use social media safely.", points: 2 },
+    { jp: "オンライン授業は、忙しい人には便利かもしれません。でも、学校はもっと対面の授業を増やすべきだと思います。", target: "① might（弱い意見） ② should（すすめる意見）", en: "Online classes might be convenient for busy people. But I think schools should have more face-to-face classes.", points: 2 },
+    { jp: "あなたがふだんどうやって英語を勉強しているか、教えてもらえますか。上達するには、毎日練習し続けなければならないと思います。", target: "① 間接疑問（Could you tell me＋疑問詞） ② must（強い意見）", en: "Could you tell me how you usually study English? I think we must keep practicing every day to improve.", points: 2 },
+    { jp: "子どもにスマホが必要かどうか、私にはわかりません。でも、持たせるなら、親は使う時間を決めたほうがいいです。", target: "① whether／if（〜かどうか） ② had better", en: "I'm not sure whether kids need smartphones. But if they have one, parents had better set a time limit.", points: 2 },
+    { jp: "生徒は授業中にスマホを使ってはいけないことになっています。どうせ使えないなら、家に置いてきたほうがいいくらいです。", target: "① be supposed to ② might as well", en: "Students aren't supposed to use their phones in class. If they can't use them anyway, they might as well leave them at home.", points: 2 },
+    { jp: "人は1日にどれくらいSNSを使っていると思いますか。返信はすぐにしなくてもいいけど、パスワードは絶対に人に教えてはいけません。", target: "① 疑問詞＋do you think＋主語＋動詞 ② mustn't と don't have to", en: "How long do you think people use social media a day? You don't have to reply right away, but you mustn't share your password with anyone.", points: 2 },
+    { jp: "AIは私たちの働き方を大きく変えるでしょう。私なら、AIは危険なものではなく便利な道具だと言います。", target: "① will（予測） ② would（ひかえめな意見）", en: "AI will greatly change the way we work. I would say AI is a useful tool, not a danger.", points: 2 },
+    { jp: "このレポートは、だれかがAIを使って書いたのかもしれません。今のAIは、自然な英語を書けるほど賢いです。", target: "① 助動詞＋have＋過去分詞（might have used） ② ～ enough to …", en: "Someone might have used AI to write this report. AI is now smart enough to write natural English.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "私は、テクノロジーは私たちの生活を便利にしてくれると思います。", en: "I think technology makes our lives easier." },
+    { jp: "私はオンライン授業に賛成です。通学に時間を使わなくていいからです。", en: "I agree with online classes because we don't have to spend time commuting." },
+    { jp: "子どもは、スマホを持つにはまだ幼すぎると思います。", en: "I think kids are still too young to have smartphones." },
+    { jp: "夜はスマホを使わないほうがいいです。", en: "You had better not use your phone at night." },
+    { jp: "SNSは便利だけど、ストレスの原因にもなりえます。", en: "Social media is useful, but it can also cause stress." },
+    { jp: "SNSの情報を信じていいかどうか、私にはわかりません。", en: "I'm not sure whether we can trust information on social media." },
+    { jp: "子どもは何歳になったらスマホを持っていいと思いますか。", en: "How old do you think kids should be to have a smartphone?" },
+    { jp: "AIは、これから私たちの生活をもっと便利にするでしょう。", en: "AI will make our lives more convenient in the future." },
+    { jp: "人はAIに頼りすぎるかもしれません。", en: "People might depend on AI too much." },
+    { jp: "宿題はすぐにやらなくてもいいけど、締め切りは守らなければなりません。", en: "You don't have to do your homework right away, but you must meet the deadline." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week10-kakunin-ai.html",
+    questions: [
+      { q: "Do you think technology makes our lives better?", aim: "賛成・反対＋理由・the＋比較級" },
+      { q: "Do you think online study is better than face-to-face classes?", aim: "might／should／must・間接疑問" },
+      { q: "Should kids have their own smartphones?", aim: "had better・whether" },
+      { q: "Does social media help people stay connected, or does it cause more stress?", aim: "mustn't／don't have to・疑問詞＋do you think" },
+      { q: "How do you think AI will change our lives in the future?", aim: "will／would・助動詞＋have＋過去分詞" }
+    ],
+    units: ADV10_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "立場を先に言う", detail: "最初に I agree. / I don't completely agree. などで、賛成か反対かをはっきり言う" },
+    { title: "理由と例を足す", detail: "because / One reason is that / For example で、理由か具体例を1つ以上足す" },
+    { title: "今週の文法を入れる", detail: "might・should・had better・whether・would など、Week10 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What do you think? などで相手の意見を聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV10_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
