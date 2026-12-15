@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会話チャンククイズ100</title>
+<meta name="description" content="日常会話でよく使う英語のチャンク100個を、10の場面別クイズで練習できます。">
+<style>
+  :root{
+    --main:#ea580c;
+    --main-dark:#c2410c;
+    --main-soft:#fff7ed;
+    --green:#16a34a;
+    --red:#dc2626;
+    --gray:#6b7280;
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --text:#1f2937;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+  }
+  #app{
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    padding:20px 16px 40px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:24px 20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  }
+  h1{font-size:1.4rem;margin:0 0 8px;}
+  h2{font-size:1.1rem;margin:0 0 12px;}
+  p{line-height:1.6;}
+  button{font-family:inherit;color:inherit;}
+  .muted{color:var(--gray);font-size:0.9rem;}
+
+  /* home */
+  .total-box{
+    margin:14px 0 4px;
+    padding:12px 14px;
+    background:var(--main-soft);
+    border-radius:12px;
+    font-size:0.92rem;
+  }
+  .total-box b{color:var(--main);font-size:1.1rem;}
+  .bar-bg{width:100%;height:8px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--main);transition:width 0.2s;}
+  .total-box .bar-bg{margin-top:8px;background:#fed7aa;}
+  .theme-list{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+  .theme-row{
+    display:flex;
+    align-items:stretch;
+    gap:8px;
+  }
+  .theme-btn{
+    flex:1;
+    min-width:0;
+    text-align:left;
+    padding:12px 14px;
+    border:2px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    cursor:pointer;
+    font-size:1rem;
+    line-height:1.4;
+  }
+  .theme-btn:active{background:#f3f4f6;}
+  .theme-btn .t-name{font-weight:bold;display:block;}
+  .theme-btn .t-sub{display:block;font-size:0.78rem;color:var(--gray);margin-top:2px;}
+  .theme-btn .bar-bg{height:5px;margin-top:8px;}
+  .theme-btn.all-done{border-color:#bbf7d0;}
+  .theme-btn.all-done .bar-fill{background:var(--green);}
+  .list-btn{
+    flex:none;
+    width:56px;
+    border:2px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    font-size:0.78rem;
+    color:var(--gray);
+    cursor:pointer;
+  }
+  .list-btn:active{background:#f3f4f6;}
+  .big-btn{
+    width:100%;
+    padding:16px;
+    font-size:1.1rem;
+    font-weight:bold;
+    border:none;
+    border-radius:12px;
+    background:var(--main);
+    color:#fff;
+    cursor:pointer;
+    margin-top:20px;
+    transition:background 0.15s;
+  }
+  .big-btn:active{background:var(--main-dark);}
+  .sub-btn{
+    width:100%;
+    padding:14px;
+    font-size:1rem;
+    font-weight:bold;
+    border:2px solid var(--main);
+    border-radius:12px;
+    background:#fff;
+    color:var(--main);
+    cursor:pointer;
+    margin-top:12px;
+  }
+  .sub-btn:active{background:var(--main-soft);}
+  .review-btn{background:#1f2937;margin-top:16px;}
+  .review-btn:active{background:#111827;}
+  .text-btn{
+    display:block;
+    margin:22px auto 0;
+    border:none;
+    background:none;
+    color:var(--gray);
+    font-size:0.82rem;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .back-link{
+    border:none;
+    background:none;
+    color:var(--gray);
+    font-size:0.88rem;
+    padding:0 0 12px;
+    cursor:pointer;
+    text-align:left;
+  }
+
+  /* quiz */
+  .progress-wrap{margin-bottom:16px;}
+  .progress-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.85rem;
+    color:var(--gray);
+    margin-bottom:6px;
+  }
+  .section-tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:bold;
+    padding:3px 10px;
+    border-radius:999px;
+    margin-bottom:10px;
+    color:#fff;
+  }
+  .tag-meaning{background:#16a34a;}
+  .tag-blank{background:#1f2937;}
+  .q-lead{font-size:0.9rem;color:var(--gray);margin:0 0 8px;}
+  .question-text{
+    font-size:1.15rem;
+    line-height:1.7;
+    margin:0 0 6px;
+    font-weight:bold;
+  }
+  .question-sub{font-size:0.95rem;line-height:1.6;margin:0 0 6px;color:var(--text);}
+  .options{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+  .option-btn{
+    text-align:left;
+    padding:16px;
+    font-size:1rem;
+    border:2px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    cursor:pointer;
+    transition:border-color 0.15s, background 0.15s;
+    line-height:1.5;
+  }
+  .option-btn:active{background:#f3f4f6;}
+  .option-btn.selected-correct,.option-btn.reveal-correct{border-color:var(--green);background:#f0fdf4;}
+  .option-btn.selected-wrong{border-color:var(--red);background:#fef2f2;}
+  .option-btn:disabled{cursor:default;color:var(--text);}
+  .feedback-box{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+  .feedback-correct{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;}
+  .feedback-wrong{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;}
+  .fb-head{font-weight:bold;margin-bottom:6px;}
+  .chunk-info{color:var(--text);}
+  .chunk-info .ph{font-weight:bold;font-size:1.05rem;}
+  .chunk-info .mn{font-size:0.92rem;}
+  .chunk-info .ex{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,0.15);}
+  .chunk-info .ex-en{display:block;}
+  .chunk-info .ex-en b{background:linear-gradient(transparent 60%,#fde68a 60%);}
+  .chunk-info .ex-jp{display:block;font-size:0.88rem;color:var(--gray);}
+
+  /* result */
+  .score-circle{text-align:center;margin:10px 0 20px;}
+  .score-num{font-size:2.6rem;font-weight:bold;color:var(--main);}
+  .score-sub{color:var(--gray);font-size:0.95rem;}
+  .result-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .result-item{
+    padding:12px 14px;
+    border-radius:12px;
+    font-size:0.92rem;
+    line-height:1.6;
+  }
+  .result-item.ok{background:#f0fdf4;border:1px solid #bbf7d0;}
+  .result-item.ng{background:#fef2f2;border:1px solid #fecaca;}
+  .result-item .mark{font-weight:bold;margin-right:6px;}
+  .result-item.ok .mark{color:var(--green);}
+  .result-item.ng .mark{color:var(--red);}
+
+  /* list */
+  .chunk-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .chunk-item{
+    padding:12px 14px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+  .chunk-item .state{float:right;font-size:0.75rem;color:var(--gray);margin-left:8px;}
+  .chunk-item .state.ok{color:var(--green);font-weight:bold;}
+  .chunk-item .state.ng{color:#ea580c;font-weight:bold;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/*
+  テーマ10個 × チャンク10個 = 100個
+  p: チャンク（フレーズ） / m: 意味 / e: 例文（[ ] の中が空所になる部分） / j: 例文の日本語訳
+*/
+const THEMES = [
+  { id:"t1", name:"あいさつ・近況", icon:"👋", chunks:[
+    { p:"It's been a while.", m:"久しぶりだね", e:"Hi, Ken! [It's been a while].", j:"やあ、ケン！久しぶりだね。" },
+    { p:"How have you been?", m:"元気にしてた？", e:"Wow, [how have you been]?", j:"わあ、元気にしてた？" },
+    { p:"catch up with ~", m:"〜と近況を話す", e:"I want to [catch up with] my old friends.", j:"昔の友だちと近況を話したい。" },
+    { p:"run into ~", m:"〜にばったり会う", e:"I [ran into] my teacher at the station.", j:"駅で先生にばったり会った。" },
+    { p:"keep in touch", m:"連絡を取り合う", e:"Let's [keep in touch] after you move.", j:"引っ越したあとも連絡を取り合おうね。" },
+    { p:"say hi to ~", m:"〜によろしく伝える", e:"Please [say hi to] your family for me.", j:"ご家族によろしく伝えてね。" },
+    { p:"same as usual", m:"いつもどおり", e:"My week was the [same as usual].", j:"今週はいつもどおりだったよ。" },
+    { p:"be busy with ~", m:"〜で忙しい", e:"I've [been busy with] work lately.", j:"最近は仕事で忙しいんだ。" },
+    { p:"nothing special", m:"特に何もない", e:"I did [nothing special] last weekend.", j:"先週末は特に何もしなかったよ。" },
+    { p:"be doing well", m:"元気にやっている", e:"My parents are [doing well].", j:"両親は元気にやっているよ。" }
+  ]},
+  { id:"t2", name:"予定・約束", icon:"📅", chunks:[
+    { p:"look forward to ~", m:"〜を楽しみにする", e:"I'm [looking forward to] the trip.", j:"旅行を楽しみにしているよ。" },
+    { p:"be supposed to ~", m:"〜することになっている", e:"I'm [supposed to] meet her at three.", j:"3時に彼女と会うことになっているんだ。" },
+    { p:"can't make it", m:"都合がつかない／行けない", e:"Sorry, I [can't make it] tomorrow.", j:"ごめん、明日は行けないんだ。" },
+    { p:"on my way", m:"向かっているところ", e:"I'm [on my way] to the station now.", j:"今、駅に向かっているところだよ。" },
+    { p:"be running late", m:"遅れそうだ", e:"I'm [running late] because of the traffic.", j:"渋滞のせいで遅れそうなんだ。" },
+    { p:"make plans", m:"予定を立てる", e:"Let's [make plans] for the summer.", j:"夏の予定を立てようよ。" },
+    { p:"be free on ~", m:"〜（曜日）は空いている", e:"Are you [free on] Saturday?", j:"土曜日は空いてる？" },
+    { p:"let me know", m:"知らせて／教えて", e:"Please [let me know] when you arrive.", j:"着いたら知らせてね。" },
+    { p:"How about ~ing?", m:"〜するのはどう？", e:"It's sunny today. So [how about] going to the beach?", j:"今日は晴れてるね。ビーチに行くのはどう？" },
+    { p:"put off ~", m:"〜を延期する", e:"We had to [put off] the meeting.", j:"会議を延期しなければならなかった。" }
+  ]},
+  { id:"t3", name:"気持ち・体調", icon:"💭", chunks:[
+    { p:"feel like ~ing", m:"〜したい気分だ", e:"I [feel like] eating something sweet.", j:"何か甘いものを食べたい気分。" },
+    { p:"be worried about ~", m:"〜が心配だ", e:"I'm [worried about] the test tomorrow.", j:"明日のテストが心配なんだ。" },
+    { p:"be tired of ~", m:"〜にうんざりしている", e:"I'm [tired of] this cold weather.", j:"この寒い天気にはうんざりだよ。" },
+    { p:"can't wait to ~", m:"〜するのが待ちきれない", e:"I [can't wait to] see you again.", j:"また会うのが待ちきれないよ。" },
+    { p:"be in a good mood", m:"機嫌がいい", e:"My boss is [in a good mood] today.", j:"上司は今日、機嫌がいい。" },
+    { p:"get nervous", m:"緊張する", e:"I always [get nervous] before a speech.", j:"スピーチの前はいつも緊張する。" },
+    { p:"feel better", m:"気分（体調）がよくなる", e:"I hope you [feel better] soon.", j:"早くよくなるといいね。" },
+    { p:"have a cold", m:"風邪をひいている", e:"I think I [have a cold].", j:"風邪をひいているみたい。" },
+    { p:"be proud of ~", m:"〜を誇りに思う", e:"I'm really [proud of] you.", j:"あなたのことを本当に誇りに思うよ。" },
+    { p:"cheer ~ up", m:"〜を元気づける", e:"This song always [cheers me up].", j:"この曲はいつも私を元気づけてくれる。" }
+  ]},
+  { id:"t4", name:"意見を言う", icon:"💬", chunks:[
+    { p:"it depends on ~", m:"〜による", e:"I'd like to go, but [it depends on] the weather.", j:"行きたいけど、天気によるね。" },
+    { p:"agree with ~", m:"〜に賛成する", e:"I [agree with] you on that point.", j:"その点はあなたに賛成だよ。" },
+    { p:"in my opinion", m:"私の考えでは", e:"Well, [in my opinion], we need more time.", j:"うーん、私の考えでは、もっと時間が必要だね。" },
+    { p:"be not sure about ~", m:"〜についてはよくわからない", e:"I'm [not sure about] that.", j:"それについてはよくわからないな。" },
+    { p:"make sense", m:"筋が通っている／なるほどと思える", e:"Your idea [makes sense] to me.", j:"あなたの考えは、なるほどと思えるよ。" },
+    { p:"What do you think of ~?", m:"〜をどう思う？", e:"Hey, [what do you think of] this color?", j:"ねえ、この色どう思う？" },
+    { p:"change my mind", m:"考えが変わる／気が変わる", e:"I [changed my mind] after talking with him.", j:"彼と話して考えが変わった。" },
+    { p:"to be honest", m:"正直に言うと", e:"I didn't like it, [to be honest].", j:"正直に言うと、それは好きじゃなかった。" },
+    { p:"the point is ~", m:"大事なのは〜だ", e:"Anyway, [the point is] we need to start early.", j:"とにかく、大事なのは早く始めないといけないということだよ。" },
+    { p:"would rather ~", m:"（どちらかといえば）〜するほうがいい", e:"I [would rather] stay home tonight.", j:"今夜は家にいるほうがいいな。" }
+  ]},
+  { id:"t5", name:"お願い・手伝い", icon:"🙏", chunks:[
+    { p:"do me a favor", m:"私のお願いを聞く", e:"Can you [do me a favor]?", j:"ちょっとお願いしてもいい？" },
+    { p:"Would you mind ~ing?", m:"〜していただけませんか", e:"Excuse me, [would you mind] opening the window?", j:"すみません、窓を開けていただけませんか。" },
+    { p:"feel free to ~", m:"遠慮なく〜する", e:"Please [feel free to] ask me anything.", j:"遠慮なく何でも聞いてね。" },
+    { p:"help me with ~", m:"私の〜を手伝う", e:"Could you [help me with] my homework?", j:"宿題を手伝ってくれない？" },
+    { p:"take a look at ~", m:"〜をちょっと見る", e:"Could you [take a look at] my email?", j:"私のメールをちょっと見てくれませんか。" },
+    { p:"take your time", m:"ゆっくりやる／急がなくていい", e:"There's no rush, so [take your time].", j:"急がなくていいから、ゆっくりどうぞ。" },
+    { p:"go ahead", m:"どうぞ（先にやって）", e:"If you want to use it first, [go ahead].", j:"先に使いたかったら、どうぞ。" },
+    { p:"Thanks for ~ing.", m:"〜してくれてありがとう", e:"Hey, [thanks for] helping me yesterday.", j:"ねえ、昨日は手伝ってくれてありがとう。" },
+    { p:"Is it okay if ~?", m:"〜してもいいですか", e:"Excuse me, [is it okay if] I sit here?", j:"すみません、ここに座ってもいいですか。" },
+    { p:"ask for ~", m:"〜を求める／頼む", e:"Don't be afraid to [ask for] help.", j:"助けを求めるのをこわがらないで。" }
+  ]},
+  { id:"t6", name:"食事・買い物", icon:"🍽️", chunks:[
+    { p:"eat out", m:"外食する", e:"We usually [eat out] on Fridays.", j:"金曜日はたいてい外食する。" },
+    { p:"I'll have ~.", m:"〜にします（注文する時）", e:"Hmm... [I'll have] the pasta, please.", j:"うーん…パスタにします。" },
+    { p:"for here or to go", m:"店内で食べるか、持ち帰りか", e:"Is that [for here or to go]?", j:"店内でお召し上がりですか、お持ち帰りですか。" },
+    { p:"split the bill", m:"割り勘にする", e:"Let's [split the bill] tonight.", j:"今夜は割り勘にしよう。" },
+    { p:"I'm full.", m:"お腹がいっぱいです", e:"No more for me, thanks. [I'm full].", j:"もう結構です、ありがとう。お腹がいっぱいです。" },
+    { p:"try on ~", m:"〜を試着する", e:"Can I [try on] this jacket?", j:"このジャケットを試着してもいいですか。" },
+    { p:"look for ~", m:"〜を探す", e:"I'm [looking for] a birthday present.", j:"誕生日プレゼントを探しているんです。" },
+    { p:"be on sale", m:"セール中だ", e:"These shoes are [on sale] this week.", j:"この靴は今週セール中だよ。" },
+    { p:"pay by card", m:"カードで払う", e:"Can I [pay by card] here?", j:"ここはカードで払えますか。" },
+    { p:"just looking", m:"見ているだけ", e:"No, thank you. I'm [just looking].", j:"いいえ、大丈夫です。見ているだけなので。" }
+  ]},
+  { id:"t7", name:"仕事・勉強", icon:"💼", chunks:[
+    { p:"work on ~", m:"〜に取り組む", e:"I'm [working on] a new project.", j:"新しいプロジェクトに取り組んでいるんだ。" },
+    { p:"figure out ~", m:"〜を（考えて）理解する・解決する", e:"I can't [figure out] this problem.", j:"この問題がどうしても解けない。" },
+    { p:"be in charge of ~", m:"〜を担当している", e:"She is [in charge of] sales.", j:"彼女は営業を担当している。" },
+    { p:"take a day off", m:"1日休みを取る", e:"I want to [take a day off] next week.", j:"来週、1日休みを取りたい。" },
+    { p:"get used to ~", m:"〜に慣れる", e:"I finally [got used to] my new job.", j:"やっと新しい仕事に慣れた。" },
+    { p:"be good at ~", m:"〜が得意だ", e:"He is [good at] explaining things.", j:"彼は物事を説明するのが得意だ。" },
+    { p:"hand in ~", m:"〜を提出する", e:"I have to [hand in] this report today.", j:"今日このレポートを提出しなきゃ。" },
+    { p:"on time", m:"時間どおりに", e:"The meeting started [on time].", j:"会議は時間どおりに始まった。" },
+    { p:"keep ~ing", m:"〜し続ける", e:"Just [keep practicing] every day.", j:"とにかく毎日練習し続けよう。" },
+    { p:"give up", m:"あきらめる", e:"Don't [give up] so easily.", j:"そんなに簡単にあきらめないで。" }
+  ]},
+  { id:"t8", name:"毎日の習慣", icon:"⏰", chunks:[
+    { p:"stay up late", m:"夜ふかしする", e:"I [stayed up late] watching videos.", j:"動画を見て夜ふかしした。" },
+    { p:"work out", m:"運動する／筋トレする", e:"I [work out] at the gym twice a week.", j:"週に2回ジムで運動している。" },
+    { p:"get up", m:"起きる", e:"I usually [get up] at six.", j:"たいてい6時に起きる。" },
+    { p:"get ready for ~", m:"〜の準備をする", e:"It takes me an hour to [get ready for] work.", j:"仕事に行く準備に1時間かかる。" },
+    { p:"take a shower", m:"シャワーを浴びる", e:"I always [take a shower] in the morning.", j:"いつも朝にシャワーを浴びる。" },
+    { p:"do the laundry", m:"洗濯をする", e:"I [do the laundry] on Sundays.", j:"日曜日に洗濯をする。" },
+    { p:"in my free time", m:"空いた時間に", e:"I read books [in my free time].", j:"空いた時間に本を読む。" },
+    { p:"used to ~", m:"以前は〜していた", e:"I [used to] play tennis in high school.", j:"高校の時はテニスをしていた。" },
+    { p:"go for a walk", m:"散歩に行く", e:"Let's [go for a walk] after dinner.", j:"夕食のあと散歩に行こう。" },
+    { p:"once in a while", m:"たまに", e:"I cook dinner [once in a while].", j:"たまに夕食を作る。" }
+  ]},
+  { id:"t9", name:"人づきあい", icon:"🤝", chunks:[
+    { p:"get along with ~", m:"〜と仲よくやる", e:"I [get along with] my coworkers.", j:"同僚とは仲よくやっている。" },
+    { p:"hang out with ~", m:"〜と遊ぶ／一緒にすごす", e:"I often [hang out with] my friends from college.", j:"大学時代の友だちとよく遊ぶ。" },
+    { p:"get to know ~", m:"〜のことを知っていく", e:"I want to [get to know] her better.", j:"彼女のことをもっとよく知りたい。" },
+    { p:"have a lot in common", m:"共通点が多い", e:"We [have a lot in common].", j:"私たちは共通点が多い。" },
+    { p:"make friends with ~", m:"〜と友だちになる", e:"I [made friends with] my neighbor.", j:"近所の人と友だちになった。" },
+    { p:"count on ~", m:"〜を頼りにする", e:"You can always [count on] me.", j:"いつでも私を頼っていいよ。" },
+    { p:"take care of ~", m:"〜の世話をする", e:"I [take care of] my little brother.", j:"弟の世話をしている。" },
+    { p:"have a fight with ~", m:"〜とけんかする", e:"I [had a fight with] my sister.", j:"姉とけんかした。" },
+    { p:"make up with ~", m:"〜と仲直りする", e:"I want to [make up with] him.", j:"彼と仲直りしたい。" },
+    { p:"be close to ~", m:"〜と仲がいい", e:"I'm very [close to] my grandmother.", j:"祖母ととても仲がいい。" }
+  ]},
+  { id:"t10", name:"困ったとき・聞き返す", icon:"🆘", chunks:[
+    { p:"What do you mean?", m:"どういう意味？", e:"Sorry, [what do you mean] by that?", j:"ごめん、それはどういう意味？" },
+    { p:"Could you say that again?", m:"もう一度言っていただけますか", e:"Sorry, [could you say that again]?", j:"すみません、もう一度言っていただけますか。" },
+    { p:"I didn't catch that.", m:"聞き取れませんでした", e:"Sorry, I [didn't catch that].", j:"すみません、聞き取れませんでした。" },
+    { p:"How do you say ~ in English?", m:"〜は英語で何と言いますか", e:"Excuse me, [how do you say] this in English?", j:"すみません、これは英語で何と言いますか。" },
+    { p:"run out of ~", m:"〜を切らす／〜がなくなる", e:"We [ran out of] milk.", j:"牛乳を切らしてしまった。" },
+    { p:"get lost", m:"道に迷う", e:"I [got lost] on my way to the hotel.", j:"ホテルに行く途中で道に迷った。" },
+    { p:"something is wrong with ~", m:"〜の調子がおかしい", e:"I think [something is wrong with] my phone.", j:"スマホの調子がおかしいみたい。" },
+    { p:"have no idea", m:"まったくわからない", e:"I [have no idea] where my keys are.", j:"鍵がどこにあるか、まったくわからない。" },
+    { p:"never mind", m:"なんでもない／気にしないで", e:"Oh, [never mind]. I found it.", j:"あ、なんでもない。見つかったよ。" },
+    { p:"be in trouble", m:"困っている", e:"Please call me if you're [in trouble].", j:"困ったら電話してね。" }
+  ]}
+];
+
+// チャンクに通し番号とテーマを持たせる
+const ALL = [];
+THEMES.forEach(t => t.chunks.forEach((c, i) => { c.id = t.id + "-" + (i + 1); c.theme = t; ALL.push(c); }));
+const TOTAL = ALL.length;
+const PER_ROUND = 10;
+const OPTION_COUNT = 3;
+
+// ---- 保存（localStorage）----
+const SAVE_KEY = "present-chunk-quiz-v1";
+function loadSave(){
+  try{
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
+    return { ok: s.ok || {}, miss: s.miss || {}, best: s.best || {} };
+  }catch(e){ return { ok:{}, miss:{}, best:{} }; }
+}
+function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
+let save = loadSave();
+
+let state = { screen:"home", theme:null, review:false, quiz:[], current:0, answers:[], locked:false };
+const app = document.getElementById("app");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+const blankPart = c => c.e.match(/\[(.+?)\]/)[1];
+const exBlank = c => escapeHtml(c.e).replace(/\[.+?\]/, "(　　　)");
+const exFull = c => escapeHtml(c.e).replace(/\[(.+?)\]/, "<b>$1</b>");
+const okCount = t => t.chunks.filter(c => save.ok[c.id]).length;
+const missList = () => ALL.filter(c => save.miss[c.id]);
+
+// type: "meaning" = 日本語の意味 → チャンクを選ぶ / "blank" = 例文の空所に入るチャンクを選ぶ
+function makeQuestion(chunk, type){
+  const others = shuffle(chunk.theme.chunks.filter(c => c !== chunk)).slice(0, OPTION_COUNT - 1);
+  const label = type === "meaning" ? (c => c.p) : blankPart;
+  const options = shuffle([chunk, ...others]).map(c => ({ text: label(c), correct: c === chunk }));
+  return { chunk, type, options };
+}
+function buildQuiz(chunks){
+  const picked = shuffle(chunks).slice(0, PER_ROUND);
+  const half = Math.ceil(picked.length / 2);
+  return shuffle(picked.map((c, i) => makeQuestion(c, i < half ? "meaning" : "blank")));
+}
+function startTheme(t){
+  state = { screen:"quiz", theme:t, review:false, quiz:buildQuiz(t.chunks), current:0, answers:[], locked:false };
+  render();
+}
+function startReview(){
+  state = { screen:"quiz", theme:null, review:true, quiz:buildQuiz(missList()), current:0, answers:[], locked:false };
+  render();
+}
+function goHome(){ state = { screen:"home", theme:null, review:false, quiz:[], current:0, answers:[], locked:false }; render(); }
+
+function render(){
+  if(state.screen === "home") renderHome();
+  else if(state.screen === "quiz") renderQuiz();
+  else if(state.screen === "list") renderList();
+  else renderResult();
+  window.scrollTo(0, 0);
+}
+
+function renderHome(){
+  const totalOk = ALL.filter(c => save.ok[c.id]).length;
+  const miss = missList().length;
+  app.innerHTML = `
+    <div class="card">
+      <h1>会話チャンククイズ100</h1>
+      <p class="muted">日常会話でよく使うチャンク（決まった言い回し）を、場面ごとに10個ずつ集めました。テーマを選ぶと10問のクイズが始まります。</p>
+      <div class="total-box">
+        正解したチャンク <b>${totalOk}</b> / ${TOTAL}
+        <div class="bar-bg"><div class="bar-fill" style="width:${(totalOk / TOTAL) * 100}%"></div></div>
+      </div>
+      ${miss > 0 ? `<button class="big-btn review-btn" id="review-btn">まちがえたチャンクを復習する（${miss}個）</button>` : ``}
+      <div class="theme-list">
+        ${THEMES.map((t, i) => {
+          const n = okCount(t);
+          const best = save.best[t.id];
+          return `
+          <div class="theme-row">
+            <button class="theme-btn ${n === t.chunks.length ? "all-done" : ""}" data-theme="${i}">
+              <span class="t-name">${t.icon} ${escapeHtml(t.name)}</span>
+              <span class="t-sub">正解ずみ ${n} / ${t.chunks.length}${best != null ? "　最高 " + best + "問正解" : ""}</span>
+              <div class="bar-bg"><div class="bar-fill" style="width:${(n / t.chunks.length) * 100}%"></div></div>
+            </button>
+            <button class="list-btn" data-list="${i}" aria-label="${escapeHtml(t.name)}のチャンク一覧">一覧</button>
+          </div>`;
+        }).join("")}
+      </div>
+      <button class="text-btn" id="reset-btn">記録をリセットする</button>
+    </div>
+  `;
+  app.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => startTheme(THEMES[+b.dataset.theme]));
+  app.querySelectorAll("[data-list]").forEach(b => b.onclick = () => { state.screen = "list"; state.theme = THEMES[+b.dataset.list]; render(); });
+  const rv = document.getElementById("review-btn");
+  if(rv) rv.onclick = startReview;
+  document.getElementById("reset-btn").onclick = () => {
+    if(confirm("正解の記録とまちがえた記録をすべて消します。よろしいですか？")){
+      save = { ok:{}, miss:{}, best:{} };
+      persist();
+      render();
+    }
+  };
+}
+
+function chunkInfoHtml(c){
+  return `
+    <div class="chunk-info">
+      <div class="ph">${escapeHtml(c.p)}</div>
+      <div class="mn">${escapeHtml(c.m)}</div>
+      <div class="ex">
+        <span class="ex-en">${exFull(c)}</span>
+        <span class="ex-jp">${escapeHtml(c.j)}</span>
+      </div>
+    </div>`;
+}
+
+function renderQuiz(){
+  const q = state.quiz[state.current];
+  const c = q.chunk;
+  const total = state.quiz.length;
+  const title = state.review ? "まちがえたチャンクの復習" : state.theme.icon + " " + state.theme.name;
+  app.innerHTML = `
+    <button class="back-link" id="quit-btn">← テーマ選択にもどる</button>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>${escapeHtml(title)}</span>
+        <span>問題 ${state.current + 1} / ${total}</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(state.current / total) * 100}%"></div></div>
+    </div>
+    <div class="card">
+      ${q.type === "meaning" ? `
+        <span class="section-tag tag-meaning">意味 → チャンク</span>
+        <p class="q-lead">次の意味になるチャンクはどれ？</p>
+        <p class="question-text">「${escapeHtml(c.m)}」</p>
+      ` : `
+        <span class="section-tag tag-blank">例文の空所</span>
+        <p class="q-lead">(　　　) に入るチャンクはどれ？</p>
+        <p class="question-text">${exBlank(c)}</p>
+        <p class="question-sub">${escapeHtml(c.j)}</p>
+      `}
+      <div class="options" id="options"></div>
+      <div id="feedback-area"></div>
+      <button class="big-btn" id="next-btn" style="display:none;">次へ</button>
+    </div>
+  `;
+  document.getElementById("quit-btn").onclick = goHome;
+  const wrap = document.getElementById("options");
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(i);
+    wrap.appendChild(btn);
+  });
+}
+
+function selectOption(i){
+  if(state.locked) return;
+  state.locked = true;
+  const q = state.quiz[state.current];
+  const isCorrect = q.options[i].correct;
+  state.answers[state.current] = { selected:i, isCorrect };
+
+  // 進み具合を保存：正解したら「正解したチャンク」に入れ、まちがえたら復習リストに入れる
+  if(isCorrect){ save.ok[q.chunk.id] = 1; delete save.miss[q.chunk.id]; }
+  else { save.miss[q.chunk.id] = 1; delete save.ok[q.chunk.id]; }
+  persist();
+
+  document.querySelectorAll("#options .option-btn").forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === i) btn.classList.add(isCorrect ? "selected-correct" : "selected-wrong");
+    else if(q.options[idx].correct) btn.classList.add("reveal-correct");
+  });
+  document.getElementById("feedback-area").innerHTML = `
+    <div class="feedback-box ${isCorrect ? "feedback-correct" : "feedback-wrong"}">
+      <div class="fb-head">${isCorrect ? "○ 正解！" : "× 不正解"}</div>
+      ${chunkInfoHtml(q.chunk)}
+    </div>
+  `;
+  const nextBtn = document.getElementById("next-btn");
+  const last = state.current === state.quiz.length - 1;
+  nextBtn.style.display = "block";
+  nextBtn.textContent = last ? "結果を見る" : "次へ";
+  nextBtn.onclick = () => {
+    if(last){
+      const score = state.answers.filter(a => a.isCorrect).length;
+      if(!state.review){
+        const t = state.theme;
+        if(save.best[t.id] == null || score > save.best[t.id]){ save.best[t.id] = score; persist(); }
+      }
+      state.screen = "result";
+    } else {
+      state.current++;
+      state.locked = false;
+    }
+    render();
+  };
+  nextBtn.scrollIntoView({ block:"nearest", behavior:"smooth" });
+}
+
+function renderResult(){
+  const total = state.quiz.length;
+  const score = state.answers.filter(a => a.isCorrect).length;
+  const title = state.review ? "まちがえたチャンクの復習" : state.theme.icon + " " + state.theme.name;
+  const wrong = state.quiz.filter((q, i) => !state.answers[i].isCorrect);
+  const right = state.quiz.filter((q, i) => state.answers[i].isCorrect);
+  const item = (q, ok) => `
+    <div class="result-item ${ok ? "ok" : "ng"}">
+      <span class="mark">${ok ? "○" : "×"}</span>${chunkInfoHtml(q.chunk)}
+    </div>`;
+  const miss = missList().length;
+  app.innerHTML = `
+    <div class="card">
+      <h1>結果</h1>
+      <p class="muted">${escapeHtml(title)}</p>
+      <div class="score-circle">
+        <div class="score-num">${score} / ${total}</div>
+        <div class="score-sub">${score === total ? "全問正解です！" : "まちがえたチャンクは、例文を声に出して読んでみましょう。"}</div>
+      </div>
+      ${wrong.length ? `<h2>まちがえたチャンク（${wrong.length}個）</h2><div class="result-list">${wrong.map(q => item(q, false)).join("")}</div>` : ``}
+      ${right.length ? `<h2 style="margin-top:24px;">正解したチャンク（${right.length}個）</h2><div class="result-list">${right.map(q => item(q, true)).join("")}</div>` : ``}
+      ${state.review
+        ? (miss > 0 ? `<button class="big-btn review-btn" id="again-btn">残りを復習する（${miss}個）</button>` : ``)
+        : `<button class="big-btn" id="again-btn">同じテーマをもう一度</button>`}
+      <button class="sub-btn" id="home-btn">テーマ選択にもどる</button>
+    </div>
+  `;
+  const again = document.getElementById("again-btn");
+  if(again) again.onclick = () => state.review ? startReview() : startTheme(state.theme);
+  document.getElementById("home-btn").onclick = goHome;
+}
+
+function renderList(){
+  const t = state.theme;
+  app.innerHTML = `
+    <button class="back-link" id="quit-btn">← テーマ選択にもどる</button>
+    <div class="card">
+      <h1>${t.icon} ${escapeHtml(t.name)}</h1>
+      <p class="muted">このテーマのチャンク${t.chunks.length}個の一覧です。</p>
+      <div class="chunk-list">
+        ${t.chunks.map(c => `
+          <div class="chunk-item">
+            ${save.ok[c.id] ? `<span class="state ok">○ 正解ずみ</span>` : save.miss[c.id] ? `<span class="state ng">復習</span>` : ``}
+            ${chunkInfoHtml(c)}
+          </div>`).join("")}
+      </div>
+      <button class="big-btn" id="start-btn">このテーマのクイズを始める</button>
+    </div>
+  `;
+  document.getElementById("quit-btn").onclick = goHome;
+  document.getElementById("start-btn").onclick = () => startTheme(t);
+}
+
+render();
+</script>
+</body>
+</html>

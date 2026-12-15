@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>KONのスラングメモ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="友だちとの会話やSNSでよく見るカジュアルな英語表現・スラングを場面別にまとめた80個のメモ。例文・使ってよい相手つき、フラッシュカード付き。">
+<style>:root{color-scheme:dark;background:#0a0a0e;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter:ital,wght@0,500;0,700;1,700&display=swap">
+<style>
+/* Layout: near-black street/SNS look with neon lime + pink accents; one column of rounded cards; flashcard mode swaps the list for one big card */
+:root{
+  --bg:#0a0a0e; --ink:#f4f4f7; --ink-soft:#b8b8c8;
+  --lime:#c8ff2e; --pink:#ff4fa8; --on-lime:#0a0a0e;
+  --card:#15151c; --card2:#1d1d27; --line:#30303d;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-en:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);background-image:radial-gradient(60% 320px at 100% 0,rgba(255,79,168,.20),transparent 70%),radial-gradient(55% 280px at 0 120px,rgba(200,255,46,.13),transparent 70%);background-repeat:no-repeat;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+header{position:relative;margin-bottom:22px}
+.tape{display:inline-block;background:var(--pink);color:#0a0a0e;padding:2px 12px;border-radius:4px;transform:rotate(-3deg);font-family:var(--f-en);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.logo{display:block;font-family:var(--f-en);font-weight:700;font-style:italic;font-size:clamp(52px,17vw,96px);line-height:.95;letter-spacing:-.03em;color:var(--lime);margin:14px 0 2px;text-shadow:3px 3px 0 var(--pink)}
+h1{font-weight:700;font-size:clamp(19px,5vw,26px);line-height:1.4;margin:10px 0 8px;text-wrap:balance}
+h1 .u{color:var(--lime)}
+.lead{font-size:14.5px;color:var(--ink-soft);margin:0;max-width:62ch}
+.lead b{color:var(--pink);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12.5px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* toolbar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:2px solid var(--line);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{display:flex;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{border:2px solid var(--lime);background:transparent;color:var(--lime);border-radius:99px;padding:5px 16px;font-weight:700;font-size:14.5px}
+.tab[aria-pressed="true"]{background:var(--lime);color:var(--on-lime)}
+.search{flex:1 1 200px;min-width:0;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font:inherit;color:var(--ink)}
+.search::placeholder{color:#8a8a9c}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.cats{width:100%}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 11px;font-size:13px}
+.chip[aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#0a0a0e;font-weight:700}
+.count{font-size:12.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-left:auto}
+:focus-visible{outline:2.5px solid var(--lime);outline-offset:2px}
+
+/* list */
+.list{display:grid;gap:16px}
+.memo{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lime);border-radius:18px;padding:16px 16px 16px 18px;position:relative;min-width:0}
+.memo:nth-child(even){border-left-color:var(--pink)}
+.memo .no{display:inline-block;font-family:var(--f-en);font-weight:700;font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-right:8px}
+.memo .no::before{content:"#"}
+.memo .jp{display:inline;font-size:12.5px;color:var(--ink-soft)}
+.memo .top{padding-right:86px}
+.pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0 10px}
+.c2{font-family:var(--f-en);font-weight:700;font-size:19px;line-height:1.35;background:var(--lime);color:var(--on-lime);padding:2px 10px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mean{font-size:15px;font-weight:700}
+.notes{display:grid;gap:8px;font-size:14.5px;border-top:1px solid var(--line);padding-top:10px}
+.notes p{margin:0}
+.notes .k{color:var(--pink);font-weight:700;font-size:12.5px;margin-right:8px;white-space:nowrap}
+.ex-en{font-family:var(--f-en);font-weight:500;font-size:14.5px;line-height:1.55;display:block;color:var(--ink)}
+.ex-jp{display:block;color:var(--ink-soft);font-size:13.5px}
+/* 印：米＝白ぬき枠 ／ 古め＝グレーの点線 ／ 流行＝ピンクぬりつぶし */
+.tag{display:inline-block;font-weight:700;font-size:11.5px;line-height:1.6;border-radius:4px;padding:0 7px;margin-left:4px;vertical-align:middle}
+.tag.t-us{border:1.5px solid #fff;color:#fff}
+.tag.t-old{border:1.5px dashed #a9a9ba;color:#d0d0dc;background:#2a2a36}
+.tag.t-new{border:1.5px solid var(--pink);background:var(--pink);color:#0a0a0e}
+.known{position:absolute;right:12px;top:12px;border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:1px 10px;font-size:12px;color:var(--ink-soft)}
+.known[aria-pressed="true"]{border-color:var(--lime);color:var(--lime);font-weight:700}
+.empty{color:var(--ink-soft);text-align:center;padding:40px 0}
+
+/* flashcards */
+.fc{display:grid;gap:14px;justify-items:center}
+.fc-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:13px;color:var(--ink-soft)}
+.card{width:100%;max-width:560px;min-height:330px;background:var(--card2);border:2px solid var(--lime);border-radius:22px;padding:24px 20px 20px;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:12px;box-shadow:6px 6px 0 var(--pink)}
+.card .cn{font-size:13px;color:var(--ink-soft)}
+.card .q{font-size:15px;color:var(--ink-soft)}
+.card .qjp{font-size:22px;font-weight:700;line-height:1.45}
+.card .ans{font-family:var(--f-en);font-weight:700;font-size:28px;line-height:1.45}
+.card .ans span{background:var(--lime);color:var(--on-lime);padding:2px 10px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.card .hint{margin-top:auto;font-size:13px;color:var(--ink-soft)}
+.fc-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px;font-weight:700;font-size:14.5px}
+.btn.go{border-color:var(--lime);color:var(--lime)}
+.btn.no{border-color:var(--pink);color:var(--pink)}
+.kbd{font-size:12px;color:var(--ink-soft)}
+.foot{margin-top:28px;font-size:12.5px;color:var(--ink-soft);border-top:2px solid var(--line);padding-top:12px}
+@media (hover:none){.kbd{display:none}}
+@media (max-width:600px){.bar{position:static}.count{margin-left:0;width:100%}}
+@media (max-width:520px){.c2{font-size:17.5px}.card .ans{font-size:24px}.card .qjp{font-size:20px}.fc-btns .btn{padding:7px 12px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="tape">KON's pick / 80 phrases</span>
+  <span class="logo" aria-hidden="true">SLANG</span>
+  <h1>友だちとの会話とSNSで見る、<span class="u">くだけた英語</span>メモ</h1>
+  <p class="lead">教科書にはあまり出てこないけど、友だちどうしの会話やSNSではよく見る表現を場面別にまとめたノート。<b>「だれに使っていい？」</b>も一緒にメモしてる。自分で使わなくても、意味がわかれば聞き取りと読み取りがラクになるよ。覚えたらチェックしとくと、フラッシュカードで出てこなくなる。</p>
+  <div class="legend">
+    <span><span class="tag t-us">米</span>アメリカで特によく聞く</span>
+    <span><span class="tag t-old">古め</span>少し昔っぽく聞こえる</span>
+    <span><span class="tag t-new">流行</span>流行りことば。数年で変わるかも</span>
+  </div>
+</header>
+
+<div class="bar" role="toolbar" aria-label="表示切り替え">
+  <div class="tabs">
+    <button class="tab" id="tabList" type="button" aria-pressed="true">一覧</button>
+    <button class="tab" id="tabCard" type="button" aria-pressed="false">フラッシュカード</button>
+  </div>
+  <input class="search" id="q" type="search" placeholder="日本語でも英語でも検索" aria-label="検索">
+  <div class="chips cats" id="cats" aria-label="場面"></div>
+  <div class="chips" id="filters">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">ぜんぶ</button>
+    <button class="chip" type="button" data-f="todo" aria-pressed="false">まだ</button>
+    <button class="chip" type="button" data-f="done" aria-pressed="false">覚えた</button>
+  </div>
+  <span class="count" id="count"></span>
+</div>
+
+<main id="listView"><div class="list" id="list"></div></main>
+
+<section id="cardView" hidden>
+  <div class="fc">
+    <div class="fc-top">
+      <button class="chip" type="button" id="dirBtn" aria-pressed="false">問題：英語 → 意味</button>
+      <button class="chip" type="button" id="shufBtn" aria-pressed="false">シャッフル</button>
+      <span id="fcPos" style="font-variant-numeric:tabular-nums"></span>
+    </div>
+    <div class="card" id="card" tabindex="0" role="button" aria-label="カードをめくる"></div>
+    <div class="fc-btns">
+      <button class="btn" type="button" id="prevBtn">← 前</button>
+      <button class="btn no" type="button" id="againBtn">まだ</button>
+      <button class="btn go" type="button" id="gotBtn">覚えた！</button>
+      <button class="btn" type="button" id="nextBtn">次 →</button>
+    </div>
+    <div class="kbd">スペースでめくる ／ ←→で移動</div>
+  </div>
+</section>
+
+<p class="foot">ここにあるのは友だち向けのくだけた表現です。迷ったら、仕事や初対面の相手には教科書どおりの言い方を選べば大丈夫。</p>
+</div>
+
+<script>
+const CATS=[
+  ["greet","あいさつ・呼びかけ"],
+  ["aizuchi","あいづち・返事"],
+  ["praise","ほめる"],
+  ["surprise","驚く"],
+  ["decline","断る・かわす"],
+  ["invite","誘う・約束"],
+  ["feel","気持ち・状態"],
+  ["short","くだけた形"],
+  ["chat","チャットの略語"],
+  ["sns","SNS・若者ことば"]
+];
+/* [場面, 表現, 意味, 例文(英), 例文(日), 使ってよい相手, ひとこと解説, タグ] */
+const D=[
+["greet","What's up?","よっ、元気？／どうしたの？","\"Hey, what's up?\" — \"Not much. You?\"","「よっ、元気？」「特に変わりないよ。そっちは？」","友だち・同僚ならOK。初対面や目上の人には How are you? を。","「調子どう？」くらいの軽いあいさつ。まじめに近況を答えなくてよくて、Not much. や Hey! で返せば十分。"],
+["greet","How's it going?","調子どう？","\"Hey, how's it going?\" — \"Pretty good, thanks.\"","「やあ、調子どう？」「けっこういいよ、ありがとう。」","友だちから職場の同僚まで広くOK。","How are you? より少しくだけた定番。it は「最近の生活ぜんぶ」くらいの意味。"],
+["greet","Not much.","特に何も／ぼちぼち","\"What's up?\" — \"Not much. I just got home.\"","「最近どう？」「特に何も。今帰ってきたとこ。」","友だち向け。","What's up? や What's new? への定番の返し。Nothing much. も同じ。"],
+["greet","you guys","みんな／君たち","Are you guys free tonight?","みんな、今夜ひま？","友だち・同僚ならOK。改まった場では everyone を。","男女に関係なく「みんな」の意味で使われる。","米"],
+["greet","dude","ねえ／おい（友だちへの呼びかけ）","Dude, you have to see this.","ねえ、これ絶対見て。","仲のいい友だちだけ。目上の人や仕事では使わない。","もともとは男性どうしの呼びかけ。驚いた時に「Dude!」の一言だけで使うこともある。","米"],
+["greet","See ya.","じゃあね","I have to go now. See ya!","もう行かなきゃ。じゃあね！","友だち・家族向け。","See you. の you が ya になっただけ。チャットでもそのまま See ya! と書く。"],
+["greet","Catch you later.","またあとでね","I'm off to class. Catch you later.","授業に行ってくる。またあとでね。","友だち・同僚向け。","「あとでつかまえるね」→ また会おうね。Later! の一言だけでも言う。"],
+
+["aizuchi","For real?","マジで？","\"I got tickets for the concert.\" — \"For real? That's great!\"","「ライブのチケット取れたよ。」「マジで？やったね！」","友だち向け。","Really? のくだけた版。語尾を下げて For real. と言うと「ほんとそれ」という同意になる。"],
+["aizuchi","I know, right?","だよね！","\"This cafe is so nice.\" — \"I know, right?\"","「このカフェすごくいいね。」「だよね！」","友だち・同僚向け。","「私もそう思ってた！」と強く同意する時。チャットでは ikr と略す。"],
+["aizuchi","Same here.","私も","\"I'm so tired today.\" — \"Same here.\"","「今日すごく疲れた。」「私も。」","友だち・同僚ならOK。","Me too. の言い換え。友だちどうしなら Same. の一語だけでもよく言う。"],
+["aizuchi","Fair enough.","まあ、それもそうだね","\"I don't want to go out. It's raining.\" — \"Fair enough.\"","「出かけたくないな。雨だし。」「まあ、そうだよね。」","友だちにも仕事でも使える。","大賛成ではないけど「その理由なら納得」という時の返事。"],
+["aizuchi","Gotcha.","了解／わかった","\"Meet me at the station at six.\" — \"Gotcha.\"","「6時に駅で会おう。」「了解。」","友だち・親しい同僚向け。目上の人には I understand. を。","I got you. が縮まった形。「言ってること、つかんだよ」。"],
+["aizuchi","Totally.","ほんとそれ","\"That movie was too long.\" — \"Totally.\"","「あの映画、長すぎたよね。」「ほんとそれ。」","友だち向け。","一語で強く同意できる。I totally agree. を短くした感じ。"],
+["aizuchi","Makes sense.","なるほどね","\"I moved because the rent was too high.\" — \"Makes sense.\"","「家賃が高すぎて引っ越したんだ。」「なるほどね。」","友だちにも仕事でも使える。","That makes sense. の That を落とした形。「話の筋が通ってるね」。"],
+["aizuchi","No worries.","気にしないで／いいよいいよ","\"Sorry I'm late.\" — \"No worries.\"","「遅れてごめん。」「気にしないで。」","友だち・同僚ならOK。","謝られた時にも、お礼を言われた時にも使える。オーストラリアでよく使われてきた言い方で、今はほかの国でも通じる。"],
+["aizuchi","Tell me about it.","ほんとそれ（私も同じ思いをしてる）","\"Mondays are the worst.\" — \"Tell me about it.\"","「月曜って最悪だよね。」「ほんとそれ。」","友だち・同僚向け。","「それについて話して」という意味ではない。「言われなくてもよく知ってるよ」→ 強い共感。"],
+
+["praise","That's awesome!","すごい！最高だね！","\"I passed the exam!\" — \"That's awesome!\"","「試験受かった！」「すごいじゃん！」","友だち・同僚ならOK。","カジュアルなほめ言葉の定番。Awesome! の一言だけでも使える。","米"],
+["praise","You nailed it.","完璧だったよ","Your speech was great. You nailed it.","スピーチすごくよかった。完璧だったよ。","友だち・同僚ならOK。","釘（nail）をまっすぐ打ちこんだ＝ばっちり決めた。発表や試験のあとに。"],
+["praise","You killed it.","最高の出来だったよ","I saw your dance video. You killed it!","ダンスの動画見たよ。最高だった！","友だち向け。仕事では You did a great job. を。","kill はここでは「圧倒した」というほめ言葉。発表やライブのあとによく言う。"],
+["praise","That's sick!","やばい、かっこいい！","\"Look at my new bike.\" — \"Whoa, that's sick!\"","「新しい自転車見て。」「うわ、かっこいい！」","若い人どうし・友だち限定。","sick（病気の）が「すごい」の意味になる。年上の人や仕事相手には通じにくいので、That's cool. が安全。"],
+["praise","It's fire.","最高にいい","Have you heard her new song? It's fire.","彼女の新曲聞いた？最高だよ。","友だち・SNS向け。仕事では使わない。","🔥の絵文字と同じ感覚。曲・服・料理などをほめる若者ことば。","流行"],
+["praise","Love it.","それ好き！いいね！","\"I cut my hair.\" — \"Love it! It looks great on you.\"","「髪切ったんだ。」「いいね！すごく似合ってる。」","友だち・同僚ならOK。","I love it. の I を落とした形。写真へのコメントでもよく見る。"],
+["praise","Good for you!","よかったね！","\"I finally quit smoking.\" — \"Good for you!\"","「やっとタバコやめたよ。」「よかったね！」","友だち・同僚ならOK。","相手のいい知らせを喜ぶ言葉。棒読みだと皮肉に聞こえるので、明るく言う。"],
+["praise","That's legit.","ちゃんとしてる／本物だね","This ramen place is legit.","このラーメン屋、本物だよ。","友だち向け。","legitimate（正当な）を短くした言葉。「期待どおり、ちゃんといい」という感じ。"],
+
+["surprise","Seriously?","本気で？マジ？","\"The train is an hour late.\" — \"Seriously?\"","「電車が1時間遅れてるって。」「マジで？」","友だち・同僚ならOK。","驚いた時にも、あきれた時にも使える。語尾を上げると「ほんとに？」、下げると「かんべんしてよ」。"],
+["surprise","No kidding!","ほんとに？まさか！","\"She speaks five languages.\" — \"No kidding!\"","「彼女、5か国語話せるんだよ。」「ほんとに！？」","友だち・同僚ならOK。","「冗談じゃないよね？」という驚き。語尾を下げて言うと「だよね、知ってる」という同意にもなる。"],
+["surprise","That's wild.","それはすごいね／やばいね","\"He moved to Brazil last week.\" — \"That's wild.\"","「彼、先週ブラジルに引っ越したんだ。」「それはすごいね。」","友だち向け。","信じられないような話へのあいづち。That's crazy. もほぼ同じ使い方。"],
+["surprise","Whoa.","うわっ／おお","Whoa, this room is huge!","うわ、この部屋すごく広い！","だれの前でも（思わず出る声）。","驚いた時に出る声。発音は「ウォウ」に近い。"],
+["surprise","Oh my gosh!","うわあ、なんてこと！","Oh my gosh, I forgot my wallet!","うわ、財布忘れた！","だれにでも使いやすい。","Oh my God. の God をさけた、やわらかい言い方。God を軽く口にするのを気にする人もいるので、こちらが安心。"],
+["surprise","Holy cow!","なんてこった！","Holy cow! Look at that line.","うわ、あの行列見てよ。","友だち・家族向け。","強い言葉をさけた、かわいい驚き方。少し昔っぽい響きがあり、冗談っぽく使われることが多い。","古め"],
+["surprise","Yikes.","うわ…（それはきつい）","\"I left my phone on the train.\" — \"Yikes.\"","「電車にスマホ置いてきちゃった。」「うわ…。」","友だち・同僚向け。","失敗や気まずい話を聞いて、思わず引いてしまった時の一言。"],
+["surprise","What the heck?","え、なにこれ？どういうこと？","What the heck? My screen went black.","え、なにこれ？画面が真っ暗になった。","友だち向け。仕事では What happened? を。","heck は強い言葉 hell をやわらげた形。それでも改まった場では使わない。"],
+
+["decline","I'll pass.","私はやめとく","\"Do you want some cake?\" — \"I'll pass. I'm full.\"","「ケーキ食べる？」「やめとく。お腹いっぱい。」","友だち・同僚ならOK。","トランプの「パス」と同じ。Thanks, but I'll pass. にすると感じがいい。"],
+["decline","I'm good.","大丈夫（いらないよ）","\"Would you like another drink?\" — \"I'm good, thanks.\"","「もう一杯どう？」「大丈夫、ありがとう。」","友だちにもお店でも使える。","「元気です」だけでなく「もう足りてるよ」という断り方にもなる。No, thank you. より軽い。"],
+["decline","Maybe next time.","また今度ね","\"Can you come to the party?\" — \"Sorry, maybe next time.\"","「パーティー来られる？」「ごめん、また今度ね。」","だれにでも。","やんわり断る定番。本当に次があるかどうかは別、というのは日本語の「また今度」と同じ。"],
+["decline","Can I take a rain check?","また今度にしてもいい？","I'm busy tonight. Can I take a rain check?","今夜は忙しくて。また今度にしてもいい？","友だち・同僚ならOK。","雨で試合が中止になった時にもらえる「次回の券（rain check）」から。「今回は無理だけど次はぜひ」の気持ちが伝わる。","米"],
+["decline","I'm not feeling it.","今日は気分じゃない","\"Want to go to karaoke?\" — \"I'm not really feeling it today.\"","「カラオケ行く？」「今日はあんまり気分じゃないな。」","友だち向け。","「ピンとこない」「乗り気じゃない」。服や曲がしっくりこない時にも使える。"],
+["decline","I'd rather not.","できればやめておきたい","\"Can you sing for us?\" — \"I'd rather not.\"","「歌ってくれない？」「できればやめておきたいな。」","だれにでも（ていねい寄り）。","I would rather not. の短縮。No. とはっきり言うよりやわらかい。"],
+["decline","Hard pass.","絶対ムリ／絶対やらない","\"Want to try bungee jumping?\" — \"Hard pass.\"","「バンジージャンプやってみる？」「絶対ムリ。」","仲のいい友だち限定。","I'll pass. の強い版。冗談っぽく言うのがふつうで、まじめな誘いに使うと冷たく聞こえる。"],
+
+["invite","Wanna hang out?","遊ばない？","Wanna hang out this weekend?","今週末、遊ばない？","友だち向け。","hang out＝特に目的なく一緒にすごす。大人の「遊ぶ」は play ではなくこれ。"],
+["invite","I'm down.","いいね、やる／行く","\"We're going bowling tonight.\" — \"I'm down.\"","「今夜ボウリング行くんだ。」「いいね、行く。」","友だち向け。","down なのに「賛成」の意味。I'm down for pizza.（ピザいいね）のように for を続けられる。"],
+["invite","I'm in.","私も参加する","\"We're planning a trip to Okinawa.\" — \"I'm in!\"","「沖縄旅行を計画してるんだ。」「私も行く！」","友だち・同僚ならOK。","計画の「中に入る」。反対は I'm out.（私はやめとく）。Count me in. も同じ意味。"],
+["invite","Let's grab a bite.","軽く何か食べよう","I'm hungry. Let's grab a bite.","お腹すいた。軽く何か食べよう。","友だち・同僚ならOK。","bite＝ひとかじり。grab a coffee（コーヒーを飲む）のように、grab は「さっと食べる・飲む」でよく使う。"],
+["invite","What are you up to?","何してるの？／何する予定？","What are you up to this weekend?","今週末は何するの？","友だち・同僚ならOK。","今していることも、これからの予定も聞ける。誘う前のひとことに便利。"],
+["invite","It's on me.","私のおごりだよ","Put your wallet away. It's on me.","財布しまって。私のおごりだよ。","友だち・同僚ならOK。","支払いが「私の上にのっている」。My treat. も同じ意味。"],
+["invite","I gotta run.","もう行かなきゃ","Oh, it's already five. I gotta run.","あ、もう5時だ。行かなきゃ。","友だち・同僚向け。","本当に走るわけではなく「急いで行かなきゃ」。会話や電話を切り上げる時の定番。"],
+
+["feel","I'm beat.","くたくた","I walked all day. I'm beat.","一日中歩いた。くたくただよ。","友だち・家族向け。","打ちのめされたくらい疲れた、という感じ。I'm very tired. のくだけた言い方。"],
+["feel","I'm stuffed.","お腹いっぱい","That was delicious. I'm stuffed.","おいしかった。お腹いっぱい。","友だち・家族向け。","stuff＝つめこむ。ぬいぐるみ（stuffed animal）みたいにパンパン、というイメージ。"],
+["feel","I'm broke.","金欠なんだ","I can't go shopping. I'm broke.","買い物には行けないや。金欠で。","友だち向け。","「こわれた」ではなく「お金がない」。給料日前によく聞くフレーズ。"],
+["feel","I'm so done.","もううんざり","It's been raining for a week. I'm so done.","一週間ずっと雨。もううんざり。","友だち向け。","「もう終わり」→ がまんの限界。I'm so done with this homework. のように with を続けられる。"],
+["feel","I'm hyped.","すごく楽しみ","The game comes out tomorrow. I'm so hyped!","あのゲーム、明日発売なんだ。すごく楽しみ！","友だち・SNS向け。","hype＝盛り上がり。発売・ライブ・試合の前によく使う。"],
+["feel","Just chilling.","まったりしてるだけ","\"What are you doing?\" — \"Just chilling at home.\"","「何してるの？」「家でまったりしてるだけ。」","友だち向け。","chill＝のんびりする。話す時は chillin' と最後の g を落として言うことが多い。"],
+["feel","Bummer.","残念だね","\"The concert was canceled.\" — \"Bummer.\"","「ライブが中止になったよ。」「それは残念。」","友だち向け。","That's a bummer. とも言う。小さめの残念なことに使い、病気や不幸のような重い話には使わない。"],
+["feel","My bad.","ごめん、私のミス","\"You sent me the wrong file.\" — \"Oh, my bad.\"","「ちがうファイルが送られてきたよ。」「あ、ごめん、私のミス。」","友だち・親しい同僚向け。大きなミスや目上の人には I'm sorry. を。","軽いミスを認める時の一言。大事な場面で使うと、反省していないように聞こえる。"],
+["feel","That sucks.","それは最悪だね／ついてないね","\"I lost my umbrella again.\" — \"That sucks.\"","「また傘なくした。」「それはついてないね。」","友だち向け。仕事や目上の人には That's too bad. を。","相手に同情する時によく使う。品のいい言葉ではないので、相手を選ぶ。"],
+
+["short","gonna","going to（〜するつもり）","I'm gonna take a nap.","ちょっと昼寝するね。","会話や友だちとのチャット向け。メールや書類では going to と書く。","going to を速く言った音をそのまま書いたもの。gonna のあとは動詞の原形。"],
+["short","wanna","want to（〜したい）","I wanna go home.","家に帰りたい。","会話や友だちとのチャット向け。きちんと書く時は want to。","want to の速い発音。主語が he や she の時は wants to なので、wanna にはしない。"],
+["short","gotta","have got to（〜しなきゃ）","I gotta finish this today.","これ、今日中に終わらせなきゃ。","会話や友だちとのチャット向け。きちんと書く時は have to。","I've got to の速い発音。have to とほぼ同じ意味。"],
+["short","kinda","kind of（ちょっと／なんか）","I'm kinda sleepy.","ちょっと眠いな。","会話や友だちとのチャット向け。","はっきり言い切らずにぼかす時に使う。sorta（sort of）も同じ仲間。"],
+["short","dunno","don't know（わかんない）","\"Where is he?\" — \"Dunno.\"","「彼どこ？」「わかんない。」","友だち・家族だけ。","I don't know. を速く言った音。そっけなく聞こえるので、親しい人にだけ。"],
+["short","lemme","let me（〜させて）","Lemme see.","ちょっと見せて。","会話や友だちとのチャット向け。","let me の速い発音。Lemme think.（ちょっと考えさせて）もよく言う。"],
+
+["chat","lol","laughing out loud（笑）","I woke up at noon lol","昼に起きた（笑）","友だちとのチャット・SNS向け。仕事のメールでは使わない。","日本語の「笑」に近い。本当に大笑いしていなくても、文をやわらげるために付ける。"],
+["chat","omg","oh my gosh / oh my God（うわ、まじか）","omg I love this song","うわ、この曲大好き","友だち・SNS向け。","驚き・感動・ショックのどれにも使える。"],
+["chat","idk","I don't know（わかんない）","idk what to wear tomorrow","明日何を着ればいいかわかんない","友だち・SNS向け。","チャットの略語は、こういうふうに小文字で書くことが多い。"],
+["chat","tbh","to be honest（正直）","tbh I didn't like the movie","正直、あの映画は好きじゃなかった","友だち・SNS向け。","言いにくい本音の前か後ろに付ける。"],
+["chat","ngl","not gonna lie（ぶっちゃけ）","ngl this is the best pizza I've ever had","ぶっちゃけ、今まで食べた中で一番おいしいピザ","友だち・SNS向け。","「うそはつかないよ」→ ぶっちゃけ。tbh とほぼ同じ場面で使う。"],
+["chat","btw","by the way（ところで）","btw are you free on Sunday?","ところで、日曜ひま？","友だち向け。職場のチャットで見ることもある。","改まったメールでは略さずに by the way と書く。"],
+["chat","imo","in my opinion（私の考えでは）","imo the first one is better","個人的には1つ目のほうがいいと思う","友だち・SNS向け。","「あくまで私の意見だけど」とひとこと添える略語。imho という形もある。"],
+["chat","jk","just kidding（冗談だよ）","I ate your cake. jk","君のケーキ食べちゃった。うそうそ","友だち・SNS向け。","冗談を言ったすぐあとに付ける。"],
+["chat","np","no problem（いいよ／どういたしまして）","\"Thanks for the photos!\" — \"np!\"","「写真ありがとう！」「いいよ！」","友だち・SNS向け。","お礼やお願いへの軽い返事。"],
+["chat","omw","on my way（今向かってる）","omw! See you in 10 minutes.","今向かってる！10分後にね。","友だち・家族とのチャット向け。","待ち合わせのやりとりでよく使う。"],
+["chat","lmk","let me know（教えてね）","lmk when you get home","家に着いたら教えてね","友だち・親しい同僚向け。","軽い「連絡してね」。"],
+["chat","brb","be right back（すぐ戻る）","brb, someone is at the door","すぐ戻るね、だれか来たみたい","友だち・ゲームのチャット向け。","パソコンのチャットでよく使われてきた略語。スマホのやりとりでは使う場面が減って、少し古く感じる人もいる。","古め"],
+
+["sns","vibe","雰囲気／ノリ","I like the vibe of this cafe.","このカフェの雰囲気、好きだな。","友だち・SNS向け。ふだんの会話でも広く使える。","vibration（振動）から。good vibes（いい雰囲気）もよく見る。"],
+["sns","ghost","急に連絡を絶つ","We talked every day, and then he ghosted me.","毎日話してたのに、急に連絡が来なくなった。","友だち・SNS向け。","おばけ（ghost）みたいに消えること。恋愛や友だち関係の話でよく出る。"],
+["sns","flex","見せびらかす／自慢する","He's always flexing his new watch.","彼はいつも新しい時計を見せびらかしてる。","友だち・SNS向け。","もとは「筋肉に力を入れて見せる」という意味。"],
+["sns","low-key","ひそかに／地味に","I low-key want to go home.","地味に帰りたい。","友だち・SNS向け。","「大きな声では言わないけど」という気持ち。反対は high-key（はっきり言って）。"],
+["sns","no cap","ガチで／うそじゃなく","This is the best burger in town, no cap.","これ、この町で一番おいしいバーガーだよ、ガチで。","若い人どうし・SNSだけ。","cap＝うそ。流行りことばなので、意味がわかれば十分。","流行"],
+["sns","binge-watch","一気見する","I binge-watched the whole season last night.","昨日の夜、シーズン全部を一気見した。","だれにでも（ニュースの記事でも使われる）。","binge＝一度にやりすぎること。動画配信サービスが広まって定着した言葉。"],
+["sns","cringe","見ていて恥ずかしい／イタい","My old posts are so cringe.","昔の自分の投稿、恥ずかしすぎる。","友だち・SNS向け。","本来は「身がすくむ」という動詞。SNSでは形容詞のように使う。人に向けて言うと悪口になるので注意。"]
+];
+const CATNAME=Object.fromEntries(CATS);
+const TOTAL=D.length;
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY="present-slang-known";
+/* 覚えた印は表現そのもの（英語）で保存する。あとで並びを変えても印がずれない */
+let known=new Set(store.get(KEY,[]).filter(k=>D.some(d=>d[1]===k)));
+let filter="all", cat="all", query="", mode="list", reverse=false, order=[], pos=0, flipped=false;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const saveKnown=()=>store.set(KEY,[...known]);
+const isKnown=i=>known.has(D[i][1]);
+
+$("#cats").innerHTML=`<button class="chip" type="button" data-c="all" aria-pressed="true">全場面</button>`+
+  CATS.map(([k,n])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="false">${n}</button>`).join("");
+
+function visible(){
+  const q=query.trim().toLowerCase();
+  return D.map((d,i)=>i).filter(i=>{
+    if(cat!=="all"&&D[i][0]!==cat)return false;
+    if(filter==="todo"&&isKnown(i))return false;
+    if(filter==="done"&&!isKnown(i))return false;
+    if(!q)return true;
+    return D[i].slice(1,7).join(" ").toLowerCase().includes(q);
+  });
+}
+function notesHtml(d){
+  return `<div class="notes">
+    <p><span class="k">例文</span><span class="ex-en">${esc(d[3])}</span><span class="ex-jp">${esc(d[4])}</span></p>
+    <p><span class="k">だれに？</span>${esc(d[5])}</p>
+    <p><span class="k">ひとこと</span>${esc(d[6])}</p>
+  </div>`;
+}
+const TAGCLASS={"米":"t-us","古め":"t-old","流行":"t-new"};
+const tagHtml=tag=>tag?` <span class="tag ${TAGCLASS[tag]}">${tag}</span>`:"";
+function renderList(){
+  const ids=visible();
+  $("#count").textContent=`${ids.length}件 ／ 覚えた ${known.size}/${TOTAL}`;
+  if(!ids.length){$("#list").innerHTML='<p class="empty">該当なし。検索ワードや場面を変えてみて。</p>';return}
+  $("#list").innerHTML=ids.map(i=>{const d=D[i],tag=d[7];return `
+  <article class="memo">
+    <button class="known" type="button" data-i="${i}" aria-pressed="${isKnown(i)}">${isKnown(i)?"✓ 覚えた":"覚えた？"}</button>
+    <div class="top"><span class="no">${String(i+1).padStart(2,"0")}</span><span class="jp">${esc(CATNAME[d[0]])}</span>${tagHtml(tag)}</div>
+    <div class="pair"><span class="c2">${esc(d[1])}</span><span class="mean">${esc(d[2])}</span></div>
+    ${notesHtml(d)}
+  </article>`}).join("");
+}
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".known");if(!b)return;const k=D[+b.dataset.i][1];known.has(k)?known.delete(k):known.add(k);saveKnown();renderList()});
+
+function buildOrder(){
+  order=visible();
+  if($("#shufBtn").getAttribute("aria-pressed")==="true"){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
+  pos=Math.min(pos,Math.max(order.length-1,0));flipped=false;
+}
+function renderCard(){
+  $("#count").textContent=`${order.length}枚 ／ 覚えた ${known.size}/${TOTAL}`;
+  const card=$("#card");
+  if(!order.length){card.innerHTML='<p class="q">この条件だとカードがないよ。「ぜんぶ」「全場面」に戻してみて。</p>';$("#fcPos").textContent="";return}
+  const i=order[pos],d=D[i],tag=d[7];
+  $("#fcPos").textContent=`${pos+1} / ${order.length}`;
+  const t=tagHtml(tag);
+  const head=`<div class="cn">No.${i+1}${isKnown(i)?" ✓":""}　${esc(CATNAME[d[0]])}${t}</div>`;
+  if(!flipped){
+    card.innerHTML=reverse
+      ?`${head}<div class="qjp">${esc(d[2])}</div><div class="q">くだけた英語で言うと？</div><div class="hint">タップでめくる</div>`
+      :`${head}<div class="ans"><span>${esc(d[1])}</span></div><div class="q">これ、どういう意味？</div><div class="hint">タップでめくる</div>`;
+  }else{
+    card.innerHTML=`${head}<div class="ans"><span>${esc(d[1])}</span></div><div class="qjp">${esc(d[2])}</div>${notesHtml(d)}`;
+  }
+}
+function render(){mode==="list"?renderList():renderCard()}
+function setMode(m){mode=m;$("#tabList").setAttribute("aria-pressed",m==="list");$("#tabCard").setAttribute("aria-pressed",m==="card");$("#listView").hidden=m!=="list";$("#cardView").hidden=m!=="card";if(m==="card"){pos=0;buildOrder()}render()}
+const flip=()=>{if(!order.length)return;flipped=!flipped;renderCard()};
+const go=d=>{if(!order.length)return;pos=(pos+d+order.length)%order.length;flipped=false;renderCard()};
+function mark(yes){if(!order.length)return;const k=D[order[pos]][1];yes?known.add(k):known.delete(k);saveKnown();
+  if((filter==="todo"&&yes)||(filter==="done"&&!yes)){order.splice(pos,1);if(pos>=order.length)pos=0;flipped=false;renderCard()}else go(1)}
+function refilter(){if(mode==="card"){pos=0;buildOrder()}render()}
+
+$("#tabList").onclick=()=>setMode("list");
+$("#tabCard").onclick=()=>setMode("card");
+$("#q").addEventListener("input",e=>{query=e.target.value;refilter()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;[...$("#filters").children].forEach(c=>c.setAttribute("aria-pressed",c===b));refilter()});
+$("#cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;[...$("#cats").children].forEach(c=>c.setAttribute("aria-pressed",c===b));refilter()});
+$("#card").onclick=flip;
+$("#prevBtn").onclick=()=>go(-1);$("#nextBtn").onclick=()=>go(1);
+$("#gotBtn").onclick=()=>mark(true);$("#againBtn").onclick=()=>mark(false);
+$("#shufBtn").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);pos=0;buildOrder();renderCard()};
+$("#dirBtn").onclick=e=>{reverse=!reverse;e.currentTarget.setAttribute("aria-pressed",reverse);e.currentTarget.textContent=reverse?"問題：意味 → 英語":"問題：英語 → 意味";flipped=false;renderCard()};
+document.addEventListener("keydown",e=>{if(mode!=="card"||e.target.matches("input"))return;if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+render();
+</script>
+
+</body>
+</html>
