@@ -6,13 +6,18 @@
 <title>ワーホリのための瞬間英作文</title>
 <style>
   :root {
-    --q-color: #2563eb;
-    --a-color: #16a34a;
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --card-bg: #ffffff;
-    --text: #1e293b;
-    --muted: #94a3b8;
+    --bg: #0a7475; --ink: #ffffff; --muted: #e3f5f2; --accent: #0a7475;
+    --panel: #f6ead4; --panel-ink: #0b4a4a; --panel-muted: #456a67; --panel-accent: #0a6667;
+    --panel-line: #f6ead4; --ok-line: #ffffff;
+    --card-bg: #ffffff; --a-card-bg: #f6ead4; --q-ring: #7fe3d8; --a-ring: #ffffff;
+    --q-text: #0a5c5d; --a-text: #0b4a4a; --card-jp: #456a67;
+    --card-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    --point-bg: #f6ead4; --point-ink: #0b4a4a; --point-label: #0a6667; --point-edge: #0b4a4a;
+    --btn-bg: #f6ead4; --btn-ink: #0b4a4a; --btn-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    --track: rgba(255,255,255,0.2); --line: rgba(255,255,255,0.6);
+    --bar-q: #7fe3d8; --bar-a: #f6ead4;
+    --badge-bg: rgba(255,255,255,0.16); --badge-line: rgba(255,255,255,0.6); --badge-ink: #ffffff;
+    --r-card: 18px; --r-panel: 10px; --r-btn: 999px;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -31,12 +36,38 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 44px 20px 64px;
+    padding: 36px 20px 64px;
   }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 560px;
+    margin-bottom: 22px;
+  }
+  .hero-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .hero-icon svg { width: 40px; height: 40px; }
+  .hero-tag {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .hero-cut { display: none; }
   .title {
     font-size: clamp(24px, 4vw, 34px);
     font-weight: 800;
-    color: #f1f5f9;
+    color: var(--ink);
     text-align: center;
     line-height: 1.4;
     margin-bottom: 10px;
@@ -47,16 +78,13 @@
     font-size: 15px;
     text-align: center;
     line-height: 1.8;
-    margin-bottom: 22px;
-    max-width: 560px;
   }
   .mode {
     display: flex;
     width: 100%;
     max-width: 420px;
-    background: var(--panel);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 999px;
+    background: var(--track);
+    border-radius: var(--r-btn);
     padding: 4px;
     margin-bottom: 8px;
   }
@@ -68,13 +96,10 @@
     font-size: 14px;
     font-weight: 700;
     padding: 10px 6px;
-    border-radius: 999px;
+    border-radius: var(--r-btn);
     cursor: pointer;
   }
-  .mode button.on {
-    background: linear-gradient(135deg, #2563eb, #16a34a);
-    color: #fff;
-  }
+  .mode button.on { background: var(--btn-bg); color: var(--btn-ink); }
   .mode-note {
     color: var(--muted);
     font-size: 13px;
@@ -83,7 +108,7 @@
     min-height: 1.5em;
   }
   .total {
-    color: #cbd5e1;
+    color: var(--ink);
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 14px;
@@ -102,20 +127,19 @@
     gap: 6px;
     text-align: left;
     background: var(--panel);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
+    border: 2px solid var(--panel-line);
+    border-radius: var(--r-panel);
     padding: 18px 20px;
     cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.15s ease;
   }
-  button.group-card:hover { transform: translateY(-2px); border-color: var(--q-color); }
-  button.group-card.cleared { border-color: rgba(22,163,74,0.6); }
-  .group-name { font-size: 19px; font-weight: 800; color: #f1f5f9; line-height: 1.4; }
-  .group-num { color: #93c5fd; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
-  .group-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
-  .group-status { font-size: 13px; font-weight: 700; color: #cbd5e1; }
-  .group-status.ok { color: #4ade80; }
-  .group-status.mid { color: #93c5fd; }
+  button.group-card:hover { transform: translateY(-2px); }
+  button.group-card.cleared { border-color: var(--ok-line); }
+  .group-name { font-size: 19px; font-weight: 800; color: var(--panel-ink); line-height: 1.4; }
+  .group-num { color: var(--panel-accent); font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+  .group-desc { font-size: 13px; color: var(--panel-muted); line-height: 1.6; }
+  .group-status { font-size: 13px; font-weight: 700; color: var(--panel-ink); }
+  .group-status.ok, .group-status.mid { color: var(--panel-accent); }
   .reset {
     margin-top: 32px;
     background: none;
@@ -148,12 +172,12 @@
   }
   .back-btn {
     background: none;
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #cbd5e1;
+    border: 1px solid var(--line);
+    color: var(--ink);
     font-size: 13px;
     font-weight: 700;
     padding: 7px 12px;
-    border-radius: 999px;
+    border-radius: var(--r-btn);
     cursor: pointer;
     white-space: nowrap;
   }
@@ -166,10 +190,10 @@
   }
   .block-badge {
     padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(37,99,235,0.18);
-    border: 1px solid rgba(96,165,250,0.4);
-    color: #93c5fd;
+    border-radius: var(--r-btn);
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-line);
+    color: var(--badge-ink);
     font-weight: 800;
     font-size: 13px;
     max-width: 44vw;
@@ -187,56 +211,54 @@
   .card {
     width: min(90vw, 820px);
     min-height: 38vh;
-    border-radius: 24px;
+    border-radius: var(--r-card);
     background: var(--card-bg);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 40px 24px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-    transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease, background 0.3s ease;
     cursor: pointer;
     user-select: none;
   }
-  .card.question { box-shadow: 0 0 0 6px var(--q-color), 0 20px 60px rgba(0,0,0,0.35); }
-  .card.answer   { box-shadow: 0 0 0 6px var(--a-color), 0 20px 60px rgba(0,0,0,0.35); }
+  .card.question { box-shadow: 0 0 0 6px var(--q-ring), var(--card-shadow); }
+  .card.answer   { box-shadow: 0 0 0 6px var(--a-ring), var(--card-shadow); background: var(--a-card-bg); }
   .card-inner { width: 100%; min-width: 0; }
   .card-text {
     font-size: clamp(22px, 4.2vw, 42px);
     font-weight: 700;
-    color: var(--text);
     line-height: 1.5;
     overflow-wrap: break-word;
   }
-  .card.question .card-text { color: var(--q-color); }
-  .card.answer .card-text { color: var(--a-color); }
+  .card.question .card-text { color: var(--q-text); }
+  .card.answer .card-text { color: var(--a-text); }
   .card-jp-small {
     margin-top: 18px;
     font-size: 14px;
-    color: #64748b;
+    color: var(--card-jp);
     line-height: 1.6;
   }
   .point {
     width: min(90vw, 820px);
     margin-top: 16px;
-    background: var(--panel);
-    border-left: 5px solid var(--a-color);
-    border-radius: 12px;
+    background: var(--point-bg);
+    border-left: 5px solid var(--point-edge);
+    border-radius: var(--r-panel);
     padding: 12px 16px 14px;
     text-align: left;
   }
   .point.off { visibility: hidden; }
   .point-label {
     display: block;
-    color: #4ade80;
+    color: var(--point-label);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 4px;
   }
   .point-text {
-    color: #e2e8f0;
+    color: var(--point-ink);
     font-size: 15px;
     line-height: 1.7;
     overflow-wrap: break-word;
@@ -244,7 +266,7 @@
   .bar-wrap {
     width: min(90vw, 820px);
     height: 10px;
-    background: rgba(255,255,255,0.15);
+    background: var(--track);
     border-radius: 6px;
     margin-top: 26px;
     overflow: hidden;
@@ -252,15 +274,15 @@
   .bar {
     height: 100%;
     width: 100%;
-    background: var(--q-color);
+    background: var(--bar-q);
     border-radius: 6px;
   }
-  .bar.answer-bar { background: var(--a-color); }
+  .bar.answer-bar { background: var(--bar-a); }
   .timer-num {
     margin-top: 14px;
     font-size: 26px;
     font-weight: 800;
-    color: #e2e8f0;
+    color: var(--ink);
     font-variant-numeric: tabular-nums;
     min-height: 1.3em;
   }
@@ -268,12 +290,12 @@
     font-size: 20px;
     font-weight: 700;
     padding: 16px 40px;
-    border-radius: 999px;
+    border-radius: var(--r-btn);
     border: none;
-    background: linear-gradient(135deg, #2563eb, #16a34a);
-    color: white;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
     cursor: pointer;
-    box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+    box-shadow: var(--btn-shadow);
   }
   button.big-btn:active { transform: scale(0.97); }
   #nextBtn { margin-top: 22px; min-width: 240px; }
@@ -281,16 +303,16 @@
     font-size: 16px;
     font-weight: 700;
     padding: 13px 28px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: var(--r-btn);
+    border: 1px solid var(--line);
     background: transparent;
-    color: #e2e8f0;
+    color: var(--ink);
     cursor: pointer;
   }
   .done-title {
     font-size: 30px;
     font-weight: 800;
-    color: #f1f5f9;
+    color: var(--ink);
     margin-bottom: 14px;
     text-align: center;
   }
@@ -302,14 +324,50 @@
     line-height: 1.8;
   }
   .done-btns { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+
+  .hero { background: #f6ead4; border-radius: 14px; padding: 18px 18px 16px; box-shadow: 0 10px 26px rgba(0,0,0,0.2); }
+  .hero .title { color: #0b4a4a; margin-bottom: 0; }
+  .hero .sub { color: #456a67; }
+  .hero-cut {
+    display: block;
+    position: relative;
+    width: calc(100% + 36px);
+    border-top: 2px dashed #0a7475;
+    margin: 16px 0 14px;
+  }
+  .hero-cut::before, .hero-cut::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .hero-cut::before { left: -10px; }
+  .hero-cut::after { right: -10px; }
+  .hero::after {
+    content: "";
+    width: 56%;
+    height: 24px;
+    margin-top: 14px;
+    background: repeating-linear-gradient(90deg, #0b4a4a 0 2px, transparent 2px 5px, #0b4a4a 5px 6px, transparent 6px 10px, #0b4a4a 10px 13px, transparent 13px 15px);
+  }
+  button.group-card { border-left: 3px dashed #0a7475; }
+  button.group-card.cleared { border-left: 3px dashed #0a7475; }
 </style>
 </head>
 <body>
 
   <!-- 一覧 -->
   <div class="wrap" id="homeScreen">
-    <div class="title" id="homeTitle"></div>
-    <div class="sub" id="homeSub"></div>
+    <div class="hero">
+      <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 10.5 13"/><path d="M21.5 3.5 14.5 21l-4-8-8-4z"/></svg></div>
+      <div class="hero-tag">BOARDING PASS</div>
+      <div class="title" id="homeTitle"></div>
+      <div class="hero-cut"></div>
+      <div class="sub" id="homeSub"></div>
+    </div>
     <div class="mode" role="group" aria-label="進め方">
       <button type="button" id="modeTap">自分のペースでめくる</button>
       <button type="button" id="modeAuto">自動で進む</button>
