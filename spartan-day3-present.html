@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Day3 プレゼント｜鳥の視点トレーニング</title>
+<style>
+  :root{ --red:#c0392b; --green:#1e8449; --gray:#8a8f98; --bg:#f7f3ee; --text:#1f2937; --org:#e67e22; --orgbg:#fff1e0; }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;padding:16px 14px 40px;}
+  .card{background:#fff;border-radius:18px;padding:16px 14px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  .say{font-weight:bold;font-size:1.15rem;text-align:center;margin:2px 0 10px;}
+  #view{position:relative;width:100%;height:300px;border-radius:14px;overflow:hidden;background:linear-gradient(#cfe6f7,#eef6fb);touch-action:pan-y;}
+  #view canvas{display:block;width:100%;height:100%;}
+  .lab{position:absolute;transform:translate(-50%,-100%);padding:3px 9px;border-radius:11px;background:#fff;font-size:.74rem;font-weight:bold;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .4s;}
+  .lab.show{opacity:1;} .lab.on{background:var(--org);color:#fff;} .lab.me{background:#eef1f4;color:var(--gray);}
+  .tip{position:absolute;left:8px;bottom:8px;font-size:.7rem;color:#5b7083;background:rgba(255,255,255,.75);padding:2px 8px;border-radius:9px;pointer-events:none;}
+  .q{font-weight:bold;font-size:1.05rem;margin:16px 0 8px;text-align:center;}
+  .sub{text-align:center;color:var(--gray);font-size:.82rem;margin:-2px 0 10px;}
+  .chips{display:flex;gap:8px;}
+  .chip{flex:1;padding:11px 4px;border-radius:12px;border:2px solid #e2e2e2;background:#fff;font-family:inherit;font-size:.86rem;font-weight:bold;color:var(--text);cursor:pointer;}
+  .chip.on{border-color:var(--org);background:var(--orgbg);}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .vc{padding:10px 6px;border-radius:12px;border:2px solid #e2e2e2;background:#fff;font-family:inherit;color:var(--text);cursor:pointer;text-align:center;font-size:.8rem;font-weight:bold;line-height:1.5;}
+  .vc .e{display:block;font-size:1.6rem;} .vc .v{display:block;color:var(--org);font-family:"Segoe UI",Arial,sans-serif;font-size:1rem;}
+  .vc.on{border-color:var(--org);background:var(--orgbg);}
+  .frame{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 12px;font-weight:bold;}
+  .frame span{padding:7px 10px;border-radius:10px;background:#f1f3f5;font-size:.92rem;}
+  .frame .th{background:var(--orgbg);color:#b35c00;} .frame .vb{background:var(--org);color:#fff;font-family:"Segoe UI",Arial,sans-serif;} .frame .ar{background:none;padding:0;color:var(--gray);}
+  textarea.txt{width:100%;min-height:80px;padding:14px;font-size:1.05rem;border:2px solid #e2e2e2;border-radius:12px;font-family:inherit;resize:vertical;}
+  .txt:focus{outline:none;border-color:var(--red);}
+  .err{color:var(--red);font-size:.85rem;margin-top:6px;min-height:1.2em;text-align:center;}
+  .big{width:100%;padding:15px;font-size:1.05rem;font-weight:bold;border:none;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;margin-top:10px;font-family:inherit;}
+  .big.sky{background:#2e86c1;}
+  .link{display:block;margin:12px auto 0;border:none;background:none;color:var(--gray);font-size:.88rem;text-decoration:underline;cursor:pointer;font-family:inherit;}
+  .answer{text-align:center;font-size:1.15rem;font-weight:bold;margin:6px 0 0;white-space:pre-wrap;}
+  .kon{margin-top:16px;background:#eef7f1;border-radius:12px;padding:14px;text-align:center;font-size:.95rem;line-height:1.7;}
+  .kon b{color:var(--green);}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .top .n{font-size:.8rem;color:var(--gray);font-weight:bold;white-space:nowrap;}
+  .dots{display:flex;gap:6px;flex:1;} .dots span{flex:1;height:6px;border-radius:3px;background:#eee;} .dots span.on{background:var(--red);}
+  h1{font-size:1.3rem;margin:4px 0 14px;text-align:center;}
+  .flow{list-style:none;padding:0;margin:0 0 8px;} .flow li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:1rem;}
+  .flow b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:.9rem;flex:none;}
+  .center{text-align:center;}
+  .sc{font-size:.84rem;color:var(--gray);text-align:center;margin:-4px 0 8px;line-height:1.5;}
+  #view.out{background:linear-gradient(#bfe3ff,#eaf7ff);} #view.night{background:linear-gradient(#1f2a44,#3b4a6b);}
+  #view.hide{display:none;}
+  .lead{text-align:center;color:var(--gray);font-size:.88rem;line-height:1.7;margin:0 0 12px;}
+  .prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.82rem;font-weight:bold;color:var(--gray);}
+  .prog .bar{flex:1;height:8px;border-radius:4px;background:#eee;overflow:hidden;} .prog .bar i{display:block;height:100%;background:var(--green);border-radius:4px;}
+  .tps{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .tp{position:relative;padding:12px 8px 10px;border-radius:14px;border:2px solid #e8e2d8;background:#fff;font-family:inherit;color:var(--text);cursor:pointer;text-align:center;line-height:1.45;}
+  .tp .no{position:absolute;left:8px;top:6px;font-size:.68rem;font-weight:bold;color:var(--gray);}
+  .tp .e{display:block;font-size:1.7rem;line-height:1.2;} .tp .t{display:block;font-size:.86rem;font-weight:bold;margin-top:2px;}
+  .tp .c{display:block;font-size:.72rem;color:var(--gray);margin-top:3px;}
+  .tp.some{border-color:#f3c98f;background:#fffaf2;} .tp.all{border-color:#9fd3b1;background:#eef7f1;} .tp.all .c{color:var(--green);font-weight:bold;}
+  .home{border:none;background:none;color:var(--gray);font-size:.8rem;font-weight:bold;cursor:pointer;font-family:inherit;padding:0;white-space:nowrap;}
+  textarea.out{width:100%;min-height:240px;padding:10px;font-size:.85rem;border:1px solid #e2e2e2;border-radius:10px;font-family:inherit;background:#fafafa;}
+</style>
+</head>
+<body>
+<div id="app"><div class="card">
+  <div id="hd"></div>
+  <div class="say" id="say"></div>
+  <div class="sc" id="sc"></div>
+  <div id="view" class="hide"><div class="tip" id="tip"></div></div>
+  <div id="ui"></div>
+</div></div>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---- 3Dの土台 ----
+const view = $("view");
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xd8c8b0, 1.05); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(4, 9, 5); sun.castShadow = true;
+sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera, {left:-7,right:7,top:7,bottom:-7}); scene.add(sun);
+const root = new THREE.Group(); scene.add(root);
+
+const mat = (c, o={}) => new THREE.MeshStandardMaterial({ color:c, roughness:.75, ...o });
+function mesh(g, c, x=0, y=0, z=0, o){ const m = new THREE.Mesh(g, mat(c, o)); m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true; return m; }
+const box = (w,h,d,c,x,y,z,o) => mesh(new THREE.BoxGeometry(w,h,d), c, x,y,z,o);
+const cyl = (r,h,c,x,y,z,o) => mesh(new THREE.CylinderGeometry(r,r,h,28), c, x,y,z,o);
+const ball = (r,c,x,y,z,o) => mesh(new THREE.SphereGeometry(r,24,18), c, x,y,z,o);
+const glow = c => ({ emissive:c, emissiveIntensity:.7 });
+let anims = [];
+// 人（body=服の色）
+function person(body=0x4a90d9, hair=0x5d4037){ const g = new THREE.Group();
+  g.add(mesh(new THREE.CapsuleGeometry(.3,.5,6,16), body, 0,.55,0), ball(.27,0xffd9b3, 0,1.25,0), ball(.28,hair, 0,1.32,-.04)); return g; }
+function steam(g, x, y, z){ for (let k=0;k<2;k++){ const s = ball(.07,0xffffff,x,y,z,{transparent:true,opacity:.8}); s.castShadow = false; g.add(s);
+  anims.push(t => { const p = (t/1500 + k/2) % 1; s.position.set(x + Math.sin(p*6+k)*.05, y + p*.5, z); s.material.opacity = .8*(1-p); }); } }
+function notes(g, x, y, z){ for (let k=0;k<3;k++){ const n = new THREE.Group(); n.add(ball(.09,0xe67e22,0,0,0,glow(0xe67e22)), box(.03,.26,.03,0xe67e22,.08,.13,0)); g.add(n);
+  anims.push(t => { const p = (t/1400 + k/3) % 1; n.position.set(x + p*.3*(k-1), y + p*.9, z); n.scale.setScalar(1 - p*.5); }); } }
+function rings(g, y, c=0x4fc3f7){ for (let k=0;k<2;k++){ const w = mesh(new THREE.TorusGeometry(.3,.025,8,32), c, 0,y,0, {transparent:true,...glow(c)}); w.rotation.x = Math.PI/2; w.castShadow = false; g.add(w);
+  anims.push(t => { const p = (t/1200 + k/2) % 1; w.scale.setScalar(.6 + p*1.6); w.material.opacity = 1 - p; }); } }
+function bubble(g, y){ const b = ball(.3,0xffffff,.35,y,0); b.scale.set(1.3,.9,.6); b.castShadow = false; g.add(b);
+  for (let k=0;k<3;k++) g.add(ball(.045,0x555555,.2+k*.15,y,.2)); anims.push(t => { b.position.y = y + Math.sin(t/400)*.04; }); }
+const table = (g, r=.5, h=.5, c=0x8d6e63) => g.add(cyl(r,.07,c,0,h,0), cyl(.08,h,0x6d4c41,0,h/2,0));
+
+// ---- えらべる物（部品）。返り値は名札の高さ ----
+const PROP = {
+  speaker(g){ g.add(box(.7,1.15,.6,0x37474f,0,.58,0)); const a = cyl(.2,.06,0x90a4ae,0,.82,.31), b = cyl(.13,.06,0x90a4ae,0,.36,.31); a.rotation.x = b.rotation.x = Math.PI/2; g.add(a,b); notes(g,.2,1.25,.2); return 1.9; },
+  cake(g){ table(g,.62,.52); g.add(cyl(.36,.2,0xfff3e0,0,.66,0), cyl(.37,.06,0xf48fb1,0,.78,0)); for (let k=0;k<5;k++){ const a = k/5*Math.PI*2; g.add(ball(.07,0xe53935, Math.cos(a)*.24,.85,Math.sin(a)*.24)); } return 1.35; },
+  phone(g){ g.add(box(.7,.5,.7,0xb0bec5,0,.25,0)); const ph = box(.3,.05,.56,0x263238,0,.53,0), sc = box(.25,.01,.5,0x4fc3f7,0,.56,0,glow(0x4fc3f7)); ph.rotation.y = sc.rotation.y = .4; g.add(ph,sc); rings(g,.6); return 1.2; },
+  alarm(g){ g.add(box(.6,.5,.6,0xa1887f,0,.25,0)); const c = new THREE.Group(); const f = cyl(.24,.14,0xe53935,0,0,0); f.rotation.x = Math.PI/2; const w = cyl(.19,.15,0xffffff,0,0,.01); w.rotation.x = Math.PI/2;
+    c.add(f, w, ball(.09,0xfbc02d,-.16,.24,0), ball(.09,0xfbc02d,.16,.24,0)); c.position.y = .78; g.add(c); anims.push(t => { c.rotation.z = Math.sin(t/45)*.12; }); rings(g,1.05,0xfbc02d); return 1.5; },
+  mug(g){ table(g,.45,.5); g.add(cyl(.16,.28,0xffffff,0,.68,0), cyl(.13,.02,0x5d4037,0,.83,0)); const h = mesh(new THREE.TorusGeometry(.09,.03,8,16),0xffffff,.19,.68,0); g.add(h); steam(g,0,.9,0); return 1.45; },
+  sunrise(g){ const s = ball(.5,0xffca28,0,1.5,0,glow(0xffb300)); s.castShadow = false; g.add(s); for (let k=0;k<8;k++){ const a = k/8*Math.PI*2, r = box(.07,.3,.07,0xffca28,Math.cos(a)*.8,1.5+Math.sin(a)*.8,0,glow(0xffb300)); r.rotation.z = a - Math.PI/2; r.castShadow = false; g.add(r); }
+    g.add(cyl(.5,.03,0xffe082,0,.02,0,{transparent:true,opacity:.6})); anims.push(t => { s.scale.setScalar(1 + Math.sin(t/500)*.05); }); return 2.5; },
+  blanket(g){ g.add(box(1.0,.22,.75,0xe57373,0,.13,0), box(1.0,.23,.12,0xffcdd2,0,.13,.2), box(1.0,.23,.12,0xffcdd2,0,.13,-.2), box(.9,.2,.65,0xef9a9a,0,.34,0)); return .95; },
+  soup(g){ table(g,.5,.5); g.add(cyl(.26,.14,0xffffff,0,.6,0), cyl(.22,.02,0xffa726,0,.68,0)); steam(g,0,.78,0); return 1.35; },
+  cat(g){ const b = ball(.26,0xffb74d,0,.26,0); b.scale.set(1.35,.85,.9); const h = ball(.19,0xffb74d,.33,.42,0); const e1 = mesh(new THREE.ConeGeometry(.07,.12,8),0xff9800,.28,.62,.09), e2 = mesh(new THREE.ConeGeometry(.07,.12,8),0xff9800,.28,.62,-.09);
+    const tl = cyl(.035,.4,0xff9800,-.42,.36,0); tl.rotation.z = -.7; g.add(b,h,e1,e2,tl, ball(.03,0x333333,.5,.46,.07), ball(.03,0x333333,.5,.46,-.07)); anims.push(t => { tl.rotation.x = Math.sin(t/300)*.5; }); return .95; },
+  boss(g){ g.add(person(0x37474f,0x212121)); g.add(box(.08,.3,.04,0xc62828,0,.62,.3)); bubble(g,1.85); return 2.4; },
+  papers(g){ g.add(box(1.0,.6,.6,0x8d6e63,0,.3,0)); for (let k=0;k<9;k++){ const p = box(.42,.06,.56,k%2?0xffffff:0xf1f1f1,(k%3-1)*.02,.64+k*.065,0); p.rotation.y = (k%3-1)*.12; g.add(p); } return 1.5; },
+  deskphone(g){ g.add(box(.8,.6,.6,0x8d6e63,0,.3,0), box(.42,.12,.34,0x263238,0,.66,0)); const hs = box(.46,.08,.1,0x37474f,0,.77,-.1); g.add(hs); anims.push(t => { hs.rotation.z = Math.sin(t/50)*.06; }); rings(g,.95,0xef5350); return 1.4; },
+  dog(g){ const d = new THREE.Group(); const b = ball(.24,0xa1887f,0,.36,0); b.scale.set(1.5,.9,.9); d.add(b, ball(.19,0xa1887f,.42,.56,0), ball(.07,0x4e342e,.58,.54,0), box(.07,.2,.05,0x6d4c41,.36,.6,.17), box(.07,.2,.05,0x6d4c41,.36,.6,-.17));
+    [[.22,.12],[.22,-.12],[-.22,.12],[-.22,-.12]].forEach(([x,z]) => d.add(cyl(.05,.24,0x8d6e63,x,.12,z))); const tl = cyl(.035,.26,0x8d6e63,-.4,.5,0); tl.rotation.z = -.6; d.add(tl); g.add(d);
+    anims.push(t => { d.position.y = Math.abs(Math.sin(t/260))*.12; tl.rotation.x = Math.sin(t/90)*.6; }); return 1.15; },
+  flowers(g){ g.add(cyl(.6,.05,0x7cb342,0,.03,0)); [[0,0,0xf06292],[.3,.15,0xffca28],[-.28,.1,0xba68c8],[.1,-.3,0xff7043],[-.18,-.25,0xf06292],[.33,-.2,0xffffff]].forEach(([x,z,c],k) => { const h = .35 + (k%3)*.1; g.add(cyl(.025,h,0x558b2f,x,h/2,z), ball(.11,c,x,h+.06,z), ball(.05,0xffeb3b,x,h+.14,z)); }); return 1.0; },
+  bus(g){ g.add(box(2.0,.85,.8,0x43a047,0,.62,0), box(1.8,.3,.82,0xbbdefb,0,.78,0), box(.1,.5,.7,0xbbdefb,1.0,.7,0)); [[.6,.4],[.6,-.4],[-.6,.4],[-.6,-.4]].forEach(([x,z]) => { const w = cyl(.17,.1,0x263238,x,.17,z); w.rotation.x = Math.PI/2; g.add(w); }); g.userData.hr = 1.1; return 1.5; },
+  train(g){ g.add(box(2.6,.06,.1,0x757575,0,.03,.3), box(2.6,.06,.1,0x757575,0,.03,-.3), box(2.4,.9,.8,0xcfd8dc,0,.62,0), box(2.42,.14,.82,0x1e88e5,0,.4,0), box(2.1,.3,.82,0x90caf9,0,.8,0), box(2.2,.06,.6,0x90a4ae,0,1.1,0)); g.userData.hr = 1.2; return 1.6; },
+  taxi(g){ g.add(box(1.4,.36,.72,0xfdd835,0,.38,0), box(.75,.32,.66,0xfff59d,-.05,.7,0), box(.6,.2,.68,0x90caf9,-.05,.72,0), box(.22,.1,.12,0xe53935,-.05,.92,0)); [[.45,.36],[.45,-.36],[-.45,.36],[-.45,-.36]].forEach(([x,z]) => { const w = cyl(.15,.1,0x263238,x,.15,z); w.rotation.x = Math.PI/2; g.add(w); }); g.userData.hr = .9; return 1.25; },
+  book(g, c=0x3949ab){ table(g,.45,.5); const b = box(.6,.2,.46,c,0,.64,0), p = box(.56,.16,.44,0xfffde7,.03,.64,0); b.rotation.y = p.rotation.y = .3; g.add(b,p); return 1.15; },
+  radio(g){ table(g,.45,.5); g.add(box(.6,.34,.25,0x8d6e63,0,.71,0), box(.2,.2,.02,0xd7ccc8,-.15,.71,.13), box(.03,.45,.03,0x9e9e9e,.24,1.0,0)); notes(g,0,1.0,.1); return 1.9; },
+  flashlight(g){ const f = cyl(.09,.5,0x455a64,0,.5,0); f.rotation.z = Math.PI/2; const c = mesh(new THREE.ConeGeometry(.6,1.4,24,1,true),0xfff59d,1.0,.5,0,{transparent:true,opacity:.45,side:THREE.DoubleSide,...glow(0xfff176)}); c.rotation.z = Math.PI/2; c.castShadow = false;
+    g.add(f, c, cyl(.3,.5,0xb0bec5,0,.25,0)); g.rotation.y = -.6; return 1.2; },
+  store(g){ g.add(box(1.7,1.2,1.2,0xfafafa,0,.6,0), box(1.72,.16,1.22,0x43a047,0,1.1,0), box(1.72,.08,1.22,0x1e88e5,0,.96,0), box(1.2,.6,.05,0xfff9c4,0,.4,.61,glow(0xfff59d))); g.userData.hr = 1.1; return 1.8; },
+  tv(g){ g.add(box(1.2,.4,.4,0x6d4c41,0,.2,0), box(1.3,.8,.08,0x212121,0,.85,0), box(1.2,.7,.02,0x4dd0e1,0,.85,.05,glow(0x26c6da)), ball(.13,0xffeb3b,.3,1.0,.07,glow(0xffeb3b)), box(1.2,.2,.03,0x66bb6a,0,.62,.06)); return 1.6; },
+  guide(g){ return PROP.book(g, 0x00897b); },
+  photo(g){ table(g,.4,.5); const f = box(.5,.42,.05,0x8d6e63,0,.76,0), p = box(.42,.34,.02,0x4fc3f7,0,.76,.03), s = box(.42,.12,.02,0xffe082,0,.65,.035); const fr = new THREE.Group(); fr.add(f,p,s); fr.rotation.x = -.25; g.add(fr); return 1.3; },
+  test(g){ g.add(box(.9,.6,.6,0xbcaaa4,0,.3,0)); const p = box(.4,.02,.52,0xffffff,0,.62,0); p.rotation.y = .2; const o = mesh(new THREE.TorusGeometry(.12,.025,8,24),0xe53935,0,.64,0); o.rotation.x = Math.PI/2; g.add(p,o); return 1.1; },
+  teacher(g){ g.add(person(0x6d4c41,0x9e9e9e)); bubble(g,1.85); return 2.4; },
+  friend(g){ const p = person(0xec407a,0x3e2723); g.add(p); const a1 = cyl(.07,.45,0xec407a,-.36,1.0,0), a2 = cyl(.07,.45,0xec407a,.36,1.0,0); a1.rotation.z = .5; a2.rotation.z = -.5; g.add(a1,a2); anims.push(t => { p.position.y = Math.abs(Math.sin(t/220))*.1; }); return 1.95; },
+  medicine(g){ table(g,.45,.5); g.add(cyl(.12,.26,0xffffff,0,.67,0), cyl(.09,.07,0xe53935,0,.83,0), ball(.05,0x42a5f5,.25,.57,.1), ball(.05,0x42a5f5,.3,.57,-.05)); return 1.25; },
+  fan(g){ g.add(cyl(.26,.06,0x90a4ae,0,.03,0), cyl(.04,.85,0x90a4ae,0,.45,0)); const h = new THREE.Group(); h.position.set(0,.95,.05); const r = mesh(new THREE.TorusGeometry(.3,.03,8,28),0xb0bec5,0,0,0); const b = new THREE.Group();
+    for (let k=0;k<3;k++){ const bl = box(.26,.1,.02,0x4fc3f7,.13,0,0); const pv = new THREE.Group(); pv.add(bl); pv.rotation.z = k*Math.PI*2/3; b.add(pv); } h.add(r,b,ball(.06,0x607d8b,0,0,0)); g.add(h); anims.push(t => { b.rotation.z = t/60; }); return 1.55; },
+  icecream(g){ table(g,.45,.5); const c = mesh(new THREE.ConeGeometry(.12,.3,20),0xd7a15c,0,.72,0); c.rotation.x = Math.PI; g.add(c, ball(.14,0xf48fb1,0,.93,0), ball(.11,0xfffde7,0,1.1,0)); return 1.5; },
+  drink(g){ table(g,.45,.5); g.add(cyl(.13,.3,0xa1887f,0,.7,0,{transparent:true,opacity:.75}), box(.08,.08,.08,0xffffff,.03,.84,.02), box(.08,.08,.08,0xffffff,-.04,.82,-.03)); const st = box(.025,.4,.025,0xe53935,.05,.85,0); st.rotation.z = -.2; g.add(st); return 1.35; },
+  letter(g){ table(g,.45,.5); const e = box(.5,.03,.34,0xffffff,0,.56,0); e.rotation.y = .3; g.add(e, ball(.06,0xe53935,0,.6,0)); return 1.1; },
+  plane(g){ const b = cyl(.22,2.0,0xffffff,0,.5,0); b.rotation.z = Math.PI/2; g.add(b, ball(.22,0xffffff,1.0,.5,0), box(.5,.05,2.0,0x90caf9,0,.5,0), box(.4,.5,.05,0x1e88e5,-.9,.8,0), box(.3,.04,.7,0x90caf9,-.9,.55,0), box(1.2,.08,.02,0x90caf9,.2,.56,.22)); g.userData.hr = 1.2; return 1.4; },
+  mountain(g){ g.add(mesh(new THREE.ConeGeometry(.9,1.4,20),0x66bb6a,0,.7,0), mesh(new THREE.ConeGeometry(.6,1.0,20),0x81c784,.7,.5,.2), mesh(new THREE.ConeGeometry(.26,.4,20),0xffffff,0,1.22,0)); g.userData.hr = 1.1; return 1.8; },
+  wind(g){ for (let k=0;k<3;k++){ const w = mesh(new THREE.TorusGeometry(.35,.03,8,24,Math.PI*1.2),0xe1f5fe,0,.5+k*.35,0,{transparent:true,opacity:.9,...glow(0xb3e5fc)}); w.rotation.x = Math.PI/2; w.castShadow = false; g.add(w);
+    anims.push(t => { w.rotation.z = t/400 + k*2; w.position.x = Math.sin(t/700+k)*.2; }); } g.add(cyl(.5,.03,0xe1f5fe,0,.02,0,{transparent:true,opacity:.5})); return 1.7; },
+  onigiri(g){ g.add(box(.9,.03,.6,0xef9a9a,0,.02,0)); [-.2,.2].forEach(x => { g.add(mesh(new THREE.ConeGeometry(.2,.3,3),0xffffff,x,.19,0), box(.16,.12,.03,0x212121,x,.1,.11)); }); return .85; },
+  mic(g){ g.add(cyl(.22,.05,0x455a64,0,.03,0), cyl(.03,1.1,0x78909c,0,.58,0)); const m = cyl(.05,.22,0x424242,0,1.22,0); m.rotation.z = .4; g.add(m, ball(.09,0xbdbdbd,-.07,1.35,0)); notes(g,0,1.4,.1); return 2.1; },
+  door(g){ g.add(box(.9,1.7,.12,0x8d6e63,0,.85,0), box(.74,1.55,.06,0xbcaaa4,0,.82,.05), ball(.05,0xfbc02d,.28,.8,.1)); return 2.0; },
+  clock(g){ g.add(box(.08,1.2,.08,0x6d4c41,0,.6,0)); const f = cyl(.35,.08,0xffffff,0,1.45,0); f.rotation.x = Math.PI/2; const r = mesh(new THREE.TorusGeometry(.35,.04,8,28),0x37474f,0,1.45,.02); const h = new THREE.Group(); h.position.set(0,1.45,.06); h.add(box(.03,.26,.02,0x212121,0,.13,0)); g.add(f,r,h, box(.03,.16,.02,0x212121,.07,1.47,.06)); anims.push(t => { h.rotation.z = -t/300; }); return 2.05; },
+};
+// かざり
+const DECO = {
+  sofa(x,z,c=0x4fa3a5){ const s = new THREE.Group(); s.add(box(2.2,.45,.9,c,0,.25,0), box(2.2,.6,.25,c,0,.7,-.33), box(.25,.5,.9,c,-1.1,.5,0), box(.25,.5,.9,c,1.1,.5,0)); s.position.set(x,0,z); root.add(s); },
+  plant(x,z){ root.add(cyl(.22,.4,0xc97b4a,x,.2,z), ball(.42,0x4caf50,x,.75,z), ball(.3,0x66bb6a,x+.2,1.0,z+.1)); },
+  bed(x,z){ root.add(box(1.5,.4,2.4,0xd7ccc8,x,.2,z), box(1.5,.2,1.7,0x90caf9,x,.5,z+.3), box(1.1,.16,.5,0xffffff,x,.5,z-.85)); },
+  desk(x,z){ root.add(box(1.6,.08,.8,0xa1887f,x,.75,z)); [[.7,.3],[.7,-.3],[-.7,.3],[-.7,-.3]].forEach(([a,b]) => root.add(box(.08,.75,.08,0x8d6e63,x+a,.37,z+b))); },
+  tree(x,z){ root.add(cyl(.14,.9,0x795548,x,.45,z), ball(.7,0x43a047,x,1.4,z), ball(.5,0x66bb6a,x+.3,1.8,z)); },
+  bench(x,z){ root.add(box(1.4,.08,.45,0xa1887f,x,.4,z), box(1.4,.4,.06,0xa1887f,x,.65,z-.2), box(.08,.4,.4,0x6d4c41,x-.6,.2,z), box(.08,.4,.4,0x6d4c41,x+.6,.2,z)); },
+  lamp(x,z){ root.add(cyl(.05,2.2,0x546e7a,x,1.1,z), ball(.18,0xfff59d,x,2.25,z,glow(0xfff176))); },
+  window(x){ root.add(box(1.5,.9,.04,0xbfe3ff,x,1.0,-3.1,glow(0x6fb7ee))); },
+  board(){ root.add(box(3,.9,.06,0x2e7d32,0,1.1,-3.1)); },
+};
+// 場所
+const ENV = {
+  room(floor=0xe9d3ac, rug=0xf2b8a0){ root.add(box(6.4,.2,6.4,floor,0,-.1,0), box(6.4,1.7,.15,0xf5efe4,0,.85,-3.2), box(.15,1.7,6.4,0xefe7d8,-3.2,.85,0)); if (rug) root.add(cyl(1.7,.03,rug,.5,.02,.5)); },
+  out(ground=0xaed581){ root.add(cyl(4.6,.2,ground,0,-.1,0)); },
+  street(){ root.add(cyl(4.6,.2,0xbdbdbd,0,-.1,0), box(9,.02,1.6,0x757575,0,.01,-1.6)); },
+};
+
+// ---- 場面と問題 ----  things=[部品, 名前]。どれをえらんでもよい。qs=[日本語, 問いかけ]
+const SCENES = [
+ { sc:"自分の部屋。くつろいでいる。", env:"in", build(){ ENV.room(); DECO.sofa(-.6,-2.5); DECO.plant(2.6,-2.6); DECO.window(1.2); },
+   things:[["speaker","好きな曲"],["cake","ケーキ"],["phone","友だちからの電話"]],
+   qs:[["テンション上がるわ。","テンションを上げてくれているのは、何？"],["元気出たわ。","元気を出させてくれたのは、何？"],["笑顔になってまうわ。","笑顔にしてくれているのは、何？"]] },
+ { sc:"朝の寝室。さっきまで寝ていた。", env:"in", build(){ ENV.room(0xe6d7c3,0xc5cae9); DECO.bed(-.3,-1.9); DECO.plant(2.6,-2.6); },
+   things:[["alarm","目覚まし"],["mug","コーヒー"],["sunrise","朝日"]], pos:[[-2.0,.2],[2.1,-.6],[-1.3,2.1]],
+   qs:[["目ぇ覚めたわ。","目を覚まさせてくれたのは、何？"],["やっと起きれたわ。","起こしてくれたのは、何？"]] },
+ { sc:"冬のリビング。外は雪。", env:"in", build(){ ENV.room(0xd7c4a3,0xbcaaa4); DECO.sofa(-.6,-2.5,0x8d6e63); DECO.window(1.4); },
+   things:[["blanket","毛布"],["soup","あったかいスープ"],["cat","ひざの上の猫"]], pos:[[-1.9,-.2],[2.1,-.8],[1.3,.9]],
+   qs:[["全然寒くないわ。","寒くないようにしてくれているのは、何？"],["ぽかぽかやわ。","ぽかぽかにしてくれているのは、何？"]] },
+ { sc:"オフィス。もう夜の8時。", env:"work", build(){ ENV.room(0xdfe5ec,0); DECO.desk(.6,1.5); DECO.plant(2.6,-2.6); DECO.window(-1.2); },
+   things:[["boss","上司の長い話"],["papers","山積みの書類"],["deskphone","鳴りやまない電話"]], pos:[[-1.9,-.6],[2.1,-1.0],[-1.5,2.0]],
+   qs:[["もうヘトヘトやわ。","ヘトヘトにさせたのは、何？"],["イライラするわ。","イライラさせているのは、何？"],["今日ずっと忙しいわ。","ずっと忙しくさせているのは、何？"]] },
+ { sc:"晴れた日の公園。", env:"out", build(){ ENV.out(); DECO.tree(-3.0,-2.2); DECO.tree(2.9,-2.6); DECO.bench(.4,-2.2); },
+   things:[["dog","犬"],["flowers","きれいな花"],["sunrise","青空と太陽"]], pos:[[-1.9,.2],[2.1,-.3],[-.9,-1.6]],
+   qs:[["癒されるわ。","癒してくれているのは、何？"],["気分ええわ。","気分をよくしてくれているのは、何？"]] },
+ { sc:"駅前。旅行者に「お城に行きたいんですけど」と聞かれた。", env:"out", who:"旅行者", obj:"you", me:[.6,.5], build(){ ENV.street(); DECO.lamp(3.2,-.4); DECO.tree(-3.2,.4); const t = person(0x66bb6a,0x3e2723); t.position.set(1.5,0,.8); root.add(t); },
+   things:[["bus","バス"],["train","電車"],["taxi","タクシー"]], pos:[[-1.4,-1.6],[1.2,-3.0],[-1.6,1.3]],
+   qs:[["お城まで行けますよ。","この人をお城まで連れていってくれるのは、何？"]] },
+ { sc:"夜の勉強机。テストは明日。", env:"night", build(){ ENV.room(0xcbb894,0x9fa8da); DECO.desk(.5,1.6); DECO.bed(-1.6,-2.0); },
+   things:[["book","むずかしい本"],["blanket","あったかい毛布"],["radio","静かな音楽"]], pos:[[2.1,.2],[-1.9,.3],[2.2,-1.8]],
+   qs:[["眠なってきたわ。","眠くさせているのは、何？"]] },
+ { sc:"夜の帰り道。まわりは暗い。", env:"night", build(){ ENV.street(); DECO.lamp(-3.0,.8); DECO.tree(3.2,-.6); },
+   things:[["flashlight","手もとのライト"],["phone","友だちからの電話"],["store","明るいコンビニ"]], pos:[[-1.6,1.3],[2.0,.9],[.6,-2.6]],
+   qs:[["全然怖ないわ。","怖くないようにしてくれているのは、何？"],["安心するわ。","安心させてくれているのは、何？"]] },
+ { sc:"休みの日のリビング。", env:"in", build(){ ENV.room(0xe9d3ac,0xa5d6a7); DECO.sofa(.5,2.2,0x7986cb); DECO.plant(-2.6,-2.6); },
+   things:[["tv","外国の映画"],["guide","旅行のガイドブック"],["photo","友だちの旅行の写真"]], pos:[[-.4,-2.4],[2.2,-.4],[-2.1,.6]],
+   qs:[["海外行きたなったわ。","海外に行きたい気持ちにさせたのは、何？"],["わくわくしてきたわ。","わくわくさせているのは、何？"]] },
+ { sc:"放課後の教室。", env:"work", build(){ ENV.room(0xd7ccc8,0); DECO.board(); DECO.desk(.6,1.6); },
+   things:[["test","テストの点数"],["teacher","先生の言葉"],["friend","友だちの応援"]], pos:[[2.1,.2],[-1.9,-.8],[-1.5,1.9]],
+   qs:[["自信ついたわ。","自信をくれたのは、何？"],["やる気出てきたわ。","やる気をくれたのは、何？"]] },
+ { sc:"カフェ。窓ぎわの席。", env:"in", build(){ ENV.room(0xf7ddd6,0xd7ccc8); DECO.window(1.2); DECO.plant(2.6,-2.6); DECO.bench(-.6,-2.5); },
+   things:[["mug","いれたてのコーヒー"],["cake","チーズケーキ"],["radio","お店の音楽"]],
+   qs:[["落ち着くわ。","落ち着かせてくれているのは、何？"],["幸せな気分やわ。","幸せな気分にしてくれているのは、何？"]] },
+ { sc:"風邪の日の寝室。朝よりは、だいぶまし。", env:"in", build(){ ENV.room(0xe6d7c3,0xb3e5fc); DECO.bed(-.3,-1.9); DECO.window(1.6); },
+   things:[["medicine","薬"],["soup","おかゆ"],["blanket","あったかい布団"]], pos:[[-2.0,.2],[2.1,-.6],[-1.3,2.1]],
+   qs:[["楽になってきたわ。","楽にしてくれたのは、何？"],["元気になってきたわ。","元気にしてくれたのは、何？"]] },
+ { sc:"真夏の部屋。外は35度。", env:"in", build(){ ENV.room(0xe9d3ac,0x80deea); DECO.sofa(-.6,-2.5,0xffb74d); DECO.window(1.4); },
+   things:[["fan","扇風機"],["icecream","アイス"],["drink","冷たい麦茶"]],
+   qs:[["涼しなったわ。","涼しくしてくれたのは、何？"],["生き返るわ。","生き返らせてくれているのは、何？"]] },
+ { sc:"部屋の片づけ中。古い箱を開けた。", env:"in", build(){ ENV.room(0xd7c4a3,0xffe0b2); DECO.sofa(.5,2.2,0x90a4ae); root.add(box(.9,.6,.7,0xc9a66b,2.4,.3,-2.3), box(.8,.5,.6,0xc9a66b,-2.5,.25,-2.4)); },
+   things:[["photo","昔の写真"],["letter","昔もらった手紙"],["radio","なつかしい曲"]], pos:[[-2.0,.4],[2.1,-.5],[-.3,-2.3]],
+   qs:[["なつかしい気持ちになったわ。","なつかしい気持ちにさせたのは、何？"],["泣きそうになったわ。","泣きそうにさせたのは、何？"]] },
+ { sc:"夜中の部屋。もう2時。", env:"night", build(){ ENV.room(0xcbb894,0x7986cb); DECO.bed(-1.6,-2.0); DECO.plant(2.6,-2.6); },
+   things:[["phone","スマホの通知"],["tv","こわい映画"],["mug","夜のコーヒー"]], pos:[[-1.6,1.8],[1.4,-2.4],[2.2,.3]],
+   qs:[["寝られへんわ。","寝られないようにしているのは、何？"],["目ぇ冴えてもうたわ。","目を冴えさせたのは、何？"]] },
+ { sc:"大阪の空港の前。旅行者に「東京に行きたいんですけど」と聞かれた。", env:"out", who:"旅行者", obj:"you", me:[.6,.5], build(){ ENV.street(); DECO.lamp(3.2,-.4); const t = person(0xffa726,0x3e2723); t.position.set(1.5,0,.8); root.add(t); },
+   things:[["plane","飛行機"],["bus","夜行バス"],["train","新幹線"]], pos:[[.9,-3.0],[-1.7,-1.2],[-1.5,1.7]],
+   qs:[["東京まで行けますよ。","この人を東京まで連れていってくれるのは、何？"]] },
+ { sc:"山の上。2時間かけて登ってきた。", env:"out", build(){ ENV.out(0x9ccc65); DECO.tree(-3.0,.8); DECO.bench(.6,2.4); },
+   things:[["mountain","山の景色"],["wind","さわやかな風"],["onigiri","おにぎり"]], pos:[[-.6,-2.4],[-2.0,-.2],[2.1,-.2]],
+   qs:[["疲れ吹っ飛んだわ。","疲れを吹き飛ばしてくれたのは、何？"],["幸せやわ。","幸せにしてくれているのは、何？"]] },
+ { sc:"カラオケの部屋。最初は恥ずかしかった。", env:"night", build(){ ENV.room(0x5d4a6b,0xce93d8); DECO.sofa(-.6,-2.5,0xab47bc); },
+   things:[["mic","マイク"],["friend","友だちの手拍子"],["drink","ジュース"]], pos:[[2.0,-.3],[-1.9,-.4],[-1.4,2.0]],
+   qs:[["楽しなってきたわ。","楽しくさせてくれたのは、何？"]] },
+ { sc:"面接の5分前。ろうかで待っている。", env:"work", build(){ ENV.room(0xdfe5ec,0); DECO.bench(.5,-.2); DECO.plant(2.6,2.2); },
+   things:[["boss","面接官"],["door","面接室のドア"],["clock","時計の音"]], pos:[[-1.9,-.6],[.6,-2.9],[2.2,-.6]],
+   qs:[["緊張するわ。","緊張させているのは、何？"],["ドキドキするわ。","ドキドキさせているのは、何？"]] },
+ { sc:"朝の川ぞいの道。走り終わったところ。", env:"out", build(){ ENV.out(0xaed581); root.add(box(9,.02,1.4,0x81d4fa,0,.01,-2.8)); DECO.tree(3.0,1.6); DECO.bench(-2.6,1.8); },
+   things:[["sunrise","朝日"],["dog","いっしょに走った犬"],["radio","お気に入りの音楽"]], pos:[[-.9,-1.6],[-1.9,.4],[2.1,-.2]],
+   qs:[["一日がんばれそうやわ。","がんばる力をくれたのは、何？"],["気持ちええわ。","気持ちよくしてくれているのは、何？"]] },
+];
+const TOPIC = [["🛋️","自分の部屋"],["⏰","朝の寝室"],["⛄","冬のリビング"],["💼","夜8時のオフィス"],["🌳","晴れた日の公園"],["🏯","駅前で道案内"],["📚","テスト前の夜"],["🌙","夜の帰り道"],["📺","休みの日のリビング"],["🏫","放課後の教室"],
+  ["☕","カフェ"],["🤒","風邪の日"],["🌞","真夏の部屋"],["📦","部屋の片づけ"],["🕑","夜中の2時"],["✈️","空港で道案内"],["⛰️","山の上"],["🎤","カラオケ"],["🚪","面接の5分前"],["🏃","朝のランニング"]];
+const POS0 = [[-2.0,-.3],[2.1,-.9],[-1.4,2.0]];
+const VERBS = [ {v:"give", e:"🎁", j:"何かを、くれている"}, {v:"keep", e:"🤲", j:"今の状態を、保ってくれている"}, {v:"make", e:"✨", j:"その状態に、変えた"}, {v:"take", e:"🚃", j:"どこかへ、連れていってくれる"} ];
+const ALL = []; SCENES.forEach((S,s) => S.qs.forEach((q,k) => ALL.push({s,k})));
+const KEY = "day3-present-v1";
+// プレゼント版：20の場面から自由にえらぶ。答えはこの端末に残る
+let store = {}; try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} };
+const sid = x => x.s + "-" + x.k;
+const isDone = x => !!(store[sid(x)] && store[sid(x)].en);
+let SET = [], data = [];
+let qi = -1, step = "home", S = null, things = [], labs = [], me = null, meLab = null;
+
+function loadScene(){
+  root.clear(); anims = []; labs.forEach(l => l.remove()); if (meLab) meLab.remove(); things = []; labs = [];
+  S = SCENES[SET[qi].s];
+  view.className = S.env === "out" ? "out" : S.env === "night" ? "night" : "";
+  hemi.intensity = S.env === "night" ? .7 : 1.05; sun.intensity = S.env === "night" ? .9 : 1.5;
+  S.build();
+  me = person(); me.add(cyl(.5,.12,0xf7c873,0,.06,0)); const mp = S.me || [.5,.6]; me.position.set(mp[0],0,mp[1]); root.add(me);
+  const pos = S.pos || POS0;
+  S.things.forEach(([p, n], i) => { const g = new THREE.Group(); g.position.set(pos[i][0],0,pos[i][1]); g.userData.i = i; g.userData.h = PROP[p](g);
+    const hr = g.userData.hr || .8, ring = mesh(new THREE.TorusGeometry(hr*.95,.07,10,40), 0xe67e22, 0,.04,0, glow(0xe67e22)); ring.rotation.x = Math.PI/2; ring.visible = false; ring.castShadow = false; g.add(ring); g.userData.ring = ring;
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(hr,hr,1.9,12), new THREE.MeshBasicMaterial({visible:false})); hit.position.y = .95; g.add(hit);
+    root.add(g); things[i] = g; const d = document.createElement("div"); d.className = "lab"; d.textContent = n; view.append(d); labs[i] = d; });
+  meLab = document.createElement("div"); meLab.className = "lab me"; meLab.textContent = "あなた"; view.append(meLab);
+  rise = 0; riseTo = 0; az = 28;
+}
+
+// カメラ：地上（自分の目線に近い）→ 空（ななめ上）
+const LOW = { el:9, r:7.6 }, HIGH = { el:50, r:11 };
+let az = 28, rise = 0, riseTo = 0;
+const tgt = new THREE.Vector3(0,.5,0);
+const eye = new THREE.Vector3(), look0 = new THREE.Vector3(), hi = new THREE.Vector3(), look = new THREE.Vector3();
+function placeCam(){ const t = rise*rise*(3-2*rise), el = HIGH.el*Math.PI/180, r = HIGH.r, a = az*Math.PI/180;
+  hi.set(tgt.x + r*Math.cos(el)*Math.sin(a), tgt.y + r*Math.sin(el), tgt.z + r*Math.cos(el)*Math.cos(a));
+  if (me){ eye.set(me.position.x, 1.45, me.position.z); look0.set(0,0,0); things.forEach(g => look0.add(g.position)); if (things.length) look0.multiplyScalar(1/things.length); look0.y = .8;
+    if (look0.distanceTo(eye) < 1.2) look0.set(eye.x - Math.sin(a)*3, .8, eye.z - Math.cos(a)*3);
+    me.visible = t > .12; } else { eye.copy(hi); look0.copy(tgt); }
+  cam.position.lerpVectors(eye, hi, t); look.lerpVectors(look0, tgt, t); cam.lookAt(look);
+  const fov = 62 + (38-62)*t; if (Math.abs(cam.fov - fov) > .01){ cam.fov = fov; cam.updateProjectionMatrix(); } }
+function resize(){ const w = view.clientWidth || 300, h = view.clientHeight || 300; renderer.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize);
+
+// 指で回す・タップでえらぶ
+let down = null; const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+renderer.domElement.addEventListener("pointerdown", e => { down = { x:e.clientX, az, moved:false }; });
+addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 12) down.moved = true; if (down.moved && rise > .9) az = Math.max(-25, Math.min(75, down.az - dx*.4)); });
+addEventListener("pointerup", e => { if (!down) return; const d = down; down = null; if (d.moved || step !== "pick") return;
+  const b = renderer.domElement.getBoundingClientRect(); pt.set((e.clientX-b.left)/b.width*2-1, -((e.clientY-b.top)/b.height*2-1));
+  let pick = -1, best = 60; const px = e.clientX-b.left, py = e.clientY-b.top;
+  things.forEach((g,i) => { const H = g.userData.h; [0, H*.5, H].forEach((h,k) => { v3.copy(g.position); v3.y += h; v3.project(cam);
+      const sx = (v3.x+1)/2*b.width, sy = (1-v3.y)/2*b.height; [[sx,sy]].concat(k === 2 ? [[sx,sy-14]] : []).forEach(([x,y]) => { const dd = Math.hypot(x-px, y-py); if (dd < best){ best = dd; pick = i; } }); }); });
+  if (pick < 0){ ray.setFromCamera(pt, cam); const hit = ray.intersectObjects(things, true)[0]; let o = hit ? hit.object : null; while (o && o.userData.i === undefined) o = o.parent; if (o) pick = o.userData.i; }
+  if (pick >= 0){ data[qi].pick = pick; ui(); } });
+
+const v3 = new THREE.Vector3();
+function place(el, obj, h){ v3.copy(obj.position); v3.y += h; v3.project(cam); el.style.left = ((v3.x+1)/2*view.clientWidth)+"px"; el.style.top = ((1-v3.y)/2*view.clientHeight)+"px"; }
+function tick(t){ requestAnimationFrame(tick); if (qi < 0 || step === "home") return;
+  rise += (riseTo - rise) * .035; if (Math.abs(riseTo - rise) < .002) rise = riseTo; placeCam(); anims.forEach(f => f(t));
+  const pk = data[qi].pick;
+  things.forEach((g,i) => { g.userData.ring.visible = pk === i; const s = pk === i ? 1.08 : 1; g.scale.lerp(v3.set(s,s,s), .2); place(labs[i], g, g.userData.h); labs[i].classList.toggle("show", rise > .85); labs[i].classList.toggle("on", pk === i); });
+  place(meLab, me, 1.75); meLab.classList.toggle("show", rise > .85);
+  $("tip").textContent = rise > .5 ? "横になぞると、まわせます" : "今は、自分の目線";
+  renderer.render(scene, cam); }
+requestAnimationFrame(tick);
+
+// ---- 画面 ----
+function header(){ const idx = ["ground","pick","verb","en","done"].indexOf(step);
+  return `<div class="top"><button class="home" id="home">← 一覧</button><span class="n">${qi+1} / ${SET.length}</span><div class="dots">${[1,2,3,4].map(i=>`<span class="${i<=idx?"on":""}"></span>`).join("")}</div></div>`; }
+function open(s){ SET = SCENES[s].qs.map((_, k) => ({s, k})); data = SET.map(() => ({ pick:-1, verb:-1, en:"", redo:0 })); start(0); }
+function goHome(){ qi = -1; step = "home"; ui(); scrollTo(0,0); }
+function start(i){ qi = i; step = "ground"; view.classList.remove("hide"); loadScene(); resize(); ui(); }
+function ui(){
+  const u = $("ui");
+  if (step === "home"){
+    $("hd").innerHTML = ""; $("say").textContent = ""; $("sc").textContent = ""; view.classList.add("hide");
+    const done = ALL.filter(isDone).length;
+    u.innerHTML = `<h1>Day3 プレゼント<br>鳥の視点トレーニング</h1>
+      <p class="lead">20の場面・全${ALL.length}問。好きな場面からどうぞ<br>空に上がる → 話し始める物をえらぶ → 英語で一文<br>単語は調べなくてOK</p>
+      <div class="prog"><span>${done} / ${ALL.length}問</span><div class="bar"><i style="width:${done/ALL.length*100}%"></i></div></div>
+      <div class="tps">${SCENES.map((Sx,s) => { const n = Sx.qs.length, c = Sx.qs.filter((_,k) => isDone({s,k})).length;
+        return `<button class="tp ${c===n?"all":c?"some":""}" data-s="${s}"><span class="no">${s+1}</span><span class="e">${TOPIC[s][0]}</span><span class="t">${TOPIC[s][1]}</span><span class="c">${c===n?"✓ できた":c?c+" / "+n+"問":n+"問"}</span></button>`; }).join("")}</div>`;
+    u.querySelectorAll(".tp").forEach(b => b.onclick = () => open(+b.dataset.s)); return;
+  }
+  const d = data[qi], Qx = S.qs[SET[qi].k], who = S.who || "あなた";
+  $("hd").innerHTML = header(); $("home").onclick = goHome; $("say").textContent = "「" + Qx[0] + "」"; $("sc").textContent = S.sc;
+  if (step === "ground"){
+    u.innerHTML = `<div class="q">これを、英語で言いたい</div><div class="sub">英語を探す前に、まず空に上がってみよう</div><button class="big sky" id="up">空に上がって、上から眺める</button>`;
+    $("up").onclick = () => { riseTo = 1; step = "pick"; ui(); };
+  } else if (step === "pick"){
+    u.innerHTML = `<div class="q">${esc(Qx[1])}</div><div class="sub">場面の中の物をタップ（下のボタンでもOK）。どれをえらんでも大丈夫</div>
+      <div class="chips">${S.things.map((t,i)=>`<button class="chip ${d.pick===i?"on":""}" data-i="${i}">${esc(t[1])}</button>`).join("")}</div><div class="err" id="err"></div><button class="big" id="next">次へ</button>`;
+    u.querySelectorAll(".chip").forEach(b => b.onclick = () => { d.pick = +b.dataset.i; ui(); });
+    $("next").onclick = () => { if (d.pick < 0){ $("err").textContent = "物を1つえらんでね"; return; } step = "verb"; ui(); };
+  } else if (step === "verb"){
+    u.innerHTML = `<div class="q">${esc(S.things[d.pick][1])}は、${esc(who)}に何をしてる？</div><div class="sub">場面を見て、近いものを1つ</div>
+      <div class="cards">${VERBS.map((v,i)=>`<button class="vc ${d.verb===i?"on":""}" data-i="${i}"><span class="e">${v.e}</span>${v.j}<span class="v">${v.v}</span></button>`).join("")}</div>
+      <div class="err" id="err"></div><button class="big" id="next">次へ</button><button class="link" id="back">物をえらび直す</button>`;
+    u.querySelectorAll(".vc").forEach(b => b.onclick = () => { d.verb = +b.dataset.i; ui(); });
+    $("back").onclick = () => { d.redo++; step = "pick"; ui(); };
+    $("next").onclick = () => { if (d.verb < 0){ $("err").textContent = "1つえらんでね"; return; } step = "en"; ui(); };
+  } else if (step === "en"){
+    const v = VERBS[d.verb], o = S.obj || "me";
+    u.innerHTML = `<div class="q">左から順に、英語で一文</div>
+      <div class="frame"><span class="th">${esc(S.things[d.pick][1])}</span><span class="ar">→</span><span class="vb">${v.v}</span><span class="ar">→</span><span>${o}${v.v==="take"?" to":""} ＿＿</span></div>
+      <textarea class="txt" id="en" placeholder="英語で一文" autocapitalize="off">${esc(d.en)}</textarea><div class="err" id="err"></div>
+      <button class="big" id="done">できた</button><button class="link" id="back">止まったら → カードをえらび直す</button>`;
+    $("back").onclick = () => { d.en = $("en").value; d.redo++; step = "verb"; ui(); };
+    $("done").onclick = () => { const x = $("en").value.trim(); if (!/[A-Za-z]/.test(x)){ $("err").textContent = "英語で書いてね"; return; } d.en = x; step = "done"; ui(); };
+  } else {
+    const last = qi === SET.length - 1;
+    store[sid(SET[qi])] = { pick:d.pick, verb:d.verb, en:d.en }; save();
+    u.innerHTML = `<div class="q">あなたの答え</div><div class="answer">${esc(d.en)}</div>
+      <div class="kon">答えは1つではありません。<br><b>別の物</b>をえらぶと、別の言い方になります。</div>
+      <button class="big" id="next">${last?"一覧にもどる":"次の問題へ"}</button><button class="link" id="again">別の物で、もう一回</button>`;
+    $("next").onclick = () => { if (last) goHome(); else start(qi + 1); };
+    $("again").onclick = () => { data[qi] = { pick:-1, verb:-1, en:"", redo:0 }; start(qi); };
+  }
+}
+ui();
+window.__dbg = { SCENES, ALL, open };
+</script>
+</body>
+</html>
