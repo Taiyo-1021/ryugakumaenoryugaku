@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>冬のスパルタ英語合宿 Day1 復習クエスト</title>
+<title>冬のスパルタ英語合宿 Day1 イラスト復習資料</title>
 <style>
 :root{
   --navy:#14213D; --blue:#2F6FEB; --sky:#EAF2FF; --ice:#F6F9FF;
@@ -118,6 +118,26 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
 .mission .dl{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;border-radius:10px;padding:5px 10px;font-size:13px;font-weight:900}
 .again{background:none;border:none;color:#DCE7FF;font-weight:800;font-size:14px;margin:18px auto 0;display:block;text-decoration:underline;cursor:pointer;font-family:inherit}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.btn-w{background:#fff;color:var(--navy);box-shadow:0 6px 0 #AFC2E6}
+.btn .sm{display:block;font-size:12px;font-weight:700;opacity:.75;margin-top:3px;letter-spacing:0}
+.mhead{color:#fff;margin-top:18px}
+.mhead .lead{font-size:13px;font-weight:800;color:var(--yellow);letter-spacing:.15em}
+.mhead h2{font-size:28px;font-weight:900;margin-top:4px;line-height:1.3}
+.mcard{margin-top:14px}
+.mcard .lbl{display:inline-block;font-size:12px;font-weight:900;border-radius:8px;padding:3px 9px;background:var(--sky);color:var(--blue)}
+.mcard .lbl.red{background:#FDECEC;color:var(--red)}
+.mcard h3{font-size:20px;font-weight:900;margin-top:8px;line-height:1.45}
+.mcard .note{font-size:14px;font-weight:600;color:#45506A;line-height:1.7;margin-top:6px}
+.aikotoba{margin-top:12px;background:#FFF8D6;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:900}
+.aikotoba small{display:block;font-size:11px;font-weight:800;color:#B08900;letter-spacing:.08em}
+.twin{display:flex;gap:8px;margin-top:10px}
+.twin > div{flex:1;min-width:0;text-align:center}
+.twin .cap{font-size:11px;font-weight:800;color:var(--gray);margin-top:4px}
+.twin .cap.b{color:var(--blue)}
+.next{margin-top:14px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 14px 40px rgba(10,20,50,.25);text-align:left}
+.next .lbl{font-size:12px;font-weight:900;color:var(--orange);letter-spacing:.12em}
+.next .t{font-size:19px;font-weight:900;margin-top:6px;line-height:1.5}
+.next .s{font-size:14px;font-weight:600;color:#45506A;margin-top:6px;line-height:1.65}
 </style>
 </head>
 <body>
@@ -133,9 +153,9 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
   <!-- ========== スタート ========== -->
   <section class="screen show" id="s0">
     <div class="hero">
-      <div class="lead">DAY1 REVIEW QUEST</div>
+      <div class="lead">DAY1 イラスト復習資料</div>
       <h1>落とし穴から<br><span>抜け出せるか？</span></h1>
-      <p>動画で見た2つの視点、<br>ちゃんと自分のものになってる？<br>5つのステージで試してみよう。</p>
+      <p>イラストでパッと思い出して、<br>クエストで力だめし。</p>
     </div>
     <svg class="ill" width="300" height="190" viewBox="0 0 300 190">
       <ellipse cx="150" cy="176" rx="120" ry="12" fill="#000" opacity=".15"/>
@@ -156,8 +176,8 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
     </svg>
     <div class="map"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b class="goal">GOAL</b></div>
     <div style="margin-top:auto">
-      <button class="btn btn-y pulse" onclick="go(1)">クエスト スタート ▶</button>
-      <p style="color:#BFD5FF;font-size:12px;text-align:center;margin-top:12px;font-weight:600">所要時間 約3分／単語は調べずにどうぞ</p>
+      <button class="btn btn-w" onclick="matome()">📖 イラストでおさらい<span class="sm">言い換え・鳥の視点を1分で思い出す</span></button>
+      <button class="btn btn-y pulse" style="margin-top:16px" onclick="go(1)">⚔️ 力だめしクエスト ▶<span class="sm">全5ステージ・約3分／単語は調べずにどうぞ</span></button>
     </div>
   </section>
 
@@ -301,12 +321,84 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
       <div class="card"><div class="lbl">視点② 鳥の視点</div><div class="w">「上から見たら、<br>何を主役にする？」</div></div>
     </div>
     <div class="mission">
-      <div class="lbl">🎯 今日のミッション</div>
-      <div class="t">「これ、英語で何て言うんやろ？」と思った日本語を1つ、オープンチャットに送る</div>
-      <div class="s">日本語のままでOK。僕が、難しい単語を使わずに英語に言い換えてお返しします。</div>
-      <span class="dl">締め切り：明日の朝6時</span>
+      <div class="lbl">NEXT ▶ Day2</div>
+      <div class="t">今日は僕のヒントで言い換えた。<br>明日は、あなた自身で言い換えてみる日。</div>
+      <div class="s">「自分の知ってる英語で、どこまで言えるんやろ？」<br>ワークで迷ったら、いつでもここに戻ってきてください。</div>
     </div>
+    <button class="btn btn-w" style="margin-top:16px" onclick="matome()">📖 イラストでおさらいを見る</button>
     <button class="again" onclick="restart()">もう一度チャレンジする</button>
+  </section>
+
+  <!-- ========== イラストでおさらい ========== -->
+  <section class="screen" id="s7">
+    <div class="mhead">
+      <div class="lead">ILLUSTRATED REVIEW</div>
+      <h2>詰まったら、<br>ここを思い出す</h2>
+    </div>
+
+    <div class="card mcard">
+      <span class="lbl red">落とし穴</span>
+      <h3>「○○って、英語で何て言う？」<br>＝ 単語探しゲーム</h3>
+      <svg class="ill" width="300" height="150" viewBox="0 0 300 150">
+        <rect x="140" y="10" width="150" height="128" rx="12" fill="#EEF1F6"/>
+        <g fill="#fff" stroke="#D5DEEE" stroke-width="2">
+          <rect x="152" y="22" width="38" height="28" rx="5"/><rect x="196" y="22" width="38" height="28" rx="5"/><rect x="240" y="22" width="38" height="28" rx="5"/>
+          <rect x="152" y="58" width="38" height="28" rx="5"/><rect x="196" y="58" width="38" height="28" rx="5"/><rect x="240" y="58" width="38" height="28" rx="5"/>
+          <rect x="152" y="94" width="38" height="28" rx="5"/><rect x="196" y="94" width="38" height="28" rx="5"/><rect x="240" y="94" width="38" height="28" rx="5"/>
+        </g>
+        <g transform="translate(70 100)"><circle r="32" fill="#7FB2FF"/><circle cx="-11" cy="-5" r="4.5" fill="#14213D"/><circle cx="11" cy="-5" r="4.5" fill="#14213D"/><circle cx="-20" cy="7" r="4.5" fill="#FF9FB0" opacity=".8"/><circle cx="20" cy="7" r="4.5" fill="#FF9FB0" opacity=".8"/></g>
+        <path d="M100 76 q7 10 0 15 q-7 -5 0 -15z" fill="#7FB2FF"/>
+        <g transform="translate(66 34)"><rect x="-58" y="-20" width="116" height="38" rx="18" fill="#fff" stroke="#D5DEEE" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D">どれだっけ…？</text></g>
+      </svg>
+      <div class="note">一語を探している間、会話はストップ。<br>知っている英語は、もう手元にあるのに。</div>
+    </div>
+
+    <div class="card mcard">
+      <span class="lbl">視点① 言い換え</span>
+      <h3>一語を探さず、<br>「意味」を見にいく</h3>
+      <div class="flow"><span>優柔不断</span><i>→</i><span class="hot">簡単に決められない</span></div>
+      <div class="enbox en">I can't <span class="y">decide</span> easily.<small>新しい単語は覚えていない。知っていた decide が使えた</small></div>
+      <div class="aikotoba"><small>合言葉</small>「それって、どういうこと？」</div>
+    </div>
+
+    <div class="card mcard">
+      <span class="lbl">視点② 鳥の視点</span>
+      <h3>場面を上から見て、<br>「主役」を選びなおす</h3>
+      <div class="twin">
+        <div>
+          <svg width="100%" viewBox="0 0 150 110">
+            <rect x="2" y="2" width="146" height="106" rx="12" fill="#1E2A44"/>
+            <rect x="18" y="14" width="114" height="56" rx="5" fill="#EAF2FF"/>
+            <circle cx="66" cy="44" r="11" fill="#FFB86B"/><circle cx="88" cy="48" r="8" fill="#7FB2FF"/>
+            <g fill="#2E3D61"><rect x="8" y="82" width="40" height="24" rx="7"/><rect x="55" y="82" width="40" height="24" rx="7"/><rect x="102" y="82" width="40" height="24" rx="7"/></g>
+          </svg>
+          <div class="cap">自分の目から → <span class="en">I cried …？</span></div>
+        </div>
+        <div>
+          <svg width="100%" viewBox="0 0 150 110">
+            <rect x="2" y="2" width="146" height="106" rx="12" fill="#EAF2FF"/>
+            <g stroke="#2F6FEB" stroke-width="3" fill="none" stroke-linecap="round"><path d="M10 22 V10 H22"/><path d="M128 10 H140 V22"/><path d="M10 88 V100 H22"/><path d="M140 88 V100 H128"/></g>
+            <rect x="30" y="16" width="90" height="10" rx="4" fill="#FF7A1A"/>
+            <path d="M75 34 V62" stroke="#FFD84D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M67 56 L75 66 L83 56" fill="none" stroke="#FFC400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#C9D6EE"><rect x="24" y="72" width="24" height="20" rx="5"/><rect x="102" y="72" width="24" height="20" rx="5"/></g>
+            <circle cx="75" cy="82" r="12" fill="#7FB2FF"/>
+          </svg>
+          <div class="cap b">上から → 映画が主役</div>
+        </div>
+      </div>
+      <div class="enbox en" style="font-size:19px"><span class="o">That movie</span> made me cry.<small>話が長いときも<br><span class="en" style="color:#fff">That last scene made me cry.</span></small></div>
+      <div class="aikotoba"><small>合言葉</small>「上から見たら、何を主役にする？」</div>
+    </div>
+
+    <div class="card mcard" style="background:var(--navy);color:#fff;text-align:center">
+      <div style="font-size:13px;font-weight:800;color:#BFD5FF">2つに共通していること</div>
+      <div style="font-size:19px;font-weight:900;margin-top:6px;line-height:1.55">英語にする前に、視点を変えたら<br><span style="color:var(--yellow)">知っていた英語が使えた。</span></div>
+      <div style="font-size:13px;font-weight:700;color:#BFD5FF;margin-top:10px">ワーク中に調べたくなったら、そこが練習</div>
+    </div>
+
+    <button class="btn btn-y" style="margin-top:18px" onclick="go(1)">⚔️ 力だめしクエストへ ▶</button>
+    <button class="again" onclick="restart()">スタートに戻る</button>
   </section>
 </div>
 
@@ -327,7 +419,8 @@ function show(id){
   document.getElementById(id).classList.add('show');
   window.scrollTo({top:0, behavior:'smooth'});
 }
-function go(n){ cur = n; drawProg(); show('s' + n); }
+function go(n){ if (n === 1) resetQuiz(); cur = n; drawProg(); show('s' + n); }
+function matome(){ cur = 0; drawProg(); show('s7'); }
 function finish(){
   cur = TOTAL + 1; drawProg(); show('s6');
   document.getElementById('sc').textContent = score;
@@ -335,14 +428,14 @@ function finish(){
     score === 4 ? '称号：鳥の目を持つ人 🦅' : score >= 2 ? '称号：落とし穴脱出中' : '称号：伸びしろのかたまり';
   confetti();
 }
-function restart(){
+function restart(){ resetQuiz(); cur = 0; drawProg(); show('s0'); }
+function resetQuiz(){
   score = 0;
   document.querySelectorAll('.choices').forEach(c => {
     c.classList.remove('locked');
     c.querySelectorAll('.choice').forEach(b => b.classList.remove('ok','ng','dim'));
   });
   document.querySelectorAll('.ans').forEach(a => a.classList.remove('show'));
-  cur = 0; drawProg(); show('s0');
 }
 
 document.querySelectorAll('.choices').forEach(box => {
