@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前置詞完全理解ワーク</title>
+<meta name="description" content="英語の前置詞を、日本語訳ではなく「絵（イメージ）」でつかむワーク。図・例文・練習問題つき。">
+<style>
+  :root{
+    --blue:#0284c7;
+    --blue-dark:#0369a1;
+    --blue-soft:#e0f2fe;
+    --org:#075985;
+    --org-soft:#f0f9ff;
+    --green:#0369a1;
+    --red:#64748b;
+    --gray:#6b7280;
+    --bg:#7dd3fc;
+    --card:#ffffff;
+    --text:#1f2937;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;
+    background:linear-gradient(180deg,#38bdf8 0,#7dd3fc 220px,#bae6fd 100%) fixed;
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+  }
+  #app{max-width:520px;margin:0 auto;min-height:100vh;padding:20px 16px 40px;}
+  .card{background:var(--card);border-radius:16px;padding:22px 18px;box-shadow:0 2px 10px rgba(0,0,0,0.08);}
+  .card + .card{margin-top:14px;}
+  h1{font-size:1.4rem;margin:0 0 8px;}
+  h2{font-size:1.05rem;margin:0 0 12px;}
+  p{line-height:1.7;margin:0 0 8px;}
+  button{font-family:inherit;color:inherit;}
+  .muted{color:var(--gray);font-size:0.9rem;}
+  .en{font-family:"Segoe UI",Arial,"Helvetica Neue",sans-serif;}
+
+  /* home */
+  .total-box{margin:14px 0 4px;padding:12px 14px;background:var(--blue-soft);border-radius:12px;font-size:0.92rem;}
+  .total-box b{color:var(--blue);font-size:1.1rem;}
+  .bar-bg{width:100%;height:8px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--blue);transition:width 0.2s;}
+  .total-box .bar-bg{margin-top:8px;background:#bae6fd;}
+  .sec-title{font-size:0.95rem;font-weight:bold;margin:22px 0 4px;}
+  .sec-sub{font-size:0.8rem;color:var(--gray);margin:0 0 10px;line-height:1.5;}
+  .item-list{display:flex;flex-direction:column;gap:10px;}
+  .item-btn{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;
+  }
+  .item-btn:active{background:#f3f4f6;}
+  .item-btn.done{border-color:#7dd3fc;}
+  .item-btn .mini{flex:none;width:72px;height:36px;}
+  .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tile{
+    position:relative;display:block;width:100%;min-width:0;text-align:center;padding:0 0 10px;overflow:hidden;
+    border:2px solid #bae6fd;border-radius:14px;background:#fff;cursor:pointer;
+  }
+  .tile:active{background:#f0f9ff;}
+  .tile .pic{display:block;background:#f0f9ff;border-bottom:1px solid #e0f2fe;padding:6px 10px;}
+  .tile .pic svg{display:block;width:100%;height:auto;}
+  .tile .w{display:block;font-weight:bold;font-size:1.25rem;line-height:1.3;margin-top:6px;color:#0c4a6e;}
+  .tile .c{display:block;font-size:0.72rem;color:var(--gray);line-height:1.4;padding:0 6px;}
+  .tile .st{position:absolute;top:6px;right:6px;font-size:0.68rem;font-weight:bold;line-height:1;padding:4px 7px;border-radius:999px;background:#fff;color:var(--gray);border:1px solid #e0f2fe;}
+  .tile.done{border-color:var(--blue);}
+  .tile.done .st{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .hero{margin:-22px -18px 16px;padding:22px 18px 18px;background:var(--blue);color:#fff;border-radius:16px 16px 0 0;}
+  .hero h1{margin:0 0 6px;}
+  .hero .tag{display:inline-block;font-size:0.72rem;font-weight:bold;background:#fff;color:var(--blue);border-radius:999px;padding:2px 10px;margin-bottom:8px;}
+  .hero p{margin:0;font-size:0.88rem;line-height:1.6;}
+  .item-btn .mini svg{width:100%;height:100%;display:block;}
+  .item-btn .body{flex:1;min-width:0;}
+  .item-btn .w{display:block;font-weight:bold;font-size:1.1rem;line-height:1.3;}
+  .item-btn .c{display:block;font-size:0.8rem;color:var(--gray);line-height:1.4;}
+  .item-btn .st{flex:none;font-size:0.75rem;color:var(--gray);text-align:right;line-height:1.3;}
+  .item-btn.done .st{color:var(--green);font-weight:bold;}
+  .big-btn{
+    width:100%;padding:16px;font-size:1.1rem;font-weight:bold;border:none;border-radius:12px;
+    background:var(--blue);color:#fff;cursor:pointer;margin-top:20px;transition:background 0.15s;
+  }
+  .big-btn:active{background:var(--blue-dark);}
+  .sub-btn{
+    width:100%;padding:14px;font-size:1rem;font-weight:bold;border:2px solid var(--blue);border-radius:12px;
+    background:#fff;color:var(--blue);cursor:pointer;margin-top:12px;
+  }
+  .sub-btn:active{background:var(--blue-soft);}
+  .text-btn{display:block;margin:22px auto 0;border:none;background:none;color:var(--gray);font-size:0.82rem;text-decoration:underline;cursor:pointer;}
+  .back-link{border:none;background:none;color:#0c4a6e;font-weight:bold;font-size:0.88rem;padding:0 0 12px;cursor:pointer;text-align:left;}
+
+  /* lesson */
+  .step-tag{display:inline-block;font-size:0.75rem;font-weight:bold;padding:3px 10px;border-radius:999px;margin-bottom:10px;color:#fff;background:var(--blue);}
+  .step-tag.t2{background:#0369a1;}
+  .step-tag.t3{background:var(--green);}
+  .word{font-size:2rem;font-weight:bold;line-height:1.2;margin:0;}
+  .core{font-size:1.1rem;font-weight:bold;color:var(--org);margin:2px 0 10px;}
+  .fig-wrap{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 12px;}
+  .fig-wrap svg{display:block;width:100%;height:auto;}
+  .legend{display:flex;gap:14px;justify-content:center;font-size:0.75rem;color:var(--gray);margin:-4px 0 12px;}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;}
+  .use-list{display:flex;flex-direction:column;gap:10px;}
+  .use{padding:12px 14px;border:1px solid var(--line);border-radius:12px;line-height:1.6;}
+  .use .lab{display:inline-block;font-size:0.72rem;font-weight:bold;color:#0369a1;background:#e0f2fe;border-radius:6px;padding:1px 8px;margin-bottom:4px;}
+  .use .ex-en{display:block;font-size:1.05rem;font-weight:bold;}
+  .use .ex-en b, .ex-en b{background:linear-gradient(transparent 60%,#bae6fd 60%);}
+  .use .ex-jp{display:block;font-size:0.88rem;color:var(--gray);}
+  .use .why{display:block;font-size:0.88rem;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,0.15);}
+  .vs{display:flex;flex-direction:column;gap:12px;}
+  .vs-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+  .vs-item .w{font-size:1.3rem;font-weight:bold;}
+  .vs-item .c{font-weight:bold;color:var(--org);font-size:0.95rem;margin-left:8px;}
+  .vs-item p{font-size:0.92rem;margin:6px 0 0;}
+  .vs-item .fig-wrap{margin:8px 0 0;}
+
+  /* quiz */
+  .progress-wrap{margin-bottom:16px;}
+  .progress-top{display:flex;justify-content:space-between;font-size:0.85rem;color:#0c4a6e;font-weight:bold;margin-bottom:6px;}
+  .q-lead{font-size:0.9rem;color:var(--gray);margin:0 0 8px;}
+  .question-text{font-size:1.15rem;line-height:1.7;margin:0 0 6px;font-weight:bold;}
+  .question-sub{font-size:0.95rem;line-height:1.6;margin:0 0 6px;}
+  .options{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+  .option-btn{
+    text-align:left;padding:15px 16px;font-size:1.05rem;font-weight:bold;border:2px solid var(--line);border-radius:12px;
+    background:#fff;cursor:pointer;transition:border-color 0.15s, background 0.15s;line-height:1.5;
+  }
+  .option-btn:active{background:#f3f4f6;}
+  .option-btn.selected-correct,.option-btn.reveal-correct{border-color:var(--green);background:#e0f2fe;}
+  .option-btn.selected-wrong{border-color:var(--red);background:#f1f5f9;}
+  .option-btn:disabled{cursor:default;color:var(--text);}
+  .feedback-box{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:0.95rem;line-height:1.6;}
+  .feedback-correct{background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;}
+  .feedback-wrong{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;}
+  .fb-head{font-weight:bold;margin-bottom:6px;}
+  .fb-body{color:var(--text);}
+  .fb-body .ex-en{display:block;font-weight:bold;font-size:1.02rem;}
+  .fb-body .ex-jp{display:block;font-size:0.88rem;color:var(--gray);}
+  .fb-body .why{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,0.15);font-size:0.92rem;}
+
+  /* result */
+  .score-circle{text-align:center;margin:10px 0 20px;}
+  .score-num{font-size:2.6rem;font-weight:bold;color:var(--blue);}
+  .score-sub{color:var(--gray);font-size:0.95rem;}
+  .result-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .result-item{padding:12px 14px;border-radius:12px;font-size:0.92rem;line-height:1.6;}
+  .result-item.ok{background:#e0f2fe;border:1px solid #7dd3fc;}
+  .result-item.ng{background:#f1f5f9;border:1px solid #cbd5e1;}
+  .result-item .mark{font-weight:bold;margin-right:6px;}
+  .result-item.ok .mark{color:var(--green);}
+  .result-item.ng .mark{color:var(--red);}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ================= 図（SVG）=================
+   空色 = 基準になるもの（場所・ワク・面・時点）　こい青 = 話題にしているもの／その動き
+*/
+const B = "#0ea5e9", BS = "#e0f2fe", O = "#0c4a6e", G = "#9ca3af";
+const box  = (x,y,w,h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${BS}" stroke="${B}" stroke-width="3"/>`;
+const dot  = (x,y,r=11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${O}"/>`;
+const ghost= (x,y,r=11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${O}" stroke-width="2" stroke-dasharray="4 3"/>`;
+const bdot = (x,y,r=11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${B}"/>`;
+const line = (x1,y1,x2,y2,c=B,w=4) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const txt  = (x,y,s,c=G) => `<text x="${x}" y="${y}" font-size="12" fill="${c}" text-anchor="middle" font-family="sans-serif">${s}</text>`;
+function head(x,y,dx,dy,c=O){
+  const l = Math.hypot(dx,dy) || 1, ux = dx/l, uy = dy/l, s = 11;
+  const bx = x - ux*s, by = y - uy*s;
+  return `<polygon points="${x},${y} ${bx - uy*6},${by + ux*6} ${bx + uy*6},${by - ux*6}" fill="${c}"/>`;
+}
+function arr(x1,y1,x2,y2,dash){
+  const dx = x2-x1, dy = y2-y1, l = Math.hypot(dx,dy), ex = x2 - dx/l*8, ey = y2 - dy/l*8;
+  return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${O}" stroke-width="4" stroke-linecap="round"${dash ? ` stroke-dasharray="7 6"` : ``}/>` + head(x2,y2,dx,dy);
+}
+const timeline = () => line(16,86,216,86,G,2) + head(226,86,1,0,G) + txt(214,104,"時間");
+const tick = (x,label) => line(x,44,x,96,B,3) + (label ? txt(x,36,label,B) : "");
+
+const FIG = {
+  in:      () => box(70,18,100,84) + dot(120,60),
+  on:      () => line(24,96,150,96) + dot(87,83) + line(204,14,204,106) + dot(191,58),
+  at:      () => `<circle cx="120" cy="60" r="30" fill="none" stroke="${B}" stroke-width="2" stroke-dasharray="5 4"/>` + line(120,18,120,102,B,1.5) + line(72,60,168,60,B,1.5) + dot(120,60,9),
+  to:      () => dot(34,60) + arr(52,60,168,60) + box(170,34,52,52),
+  for:     () => dot(34,60) + arr(52,60,132,60,true) + box(170,34,52,52),
+  from:    () => box(18,34,52,52) + arr(76,60,180,60) + dot(198,60),
+  with:    () => `<ellipse cx="120" cy="60" rx="52" ry="30" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="5 4"/>` + bdot(102,60) + dot(138,60),
+  by:      () => box(74,26,76,68) + dot(170,82),
+  of:      () => box(60,22,120,76) + `<rect x="60" y="22" width="42" height="76" rx="6" fill="${O}" opacity="0.85"/>`,
+  about:   () => bdot(120,60,9) + `<circle cx="120" cy="60" r="34" fill="none" stroke="${O}" stroke-width="2" stroke-dasharray="5 4"/>` + dot(120,26,6) + dot(154,60,6) + dot(120,94,6) + dot(86,60,6),
+  into:    () => box(126,18,96,84) + dot(26,60) + arr(44,60,172,60),
+  outof:   () => box(18,18,96,84) + arr(66,60,186,60) + dot(204,60),
+  off:     () => line(40,100,200,100) + ghost(120,87) + arr(120,70,120,42) + dot(120,26),
+  over:    () => box(96,62,48,44) + `<path d="M36,96 Q120,-34 204,96" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>` + head(207,101,84,130) + dot(28,104,8),
+  under:   () => box(66,26,108,24) + dot(120,84),
+  through: () => box(78,28,84,64) + arr(20,60,222,60),
+  across:  () => line(28,38,212,38) + line(28,82,212,82) + dot(120,108,8) + arr(120,96,120,12),
+  between: () => box(26,34,52,52) + box(162,34,52,52) + dot(120,60),
+  during:  () => timeline() + `<rect x="62" y="52" width="110" height="34" fill="${BS}" stroke="${B}" stroke-width="2"/>` + txt(117,42,"ある期間",B) + dot(132,69,8),
+  until:   () => timeline() + line(30,68,160,68,O,6) + tick(160,"ここまで") + txt(95,58,"ずっと続く",O),
+  byTime:  () => timeline() + tick(180,"期限") + dot(96,68,8) + txt(92,50,"この前のどこかで終える",O),
+  forTime: () => timeline() + line(56,68,170,68,O,5) + line(56,56,56,80,O,3) + line(170,56,170,80,O,3) + txt(113,50,"長さ（3時間・2週間）",O)
+};
+const fig = (k, label) => `<svg viewBox="0 0 240 120" role="img" aria-label="${label || ""}">${FIG[k]()}</svg>`;
+
+/* ================= 中身 =================
+  PREPS: w=前置詞 / core=中心のイメージ / desc=説明 / uses=使い方（l:ラベル e:例文 j:訳 y:イメージとのつながり）
+  qs: 練習問題（e の [ ] が答え / o=ほかの選択肢 / r=理由）
+*/
+const PREPS = [
+  { id:"in", w:"in", f:"in", core:"ワクの中にある",
+    desc:"箱の中でも、町の中でも、時間の中でも。「何かにかこまれた、その中」と感じたら in です。",
+    uses:[
+      { l:"場所", e:"I live [in] Osaka.", j:"大阪に住んでいます。", y:"町を「広がりのあるワク」として見て、その中にいる。" },
+      { l:"時間", e:"I was born [in] April.", j:"4月生まれです。", y:"月・年・季節は幅のある期間。その幅の中のどこか。" },
+      { l:"状態", e:"She is [in] a hurry.", j:"彼女は急いでいます。", y:"「急ぎ」という状態の中にいる。" }
+    ],
+    qs:[
+      { e:"My keys are [in] my bag.", j:"カギはカバンの中にあります。", o:["on","at"], r:"カバンというワクの中にあるので in。" },
+      { e:"We often go skiing [in] winter.", j:"冬によくスキーに行きます。", o:["on","at"], r:"季節は幅のある期間。その中のどこか、なので in。" },
+      { e:"I'm [in] trouble. Can you help me?", j:"困っています。手伝ってくれませんか。", o:["on","at"], r:"「困った状態」の中にいるイメージ。be in trouble で「困っている」。" }
+    ]},
+  { id:"on", w:"on", f:"on", core:"面にくっついている",
+    desc:"「上」とは限りません。壁でも天井でも、面に接していれば on です。",
+    uses:[
+      { l:"場所", e:"Your phone is [on] the table.", j:"あなたのスマホはテーブルの上にあるよ。", y:"テーブルの面に接している。" },
+      { l:"場所（横の面）", e:"There is a clock [on] the wall.", j:"壁に時計がかかっています。", y:"上ではなく横でも、壁にくっついているから on。" },
+      { l:"時間", e:"Let's meet [on] Friday.", j:"金曜日に会いましょう。", y:"日・曜日はカレンダーの1マス。そのマスに予定をのせる感じ。" },
+      { l:"状態", e:"I'm [on] my way.", j:"今、向かっているところです。", y:"目的地までの道の上にのっている。" }
+    ],
+    qs:[
+      { e:"There is a picture [on] the wall.", j:"壁に絵がかかっています。", o:["in","at"], r:"壁の面にくっついているので on。" },
+      { e:"My birthday is [on] May 5th.", j:"私の誕生日は5月5日です。", o:["in","at"], r:"日付はカレンダーの1マス。日・曜日には on。" },
+      { e:"I'm [on] my way to the station.", j:"今、駅に向かっているところです。", o:["in","at"], r:"駅までの道の上にのっているイメージ。on my way で「向かっているところ」。" }
+    ]},
+  { id:"at", w:"at", f:"at", core:"地点・一点",
+    desc:"広さや中身は考えず、地図のピンのように「ここ」と一点を指します。時間なら時計の一点です。",
+    uses:[
+      { l:"場所", e:"I'll wait for you [at] the station.", j:"駅で待っているね。", y:"駅の中か外かは気にせず、待ち合わせの「地点」として見ている。" },
+      { l:"時間", e:"The movie starts [at] seven.", j:"映画は7時に始まります。", y:"時刻は時計の上の一点。" },
+      { l:"ねらう先", e:"Look [at] this picture.", j:"この写真を見て。", y:"視線を一点に向ける。" },
+      { l:"状態", e:"She is [at] work now.", j:"彼女は今、仕事中です。", y:"「職場」という地点にいる ＝ 仕事をしている。" }
+    ],
+    qs:[
+      { e:"The meeting starts [at] 10:30.", j:"会議は10時半に始まります。", o:["on","in"], r:"時刻は時計の上の一点なので at。" },
+      { e:"Let's meet [at] the bus stop.", j:"バス停で会いましょう。", o:["on","in"], r:"バス停は待ち合わせの「地点」。広さを考えないので at。" },
+      { e:"Why are you laughing [at] me?", j:"どうして私のことを笑っているの？", o:["to","on"], r:"笑いを向ける先の一点。laugh at ～ で「～を笑う」。" }
+    ]},
+  { id:"to", w:"to", f:"to", core:"到達点までまっすぐ届く",
+    desc:"矢印が相手やゴールに「届く」絵です。行き先、わたす相手、時間の終わりの点に使います。",
+    uses:[
+      { l:"場所", e:"I go [to] the gym every Sunday.", j:"毎週日曜日にジムに行きます。", y:"ジムという到達点に着く。" },
+      { l:"相手", e:"I gave the book [to] my sister.", j:"その本を妹にあげました。", y:"本が妹のところに届く。" },
+      { l:"時間", e:"I work from nine [to] five.", j:"9時から5時まで働いています。", y:"5時が終わりの点。" }
+    ],
+    qs:[
+      { e:"Can you send this email [to] Mr. Sato?", j:"このメールを佐藤さんに送ってくれますか。", o:["at","in"], r:"メールが佐藤さんに届くので to。" },
+      { e:"How do I get [to] the airport?", j:"空港にはどうやって行けばいいですか。", o:["at","on"], r:"空港が到達点。get to ～ で「～に着く」。" },
+      { e:"The store is open from Monday [to] Friday.", j:"その店は月曜日から金曜日まで開いています。", o:["at","by"], r:"from（始まり）とセットで、終わりの点を to で表す。" }
+    ]},
+  { id:"for", w:"for", f:"for", core:"向かう先を思っている",
+    desc:"矢印は向かっていますが、届いたかどうかは言いません。気持ちが向かう先なので「～のために」「～を求めて」になります。時間に使うと「長さ」を表します。",
+    uses:[
+      { l:"相手", e:"This is a present [for] you.", j:"これはあなたへのプレゼントです。", y:"あなたのことを思って用意した。" },
+      { l:"行き先", e:"This is the train [for] Nagoya.", j:"これは名古屋行きの電車です。", y:"名古屋に向かっている（着いたとは言っていない）。" },
+      { l:"求める", e:"I'm looking [for] my glasses.", j:"メガネを探しています。", y:"気持ちがメガネに向かっている。" },
+      { l:"時間の長さ", e:"I lived there [for] three years.", j:"そこに3年間住んでいました。", y:"時間に使うと「3年」という長さになる。" }
+    ],
+    qs:[
+      { e:"I bought some flowers [for] my mother.", j:"母に花を買いました。", o:["to","at"], r:"母のことを思って買った。buy は「届ける」動きではないので to ではなく for。" },
+      { e:"Thank you [for] your help.", j:"手伝ってくれてありがとう。", o:["to","of"], r:"感謝の気持ちが「手伝ってくれたこと」に向かっている。" },
+      { e:"I studied English [for] two hours last night.", j:"昨日の夜、2時間英語を勉強しました。", o:["during","at"], r:"「2時間」という長さなので for。" }
+    ]},
+  { id:"from", w:"from", f:"from", core:"出発点から離れる",
+    desc:"「ここから始まる」という起点を表します。場所、時間、送ってきた相手など、どれも同じ絵です。",
+    uses:[
+      { l:"場所", e:"I'm [from] Japan.", j:"日本の出身です。", y:"日本が私の出発点。" },
+      { l:"時間", e:"I work [from] Monday to Friday.", j:"月曜日から金曜日まで働いています。", y:"月曜日が始まりの点。" },
+      { l:"相手", e:"I got an email [from] my boss.", j:"上司からメールが来ました。", y:"メールの出どころが上司。" },
+      { l:"離れている", e:"My house is far [from] the station.", j:"私の家は駅から遠いです。", y:"駅を起点にして、そこから離れている。" }
+    ],
+    qs:[
+      { e:"Where are you [from]?", j:"ご出身はどちらですか。", o:["of","at"], r:"出発点（出身地）をたずねるので from。" },
+      { e:"I borrowed this umbrella [from] my friend.", j:"このかさは友だちから借りました。", o:["to","at"], r:"かさの出どころが友だち。" },
+      { e:"The bank is open [from] nine to three.", j:"銀行は9時から3時まで開いています。", o:["at","on"], r:"to（終わり）とセットで、始まりの点を from で表す。" }
+    ]},
+  { id:"of", w:"of", f:"of", core:"全体の中の一部・切りはなせないつながり",
+    desc:"A of B は、A が B の一部だったり、B に属していたりする関係です。2つがもともとつながっている絵です。",
+    uses:[
+      { l:"一部", e:"He is one [of] my friends.", j:"彼は私の友だちの1人です。", y:"友だち全体の中の1人。" },
+      { l:"属している", e:"What's the name [of] this song?", j:"この曲の名前は何ですか。", y:"名前はその曲に属している。" },
+      { l:"中身", e:"Can I have a cup [of] coffee?", j:"コーヒーを1杯もらえますか。", y:"カップと中身のコーヒーは切りはなせない。" }
+    ],
+    qs:[
+      { e:"Some [of] the students were late.", j:"生徒の何人かが遅刻しました。", o:["from","in"], r:"生徒全体の中の一部なので of。" },
+      { e:"I'd like a glass [of] water, please.", j:"お水を1杯ください。", o:["from","at"], r:"グラスとその中身。a glass of ～ で「～を1杯」。" },
+      { e:"What's the title [of] the movie?", j:"その映画のタイトルは何ですか。", o:["from","on"], r:"タイトルは映画に属している。" }
+    ]},
+  { id:"with", w:"with", f:"with", core:"いっしょにある",
+    desc:"人といっしょ、物を持っている、道具を手にしている。どれも「2つがいっしょにある」絵です。",
+    uses:[
+      { l:"人", e:"I had lunch [with] my coworkers.", j:"同僚と昼ごはんを食べました。", y:"同僚といっしょにいる。" },
+      { l:"持っている", e:"Do you know the girl [with] long hair?", j:"あの髪の長い女の子を知っていますか。", y:"女の子と長い髪がいっしょにある。" },
+      { l:"道具", e:"Please write [with] a pen.", j:"ペンで書いてください。", y:"ペンを手に持っている ＝ ペンといっしょ。" },
+      { l:"気持ち", e:"I agree [with] you.", j:"あなたに賛成です。", y:"あなたと同じ側にいっしょにいる。" }
+    ],
+    qs:[
+      { e:"I went shopping [with] my mother.", j:"母と買い物に行きました。", o:["by","to"], r:"母といっしょなので with。" },
+      { e:"Cut the paper [with] these scissors.", j:"このはさみで紙を切ってください。", o:["by","in"], r:"道具は手にいっしょに持つので with。by は by bus のように交通手段などに使う。" },
+      { e:"I'll have a coffee [with] milk, please.", j:"ミルク入りのコーヒーをください。", o:["of","on"], r:"コーヒーにミルクがいっしょについている。" }
+    ]},
+  { id:"by", w:"by", f:"by", core:"すぐそば",
+    desc:"「すぐそばにある」絵から広がります。そばにある手段（by bus）、そばにいる作り手（～によって）、期限のすぐ手前（～までに）。",
+    uses:[
+      { l:"場所", e:"She is standing [by] the door.", j:"彼女はドアのそばに立っています。", y:"ドアのすぐそば。" },
+      { l:"手段", e:"I go to work [by] train.", j:"電車で通勤しています。", y:"電車という手段をそばに置いて、それにたよる。" },
+      { l:"した人", e:"This picture was painted [by] my grandfather.", j:"この絵は祖父がかきました。", y:"絵のそばに、かいた人がいる。" },
+      { l:"期限", e:"I'll be back [by] six.", j:"6時までに戻ります。", y:"6時のすぐ手前。6時をこえない。" }
+    ],
+    qs:[
+      { e:"Let's sit [by] the window.", j:"窓のそばに座りましょう。", o:["between","of"], r:"窓のすぐそばなので by。" },
+      { e:"I usually come here [by] bus.", j:"ここにはたいていバスで来ます。", o:["with","on"], r:"交通手段は「by＋乗り物」。a や the は付けない。" },
+      { e:"This song was written [by] a famous singer.", j:"この曲は有名な歌手が書きました。", o:["from","with"], r:"書いた人（した人）は by で表す。" }
+    ]},
+  { id:"about", w:"about", f:"about", core:"まわり・そのあたり",
+    desc:"一点ではなく、そのまわりをぐるっと囲む絵です。話題のまわりなら「～について」、数のまわりなら「だいたい」。",
+    uses:[
+      { l:"話題", e:"Tell me [about] your trip.", j:"旅行のことを教えて。", y:"旅行のまわりにある、あれこれの話。" },
+      { l:"だいたい", e:"It takes [about] ten minutes.", j:"10分くらいかかります。", y:"10分ぴったりではなく、そのあたり。" },
+      { l:"気持ち", e:"I'm worried [about] the test.", j:"テストのことが心配です。", y:"気持ちがテストのまわりをぐるぐるしている。" }
+    ],
+    qs:[
+      { e:"What are you talking [about]?", j:"何の話をしているの？", o:["at","in"], r:"話題のまわり。talk about ～ で「～について話す」。" },
+      { e:"The station is [about] five minutes from here.", j:"駅はここから5分くらいです。", o:["at","by"], r:"5分ぴったりではなく「そのあたり」なので about。" },
+      { e:"Don't worry [about] it.", j:"そのことは心配しないで。", o:["at","to"], r:"気持ちがそのことのまわりをぐるぐるする。worry about ～。" }
+    ]},
+  { id:"into", w:"into", f:"into", core:"外から中へ入りこむ",
+    desc:"in（中）＋ to（届く）。動きがあって、ワクの中に入りこみます。「別の状態の中へ」入る＝変化にも使います。",
+    uses:[
+      { l:"動き", e:"He walked [into] the room.", j:"彼は部屋に入ってきました。", y:"部屋の外から中へ。" },
+      { l:"動き", e:"She jumped [into] the pool.", j:"彼女はプールに飛びこみました。", y:"プールの外から中へ。" },
+      { l:"変化", e:"Cut the cake [into] six pieces.", j:"ケーキを6つに切って。", y:"1つのケーキが「6切れ」という別の形の中へ。" },
+      { l:"夢中", e:"I'm really [into] K-pop these days.", j:"最近、K-POPにすごくハマっています。", y:"K-POPの世界の中に入りこんでいる。" }
+    ],
+    qs:[
+      { e:"A bird flew [into] the room.", j:"鳥が部屋に飛びこんできました。", o:["at","on"], r:"外から部屋の中へ入りこむ動きなので into。" },
+      { e:"Please translate this [into] English.", j:"これを英語に訳してください。", o:["at","on"], r:"元の言葉から「英語」という別のワクの中へ。" },
+      { e:"She got [into] the taxi.", j:"彼女はタクシーに乗りこみました。", o:["on","at"], r:"タクシーや車は小さなワク。中に入りこむので into。バスや電車は get on。" }
+    ]},
+  { id:"outof", w:"out of", f:"outof", core:"中から外へ出る",
+    desc:"into の反対です。ワクの中にあったものが外へ出ます。「ある状態の外に出た」＝なくなった、にも使います。",
+    uses:[
+      { l:"動き", e:"He took his phone [out of] his pocket.", j:"彼はポケットからスマホを出しました。", y:"ポケットの中から外へ。" },
+      { l:"動き", e:"She got [out of] the car.", j:"彼女は車から降りました。", y:"車というワクの中から外へ。" },
+      { l:"なくなる", e:"We're [out of] milk.", j:"牛乳を切らしています。", y:"「牛乳がある」状態の外に出てしまった。" },
+      { l:"状態", e:"The elevator is [out of] order.", j:"エレベーターは故障中です。", y:"「正常」のワクの外に出ている。" }
+    ],
+    qs:[
+      { e:"Take your phone [out of] your bag.", j:"カバンからスマホを出して。", o:["off","over"], r:"カバンの中から外へ出すので out of。" },
+      { e:"She got [out of] the taxi and ran to the station.", j:"彼女はタクシーを降りて、駅まで走りました。", o:["off","from"], r:"タクシーは小さなワク（in）。出るときは out of。バスや電車（on）なら off。" },
+      { e:"Sorry, we're [out of] coffee.", j:"すみません、コーヒーを切らしています。", o:["off","from"], r:"「コーヒーがある」状態の外。be out of ～ で「～を切らしている」。" }
+    ]},
+  { id:"off", w:"off", f:"off", core:"くっついていたものが離れる",
+    desc:"on の反対です。面に接していたものが、そこから離れます。つづりは of ではなく off（f が2つ）です。",
+    uses:[
+      { l:"動き", e:"I got [off] the train at Shibuya.", j:"渋谷で電車を降りました。", y:"乗っていた（on）電車から離れる。" },
+      { l:"離れている", e:"Please keep [off] the grass.", j:"しばふに入らないでください。", y:"しばふの面から離れたままでいる。" },
+      { l:"割引", e:"You can get 20% [off] the price.", j:"値段から20％引きになります。", y:"値段から20％ぶんが離れる。" },
+      { l:"休み", e:"I'm [off] work tomorrow.", j:"明日は仕事が休みです。", y:"仕事から離れている。" }
+    ],
+    qs:[
+      { e:"Let's get [off] the bus at the next stop.", j:"次のバス停でバスを降りましょう。", o:["of","from"], r:"乗っていた（on）バスから離れるので off。" },
+      { e:"A button came [off] my shirt.", j:"シャツのボタンが取れました。", o:["at","to"], r:"くっついていたボタンがシャツから離れた。" },
+      { e:"Please keep [off] the grass.", j:"しばふに入らないでください。", o:["of","to"], r:"しばふの面から離れている状態。of（～の）とまちがえやすいので注意。" }
+    ]},
+  { id:"over", w:"over", f:"over", core:"上をこえる・上からおおう",
+    desc:"弧をえがいて上を通る絵です。上からおおう、数をこえる、何かをはさんで向こう側とやりとりする、にも広がります。",
+    uses:[
+      { l:"動き", e:"The dog jumped [over] the fence.", j:"その犬はフェンスを飛びこえました。", y:"フェンスの上を弧をえがいてこえる。" },
+      { l:"おおう", e:"She put a blanket [over] the baby.", j:"彼女は赤ちゃんに毛布をかけました。", y:"毛布が上からおおう。" },
+      { l:"数", e:"It costs [over] 10,000 yen.", j:"1万円をこえます。", y:"1万円という線をこえている。" },
+      { l:"～しながら", e:"Let's talk [over] coffee.", j:"コーヒーを飲みながら話しましょう。", y:"コーヒーをはさんで、その上を言葉が行き来する。" }
+    ],
+    qs:[
+      { e:"The plane is flying [over] the sea.", j:"飛行機が海の上を飛んでいます。", o:["under","between"], r:"海の上をこえていくので over。" },
+      { e:"There were [over] 100 people at the party.", j:"パーティーには100人をこえる人がいました。", o:["across","through"], r:"100という線をこえているので over。" },
+      { e:"He climbed [over] the wall.", j:"彼はへいを乗りこえました。", o:["under","between"], r:"へいの上をこえて向こう側へ。" }
+    ]},
+  { id:"under", w:"under", f:"under", core:"下にある・上からおおわれている",
+    desc:"何かの下にある絵です。数の線の下（～未満）、何かがのしかかっている状態にも広がります。",
+    uses:[
+      { l:"場所", e:"The cat is [under] the table.", j:"ネコはテーブルの下にいます。", y:"テーブルの下。" },
+      { l:"数", e:"Children [under] six can enter for free.", j:"6歳未満の子どもは無料で入れます。", y:"6歳という線の下。" },
+      { l:"状態", e:"I'm [under] a lot of stress at work.", j:"仕事で大きなストレスを受けています。", y:"ストレスが上からのしかかっている。" },
+      { l:"状態", e:"The bridge is [under] construction.", j:"その橋は工事中です。", y:"「工事」のもとに置かれている。" }
+    ],
+    qs:[
+      { e:"I found my phone [under] the bed.", j:"ベッドの下でスマホを見つけました。", o:["over","between"], r:"ベッドの下にあったので under。" },
+      { e:"This ticket is free for children [under] twelve.", j:"このチケットは12歳未満の子どもは無料です。", o:["off","between"], r:"12歳という線の下なので under。" },
+      { e:"The new station is still [under] construction.", j:"新しい駅はまだ工事中です。", o:["over","by"], r:"「工事」のもとに置かれている。under construction で「工事中」。" }
+    ]},
+  { id:"through", w:"through", f:"through", core:"中を通りぬける",
+    desc:"入口から入って、中を通って、出口から出る絵です。期間を最後まで通す、人や物を通り道にする、にも広がります。",
+    uses:[
+      { l:"動き", e:"The train went [through] a long tunnel.", j:"電車は長いトンネルを通りぬけました。", y:"トンネルの中を通って向こうへ出る。" },
+      { l:"期間", e:"I worked [through] the night.", j:"夜通し働きました。", y:"夜の始めから終わりまで通りぬける。" },
+      { l:"手段", e:"I found this job [through] a friend.", j:"友だちを通してこの仕事を見つけました。", y:"友だちが通り道になっている。" },
+      { l:"経験", e:"She went [through] a hard time.", j:"彼女はつらい時期を経験しました。", y:"つらい時期の中を通りぬけた。" }
+    ],
+    qs:[
+      { e:"We walked [through] the park to the station.", j:"公園を通りぬけて駅まで歩きました。", o:["between","under"], r:"公園の中を通って向こう側へ出るので through。" },
+      { e:"The cat came in [through] the window.", j:"ネコは窓から入ってきました。", o:["across","between"], r:"窓というワクの中を通りぬけて入ってきた。" },
+      { e:"I got the ticket [through] a friend.", j:"友だちを通してチケットを手に入れました。", o:["across","into"], r:"友だちが通り道。「～を通して」は through。" }
+    ]},
+  { id:"across", w:"across", f:"across", core:"面を横切って向こう側へ",
+    desc:"道や川のような「面」を、こちら側から向こう側へ横切る絵です。中を通りぬける through とは絵がちがいます。",
+    uses:[
+      { l:"動き", e:"She swam [across] the river.", j:"彼女は川を泳いで渡りました。", y:"川をこちら岸から向こう岸へ横切る。" },
+      { l:"動き", e:"Be careful when you walk [across] the street.", j:"道を渡るときは気をつけて。", y:"道を横切る。" },
+      { l:"向こう側", e:"There is a convenience store [across] the street.", j:"道の向かい側にコンビニがあります。", y:"道を横切った先にある。" },
+      { l:"全体に", e:"They have stores all [across] Japan.", j:"その会社は日本中に店があります。", y:"日本という面の端から端まで。" }
+    ],
+    qs:[
+      { e:"He ran [across] the road.", j:"彼は道路を走って渡りました。", o:["through","between"], r:"道路は「面」。こちら側から向こう側へ横切るので across。" },
+      { e:"My office is just [across] the street.", j:"私の会社は道のすぐ向かい側です。", o:["through","between"], r:"道を横切った先なので across。" },
+      { e:"We took a boat [across] the lake.", j:"ボートで湖を渡りました。", o:["between","under"], r:"湖の面をこちら岸から向こう岸へ横切る。" }
+    ]},
+  { id:"between", w:"between", f:"between", core:"2つのあいだ",
+    desc:"2つのものにはさまれた、そのあいだです。場所でも、時間でも、人と人の関係でも同じ絵です。",
+    uses:[
+      { l:"場所", e:"I sat [between] Ken and Yumi.", j:"ケンとユミのあいだに座りました。", y:"2人にはさまれた位置。" },
+      { l:"時間", e:"I'm free [between] two and four.", j:"2時から4時のあいだは空いています。", y:"2時と4時にはさまれた時間。" },
+      { l:"くらべる", e:"What's the difference [between] \"see\" and \"watch\"?", j:"see と watch のちがいは何ですか。", y:"2つをならべて、そのあいだを見る。" },
+      { l:"関係", e:"This is just [between] you and me.", j:"これはここだけの話ね。", y:"あなたと私、2人のあいだだけにとどめる。" }
+    ],
+    qs:[
+      { e:"The bank is [between] the station and the post office.", j:"銀行は駅と郵便局のあいだにあります。", o:["across","through"], r:"駅と郵便局、2つにはさまれた位置なので between。" },
+      { e:"Please call me [between] nine and ten.", j:"9時から10時のあいだに電話してください。", o:["during","until"], r:"9時と10時、2つの時刻にはさまれた時間。between A and B。" },
+      { e:"What's the difference [between] these two?", j:"この2つのちがいは何ですか。", o:["of","from"], r:"2つをならべて、そのあいだにあるちがいを見る。" }
+    ]},
+  { id:"during", w:"during", f:"during", core:"ある期間のあいだに",
+    desc:"会議、映画、夏休みのような「名前のついた期間」があって、その中で何かが起こる絵です。後ろには名詞が来ます。",
+    uses:[
+      { l:"出来事の間", e:"I fell asleep [during] the movie.", j:"映画の間に寝てしまいました。", y:"映画という期間の中のどこかで。" },
+      { l:"休みの間", e:"What did you do [during] the summer vacation?", j:"夏休みの間、何をしましたか。", y:"夏休みという期間の中で。" },
+      { l:"出来事の間", e:"Please don't use your phone [during] the meeting.", j:"会議中はスマホを使わないでください。", y:"会議という期間の中で。" }
+    ],
+    qs:[
+      { e:"My phone rang [during] the meeting.", j:"会議中にスマホが鳴りました。", o:["while","for"], r:"during の後ろは名詞。while の後ろは文（while I was in the meeting）。" },
+      { e:"I visited Kyoto [during] my stay in Japan.", j:"日本にいる間に京都をおとずれました。", o:["while","between"], r:"「日本での滞在」という期間の中で。後ろが名詞なので during。" },
+      { e:"It rained a lot [during] the night.", j:"夜の間にたくさん雨が降りました。", o:["at","on"], r:"「夜」という期間の中で起きたこと。" }
+    ]},
+  { id:"until", w:"until", f:"until", core:"その時までずっと続く",
+    desc:"同じことが、ある時点までずっと続いて、そこで終わる絵です。「～しない」が続く形でもよく使います。",
+    uses:[
+      { l:"続く", e:"I waited [until] ten.", j:"10時まで待ちました。", y:"「待つ」が10時までずっと続いた。" },
+      { l:"続く", e:"The store is open [until] midnight.", j:"その店は夜の12時まで開いています。", y:"「開いている」が12時まで続く。" },
+      { l:"～しない", e:"I didn't know that [until] yesterday.", j:"それは昨日まで知りませんでした。", y:"「知らない」が昨日までずっと続いた。" }
+    ],
+    qs:[
+      { e:"I'll be at the office [until] six.", j:"6時まで会社にいます。", o:["during","between"], r:"「会社にいる」が6時までずっと続くので until。" },
+      { e:"I slept [until] noon today.", j:"今日は正午まで寝ていました。", o:["by","during"], r:"「寝ている」が正午までずっと続いた。" },
+      { e:"I didn't get home [until] midnight.", j:"夜の12時まで家に帰れませんでした。", o:["during","for"], r:"「家に着いていない」が12時まで続いた（着いたのは12時）。" }
+    ]}
+];
+
+/* まぎらわしい組：pts=それぞれの説明（f=図 w=前置詞 c=ひとこと t=説明）/ qs=練習問題 */
+const PAIRS = [
+  { id:"p-place", w:"in / on / at（場所）", sub:"どれも「～に・～で」",
+    lead:"日本語ではどれも「～に」「～で」ですが、その場所をどう見ているかがちがいます。同じ駅でも、待ち合わせの地点として見れば at the station、建物の中と見れば in the station です。",
+    pts:[
+      { w:"at", f:"at", c:"地点", t:"広さを考えず「ここ」と指す。待ち合わせ場所、目印、玄関、角など。" },
+      { w:"on", f:"on", c:"面・線に接している", t:"床、壁、テーブル、階（the third floor）、通りなど。" },
+      { w:"in", f:"in", c:"ワクの中", t:"部屋、建物、町、国など、かこまれた中。" }
+    ],
+    qs:[
+      { e:"I'm [in] the kitchen now.", j:"今、キッチンにいます。", o:["on","at"], r:"キッチンという部屋の中にいるので in。" },
+      { e:"My office is [on] the third floor.", j:"私のオフィスは3階にあります。", o:["in","at"], r:"階は「床の面」。その面の上にあるので on。" },
+      { e:"Turn left [at] the next corner.", j:"次の角を左に曲がってください。", o:["in","on"], r:"角は曲がる「地点」なので at。" },
+      { e:"Someone is [at] the door.", j:"玄関にだれか来ています。", o:["in","on"], r:"ドアのところ、という「地点」を指すので at。" }
+    ]},
+  { id:"p-time", w:"in / on / at（時間）", sub:"どれも「～に」",
+    lead:"時間は、短いほうから at → on → in と、だんだん幅が広くなります。なお、next Monday, last year, every morning のように this / last / next / every が付くときは、前置詞を付けません。",
+    pts:[
+      { w:"at", f:"at", c:"時刻（一点）", t:"at seven, at 10:30, at noon。at night は決まった言い方です。" },
+      { w:"on", f:"on", c:"日・曜日（カレンダーの1マス）", t:"on Monday, on May 5th, on my birthday。" },
+      { w:"in", f:"in", c:"幅のある期間", t:"月・年・季節・午前や午後。in April, in 2020, in summer, in the morning。" }
+    ],
+    qs:[
+      { e:"I get up [at] six every morning.", j:"毎朝6時に起きます。", o:["on","in"], r:"時刻は時計の上の一点なので at。" },
+      { e:"I have a meeting [on] Monday.", j:"月曜日に会議があります。", o:["at","in"], r:"曜日はカレンダーの1マスなので on。" },
+      { e:"We moved here [in] 2020.", j:"2020年にここに引っ越してきました。", o:["at","on"], r:"年は幅のある期間。その中のどこか、なので in。" },
+      { e:"I usually study [in] the morning.", j:"たいてい午前中に勉強します。", o:["at","on"], r:"午前は幅のある時間帯なので in。" },
+      { e:"I never drink coffee [at] night.", j:"夜はコーヒーを飲みません。", o:["on","in"], r:"at night は決まった言い方。in the morning とセットで覚えましょう。" }
+    ]},
+  { id:"p-to-for", w:"to と for", sub:"どちらも「～に」",
+    lead:"「母に送る」も「母に買う」も日本語では「～に」ですが、絵がちがいます。",
+    pts:[
+      { w:"to", f:"to", c:"相手に届く", t:"物や言葉が相手まで動いて届く。give, send, show, tell などと使います。" },
+      { w:"for", f:"for", c:"相手のために", t:"相手を思って用意する（届く動きは言っていない）。buy, make, cook などと使います。" }
+    ],
+    qs:[
+      { e:"Please give this [to] your teacher.", j:"これを先生にわたしてください。", o:["for"], r:"give は物が相手に届く動きなので to。" },
+      { e:"I made dinner [for] my family.", j:"家族に夕食を作りました。", o:["to"], r:"家族のために作った。make は「届ける」動きではないので for。" },
+      { e:"She showed her photos [to] me.", j:"彼女は私に写真を見せてくれました。", o:["for"], r:"show は見せる相手に届く動きなので to。" },
+      { e:"I bought a present [for] my friend.", j:"友だちにプレゼントを買いました。", o:["to"], r:"友だちのために買った。buy は for。" },
+      { e:"I'm leaving [for] Osaka tomorrow.", j:"明日、大阪に向けて出発します。", o:["to"], r:"leave は出発するだけ。大阪に向かう（まだ着いていない）ので for。" }
+    ]},
+  { id:"p-by-until", w:"by と until", sub:"どちらも「～まで」",
+    lead:"日本語ではどちらも「～まで」ですが、絵がちがいます。",
+    pts:[
+      { w:"by", f:"byTime", c:"期限（～までに）", t:"その時までのどこかで、1回「終われば」OK。finish, send, come back のような、一瞬で終わる動きと使います。" },
+      { w:"until", f:"until", c:"ずっと続く（～までずっと）", t:"その時まで、同じことが「続く」。stay, wait, be open のような、続く動きと使います。" }
+    ],
+    qs:[
+      { e:"Please finish this report [by] Friday.", j:"このレポートを金曜日までに終わらせてください。", o:["until"], r:"金曜日が期限。それまでのどこかで終わればよいので by。" },
+      { e:"I'll stay here [until] Friday.", j:"金曜日までここにいます。", o:["by"], r:"「ここにいる」が金曜日までずっと続くので until。" },
+      { e:"The shop is open [until] nine.", j:"その店は9時まで開いています。", o:["by"], r:"「開いている」が9時までずっと続くので until。" },
+      { e:"Can you send me the file [by] noon?", j:"正午までにファイルを送ってくれますか。", o:["until"], r:"送るのは1回。正午が期限なので by。" }
+    ]},
+  { id:"p-for-during", w:"for と during", sub:"どちらも「～の間」",
+    lead:"日本語ではどちらも「～の間」ですが、for は「どのくらいの長さ？」、during は「いつ？」に答えます。",
+    pts:[
+      { w:"for", f:"forTime", c:"長さ", t:"後ろに数字の入った長さが来ます。for three hours, for two weeks, for a long time。" },
+      { w:"during", f:"during", c:"いつ（名前のついた期間）", t:"後ろに出来事や期間の名前が来ます。during the meeting, during the flight, during the summer。" }
+    ],
+    qs:[
+      { e:"I slept [for] eight hours.", j:"8時間寝ました。", o:["during"], r:"「8時間」は長さなので for。" },
+      { e:"I slept [during] the flight.", j:"フライトの間、寝ていました。", o:["for"], r:"「フライト」は期間の名前。いつ寝たか、なので during。" },
+      { e:"We talked [for] a long time.", j:"私たちは長い時間話しました。", o:["during"], r:"「長い時間」は長さなので for。" },
+      { e:"My phone rang twice [during] the lesson.", j:"レッスン中にスマホが2回鳴りました。", o:["for"], r:"「レッスン」は期間の名前。その中で起きたことなので during。" }
+    ]},
+  { id:"p-across-through", w:"across と through", sub:"どちらも「～を通って・渡って」",
+    lead:"どちらも向こう側へ行きますが、通る場所の見え方がちがいます。",
+    pts:[
+      { w:"across", f:"across", c:"面を横切る", t:"道、川、橋、広場のような平らな「面」を、こちら側から向こう側へ。" },
+      { w:"through", f:"through", c:"中を通りぬける", t:"トンネル、森、人ごみ、ドアのように、まわりをかこまれた「中」を通って向こうへ。" }
+    ],
+    qs:[
+      { e:"We drove [through] a long tunnel.", j:"車で長いトンネルを通りぬけました。", o:["across"], r:"トンネルはまわりをかこまれた「中」なので through。" },
+      { e:"She walked [across] the bridge.", j:"彼女は歩いて橋を渡りました。", o:["through"], r:"橋は「面」。こちら側から向こう側へ渡るので across。" },
+      { e:"We walked [through] the forest.", j:"私たちは森の中を歩いてぬけました。", o:["across"], r:"森は木にかこまれた「中」なので through。" },
+      { e:"He swam [across] the pool.", j:"彼はプールを泳いで渡りました。", o:["through"], r:"プールの水面を、こちら側から向こう側へ横切るので across。" }
+    ]}
+];
+
+const ITEMS = [...PREPS, ...PAIRS];
+ITEMS.forEach(it => it.qs.forEach(q => { q.a = q.e.match(/\[(.+?)\]/)[1]; }));
+const TOTAL_Q = ITEMS.reduce((n, it) => n + it.qs.length, 0);
+
+// ---- 保存（localStorage）----
+const SAVE_KEY = "present-zenchishi-v1";
+function loadSave(){
+  try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}"); return { done: s.done || {} }; }
+  catch(e){ return { done:{} }; }
+}
+function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
+let save = loadSave();
+
+let state = { screen:"home", item:null, quiz:[], current:0, answers:[], locked:false };
+const app = document.getElementById("app");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function escapeHtml(str){
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+const exBlank = e => escapeHtml(e).replace(/\[.+?\]/, "(　　　)");
+const exFull  = e => escapeHtml(e).replace(/\[(.+?)\]/, "<b>$1</b>");
+const isPair = it => !!it.pts;
+const doneCount = list => list.filter(it => save.done[it.id] != null).length;
+
+function goHome(){ state = { screen:"home", item:null, quiz:[], current:0, answers:[], locked:false }; render(); }
+function openItem(it){ state = { screen:"lesson", item:it, quiz:[], current:0, answers:[], locked:false }; render(); }
+function startQuiz(it){
+  const quiz = shuffle(it.qs).map(q => ({ q, options: shuffle([q.a, ...q.o]) }));
+  state = { screen:"quiz", item:it, quiz, current:0, answers:[], locked:false };
+  render();
+}
+function nextItem(it){ const i = ITEMS.indexOf(it); return ITEMS[i + 1] || null; }
+
+function render(){
+  if(state.screen === "home") renderHome();
+  else if(state.screen === "lesson") renderLesson();
+  else if(state.screen === "quiz") renderQuiz();
+  else renderResult();
+  window.scrollTo(0, 0);
+}
+
+function itemBtn(it){
+  const d = save.done[it.id];
+  return `
+    <button class="item-btn ${d != null ? "done" : ""}" data-id="${it.id}">
+      ${isPair(it) ? `` : `<span class="mini">${fig(it.f)}</span>`}
+      <span class="body">
+        <span class="w en">${escapeHtml(it.w)}</span>
+        <span class="c">${escapeHtml(isPair(it) ? it.sub : it.core)}</span>
+      </span>
+      <span class="st">${d != null ? `✓ 完了<br>${d} / ${it.qs.length}` : `${it.qs.length}問`}</span>
+    </button>`;
+}
+
+function tileBtn(it){
+  const d = save.done[it.id];
+  return `
+    <button class="tile ${d != null ? "done" : ""}" data-id="${it.id}">
+      <span class="pic">${fig(it.f, it.w + " のイメージ図")}</span>
+      <span class="w en">${escapeHtml(it.w)}</span>
+      <span class="c">${escapeHtml(it.core)}</span>
+      <span class="st">${d != null ? `✓ ${d}/${it.qs.length}` : `${it.qs.length}問`}</span>
+    </button>`;
+}
+
+function renderHome(){
+  const n = doneCount(ITEMS);
+  app.innerHTML = `
+    <div class="card">
+      <div class="hero">
+        <span class="tag">図でつかむ</span>
+        <h1>前置詞完全理解ワーク</h1>
+        <p>前置詞は、日本語訳で覚えると迷います。「in ＝ ～の中に」ではなく、1つの絵（イメージ）でつかむと、場所にも時間にも気持ちにも同じ絵が使えます。</p>
+      </div>
+      <p class="muted">①絵を見る → ②例文で広がりを見る → ③練習問題、の順に進みます。</p>
+      <div class="total-box">
+        終わったもの <b>${n}</b> / ${ITEMS.length}
+        <div class="bar-bg"><div class="bar-fill" style="width:${(n / ITEMS.length) * 100}%"></div></div>
+      </div>
+      <div class="sec-title">前置詞を1つずつ（${PREPS.length}個）</div>
+      <p class="sec-sub">上から順に進めるのがおすすめです。気になるものから始めてもかまいません。</p>
+      <div class="tile-grid">${PREPS.map(tileBtn).join("")}</div>
+      <div class="sec-title">まぎらわしい組をくらべる（${PAIRS.length}組）</div>
+      <p class="sec-sub">日本語にすると同じになってしまう組を、絵のちがいで見分けます。</p>
+      <div class="item-list">${PAIRS.map(itemBtn).join("")}</div>
+      <button class="text-btn" id="reset-btn">記録をリセットする</button>
+    </div>
+  `;
+  app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openItem(ITEMS.find(it => it.id === b.dataset.id)));
+  document.getElementById("reset-btn").onclick = () => {
+    if(confirm("進み具合の記録をすべて消します。よろしいですか？")){ save = { done:{} }; persist(); render(); }
+  };
+}
+
+function renderLesson(){
+  const it = state.item;
+  const top = isPair(it) ? `
+    <div class="card">
+      <span class="step-tag">① 絵でくらべる</span>
+      <p class="word en">${escapeHtml(it.w)}</p>
+      <p class="core">${escapeHtml(it.sub)}</p>
+      <p>${escapeHtml(it.lead)}</p>
+      <div class="vs">
+        ${it.pts.map(p => `
+          <div class="vs-item">
+            <span class="w en">${escapeHtml(p.w)}</span><span class="c">${escapeHtml(p.c)}</span>
+            ${p.f ? `<div class="fig-wrap">${fig(p.f, p.w + " のイメージ図")}</div>` : ``}
+            <p>${escapeHtml(p.t)}</p>
+          </div>`).join("")}
+      </div>
+    </div>` : `
+    <div class="card">
+      <span class="step-tag">① 中心のイメージ</span>
+      <p class="word en">${escapeHtml(it.w)}</p>
+      <p class="core">${escapeHtml(it.core)}</p>
+      <div class="fig-wrap">${fig(it.f, it.w + " のイメージ図")}</div>
+      <div class="legend"><span><i style="background:${B}"></i>基準になるもの</span><span><i style="background:${O}"></i>話題にしているもの</span></div>
+      <p>${escapeHtml(it.desc)}</p>
+    </div>
+    <div class="card">
+      <span class="step-tag t2">② イメージの広がり</span>
+      <p class="muted">同じ絵のまま、場所から時間や気持ちへ広がります。声に出して読んでみましょう。</p>
+      <div class="use-list">
+        ${it.uses.map(u => `
+          <div class="use">
+            <span class="lab">${escapeHtml(u.l)}</span>
+            <span class="ex-en en">${exFull(u.e)}</span>
+            <span class="ex-jp">${escapeHtml(u.j)}</span>
+            <span class="why">→ ${escapeHtml(u.y)}</span>
+          </div>`).join("")}
+      </div>
+    </div>`;
+  app.innerHTML = `
+    <button class="back-link" id="quit-btn">← 一覧にもどる</button>
+    ${top}
+    <div class="card">
+      <span class="step-tag t3">${isPair(it) ? "② 練習問題" : "③ 練習問題"}</span>
+      <p class="muted">${it.qs.length}問あります。答えるとすぐに正解と理由が出ます。</p>
+      <button class="big-btn" id="start-btn" style="margin-top:8px;">練習問題を始める</button>
+    </div>
+  `;
+  document.getElementById("quit-btn").onclick = goHome;
+  document.getElementById("start-btn").onclick = () => startQuiz(it);
+}
+
+function answerHtml(q){
+  return `
+    <div class="fb-body">
+      <span class="ex-en en">${exFull(q.e)}</span>
+      <span class="ex-jp">${escapeHtml(q.j)}</span>
+      <span class="why">${escapeHtml(q.r)}</span>
+    </div>`;
+}
+
+function renderQuiz(){
+  const { q, options } = state.quiz[state.current];
+  const total = state.quiz.length;
+  app.innerHTML = `
+    <button class="back-link" id="quit-btn">← 説明にもどる</button>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="en">${escapeHtml(state.item.w)}</span>
+        <span>問題 ${state.current + 1} / ${total}</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(state.current / total) * 100}%"></div></div>
+    </div>
+    <div class="card">
+      <p class="q-lead">(　　　) に入るのはどれ？</p>
+      <p class="question-text en">${exBlank(q.e)}</p>
+      <p class="question-sub">${escapeHtml(q.j)}</p>
+      <div class="options" id="options"></div>
+      <div id="feedback-area"></div>
+      <button class="big-btn" id="next-btn" style="display:none;">次へ</button>
+    </div>
+  `;
+  document.getElementById("quit-btn").onclick = () => openItem(state.item);
+  const wrap = document.getElementById("options");
+  options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn en";
+    btn.textContent = opt;
+    btn.onclick = () => selectOption(i);
+    wrap.appendChild(btn);
+  });
+}
+
+function selectOption(i){
+  if(state.locked) return;
+  state.locked = true;
+  const { q, options } = state.quiz[state.current];
+  const isCorrect = options[i] === q.a;
+  state.answers[state.current] = isCorrect;
+  document.querySelectorAll("#options .option-btn").forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === i) btn.classList.add(isCorrect ? "selected-correct" : "selected-wrong");
+    else if(options[idx] === q.a) btn.classList.add("reveal-correct");
+  });
+  document.getElementById("feedback-area").innerHTML = `
+    <div class="feedback-box ${isCorrect ? "feedback-correct" : "feedback-wrong"}">
+      <div class="fb-head">${isCorrect ? "○ 正解！" : "× 不正解"}</div>
+      ${answerHtml(q)}
+    </div>`;
+  const nextBtn = document.getElementById("next-btn");
+  const last = state.current === state.quiz.length - 1;
+  nextBtn.style.display = "block";
+  nextBtn.textContent = last ? "結果を見る" : "次へ";
+  nextBtn.onclick = () => {
+    if(last){
+      // 最後まで答えたら「完了」。点数はいちばん良かったものを残す
+      const score = state.answers.filter(Boolean).length, id = state.item.id;
+      if(save.done[id] == null || score > save.done[id]){ save.done[id] = score; persist(); }
+      state.screen = "result";
+    } else { state.current++; state.locked = false; }
+    render();
+  };
+  nextBtn.scrollIntoView({ block:"nearest", behavior:"smooth" });
+}
+
+function renderResult(){
+  const it = state.item, total = state.quiz.length;
+  const score = state.answers.filter(Boolean).length;
+  const nx = nextItem(it);
+  app.innerHTML = `
+    <div class="card">
+      <h1>結果</h1>
+      <p class="muted en">${escapeHtml(it.w)}</p>
+      <div class="score-circle">
+        <div class="score-num">${score} / ${total}</div>
+        <div class="score-sub">${score === total ? "全問正解です！" : "まちがえた文は、絵を思いうかべながら声に出して読んでみましょう。"}</div>
+      </div>
+      <div class="result-list">
+        ${state.quiz.map((x, i) => `
+          <div class="result-item ${state.answers[i] ? "ok" : "ng"}">
+            <span class="mark">${state.answers[i] ? "○" : "×"}</span>${answerHtml(x.q)}
+          </div>`).join("")}
+      </div>
+      ${nx ? `<button class="big-btn" id="next-item-btn">次へ進む：<span class="en">${escapeHtml(nx.w)}</span></button>` : ``}
+      <button class="sub-btn" id="again-btn">もう一度とく</button>
+      <button class="sub-btn" id="home-btn">一覧にもどる</button>
+    </div>
+  `;
+  if(nx) document.getElementById("next-item-btn").onclick = () => openItem(nx);
+  document.getElementById("again-btn").onclick = () => startQuiz(it);
+  document.getElementById("home-btn").onclick = goHome;
+}
+
+render();
+</script>
+</body>
+</html>

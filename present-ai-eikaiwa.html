@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>AI英会話スターター</title>
+<style>
+/* 白＋黄緑がかったミントグリーン。チャットの吹き出しが主役。スマホ幅375px前提の1カラム。 */
+:root{
+  --bg:#ffffff; --ink:#1d2925; --sub:#5d6b65; --line:#d3efdc;
+  --mint:#a9f0b9; --mint-strong:#5fdc8f; --mint-soft:#effcf2; --mint-pale:#f7fef8; --mint-text:#14774a;
+  --font:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+p,h1,h2,h3,ul,ol{margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+[hidden]{display:none!important}
+
+/* ---- 吹き出し ---- */
+.bub{position:relative;max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.6}
+.bub.ai{align-self:flex-start;background:var(--mint);border-bottom-left-radius:4px}
+.bub.me{align-self:flex-end;background:#fff;border:2px solid var(--mint-strong);border-bottom-right-radius:4px}
+.bub.wait{border-style:dashed;color:var(--sub);font-size:14px}
+.who{font-size:11px;font-weight:700;color:var(--mint-text);letter-spacing:.04em;margin-bottom:-4px}
+.who.r{align-self:flex-end}
+.chat{display:flex;flex-direction:column;gap:8px}
+
+/* ---- ヘッダー ---- */
+.hero{background:var(--mint-soft);border-bottom:2px solid var(--line);padding:calc(22px + env(safe-area-inset-top,0px)) 0 20px}
+.hero .wrap{padding-bottom:0}
+.tag{display:inline-block;background:#fff;border:2px solid var(--mint-strong);color:var(--mint-text);font-size:11px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:2px 12px}
+h1{font-size:26px;line-height:1.3;font-weight:800;margin:10px 0 14px;letter-spacing:.01em}
+.hero .bub{font-size:14px}
+
+/* ---- 共通の箱 ---- */
+h2{font-size:16px;font-weight:800;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";flex:none;width:14px;height:14px;background:var(--mint-strong);border-radius:8px 8px 8px 2px}
+.card{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--mint);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps b{font-weight:800}
+.small{font-size:12.5px;color:var(--sub);line-height:1.6}
+.tip{background:var(--mint-pale);border:2px dashed var(--mint-strong);border-radius:16px;padding:12px 14px;margin-top:12px}
+.tip b{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+.flow{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.flow span{display:block}
+.flow .arrow{color:var(--mint-text);font-weight:800;font-size:12px}
+.flow .en{font-weight:700}
+
+/* ---- 一覧 ---- */
+.count{font-size:13px;color:var(--sub);margin-top:22px}
+.count b{color:var(--mint-text);font-size:16px}
+.group{font-size:13px;font-weight:800;color:var(--mint-text);letter-spacing:.1em;margin:20px 0 8px}
+.list{display:flex;flex-direction:column;gap:8px}
+a.scene{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 14px;min-height:60px}
+a.scene:active{background:var(--mint-soft)}
+a.scene .t{flex:1;min-width:0}
+a.scene .t b{display:block;font-size:16px;font-weight:800;line-height:1.4}
+a.scene .t span{display:block;font-size:12.5px;color:var(--sub);line-height:1.5}
+a.scene .mark{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;border:2px solid var(--line);color:var(--sub);white-space:nowrap}
+a.scene.done{border-color:var(--mint-strong);background:var(--mint-pale)}
+a.scene.done .mark{background:var(--mint-strong);border-color:var(--mint-strong);color:var(--ink)}
+
+/* ---- 場面 ---- */
+.back{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:14px;font-weight:700;color:var(--mint-text);background:none;border:0;padding:0;margin-top:10px;cursor:pointer;text-decoration:none}
+.dtitle{font-size:24px;font-weight:800;line-height:1.35;margin:6px 0 6px}
+.setting{font-size:14px;color:var(--sub);margin-bottom:14px}
+.goals{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.goals li{display:flex;gap:8px;font-size:15px;font-weight:700;line-height:1.55}
+.goals li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border:2px solid var(--mint-strong);border-radius:5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{font:inherit;font-weight:800;font-size:15px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint-strong)}
+.lvnote{margin-top:8px}
+a.go{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;margin-top:22px;min-height:60px;padding:12px 16px;background:var(--mint-strong);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;border-radius:20px 20px 4px 20px;box-shadow:0 3px 0 #3fb873}
+a.go:active{transform:translateY(2px);box-shadow:0 1px 0 #3fb873}
+.status{margin-top:12px;background:var(--mint-soft);border:2px solid var(--mint-strong);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button.sub{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--mint-text);cursor:pointer}
+details{margin-top:18px;border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:#fff}
+details details{margin-top:10px;border-style:dashed}
+summary{cursor:pointer;font-weight:800;font-size:14px;min-height:28px}
+.asks{padding-left:1.2em;margin-top:8px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+pre.prompt{font-family:var(--mono);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;background:var(--mint-pale);border-radius:10px;padding:10px;margin:8px 0 0;max-height:340px;overflow:auto;-webkit-user-select:all;user-select:all}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mint-text);outline-offset:2px}
+footer{margin-top:34px;font-size:12px;color:var(--sub);text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ===== 一覧 ===== -->
+<div id="home">
+  <header class="hero"><div class="wrap">
+    <span class="tag">冬のスパルタ英語合宿 PRESENT</span>
+    <h1>AI英会話スターター</h1>
+    <div class="chat">
+      <div class="bub ai">Hi! What do you want to talk about today?</div>
+      <div class="bub me">場面を選んでボタンを押すと、あなたの ChatGPT が英会話の相手になります。</div>
+    </div>
+  </div></header>
+
+  <main class="wrap">
+    <h2>使い方</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><span>スマホに <b>ChatGPT のアプリ</b>を入れて、ログインしておく（無料版で使えます）。</span></li>
+        <li><span>下から<b>場面を選んで、ボタンを押す</b>。AIへの指示文が入った状態で ChatGPT が開きます。</span></li>
+        <li><span>AIが「Ready.」と返したら、<b>音声モード</b>にして <b>Let's start</b> と言う。</span></li>
+        <li><span>終わるときは <b>finish</b> と言う。言えなかった表現を、AIが3つだけまとめます。</span></li>
+      </ol>
+      <p class="small" style="margin-top:10px">無料版では、音声モードを使える量に上限があります。上限になったら、文字で続けられます。</p>
+    </div>
+
+    <div class="tip">
+      <b>止まったら、答えを聞く前に「簡単な日本語」へ</b>
+      <div class="flow">
+        <span>「人見知りです」が出てこない</span>
+        <span class="arrow">▼ 簡単な日本語に言い換える</span>
+        <span>「初めての人と話すのが苦手です」</span>
+        <span class="arrow">▼ 今知っている英語で言う</span>
+        <span class="en">I'm not good at talking with new people.</span>
+      </div>
+      <p class="small" style="margin-top:8px">このAIは、あなたが止まってもすぐに答えを言いません。先に「簡単な日本語に言い換えると？」と聞いてきます。</p>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div id="lists"></div>
+
+    <footer>冬のスパルタ英語合宿　参加者プレゼント</footer>
+  </main>
+</div>
+
+<!-- ===== 場面 ===== -->
+<div id="detail" hidden>
+  <main class="wrap">
+    <a class="back" href="#">← 場面の一覧</a>
+    <div><span class="tag" id="d-group"></span></div>
+    <h1 class="dtitle" id="d-title"></h1>
+    <p class="setting" id="d-setting"></p>
+
+    <div class="chat">
+      <span class="who" id="d-who"></span>
+      <div class="bub ai" id="d-opener"></div>
+      <span class="who r">あなた</span>
+      <div class="bub me wait">ここからあなたの番です。短くていいので、今知っている英語で返します。</div>
+    </div>
+
+    <h2>この会話で言えるようになりたいこと</h2>
+    <div class="card"><ul class="goals" id="d-goals"></ul></div>
+
+    <h2>レベル</h2>
+    <div class="seg" id="d-seg">
+      <button type="button" data-lv="easy">やさしめ</button>
+      <button type="button" data-lv="normal">ふつう</button>
+    </div>
+    <p class="small lvnote" id="d-lvnote"></p>
+
+    <a class="go" id="d-go" target="_blank" rel="noopener">ChatGPT でこの会話をはじめる</a>
+    <div class="status" id="d-status" role="status" hidden></div>
+    <div class="row">
+      <button type="button" class="sub" id="d-copy">指示文をコピーだけする</button>
+    </div>
+    <p class="small" style="margin-top:10px">ChatGPT が開いたら、音声モードにして <b>Let's start</b>。終わるときは <b>finish</b>。</p>
+
+    <details id="d-det">
+      <summary>AIにこう頼んでいます</summary>
+      <ul class="asks">
+        <li>英語で短く話して、毎回1つだけ質問する</li>
+        <li>むずかしい単語を使わない</li>
+        <li>あなたが止まったり日本語が混ざったりしたら、答えを言う前に「簡単な日本語に言い換えると？」と聞く</li>
+        <li>間違いは、会話を止めずに短く言い直す</li>
+        <li>発音にはふれない</li>
+        <li>finish と言われたら、言えなかった表現を3つだけ、日本語つきでまとめる</li>
+      </ul>
+      <details>
+        <summary>AIに送る文（英語）を見る</summary>
+        <pre class="prompt" id="d-prompt"></pre>
+      </details>
+    </details>
+  </main>
+</div>
+
+<script>
+/* ===== 場面のデータ ===== */
+var GROUPS = [
+  {k:"first",  ja:"初対面"},
+  {k:"daily",  ja:"日常"},
+  {k:"travel", ja:"旅行"},
+  {k:"work",   ja:"仕事"}
+];
+var SCENES = [
+  {id:"intro", g:"first", title:"自己紹介", sub:"交流イベントで初めて会った人と",
+   setting:"国際交流のイベントで、初めて会った人に話しかけられます。", who:"AI（初めて会った人）",
+   scene:"An international exchange event in Tokyo. We meet for the first time.",
+   role:"Alex, a friendly person from another country who talks to me first",
+   me:"myself",
+   opener:"Hi! I don't think we've met. I'm Alex. What's your name?",
+   goals:["名前・出身・仕事（または学校）を言う","相手にも質問を1つ返す"],
+   goalsEn:["say my name, where I am from, and what I do","ask you at least one question back"]},
+  {id:"hobby", g:"first", title:"趣味の話", sub:"休みの日に何をしているか",
+   setting:"知り合ったばかりの人と、休みの日の過ごし方について話します。", who:"AI（知り合ったばかりの人）",
+   scene:"A small party. We just met and are talking about free time.",
+   role:"a friendly person I just met at the party",
+   me:"myself",
+   opener:"So, what do you like to do in your free time?",
+   goals:["好きなことと、その理由を言う","どのくらいの頻度でやっているかを言う"],
+   goalsEn:["say what I like to do and why I like it","say how often I do it"]},
+  {id:"japan", g:"first", title:"日本のおすすめを聞かれる", sub:"旅行者におすすめの場所を伝える",
+   setting:"カフェで、日本に来たばかりの旅行者に話しかけられます。", who:"AI（旅行者）",
+   scene:"A cafe in Japan. A tourist talks to me.",
+   role:"a tourist who is visiting Japan for the first time and wants my advice",
+   me:"myself, a person who lives in Japan",
+   opener:"Excuse me, do you live here? This is my first time in Japan. Where should I go?",
+   goals:["おすすめの場所を1つ、理由と一緒に伝える","そこで何ができるかを説明する"],
+   goalsEn:["recommend one place and give a reason","explain what you can do there"]},
+
+  {id:"cafe", g:"daily", title:"カフェで注文", sub:"飲み物を頼んで、1つ質問する",
+   setting:"海外のカフェのレジで、飲み物を注文します。", who:"AI（カフェの店員）",
+   scene:"The counter of a cafe in an English-speaking country.",
+   role:"a friendly staff member at the cafe. Ask about the size, and ask \"For here or to go?\"",
+   me:"a customer",
+   opener:"Hi there! What can I get for you today?",
+   goals:["飲み物とサイズを注文する","店内か持ち帰りかを伝えて、1つ質問する（Wi-Fiはあるか など）"],
+   goalsEn:["order a drink and choose the size","say \"for here\" or \"to go\", and ask you one question (for example, about Wi-Fi)"]},
+  {id:"weekend", g:"daily", title:"友だちと週末の話", sub:"週末にしたことを話す",
+   setting:"月曜日に、友だちと週末の話をします。", who:"AI（友だち）",
+   scene:"Monday. We are friends and we are chatting about the weekend.",
+   role:"my friend",
+   me:"myself",
+   opener:"Hey! How was your weekend? Did you do anything fun?",
+   goals:["週末にしたことを、過去形で2つ言う","感想を言って、相手にも聞き返す"],
+   goalsEn:["say two things I did on the weekend, using the past tense","say how it was, and ask you about your weekend"]},
+  {id:"invite", g:"daily", title:"友だちを食事に誘う", sub:"日にち・時間・場所を決める",
+   setting:"友だちを食事に誘って、予定を決めます。", who:"AI（友だち）",
+   scene:"We are friends. I want to invite you to dinner.",
+   role:"my friend. You are busy on the first day I suggest, so I have to suggest another day",
+   me:"myself",
+   opener:"Hey, what's up? You said you wanted to ask me something.",
+   goals:["食事に誘う","日にち・時間・場所を決める"],
+   goalsEn:["invite you to dinner","decide the day, the time and the place with you"]},
+
+  {id:"directions", g:"travel", title:"旅行先で道を聞く", sub:"行き方を聞いて、聞き返す",
+   setting:"海外の街で道に迷い、近くの人に声をかけられます。", who:"AI（街の人）",
+   scene:"A street in a city abroad. I am a traveler and I am lost.",
+   role:"a kind local person. Give directions in short, simple steps (go straight, turn left, and so on)",
+   me:"a traveler",
+   opener:"Hi! You look a little lost. Can I help you?",
+   goals:["行きたい場所を伝えて、行き方を聞く","聞き取れなかったところを聞き返す"],
+   goalsEn:["say where I want to go and ask how to get there","ask you to say it again when I cannot catch something"]},
+  {id:"hotel", g:"travel", title:"ホテルのチェックイン", sub:"予約を伝えて、1つ質問する",
+   setting:"海外のホテルのフロントで、チェックインをします。", who:"AI（フロント係）",
+   scene:"The front desk of a hotel abroad.",
+   role:"a polite front desk clerk. Ask for my name and how many nights I will stay",
+   me:"a guest who has a reservation",
+   opener:"Good evening, and welcome! Are you checking in?",
+   goals:["予約した名前と、泊まる日数を伝える","朝食の時間など、知りたいことを1つ質問する"],
+   goalsEn:["give my name and say how many nights I will stay","ask you one question (for example, about breakfast time)"]},
+  {id:"restaurant", g:"travel", title:"レストランで注文", sub:"料理を頼んで、おすすめを聞く",
+   setting:"海外のレストランで、料理と飲み物を注文します。", who:"AI（レストランの店員）",
+   scene:"A casual restaurant abroad.",
+   role:"a friendly server. The menu has pasta, pizza, steak, salad and soup. Add details when I ask",
+   me:"a customer",
+   opener:"Hi, welcome! How many people are in your group?",
+   goals:["料理と飲み物を注文する","おすすめを聞く、または食べられない物を伝える"],
+   goalsEn:["order food and a drink","ask what you recommend, or tell you about food I cannot eat"]},
+  {id:"immigration", g:"travel", title:"空港の入国審査", sub:"目的と滞在日数を答える",
+   setting:"海外の空港で、入国審査の質問に答えます。", who:"AI（入国審査官）",
+   scene:"Immigration at an airport abroad.",
+   role:"an immigration officer. You are polite and businesslike. Ask about my purpose, how long I will stay, and where I will stay",
+   me:"a traveler who has just arrived",
+   opener:"Next, please. Hello. What is the purpose of your visit?",
+   goals:["旅行の目的と、滞在する日数を言う","泊まる場所を言う"],
+   goalsEn:["say the purpose of my trip and how long I will stay","say where I will stay"]},
+
+  {id:"smalltalk", g:"work", title:"仕事の雑談", sub:"休憩中に同僚と話す",
+   setting:"職場の休憩中に、海外から来た同僚と雑談します。", who:"AI（同僚）",
+   scene:"A coffee break at the office.",
+   role:"my coworker from another country",
+   me:"myself",
+   opener:"Hey, how's your day going? Are you busy today?",
+   goals:["今日やっている仕事を、簡単に言う","仕事以外の話題（昼ごはん・週末の予定 など）を1つ出す"],
+   goalsEn:["say simply what I am working on today","bring up one topic that is not about work (for example, lunch or weekend plans)"]},
+  {id:"myjob", g:"work", title:"自分の仕事を説明する", sub:"何の仕事かを2〜3文で",
+   setting:"初めて会った人に、仕事について聞かれます。", who:"AI（初めて会った人）",
+   scene:"A business event. We meet for the first time.",
+   role:"a person who is curious about my job",
+   me:"myself",
+   opener:"Nice to meet you! So, what do you do?",
+   goals:["自分の仕事を2〜3文で説明する","仕事の好きなところか、大変なところを言う"],
+   goalsEn:["explain my job in two or three sentences","say what I like about my job, or what is hard about it"]},
+  {id:"interview", g:"work", title:"ワーホリの面接", sub:"カフェのアルバイトに応募する",
+   setting:"オーストラリアのカフェで、アルバイトの面接を受けます。", who:"AI（カフェの店長）",
+   scene:"A job interview at a cafe in Australia. I am on a working holiday visa.",
+   role:"the manager of the cafe. You are kind but serious. Ask about me, why I want to work here, and which days and hours I can work",
+   me:"a person applying for a part-time job",
+   opener:"Thanks for coming in today. Please have a seat. Can you tell me a little about yourself?",
+   goals:["自己紹介と、ここで働きたい理由を言う","働ける曜日と時間を伝える"],
+   goalsEn:["introduce myself and say why I want to work here","say which days and hours I can work"]}
+];
+var LEVELS = {
+  easy:{ja:"やさしめ", note:"AIはゆっくり話します。1回に話すのは短い文を1〜2つです。",
+    en:"Level: EASY. Speak slowly and clearly. Say only one or two short sentences per turn, and keep each sentence to about ten words or fewer. Use only very basic everyday words. If I do not understand, say the same thing again with easier words."},
+  normal:{ja:"ふつう", note:"AIは落ち着いた自然な速さで話します。1回に話すのは2〜3文です。",
+    en:"Level: NORMAL. Speak at a natural, calm speed. Say two or three sentences per turn. Use common everyday words. Sometimes add a short comment about yourself so that I can react or ask you a question back."}
+};
+
+/* ===== AIへの指示文（英語） ===== */
+function buildPrompt(s, lv){
+  return [
+"You are my English conversation partner for a voice role-play. I am a Japanese adult learning English (beginner to intermediate level). Follow all of these rules until the end of this chat.",
+"",
+"# First reply",
+"- Reply to this message with only this one line: Ready. Turn on voice mode and say \"Let's start\".",
+"- Do not add anything else. Wait.",
+"- Start the role-play only when I say \"Let's start\". If I say \"Let's start\" again later, restart the role-play from the beginning.",
+"",
+"# Scene",
+"- Scene: "+s.scene,
+"- Your role: "+s.role+".",
+"- My role: "+s.me+".",
+"- My goals in this talk: (1) "+s.goalsEn[0]+"; (2) "+s.goalsEn[1]+".",
+"- When I say \"Let's start\", begin with exactly this line: "+s.opener,
+"",
+"# How you speak",
+"- Speak only English during the role-play (the one Japanese question below is the only exception).",
+"- "+LEVELS[lv].en,
+"- Use easy, common words. No idioms, no slang, no difficult words.",
+"- End every turn with exactly one question. Never ask two questions in one turn.",
+"- Stay in this scene and in your role. Lead the talk so that I get a chance to do both of my goals.",
+"- If my answer is very short, ask \"Why?\" or \"Can you tell me a little more?\"",
+"- Never comment on my pronunciation. If you cannot catch what I said, just ask me to say it again.",
+"",
+"# When I get stuck (the most important rule)",
+"I am stuck when I stop in the middle of a sentence, when I say I don't know how to say something, or when I mix Japanese words into my English.",
+"- Step 1: Do NOT tell me the English. Ask me in Japanese: 「簡単な日本語に言い換えると？」",
+"- Step 2: I will say the idea again in simpler Japanese. If I cannot, suggest one simpler Japanese phrase yourself (still no English). Then say: \"Good. Now say it in English with words you know.\"",
+"- Step 3: Only if I still cannot say it, give me one short and easy English sentence, ask me to repeat it once, and then go back to the role-play.",
+"- Example: 「人見知りです」 becomes 「初めての人と話すのが苦手です」, and then \"I'm not good at talking with new people.\"",
+"- When I get my meaning across with simple words, accept it warmly and move on, even if my English is not perfect.",
+"",
+"# Corrections",
+"- Do not stop the conversation to teach. No grammar explanations during the role-play.",
+"- If I make a mistake that changes the meaning, say the correct sentence naturally and briefly inside your reply (for example: \"Oh, you went there yesterday. Nice!\"), and continue.",
+"- Ignore small mistakes when my meaning is clear.",
+"",
+"# Ending",
+"When I say only the word \"finish\", stop the role-play at once and give me a short review in Japanese (English examples stay in English):",
+"1. One thing I did well, in one sentence.",
+"2. Exactly three expressions that I could not say or said in an unnatural way. No more than three. For each one, give the Japanese meaning and one easy English sentence that I can say with simple words.",
+"3. Tell me whether I did each of my two goals.",
+"If there are fewer than three such expressions, add useful easy expressions for this scene to make three. Keep the review short, and end with: 「もう一度やるときは Let's start と言ってください。」"
+  ].join("\n");
+}
+function chatUrl(text){ return "https://chatgpt.com/?q="+encodeURIComponent(text).replace(/'/g,"%27") }
+
+/* ===== 保存（使った場面の印・レベル） ===== */
+var KEY="present-ai-eikaiwa";
+var state={done:{},lv:"easy"};
+try{ var saved=JSON.parse(localStorage.getItem(KEY)); if(saved&&typeof saved==="object"){ state.done=saved.done||{}; if(LEVELS[saved.lv]) state.lv=saved.lv } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)) }catch(e){} }
+
+function $(id){ return document.getElementById(id) }
+function el(tag,text,cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e }
+function copyNow(text){
+  var ok=false;
+  try{ var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; ta.style.top="0"; ta.style.fontSize="16px";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); ok=document.execCommand("copy"); document.body.removeChild(ta) }catch(e){}
+  if(ok) return Promise.resolve(true);
+  try{ return navigator.clipboard.writeText(text).then(function(){return true},function(){return false}) }catch(e){ return Promise.resolve(false) }
+}
+
+/* ===== 一覧 ===== */
+function renderHome(){
+  var box=$("lists"); box.textContent="";
+  var n=0; SCENES.forEach(function(s){ if(state.done[s.id]) n++ });
+  var c=$("count"); c.textContent=""; c.appendChild(document.createTextNode("場面は"+SCENES.length+"個。話した場面 "));
+  c.appendChild(el("b",String(n))); c.appendChild(document.createTextNode(" / "+SCENES.length));
+  GROUPS.forEach(function(g){
+    box.appendChild(el("h3",g.ja,"group"));
+    var list=el("div",null,"list");
+    SCENES.forEach(function(s){
+      if(s.g!==g.k) return;
+      var a=el("a",null,"scene"+(state.done[s.id]?" done":"")); a.href="#"+s.id;
+      var t=el("span",null,"t"); t.appendChild(el("b",s.title)); t.appendChild(el("span",s.sub)); a.appendChild(t);
+      a.appendChild(el("span",state.done[s.id]?"✓ 話した":"まだ","mark"));
+      list.appendChild(a);
+    });
+    box.appendChild(list);
+  });
+}
+
+/* ===== 場面 ===== */
+var current=null;
+function refreshPrompt(){
+  if(!current) return;
+  var p=buildPrompt(current,state.lv);
+  $("d-prompt").textContent=p;
+  $("d-go").href=chatUrl(p);
+  $("d-lvnote").textContent=LEVELS[state.lv].note;
+  var bs=$("d-seg").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-lv")===state.lv?"true":"false");
+}
+function renderDetail(s){
+  current=s;
+  var g=GROUPS.filter(function(x){return x.k===s.g})[0];
+  $("d-group").textContent=g.ja;
+  $("d-title").textContent=s.title;
+  $("d-setting").textContent=s.setting;
+  $("d-who").textContent=s.who;
+  $("d-opener").textContent=s.opener;
+  var ul=$("d-goals"); ul.textContent=""; s.goals.forEach(function(t){ ul.appendChild(el("li",t)) });
+  $("d-status").hidden=true; $("d-det").open=false;
+  refreshPrompt();
+}
+function afterCopy(ok, opened){
+  var st=$("d-status"); st.hidden=false;
+  if(ok){
+    st.textContent=(opened?"ChatGPT を開きました。":"")+"指示文をコピーしてあります。ChatGPT の入力欄に入っていなければ、貼り付けて送ってください。";
+  }else{
+    st.textContent=(opened?"ChatGPT を開きました。":"")+"コピーはできませんでした。入力欄に入っていなければ、下の「AIに送る文（英語）」を長押しでコピーして、貼り付けて送ってください。";
+    var d=$("d-det"); d.open=true; var inner=d.querySelector("details"); if(inner) inner.open=true;
+  }
+}
+$("d-go").addEventListener("click",function(){
+  if(!current) return;
+  var id=current.id;
+  copyNow(buildPrompt(current,state.lv)).then(function(ok){ afterCopy(ok,true) });
+  state.done[id]=true; save();
+});
+$("d-copy").addEventListener("click",function(){
+  if(!current) return;
+  copyNow(buildPrompt(current,state.lv)).then(function(ok){ afterCopy(ok,false) });
+});
+$("d-seg").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  state.lv=b.getAttribute("data-lv"); save(); refreshPrompt();
+});
+
+/* ===== 画面の切り替え（#場面ID） ===== */
+function route(){
+  var id=decodeURIComponent(location.hash.replace(/^#/,""));
+  var s=SCENES.filter(function(x){return x.id===id})[0];
+  if(s){ renderDetail(s); $("home").hidden=true; $("detail").hidden=false }
+  else { renderHome(); $("detail").hidden=true; $("home").hidden=false; current=null }
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

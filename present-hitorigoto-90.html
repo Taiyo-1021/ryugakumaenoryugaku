@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>独り言英会話 90日チャレンジ</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f5efdc;
+    --surface: #fffaf0;
+    --sunken: #e9e1c8;
+    --ink: #1f2a24;
+    --ink-soft: #4a584f;
+    --ink-faint: #6f7968;
+    --border: #d9cfb0;
+    --navy: #1f4d3a;
+    --done: #1f4d3a;
+    --done-soft: #dbe6d6;
+    --accent: #1f4d3a;
+    --accent-soft: #e6ecd9;
+    --accent-line: #a9bda3;
+    --cream: #f5efdc;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 14px 56px; }
+
+  /* ---------- 進み具合（上に固定） ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--accent);
+    color: var(--cream);
+  }
+  .bar-in { max-width: 560px; margin: 0 auto; padding: 10px 14px 11px; }
+  .bar-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .bar-title { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; }
+  .bar-count { font-size: 13px; white-space: nowrap; }
+  .bar-count b { font-size: 18px; font-weight: 800; }
+  .meter { height: 8px; border-radius: 99px; background: rgba(245,239,220,.25); overflow: hidden; margin-top: 6px; }
+  .meter > i { display: block; height: 100%; width: 0; background: var(--cream); border-radius: 99px; transition: width .3s; }
+
+  /* ---------- 一覧 ---------- */
+  .hero {
+    margin: 16px 0 0; padding: 20px 18px 20px;
+    background: var(--accent); color: var(--cream);
+    border-radius: 18px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: "90"; position: absolute; right: -6px; bottom: -34px;
+    font-size: 132px; font-weight: 800; line-height: 1; letter-spacing: -.04em;
+    color: rgba(245,239,220,.08); font-family: Georgia, "Times New Roman", serif;
+  }
+  .hero .eyebrow { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; opacity: .9; }
+  .hero h1 { margin: 6px 0 10px; font-size: 26px; line-height: 1.35; font-weight: 800; position: relative; z-index: 1; }
+  .hero h1 span { display: inline-block; border-bottom: 3px solid var(--cream); padding-bottom: 1px; }
+  .hero p { margin: 0; font-size: 14px; position: relative; z-index: 1; }
+
+  details.how {
+    margin: 16px 0 0; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 14px;
+  }
+  details.how summary {
+    padding: 13px 14px; font-weight: 700; cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details.how summary::-webkit-details-marker { display: none; }
+  details.how summary::after { content: "＋"; color: var(--ink-faint); font-weight: 400; }
+  details.how[open] summary::after { content: "－"; }
+  .how-body { padding: 0 14px 14px; font-size: 14.5px; }
+  .how-body ol { margin: 0; padding-left: 1.4em; }
+  .how-body li { margin: 0 0 6px; }
+  .how-body p { margin: 10px 0 0; color: var(--ink-soft); }
+
+  .resume {
+    display: block; width: 100%; margin: 14px 0 0; padding: 14px;
+    background: var(--surface); color: var(--accent); border: 2px solid var(--accent); border-radius: 14px;
+    font-weight: 700; font-size: 15.5px; text-align: left;
+  }
+  .resume small { display: block; font-weight: 500; font-size: 12.5px; opacity: .85; }
+
+  .cal-title { margin: 26px 2px 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .cal-title::after { content: ""; flex: 1; height: 2px; background: var(--accent); }
+
+  .week { margin-top: 16px; scroll-margin-top: 70px; }
+  .week-head { margin-bottom: 7px; padding: 0 2px; }
+  .week-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+  .week-meta .wk { background: var(--accent); color: var(--cream); border-radius: 6px; padding: 1px 8px; letter-spacing: .06em; margin-right: 6px; }
+  .week-meta span:last-child { white-space: nowrap; }
+  .week-head h2 { margin: 4px 0 0; font-size: 16px; line-height: 1.4; font-weight: 800; }
+
+  .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .day-row {
+    position: relative; display: grid; place-items: center;
+    width: 100%; aspect-ratio: 1; padding: 0;
+    background: var(--surface); border: 1.5px solid var(--accent-line); border-radius: 10px;
+    font-size: 16px; font-weight: 800; color: var(--accent);
+  }
+  .day-row:active { background: var(--sunken); }
+  .day-row .chk { display: none; position: absolute; right: 4px; bottom: 0; font-size: 11px; }
+  .done .day-row { background: var(--accent); border-color: var(--accent); color: var(--cream); }
+  .done .day-row .chk { display: block; }
+  .nextup .day-row { border: 3px solid var(--accent); background: var(--accent-soft); }
+
+  .foot { margin-top: 30px; font-size: 12.5px; color: var(--ink-faint); text-align: center; }
+  .foot button { background: none; border: 0; text-decoration: underline; color: var(--ink-faint); font-size: 12.5px; padding: 10px; }
+
+  /* ---------- 1日分 ---------- */
+  .back { background: none; border: 0; padding: 14px 2px 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
+  .d-head { border-left: 5px solid var(--accent); padding-left: 12px; margin: 6px 0 16px; }
+  .d-week { margin: 0; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .05em; }
+  .d-day { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.25; }
+  .d-day small { font-size: 13px; font-weight: 700; color: var(--done); margin-left: 8px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+  .card p { margin: 0; }
+  .topic { background: var(--accent-soft); border-color: var(--accent-line); }
+  .topic .t { font-size: 19px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
+  .topic .tj { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
+  .topic .time { display: inline-block; margin-top: 10px; padding: 3px 11px; border-radius: 99px; background: var(--surface); font-size: 13px; font-weight: 700; color: var(--accent); }
+  .card ul { margin: 0; padding-left: 1.25em; }
+  .card li { margin-bottom: 4px; }
+  .ex { list-style: none; padding: 0 !important; }
+  .ex li { padding: 8px 0; margin: 0; border-top: 1px dashed var(--border); }
+  .ex li:first-child { border-top: 0; padding-top: 2px; }
+  .ex li:last-child { padding-bottom: 0; }
+  .ex b { display: block; font-size: 16px; font-weight: 700; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.45; }
+  .ex span { display: block; font-size: 13.5px; color: var(--ink-soft); }
+  .flow { font-weight: 700; line-height: 1.9; }
+  .flow i { font-style: normal; color: var(--accent); margin: 0 5px; }
+
+  .mark {
+    display: block; width: 100%; margin-top: 18px; padding: 15px;
+    border-radius: 14px; border: 2px solid var(--done);
+    background: var(--done); color: var(--cream); font-weight: 800; font-size: 16px;
+  }
+  .mark.on { background: var(--done-soft); color: var(--done); }
+  .nav { display: flex; gap: 10px; margin-top: 12px; }
+  .nav button {
+    flex: 1; padding: 13px 8px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface);
+    font-weight: 700; font-size: 14px; color: var(--ink-soft);
+  }
+  .nav button:disabled { opacity: .35; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-row">
+      <span class="bar-title">独り言英会話 90日チャレンジ</span>
+      <span class="bar-count"><b id="cnt">0</b> / 90日</span>
+    </div>
+    <div class="meter" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="meter"><i id="meterFill"></i></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 一覧 -->
+  <main id="listView">
+    <header class="hero">
+      <p class="eyebrow">冬のスパルタ英語合宿 プレゼント</p>
+      <h1>独り言英会話<br><span>90日チャレンジ</span></h1>
+      <p>1日1つのお題を、ひとりで英語で話してみる90日分の資料です。やさしいお題から始まり、少しずつ長く・深く話すお題へ進みます。</p>
+    </header>
+
+    <details class="how">
+      <summary>独り言英会話のやり方</summary>
+      <div class="how-body">
+        <ol>
+          <li>その日のお題・意識するポイント・構成テンプレを見て、話す内容を<b>日本語の短いメモ</b>にする（単語や短い言葉だけ。英語の台本は作らない）。</li>
+          <li>メモだけを見ながら、時間を計って英語で話し、スマホで<b>録画</b>する。</li>
+          <li>録画を見返して、言えなかった所・詰まった所を調べる。「よく使われる表現」も参考にする。</li>
+          <li>調べたことを入れて、<b>もう一度</b>話して録画する。</li>
+        </ol>
+        <p>難しい単語や凝った言い回しは要りません。今知っている英語で、言いたいことを伝えることを目指しましょう。</p>
+      </div>
+    </details>
+
+    <button class="resume" id="resume" type="button"></button>
+    <p class="cal-title">90日カレンダー</p>
+    <div id="weeks"></div>
+
+    <p class="foot">
+      終わった日の印は、この端末のブラウザにだけ保存されます。<br>
+      <button type="button" id="reset">印をすべて消す</button>
+    </p>
+  </main>
+
+  <!-- 1日分 -->
+  <main id="dayView" hidden>
+    <button class="back" id="back" type="button">‹ 一覧にもどる</button>
+    <div id="dayBody"></div>
+    <button class="mark" id="mark" type="button"></button>
+    <div class="nav">
+      <button type="button" id="prev">‹ 前の日</button>
+      <button type="button" id="next">次の日 ›</button>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 週：名前／話す時間（分）／ひとこと */
+  var WEEKS = [
+    ["自己紹介と好きなもの", 1, "いちばん身近な「自分」のことを、短い文で言う。"],
+    ["毎日の生活", 1, "ふだんの1日を、順番に話す。"],
+    ["家・街・身の回り", 1, "目の前にあるもの、よく行く場所を説明する。"],
+    ["人を紹介する", 1, "家族や友人など、自分以外の人について話す。"],
+    ["最近のできごと", 2, "過去形で、あったことを順番に話す。"],
+    ["思い出を語る", 2, "昔のことを、そのときの気持ちと一緒に話す。"],
+    ["経験から学んだこと", 2, "できごとに加えて、そこから気づいたことまで話す。"],
+    ["やり方を説明する", 2, "手順を、相手がまねできるように伝える。"],
+    ["日本を紹介する", 2, "日本を知らない人に、知っている言葉で説明する。"],
+    ["比べて話す", 3, "2つを比べて、ちがいと自分の好みを話す。"],
+    ["これからのこと・もしも", 3, "予定・目標・想像の話をする。"],
+    ["意見と理由（身近な話題）", 3, "英語の質問に、意見→理由→例で答える。"],
+    ["意見と理由（社会の話題）", 3, "答えが分かれる話題に、反対の見方にもふれて答える。"]
+  ];
+
+  /* 1日分： t=お題  tj=英語のお題の日本語訳  w=出題の理由・目的  p=意識するポイント  e=表現[英語,日本語]  f=構成テンプレ */
+  var DAYS = [
+    /* ===== Week 1 自己紹介と好きなもの ===== */
+    { t: "自己紹介をする",
+      w: "初めて会う人と必ず話す内容です。名前・住んでいる所・仕事を、止まらずに言える土台を作ります。",
+      p: ["1文を短くして、1つずつ言い切る", "名前 → 住んでいる所 → 仕事 の順番を守る", "最後に好きなことを1つ足して、人柄を伝える"],
+      e: [["I'm from ~.", "〜の出身です。"], ["I live in ~.", "〜に住んでいます。"], ["I work as a ~.", "〜として働いています。"], ["In my free time, I ~.", "時間があるときは〜します。"]],
+      f: "名前 → 出身・住んでいる所 → 仕事 → 好きなこと" },
+    { t: "好きな食べ物",
+      w: "「好き」と「理由」をセットで言う練習です。because を使う最初の一歩にします。",
+      p: ["好きな食べ物を最初にはっきり言う", "because を使って理由を1つ言う", "いつ・どこで食べるかを足す"],
+      e: [["My favorite food is ~.", "いちばん好きな食べ物は〜です。"], ["I like it because ~.", "〜なので好きです。"], ["It tastes sweet / salty / spicy.", "甘い／しょっぱい／からい味がします。"], ["I eat it about once a week.", "週に1回くらい食べます。"]],
+      f: "好きな食べ物 → 理由 → いつ・どこで食べるか → ひとこと" },
+    { t: "趣味",
+      w: "自己紹介のあとによく聞かれる話題です。いつから、どのくらいやっているかまで言えるようにします。",
+      p: ["趣味が何かを、ひとことで言う", "いつ始めたか、どのくらいの回数かを入れる", "その趣味のどこが好きかを1つ話す"],
+      e: [["I'm into ~.", "〜にはまっています。"], ["I started it two years ago.", "2年前に始めました。"], ["I usually do it on weekends.", "たいてい週末にやります。"], ["It helps me relax.", "それをするとリラックスできます。"]],
+      f: "趣味の紹介 → 始めた時期・きっかけ → 回数 → 好きなところ" },
+    { t: "好きな季節",
+      w: "天気や気温など、だれとでも話せる話題の言葉を増やします。",
+      p: ["好きな季節を最初に言う", "気温・景色・食べ物など、理由を具体的に言う", "その季節にすることを1つ話す"],
+      e: [["I like spring the best.", "春がいちばん好きです。"], ["It's not too hot or too cold.", "暑すぎず、寒すぎません。"], ["I can see cherry blossoms.", "桜が見られます。"], ["I enjoy walking in that season.", "その季節は散歩を楽しみます。"]],
+      f: "好きな季節 → 理由 → その季節にすること → ひとこと" },
+    { t: "好きな音楽・アーティスト",
+      w: "好きなものを人にすすめる話し方の練習です。気持ちを表す言葉を使ってみます。",
+      p: ["だれの、どんな音楽が好きかを言う", "いつ聞くかを入れる", "聞くとどんな気持ちになるかを話す"],
+      e: [["I'm a big fan of ~.", "〜の大ファンです。"], ["I listen to their songs on my way to work.", "通勤中に曲を聞きます。"], ["My favorite song is ~.", "いちばん好きな曲は〜です。"], ["It makes me happy.", "聞くと幸せな気持ちになります。"]],
+      f: "好きな音楽・アーティスト → 好きな曲 → いつ聞くか → 聞いたときの気持ち" },
+    { t: "自分の性格",
+      w: "自分を表す形容詞を使う練習です。例を1つ足して、聞き手に伝わる説明にします。",
+      p: ["性格を表す言葉を1つか2つ選ぶ", "For example を使って、それが分かる例を話す", "得意なことと苦手なことを1つずつ言う"],
+      e: [["I think I'm a little shy.", "自分は少し人見知りだと思います。"], ["People often say I'm ~.", "よく〜だと言われます。"], ["I'm good at ~ing.", "〜するのが得意です。"], ["I'm not good at ~ing.", "〜するのが苦手です。"], ["For example, ~.", "たとえば〜。"]],
+      f: "自分の性格 → 具体例 → 得意なこと → 苦手なこと" },
+    { t: "英語を学んでいる理由",
+      w: "自分の「なぜ」を英語で言えると、学習の話題で困りません。1週目のまとめとして話します。",
+      p: ["理由を1つにしぼって言う", "英語を使う場面（仕事・旅行など）を具体的に言う", "できるようになりたいことを1つ言う"],
+      e: [["I'm learning English because ~.", "〜なので英語を学んでいます。"], ["I want to be able to ~.", "〜できるようになりたいです。"], ["I sometimes use English at work.", "仕事でときどき英語を使います。"], ["My goal is to ~.", "目標は〜することです。"]],
+      f: "学んでいる理由 → 英語を使う場面 → できるようになりたいこと" },
+
+    /* ===== Week 2 毎日の生活 ===== */
+    { t: "朝のルーティン",
+      w: "毎日くり返すことは現在形で話します。順番を表す言葉も一緒に練習します。",
+      p: ["起きる時間から家を出るまでを順番に話す", "First / Then / After that でつなぐ", "時間は at、かかる時間は It takes で言う"],
+      e: [["I usually get up at six.", "たいてい6時に起きます。"], ["First, I ~. Then, I ~.", "まず〜します。それから〜します。"], ["It takes about ten minutes.", "10分くらいかかります。"], ["I leave home at ~.", "〜時に家を出ます。"]],
+      f: "起きる時間 → 最初にすること → 次にすること → 家を出る時間" },
+    { t: "仕事（学校）のある1日",
+      w: "1日の流れを時間と一緒に言う練習です。「何時に何をするか」は会話でよく使います。",
+      p: ["朝・昼・夕方の3つに分けて話す", "時間を入れて、流れが分かるようにする", "忙しい時間帯とその理由を1つ言う"],
+      e: [["I start work at nine.", "9時に仕事を始めます。"], ["I have lunch around noon.", "正午ごろに昼ごはんを食べます。"], ["I'm busy in the afternoon.", "午後は忙しいです。"], ["I finish work at six.", "6時に仕事を終えます。"], ["I get home at about seven.", "7時ごろに家に着きます。"]],
+      f: "朝 → 昼 → 午後 → 帰る時間" },
+    { t: "通勤・通学の時間",
+      w: "乗り物や所要時間の言い方を練習します。移動中にしていることも話せるようにします。",
+      p: ["何で移動するかを by で言う", "どのくらい時間がかかるかを入れる", "移動中にしていることを1つ話す"],
+      e: [["I go to work by train.", "電車で通勤しています。"], ["It takes about forty minutes.", "40分くらいかかります。"], ["The train is always crowded.", "電車はいつも混んでいます。"], ["On the way, I listen to music.", "移動中は音楽を聞きます。"]],
+      f: "移動の方法 → かかる時間 → 車内や道の様子 → 移動中にすること" },
+    { t: "ふだんの食事",
+      w: "食事は毎日の話題です。「どのくらいの回数か」を表す言葉を使い分けます。",
+      p: ["自分で作るか、外で食べるかを言う", "often / usually / sometimes を使い分ける", "よく作る（食べる）ものを1つ挙げる"],
+      e: [["I cook dinner almost every day.", "ほぼ毎日、夕食を作ります。"], ["I often make ~.", "よく〜を作ります。"], ["It's easy and quick.", "簡単で、すぐできます。"], ["I usually eat out on Fridays.", "金曜日はたいてい外で食べます。"]],
+      f: "ふだんの食事のスタイル → よく作る（食べる）もの → 理由 → 外で食べるとき" },
+    { t: "夜の過ごし方",
+      w: "家に帰ってから寝るまでを話します。朝のルーティンと同じ型を、別の場面で使います。",
+      p: ["帰ってから寝るまでを順番に話す", "After dinner / Before bed で時間を区切る", "自分なりの決まりごとを1つ入れる"],
+      e: [["After dinner, I ~.", "夕食のあと、〜します。"], ["I take a bath.", "お風呂に入ります。"], ["Before bed, I ~.", "寝る前に〜します。"], ["I try not to use my phone.", "スマホを使わないようにしています。"], ["I go to bed around eleven.", "11時ごろに寝ます。"]],
+      f: "帰ってすぐ → 夕食のあと → 寝る前 → 寝る時間" },
+    { t: "休みの日の過ごし方",
+      w: "\"What do you do on weekends?\" への答えになります。2つのパターンを言い分けます。",
+      p: ["家で過ごす日と出かける日の両方を話す", "だれと過ごすかを入れる", "Sometimes を使って、たまにすることを足す"],
+      e: [["On my days off, I ~.", "休みの日は〜します。"], ["I sleep in.", "ゆっくり寝ます。"], ["I stay home and ~.", "家にいて〜します。"], ["I go out with my friends.", "友人と出かけます。"]],
+      f: "休みの日の基本 → 家で過ごすとき → 出かけるとき → たまにすること" },
+    { t: "毎日続けていること",
+      w: "習慣とその理由を話します。続けている期間の言い方（for）にもふれます。",
+      p: ["続けていることを1つだけ選ぶ", "どのくらい続けているかを for で言う", "続けてよかったことを1つ話す"],
+      e: [["I ~ every day.", "毎日〜しています。"], ["I've been doing it for three years.", "3年間続けています。"], ["It's part of my routine.", "日課の一部になっています。"], ["I feel better when I do it.", "やると調子がいいです。"]],
+      f: "続けていること → 続けている期間 → 続ける理由 → よかったこと" },
+
+    /* ===== Week 3 家・街・身の回り ===== */
+    { t: "自分の部屋",
+      w: "目に見えるものを説明する練習です。There is / There are と場所の言葉を使います。",
+      p: ["部屋を見回して、大きいものから順に話す", "next to / on / in front of で場所を言う", "部屋でいちばん好きな所を1つ話す"],
+      e: [["There is a ~ in my room.", "部屋に〜があります。"], ["It's next to the window.", "窓の横にあります。"], ["My room is small but cozy.", "部屋は小さいですが、居心地がいいです。"], ["I spend most of my time at my desk.", "ほとんどの時間を机で過ごします。"]],
+      f: "部屋の全体 → 置いてあるもの → 場所 → 好きな所" },
+    { t: "住んでいる街",
+      w: "\"Where do you live?\" のあとに続けられる内容です。街の特徴を2〜3個、言えるようにします。",
+      p: ["どんな街かをひとことで言う", "あるもの・有名なものを具体的に挙げる", "住んでいて良い点を1つ話す"],
+      e: [["I live in a quiet area.", "静かな地域に住んでいます。"], ["There are a lot of ~.", "〜がたくさんあります。"], ["It's famous for ~.", "〜で有名です。"], ["It's convenient because ~.", "〜なので便利です。"]],
+      f: "どんな街か → あるもの・有名なもの → 良い点 → ひとこと" },
+    { t: "よく行くお店",
+      w: "場所・距離・店の様子を説明する練習です。人におすすめするときにも使えます。",
+      p: ["何の店で、どこにあるかを言う", "家からの距離や時間を入れる", "いつも買う（注文する）ものを話す"],
+      e: [["I often go to ~.", "よく〜に行きます。"], ["It's a five-minute walk from my house.", "家から歩いて5分です。"], ["The staff are friendly.", "店員さんが親切です。"], ["I always order ~.", "いつも〜を注文します。"], ["It's open until ten.", "10時まで開いています。"]],
+      f: "どんな店か → 場所 → 店の様子 → いつも買うもの" },
+    { t: "お気に入りの持ち物",
+      w: "物を1つ手に取って説明します。見た目・使い道・手に入れた経緯を言う練習です。",
+      p: ["実物を手に持って、見ながら話す", "色・大きさなど見た目を1つ言う", "どうやって手に入れたかを話す"],
+      e: [["This is my favorite ~.", "これは私のお気に入りの〜です。"], ["I got it two years ago.", "2年前に手に入れました。"], ["It was a present from ~.", "〜からのプレゼントでした。"], ["I use it for ~ing.", "〜するのに使います。"], ["It's light and easy to carry.", "軽くて持ち運びやすいです。"]],
+      f: "何か → 見た目 → 手に入れた経緯 → 使い道" },
+    { t: "よく使うアプリ",
+      w: "使い道を説明する練習です。「〜するために使う」の言い方を身につけます。",
+      p: ["何のアプリかをひとことで言う", "I use it to ~ で使い道を2つ言う", "便利だと思う場面を1つ話す"],
+      e: [["I use this app every day.", "このアプリを毎日使います。"], ["I use it to ~.", "〜するために使います。"], ["It's useful when I ~.", "〜するときに便利です。"], ["It's free.", "無料です。"], ["I can't live without it.", "これなしでは生活できません。"]],
+      f: "アプリの紹介 → 使い道 → 便利な場面 → ひとこと" },
+    { t: "今日の天気と服装",
+      w: "今この瞬間のことを話す練習です。天気は会話の入り口としてよく使われます。",
+      p: ["窓の外を見て、今の天気を言う", "今着ているものを I'm wearing で言う", "このあとの天気を be going to で言う"],
+      e: [["It's sunny / cloudy / rainy today.", "今日は晴れ／くもり／雨です。"], ["It's a little cold this morning.", "今朝は少し寒いです。"], ["I'm wearing ~.", "〜を着ています。"], ["It's going to rain this afternoon.", "午後は雨が降りそうです。"], ["I need an umbrella.", "傘が必要です。"]],
+      f: "今の天気 → 気温 → 今の服装 → このあとの天気" },
+    { t: "家の近くのおすすめの場所",
+      w: "場所を人にすすめる練習です。3週目のまとめとして、場所の説明と理由を組み合わせます。",
+      p: ["おすすめの場所を1つにしぼる", "そこで何ができるかを You can で言う", "行くのに良い時間帯を伝える"],
+      e: [["I recommend ~.", "〜をおすすめします。"], ["It's a good place to ~.", "〜するのに良い場所です。"], ["You can ~ there.", "そこでは〜できます。"], ["It's not crowded on weekdays.", "平日は混んでいません。"]],
+      f: "おすすめの場所 → どこにあるか → できること → 行くと良い時間" },
+
+    /* ===== Week 4 人を紹介する ===== */
+    { t: "家族",
+      w: "自分以外の人を主語にして話す週です。he / she のときの動詞の形（-s）に気をつけます。",
+      p: ["家族の人数と、だれがいるかを最初に言う", "1人を選んで、仕事や性格をくわしく話す", "主語が he / she のとき、動詞に -s を付ける"],
+      e: [["There are four people in my family.", "4人家族です。"], ["My father works for a bank.", "父は銀行で働いています。"], ["We get along well.", "仲がいいです。"], ["I call my mother once a week.", "週に1回、母に電話します。"]],
+      f: "家族の人数 → 1人をくわしく紹介 → 家族との関係 → ひとこと" },
+    { t: "仲のいい友人",
+      w: "出会いと今の関係を話します。過去のことと今のことを、1つの話の中で言い分けます。",
+      p: ["どこで出会ったかを過去形で言う", "どんな人かを形容詞1つと例で伝える", "今、一緒に何をするかを現在形で言う"],
+      e: [["We met in high school.", "高校で出会いました。"], ["We have a lot in common.", "共通点がたくさんあります。"], ["She always listens to me.", "彼女はいつも話を聞いてくれます。"], ["We often talk about ~.", "よく〜について話します。"]],
+      f: "友人の紹介 → 出会い → どんな人か → 一緒にすること" },
+    { t: "一緒に働いている人（学んでいる人）",
+      w: "職場や学校の人を紹介する場面は多くあります。関係と、その人の良いところを伝えます。",
+      p: ["自分との関係（上司・同僚など）を言う", "その人の得意なことを be good at で言う", "助けてもらったことを1つ話す"],
+      e: [["I work with ~.", "〜と一緒に働いています。"], ["He is my boss.", "彼は私の上司です。"], ["She is good at explaining things.", "彼女は説明が上手です。"], ["I often ask her for help.", "よく彼女に助けを求めます。"], ["He is always calm.", "彼はいつも落ち着いています。"]],
+      f: "だれか → 自分との関係 → 得意なこと → 助けてもらったこと" },
+    { t: "お世話になった先生",
+      w: "過去の人について話します。was / were と一般動詞の過去形を使い分けます。",
+      p: ["いつ、何の先生だったかを言う", "どんな先生だったかを was で言う", "教わったことで、今も覚えていることを1つ話す"],
+      e: [["He was my English teacher.", "彼は私の英語の先生でした。"], ["She was strict but kind.", "彼女は厳しいけれど優しい人でした。"], ["He taught me ~.", "彼は私に〜を教えてくれました。"], ["I still remember her words.", "今でも彼女の言葉を覚えています。"]],
+      f: "いつ・何の先生か → どんな先生だったか → 教わったこと → 今の気持ち" },
+    { t: "好きな有名人",
+      w: "会ったことのない人を説明する練習です。その人を知らない相手に伝わるように話します。",
+      p: ["何をしている人かを最初に言う", "何で知られているかを1つ挙げる", "好きな理由を具体的に話す"],
+      e: [["He is a famous ~.", "彼は有名な〜です。"], ["She is known for ~.", "彼女は〜で知られています。"], ["I like the way he talks.", "彼の話し方が好きです。"], ["I follow her on social media.", "SNSで彼女をフォローしています。"]],
+      f: "だれか → 何で知られているか → 好きな理由 → ひとこと" },
+    { t: "ペット・好きな動物",
+      w: "動物の見た目や行動を説明します。ペットがいない人は、好きな動物について話します。",
+      p: ["名前・年齢・種類など基本の情報を言う", "見た目を1つ、性格を1つ言う", "その動物がよくすることを話す"],
+      e: [["I have a dog named ~.", "〜という名前の犬を飼っています。"], ["She is three years old.", "3歳です。"], ["He likes to sleep on the sofa.", "ソファーで寝るのが好きです。"], ["I don't have a pet, but I like ~.", "ペットはいませんが、〜が好きです。"]],
+      f: "どんな動物か → 見た目 → 性格 → よくすること" },
+    { t: "一緒にいて楽しい人",
+      w: "人についての気持ちを言葉にします。4週目のまとめとして、紹介と理由を組み合わせます。",
+      p: ["だれのことかと、自分との関係を言う", "なぜ楽しいのか、理由を because で話す", "最近一緒にしたことを1つ足す"],
+      e: [["I enjoy spending time with ~.", "〜と過ごす時間が楽しいです。"], ["He makes me laugh.", "彼は私を笑わせてくれます。"], ["We can talk for hours.", "何時間でも話せます。"], ["I feel relaxed with her.", "彼女といると落ち着きます。"], ["We see each other once a month.", "月に1回会います。"]],
+      f: "だれか → 楽しい理由 → 最近一緒にしたこと → ひとこと" },
+
+    /* ===== Week 5 最近のできごと ===== */
+    { t: "昨日したこと",
+      w: "ここから2分です。過去形で1日を順番に話し、動詞の過去形を口に慣らします。",
+      p: ["朝から夜まで、時間の順に話す", "動詞を過去形にする（went / had / was など）", "so を使って、できごとと結果をつなぐ"],
+      e: [["Yesterday, I ~.", "昨日、〜しました。"], ["In the morning, I ~.", "午前中は〜しました。"], ["After that, I went to ~.", "そのあと、〜に行きました。"], ["I was tired, so I went to bed early.", "疲れていたので早く寝ました。"], ["It was a busy day.", "忙しい1日でした。"]],
+      f: "朝 → 昼 → 夜 → 1日の感想" },
+    { t: "先週末",
+      w: "\"How was your weekend?\" は定番の質問です。したことと感想をセットで答えます。",
+      p: ["だれと・どこで・何をしたかを入れる", "できごとを2つ以上、順番に話す", "最後に感想を1文で言う"],
+      e: [["Last weekend, I went to ~ with ~.", "先週末、〜と〜に行きました。"], ["We had lunch at ~.", "〜で昼ごはんを食べました。"], ["The weather was nice.", "天気が良かったです。"], ["I had a great time.", "とても楽しかったです。"], ["I didn't do anything special.", "特別なことは何もしませんでした。"]],
+      f: "だれと・どこへ → したこと① → したこと② → 感想" },
+    { t: "最近買ったもの",
+      w: "買い物の話は身近で続けやすい話題です。買った理由と、使ってみた感想まで話します。",
+      p: ["何を、いつ、どこで買ったかを言う", "なぜ買ったのか、理由を話す", "使ってみてどうだったかを伝える"],
+      e: [["I bought ~ last week.", "先週、〜を買いました。"], ["I was looking for ~.", "〜を探していました。"], ["It was on sale.", "セールになっていました。"], ["It cost about 3,000 yen.", "3,000円くらいでした。"], ["I'm happy with it.", "満足しています。"]],
+      f: "買ったもの → 買った理由 → 値段や店 → 使った感想" },
+    { t: "最近うれしかったこと",
+      w: "気持ちを伝える練習です。できごとだけで終わらせず、そのとき感じたことまで話します。",
+      p: ["いつ、何があったかを最初に言う", "I was so happy when ~ で気持ちを言う", "そのあと自分がしたことを1つ話す"],
+      e: [["Something good happened recently.", "最近、いいことがありました。"], ["I was so happy when ~.", "〜したとき、とてもうれしかったです。"], ["I didn't expect it.", "予想していませんでした。"], ["I told my family right away.", "すぐに家族に伝えました。"]],
+      f: "いつ・何があったか → そのときの気持ち → そのあとしたこと → 今の気持ち" },
+    { t: "最近困ったこと",
+      w: "うまくいかなかった話を伝える練習です。問題 → 対応 → 結果の流れで話します。",
+      p: ["何に困ったかを最初に言う", "そのときどうしたかを順番に話す", "In the end を使って、結果を伝える"],
+      e: [["I had a problem last week.", "先週、困ったことがありました。"], ["I lost my ~.", "〜をなくしました。"], ["I didn't know what to do.", "どうしたらいいか分かりませんでした。"], ["I asked ~ for help.", "〜に助けを求めました。"], ["In the end, ~.", "結局、〜。"]],
+      f: "困ったこと → そのときの状況 → したこと → 結果" },
+    { t: "最近食べておいしかったもの",
+      w: "味や食感を説明します。「おいしい」以外の言い方を1つ増やすのが目的です。",
+      p: ["どこで、何を食べたかを言う", "delicious 以外の言葉で味を1つ説明する", "また食べたいか、人にすすめたいかを話す"],
+      e: [["I had ~ at a restaurant near my office.", "職場の近くのレストランで〜を食べました。"], ["It was the best ~ I've ever had.", "今まで食べた中でいちばんの〜でした。"], ["It was soft and juicy.", "やわらかくてジューシーでした。"], ["It was a little expensive, but it was worth it.", "少し高かったですが、その価値がありました。"], ["I want to go there again.", "また行きたいです。"]],
+      f: "どこで・何を食べたか → 味の説明 → 値段や店の様子 → また行きたいか" },
+    { t: "最近見た映画・ドラマ・動画",
+      w: "話の内容を短くまとめる練習です。あらすじを1〜2文で言えるようにします。",
+      p: ["何を、いつ見たかを言う", "あらすじを1〜2文で短く話す", "好きな場面と、その理由を話す"],
+      e: [["I watched ~ the other day.", "先日、〜を見ました。"], ["It's a story about ~.", "〜についての話です。"], ["My favorite scene is ~.", "好きな場面は〜です。"], ["The ending was surprising.", "結末に驚きました。"], ["I recommend it.", "おすすめです。"]],
+      f: "見たもの → あらすじ → 好きな場面 → 感想・おすすめするか" },
+
+    /* ===== Week 6 思い出を語る ===== */
+    { t: "子どものころの遊び",
+      w: "昔よくしていたことを話します。used to（以前は〜していた）を使ってみます。",
+      p: ["何歳ごろの話かを最初に言う", "used to で、よくしていた遊びを言う", "だれと、どこで遊んだかを入れる"],
+      e: [["When I was a child, I ~.", "子どものころ、〜しました。"], ["I used to play ~.", "よく〜をして遊んでいました。"], ["I often played outside until dark.", "暗くなるまでよく外で遊びました。"], ["I miss those days.", "あのころがなつかしいです。"]],
+      f: "いつごろの話か → よくした遊び → だれと・どこで → 今の気持ち" },
+    { t: "学生時代の思い出",
+      w: "過去の一時期をまとめて話します。場面を1つにしぼって、くわしく話すのがコツです。",
+      p: ["中学・高校・大学のどれかにしぼる", "いちばん覚えている場面を1つ選ぶ", "そのときの気持ちを形容詞で言う"],
+      e: [["When I was in high school, ~.", "高校生のとき、〜。"], ["I was in the tennis club.", "テニス部に入っていました。"], ["We practiced every day after school.", "毎日、放課後に練習しました。"], ["It was hard, but fun.", "大変でしたが、楽しかったです。"], ["I'll never forget ~.", "〜は決して忘れません。"]],
+      f: "いつの話か → していたこと → 覚えている場面 → そのときの気持ち" },
+    { t: "思い出に残っている旅行",
+      w: "旅行の話は相手も質問しやすい話題です。いつ・どこ・だれと・何をしたかをそろえます。",
+      p: ["いつ、どこへ、だれと行ったかを最初に言う", "したことを2つ、順番に話す", "いちばん良かったことを1つ選んで話す"],
+      e: [["I went to ~ three years ago.", "3年前に〜へ行きました。"], ["I stayed there for four days.", "4日間そこに泊まりました。"], ["The view was beautiful.", "景色がきれいでした。"], ["I tried the local food.", "地元の料理を食べてみました。"], ["I'd love to go back.", "ぜひまた行きたいです。"]],
+      f: "いつ・どこへ・だれと → したこと → いちばん良かったこと → また行きたいか" },
+    { t: "初めての仕事・アルバイト",
+      w: "「初めて」の経験は気持ちが動くので話しやすいです。最初と最後の変化を伝えます。",
+      p: ["どんな仕事だったかを説明する", "最初の日の気持ちを話す", "できるようになったことを1つ言う"],
+      e: [["My first job was at a cafe.", "最初の仕事はカフェでした。"], ["I was very nervous.", "とても緊張しました。"], ["I made a lot of mistakes.", "たくさんミスをしました。"], ["My coworkers helped me.", "同僚が助けてくれました。"], ["I learned how to ~.", "〜のやり方を学びました。"]],
+      f: "どんな仕事か → 最初の日の気持ち → 大変だったこと → できるようになったこと" },
+    { t: "忘れられないプレゼント",
+      w: "物と人と気持ちを一緒に話します。「だれから何をもらったか」の言い方を練習します。",
+      p: ["だれから、いつ、何をもらったかを言う", "もらったときの気持ちを話す", "今そのプレゼントをどうしているかを言う"],
+      e: [["I got ~ from ~ for my birthday.", "誕生日に〜から〜をもらいました。"], ["I was really surprised.", "本当に驚きました。"], ["I still have it.", "今も持っています。"], ["It reminds me of ~.", "それを見ると〜を思い出します。"], ["It means a lot to me.", "私にとって大切なものです。"]],
+      f: "だれから何を → もらった場面 → そのときの気持ち → 今どうしているか" },
+    { t: "子どものころの夢",
+      w: "昔と今をつなげて話します。過去形と現在形を、1つの話の中で切り替える練習です。",
+      p: ["何になりたかったかを言う", "なぜそう思ったのか、理由を話す", "今の自分とのちがいや、つながりを話す"],
+      e: [["I wanted to be a ~.", "〜になりたかったです。"], ["I thought it was cool.", "かっこいいと思っていました。"], ["My dream changed when ~.", "〜のとき、夢が変わりました。"], ["I still like ~.", "今も〜が好きです。"]],
+      f: "子どものころの夢 → 理由 → 夢が変わったきっかけ → 今の自分" },
+    { t: "いちばん笑った思い出",
+      w: "おもしろい話を伝える練習です。順番どおりに話して、最後に何が起きたかを言います。",
+      p: ["いつ、どこで、だれといたかを先に言う", "起きたことを順番どおりに話す", "Suddenly を使って、山場をはっきりさせる"],
+      e: [["This is a funny story.", "これはおもしろい話です。"], ["Suddenly, ~.", "突然、〜。"], ["We couldn't stop laughing.", "笑いが止まりませんでした。"], ["I was so embarrassed.", "とても恥ずかしかったです。"], ["We still talk about it.", "今でもその話をします。"]],
+      f: "いつ・どこで・だれと → 起きたこと → 山場 → みんなの反応" },
+
+    /* ===== Week 7 経験から学んだこと ===== */
+    { t: "失敗から学んだこと",
+      w: "できごとに「学び」を足す週です。失敗 → 気づき → 今していること、の流れで話します。",
+      p: ["どんな失敗だったかを短く説明する", "I learned that ~ で気づいたことを言う", "今、気をつけていることを1つ話す"],
+      e: [["I made a big mistake.", "大きな失敗をしました。"], ["I forgot to ~.", "〜するのを忘れました。"], ["I felt terrible.", "ひどく落ち込みました。"], ["I learned that ~.", "〜だと学びました。"], ["Since then, I always ~.", "それ以来、いつも〜しています。"]],
+      f: "失敗したこと → そのときの気持ち → 学んだこと → 今気をつけていること" },
+    { t: "がんばって続けたこと",
+      w: "努力した経験を話します。期間と大変だった点を入れると、話に中身が出ます。",
+      p: ["何を、どのくらいの期間がんばったかを言う", "いちばん大変だったことを話す", "やり終えたときの気持ちを伝える"],
+      e: [["I worked hard on ~.", "〜をがんばりました。"], ["I practiced every day for six months.", "6か月間、毎日練習しました。"], ["I wanted to give up many times.", "何度もやめたくなりました。"], ["I didn't give up.", "あきらめませんでした。"], ["I'm proud of myself.", "自分を誇りに思います。"]],
+      f: "がんばったこと → 期間 → 大変だったこと → やり終えた気持ち" },
+    { t: "緊張した経験",
+      w: "体の様子や気持ちを説明します。「思ったより〜だった」という言い方を使ってみます。",
+      p: ["どんな場面だったかを説明する", "緊張の様子を具体的に話す", "結果と、次にしたいことを話す"],
+      e: [["I had to speak in front of fifty people.", "50人の前で話さなければなりませんでした。"], ["I couldn't sleep the night before.", "前の夜は眠れませんでした。"], ["My hands were shaking.", "手が震えていました。"], ["It went better than I expected.", "思ったよりうまくいきました。"], ["Next time, I will ~.", "次は〜します。"]],
+      f: "どんな場面か → 緊張の様子 → 結果 → 次にしたいこと" },
+    { t: "人に助けてもらった経験",
+      w: "感謝を伝える話し方を練習します。相手がしてくれたことを、具体的に説明します。",
+      p: ["どんなことで困っていたかを言う", "相手がしてくれたことを具体的に話す", "そのときの気持ちと、今思うことを話す"],
+      e: [["I was in trouble.", "困っていました。"], ["A stranger helped me.", "知らない人が助けてくれました。"], ["She showed me the way.", "彼女が道を教えてくれました。"], ["I was so thankful.", "とてもありがたかったです。"], ["I want to do the same for someone.", "自分もだれかに同じことをしたいです。"]],
+      f: "困っていたこと → 助けてくれた人 → してくれたこと → 感謝の気持ち" },
+    { t: "やめてよかったこと",
+      w: "前と今の変化を話します。stop ~ing（〜するのをやめる）の形を使います。",
+      p: ["何をやめたかを stop ~ing で言う", "やめる前はどうだったかを話す", "やめてから変わったことを1つ話す"],
+      e: [["I stopped ~ing last year.", "去年、〜するのをやめました。"], ["I used to ~ every day.", "以前は毎日〜していました。"], ["At first, it was hard.", "最初は大変でした。"], ["Now I have more time.", "今は時間が増えました。"], ["I feel much better.", "ずっと調子がいいです。"]],
+      f: "やめたこと → やめる前の様子 → やめた理由 → 変わったこと" },
+    { t: "始めてよかったこと",
+      w: "きっかけと変化を話します。前日の「やめたこと」と同じ型で、逆の内容を話します。",
+      p: ["何を、いつ始めたかを言う", "始めたきっかけを話す", "始める前とくらべて変わったことを話す"],
+      e: [["I started ~ing a year ago.", "1年前に〜を始めました。"], ["A friend told me about it.", "友人が教えてくれました。"], ["I wasn't sure at first.", "最初は自信がありませんでした。"], ["It changed my life.", "生活が変わりました。"], ["I'm glad I started.", "始めてよかったです。"]],
+      f: "始めたこと → きっかけ → 最初の気持ち → 変わったこと" },
+    { t: "英語を使ってみた経験",
+      w: "うまくいった経験も、いかなかった経験も学びになります。そのとき言えなかった一言を、今日調べましょう。",
+      p: ["いつ、どこで、だれに英語を使ったかを言う", "言えたこと、言えなかったことを具体的に話す", "次に同じ場面があったらどうしたいかを話す"],
+      e: [["I talked to a tourist in English.", "旅行者に英語で話しかけました。"], ["I couldn't find the right word.", "ちょうどいい言葉が出てきませんでした。"], ["I used simple words.", "簡単な言葉を使いました。"], ["He understood me.", "彼に通じました。"], ["It gave me confidence.", "自信になりました。"]],
+      f: "いつ・どこで・だれに → 言えたこと・言えなかったこと → 相手の反応 → 次にしたいこと" },
+
+    /* ===== Week 8 やり方を説明する ===== */
+    { t: "得意料理の作り方",
+      w: "手順を順番に伝える週です。命令文（動詞から始める文）と、順番の言葉を使います。",
+      p: ["材料を先に言ってから、手順に入る", "First / Next / Finally で順番をはっきりさせる", "手順は動詞から始める短い文にする"],
+      e: [["First, cut the vegetables.", "まず、野菜を切ります。"], ["Next, fry them for about five minutes.", "次に、5分ほど炒めます。"], ["Add some salt.", "塩を少し加えます。"], ["Be careful not to burn it.", "こがさないように気をつけます。"], ["Finally, put it on a plate.", "最後に、皿に盛ります。"]],
+      f: "料理名 → 材料 → 手順（順番に） → 気をつける点" },
+    { t: "駅から自宅までの道",
+      w: "道案内は、聞かれたときにすぐ言えると役に立ちます。方向と目印の言い方を練習します。",
+      p: ["出発する場所（出口など）を最初に言う", "曲がる所は、目印になる建物と一緒に伝える", "かかる時間を最後に足す"],
+      e: [["Go out the north exit.", "北口を出てください。"], ["Go straight for two blocks.", "2ブロックまっすぐ進んでください。"], ["Turn left at the convenience store.", "コンビニで左に曲がってください。"], ["You'll see a park.", "公園が見えます。"], ["It's on your right.", "右側にあります。"]],
+      f: "出発する場所 → まっすぐ進む所 → 曲がる所と目印 → 着く場所・かかる時間" },
+    { t: "スマホで写真を送る方法",
+      w: "画面の操作を言葉だけで説明します。相手が同じようにできる説明を目指します。",
+      p: ["実際に操作しながら話す", "1つの文に、操作を1つだけ入れる", "ボタンの場所（上・下・右上など）を伝える"],
+      e: [["Open the app.", "アプリを開きます。"], ["Tap the button at the bottom.", "下にあるボタンをタップします。"], ["Choose the photo you want to send.", "送りたい写真を選びます。"], ["Type your message.", "メッセージを入力します。"], ["That's it.", "これで終わりです。"]],
+      f: "何をする方法か → 操作① → 操作② → 操作③ → 終わり" },
+    { t: "好きなスポーツ・ゲームのルール",
+      w: "ルールを知らない人に説明します。「できること」「できないこと」を言い分けます。",
+      p: ["何人でするものかを最初に言う", "勝ち方を先に伝える", "してはいけないことを can't で1つ言う"],
+      e: [["You play it with two teams.", "2チームでプレーします。"], ["Each team has five players.", "各チーム5人です。"], ["You need to ~.", "〜する必要があります。"], ["You can't touch the ball with your hands.", "手でボールに触ってはいけません。"], ["The team with more points wins.", "点が多いチームの勝ちです。"]],
+      f: "何のスポーツ・ゲームか → 人数 → 勝ち方 → してはいけないこと" },
+    { t: "自分の仕事の内容",
+      w: "\"What do you do?\" のあとに、中身を説明できるようにします。専門用語は簡単な言葉に言い換えます。",
+      p: ["仕事をひとことで言ってから、中身に入る", "専門用語を使わず、知っている言葉で言い換える", "大変な点とやりがいを1つずつ話す"],
+      e: [["My job is to ~.", "私の仕事は〜することです。"], ["I'm in charge of ~.", "〜を担当しています。"], ["I check my email first.", "最初にメールを確認します。"], ["The hardest part is ~.", "いちばん大変なのは〜です。"], ["I like helping customers.", "お客さんの役に立つのが好きです。"]],
+      f: "仕事をひとことで → 主な作業 → 大変な点 → やりがい" },
+    { t: "疲れをとる自分の方法",
+      w: "自分のやり方を人にすすめる練習です。手順に加えて、すすめる理由も言います。",
+      p: ["どんなときにその方法を使うかを言う", "することを順番に2〜3個話す", "You should を使って相手にすすめる"],
+      e: [["When I'm tired, I ~.", "疲れたときは〜します。"], ["I take a long bath.", "ゆっくりお風呂に入ります。"], ["I go to bed early.", "早く寝ます。"], ["It works for me.", "私には効果があります。"], ["You should try it.", "試してみてください。"]],
+      f: "どんなときか → すること（順番に） → 効果 → 相手にすすめる" },
+    { t: "自分の英語の練習方法",
+      w: "今やっている練習を英語で説明します。自分のやり方を見直すきっかけにもなります。",
+      p: ["いつ、どのくらい練習しているかを言う", "練習の流れを順番に話す", "これから変えたい点を1つ話す"],
+      e: [["I practice English for twenty minutes a day.", "1日20分、英語を練習しています。"], ["I record myself.", "自分を録画します。"], ["I look up words I don't know.", "知らない単語を調べます。"], ["I say it again.", "もう一度言います。"], ["I review on weekends.", "週末に復習します。"]],
+      f: "いつ・どのくらい → 練習の流れ → 良い点 → これから変えたい点" },
+
+    /* ===== Week 9 日本を紹介する ===== */
+    { t: "お正月",
+      w: "日本の行事を、知らない人に説明する週です。日本語の言葉は called を使って紹介します。",
+      p: ["いつ、どんな行事かを最初に言う", "日本語の言葉は ~ called ... で説明を足す", "自分の家でしていることを1つ話す"],
+      e: [["New Year's is the biggest holiday in Japan.", "お正月は日本でいちばん大きな祝日です。"], ["Families get together.", "家族が集まります。"], ["We eat special food called osechi.", "おせちという特別な料理を食べます。"], ["We visit a shrine.", "神社にお参りします。"], ["Children get money from their relatives.", "子どもは親戚からお金をもらいます。"]],
+      f: "いつ・どんな行事か → みんながすること → 食べるもの → 自分の家の過ごし方" },
+    { t: "日本の料理を1つ紹介する",
+      w: "食べたことがない人に料理を説明します。材料・見た目・食べ方の3つで伝えます。",
+      p: ["料理を1つ選び、何の仲間かを言う", "材料を made from / made with で言う", "食べ方やおすすめの店を足す"],
+      e: [["It's a kind of pancake.", "パンケーキの一種です。"], ["It's made with flour, eggs, and cabbage.", "小麦粉、卵、キャベツで作ります。"], ["It looks like a pizza.", "見た目はピザに似ています。"], ["You eat it with sauce.", "ソースをかけて食べます。"], ["It's popular in Osaka.", "大阪で人気があります。"]],
+      f: "料理名 → 何の仲間か → 材料 → 食べ方 → おすすめ" },
+    { t: "おすすめの観光地",
+      w: "日本に来る人に場所をすすめます。行き方・見どころ・良い時期をそろえて伝えます。",
+      p: ["おすすめの場所を1つにしぼる", "東京や大阪からの行き方と時間を言う", "いちばんの見どころと、良い時期を話す"],
+      e: [["If you come to Japan, you should visit ~.", "日本に来たら、〜に行くといいです。"], ["It's about two hours from Tokyo by train.", "東京から電車で2時間くらいです。"], ["You can see old temples.", "古いお寺が見られます。"], ["The best season to visit is fall.", "行くなら秋がいちばんです。"]],
+      f: "おすすめの場所 → 行き方 → 見どころ → 良い時期" },
+    { t: "温泉・銭湯の入り方",
+      w: "ルールを伝える練習です。「〜してください」「〜しないでください」を言い分けます。",
+      p: ["入る前から出るまで、順番に話す", "してはいけないことを Don't で言う", "なぜそうするのか、理由を1つ足す"],
+      e: [["You have to take off your shoes.", "靴を脱がなければなりません。"], ["Wash your body before you get in.", "入る前に体を洗ってください。"], ["Don't put your towel in the water.", "タオルをお湯に入れないでください。"], ["Many people drink milk after the bath.", "お風呂のあとに牛乳を飲む人が多いです。"]],
+      f: "温泉・銭湯とは → 入る前にすること → してはいけないこと → 出たあと" },
+    { t: "夏祭り",
+      w: "見えるもの・聞こえるものを説明します。その場にいるように伝えることを目指します。",
+      p: ["いつ、どこで行われるかを言う", "見えるもの・食べられるものを具体的に挙げる", "自分の思い出を1つ足す"],
+      e: [["It's held every summer.", "毎年夏に行われます。"], ["People wear yukata.", "浴衣を着ます。"], ["There are many food stands.", "屋台がたくさん出ます。"], ["We watch fireworks.", "花火を見ます。"]],
+      f: "いつ・どこで → 見えるもの → 食べるもの・すること → 自分の思い出" },
+    { t: "日本のマナー・習慣",
+      w: "「日本ではふつう〜する」という言い方を練習します。海外の人によく聞かれる内容です。",
+      p: ["マナーや習慣を2つ選ぶ", "In Japan, people ~ の形で説明する", "なぜそうするのか、自分の考えを足す"],
+      e: [["It's common to ~.", "〜するのがふつうです。"], ["It's rude to ~.", "〜するのは失礼です。"], ["We say \"itadakimasu\" before we eat.", "食べる前に「いただきます」と言います。"], ["People line up for trains.", "電車に乗るときは列に並びます。"], ["You don't need to tip.", "チップは必要ありません。"]],
+      f: "マナー・習慣① → 理由 → マナー・習慣② → 理由" },
+    { t: "地元の名物",
+      w: "自分の地元を紹介します。9週目のまとめとして、場所・物・自分の気持ちを組み合わせます。",
+      p: ["地元がどこにあるか、どんな所かを言う", "名物を1つ選んで、くわしく説明する", "地元について自分がどう思っているかを話す"],
+      e: [["My hometown is in ~.", "地元は〜にあります。"], ["It's a small town by the sea.", "海沿いの小さな町です。"], ["The local specialty is ~.", "名物は〜です。"], ["People come from all over Japan.", "日本中から人が来ます。"], ["I'm proud of my hometown.", "地元を誇りに思っています。"]],
+      f: "地元の場所 → どんな所か → 名物の説明 → 自分の気持ち" },
+
+    /* ===== Week 10 比べて話す ===== */
+    { t: "都会と田舎",
+      w: "ここから3分です。2つを比べる言い方（more / -er than）を使い、長く話す材料を作ります。",
+      p: ["それぞれの良い点を1つずつ言う", "more ~ than / -er than で比べる", "最後に、自分はどちらが好きかを言う"],
+      e: [["The city is more convenient than the countryside.", "都会は田舎より便利です。"], ["There are fewer people in the countryside.", "田舎のほうが人が少ないです。"], ["Both have good points.", "どちらにも良い点があります。"], ["On the other hand, ~.", "その一方で、〜。"], ["I prefer ~.", "私は〜のほうが好きです。"]],
+      f: "都会の良い点 → 田舎の良い点 → ちがい → 自分の好みと理由" },
+    { t: "朝型と夜型",
+      w: "自分の生活と結びつけて比べます。自分の例を入れると、3分話しやすくなります。",
+      p: ["自分がどちらのタイプかを最初に言う", "朝と夜、それぞれにしやすいことを比べる", "自分の1日を例にして話す"],
+      e: [["I'm a morning person.", "私は朝型です。"], ["I can focus better at night.", "夜のほうが集中できます。"], ["Getting up early is harder for me than staying up late.", "私には早起きのほうが夜ふかしより大変です。"], ["It depends on the day.", "日によります。"]],
+      f: "自分のタイプ → 朝の良い点 → 夜の良い点 → 自分の1日の例 → まとめ" },
+    { t: "今の自分と10年前の自分",
+      w: "同じ人の「昔」と「今」を比べます。過去形・現在形・比較を一緒に使います。",
+      p: ["10年前の自分の様子を過去形で話す", "変わったことを2つ挙げる", "変わっていないことも1つ話す"],
+      e: [["Ten years ago, I ~.", "10年前、私は〜でした。"], ["I used to ~, but now I ~.", "以前は〜でしたが、今は〜です。"], ["I'm more patient than before.", "前よりがまん強くなりました。"], ["I have less free time now.", "今は自由な時間が減りました。"], ["Some things haven't changed.", "変わっていないこともあります。"]],
+      f: "10年前の自分 → 変わったこと① → 変わったこと② → 変わっていないこと → 今の気持ち" },
+    { t: "紙の本と電子書籍",
+      w: "身近な物を比べます。not as ~ as（〜ほど…ではない）の言い方も使ってみます。",
+      p: ["それぞれの良い点を2つずつ言う", "not as ~ as を1回使う", "自分がどう使い分けているかを話す"],
+      e: [["Paper books are easier to read.", "紙の本のほうが読みやすいです。"], ["E-books are not as heavy as paper books.", "電子書籍は紙の本ほど重くありません。"], ["I can carry many books in one device.", "1台でたくさんの本を持ち歩けます。"], ["I like the feel of paper.", "紙の手ざわりが好きです。"]],
+      f: "紙の本の良い点 → 電子書籍の良い点 → ちがい → 自分の使い分け" },
+    { t: "一人旅と、だれかと行く旅",
+      w: "経験をもとに比べます。動名詞（~ing）を主語にする文を使ってみます。",
+      p: ["それぞれの良い点を自分の経験から話す", "Traveling alone is ~ のように ~ing を主語にする", "次の旅行はどちらにしたいかを言う"],
+      e: [["When I travel alone, I can go anywhere I want.", "一人旅なら、行きたい所へどこでも行けます。"], ["Traveling with friends is more fun.", "友人との旅行のほうが楽しいです。"], ["I don't have to worry about ~.", "〜を気にしなくていいです。"], ["We can share the cost.", "費用を分け合えます。"], ["The good thing about ~ is ~.", "〜の良いところは〜です。"]],
+      f: "一人旅の良い点 → だれかと行く旅の良い点 → 自分の経験 → 次はどちらにしたいか" },
+    { t: "自炊と外食",
+      w: "お金・時間・健康の3つの面から比べます。面を決めると、話を広げやすくなります。",
+      p: ["お金・時間・健康のうち2つの面で比べる", "自分のふだんの割合を話す", "これからどうしたいかを1つ言う"],
+      e: [["Cooking at home is cheaper than eating out.", "自炊は外食より安いです。"], ["Eating out saves time.", "外食は時間の節約になります。"], ["It's healthier.", "そのほうが健康的です。"], ["I don't have to wash the dishes.", "皿を洗わなくていいです。"], ["I do both.", "両方しています。"]],
+      f: "自炊の良い点 → 外食の良い点 → 自分のふだんの割合 → これからどうしたいか" },
+    { t: "日本と海外のちがい",
+      w: "見たり聞いたりしたちがいを話します。行ったことがなくても、聞いた話として話せます。",
+      p: ["ちがいを1つか2つにしぼる", "経験した話か、聞いた話かをはっきりさせる", "そのちがいを自分がどう思うかを話す"],
+      e: [["One big difference is ~.", "大きなちがいの1つは〜です。"], ["In Japan, ~. But in the U.S., ~.", "日本では〜。でもアメリカでは〜。"], ["I was surprised that ~.", "〜ということに驚きました。"], ["I've heard that ~.", "〜だと聞いたことがあります。"], ["~ is different from ~.", "〜は〜とちがいます。"]],
+      f: "ちがい① → 具体例 → ちがい② → 自分がどう思うか" },
+
+    /* ===== Week 11 これからのこと・もしも ===== */
+    { t: "来年の目標",
+      w: "未来のことを話す週です。be going to と will を使い、目標とそのための行動を言います。",
+      p: ["目標を1つ、具体的に言う", "そのために何をするかを2つ話す", "なぜその目標にしたのか、理由を話す"],
+      e: [["My goal for next year is to ~.", "来年の目標は〜することです。"], ["I'm going to ~.", "〜するつもりです。"], ["To do that, I will ~.", "そのために〜します。"], ["I want to keep ~ing.", "〜し続けたいです。"], ["I hope I can ~.", "〜できたらいいなと思います。"]],
+      f: "目標 → 理由 → そのためにすること① → そのためにすること② → 意気込み" },
+    { t: "次の休みの計画",
+      w: "予定を伝える練習です。決まっていることと、まだ決めていないことを言い分けます。",
+      p: ["いつ、どこへ行く（何をする）予定かを言う", "決まっていることと、未定のことを分けて話す", "楽しみにしていることを1つ話す"],
+      e: [["I'm planning to ~.", "〜する予定です。"], ["I'm thinking of going to ~.", "〜に行こうかと考えています。"], ["I've already booked a hotel.", "ホテルはもう予約しました。"], ["I haven't decided yet.", "まだ決めていません。"], ["I'm looking forward to it.", "楽しみにしています。"]],
+      f: "いつ・どこへ → 決まっていること → まだ決めていないこと → 楽しみなこと" },
+    { t: "行ってみたい国",
+      w: "まだしていないことへの希望を話します。現在完了（have never / have always）にふれます。",
+      p: ["行きたい国を1つ選ぶ", "そこでしたいことを2つ話す", "なぜその国なのか、きっかけを話す"],
+      e: [["I've always wanted to go to ~.", "ずっと〜に行きたいと思っています。"], ["I've never been there.", "一度も行ったことがありません。"], ["I want to see ~ with my own eyes.", "自分の目で〜を見たいです。"], ["I'd like to try ~.", "〜を試してみたいです。"], ["I'm saving money for it.", "そのためにお金をためています。"]],
+      f: "行きたい国 → きっかけ → したいこと① → したいこと② → いつ行きたいか" },
+    { t: "もし1か月休みがあったら",
+      w: "「もしも」の話をします。If I had ~, I would ~ の形を、決まった型として使ってみます。",
+      p: ["If I had ~, I would ~ の形で話し始める", "したいことを時間の順に3つ並べる", "なぜそれをしたいのか、理由を足す"],
+      e: [["If I had a month off, I would ~.", "もし1か月休みがあったら、〜します。"], ["I would probably ~.", "たぶん〜すると思います。"], ["I could ~.", "〜できるでしょう。"], ["I wouldn't check my email.", "メールは確認しないでしょう。"], ["That would be amazing.", "それは最高でしょう。"]],
+      f: "もし休みがあったら → 最初にすること → 次にすること → 最後にすること → 理由" },
+    { t: "もしどこにでも住めるなら",
+      w: "前日と同じ「もしも」の型を、別の内容で使います。2日続けて、型を口になじませます。",
+      p: ["住みたい場所を1つ選ぶ", "そこでの1日を想像して話す", "今の場所の良さにも、ひとことふれる"],
+      e: [["If I could live anywhere, I would live in ~.", "どこにでも住めるなら、〜に住みます。"], ["I would choose ~ because ~.", "〜なので、〜を選びます。"], ["I'd love to live near the sea.", "海の近くに住んでみたいです。"], ["It would be nice to ~.", "〜できたらすてきでしょう。"], ["But I would miss ~.", "でも〜が恋しくなるでしょう。"]],
+      f: "住みたい場所 → 理由 → そこでの1日 → 恋しくなりそうなもの" },
+    { t: "5年後の自分",
+      w: "少し先の未来を想像して話します。確かなことと、分からないことを言い分けます。",
+      p: ["仕事・住む場所・趣味のうち2つについて話す", "might / probably で、確かさのちがいを出す", "今から始めることを1つ言う"],
+      e: [["In five years, I want to be ~.", "5年後、〜になっていたいです。"], ["I'll probably still live here.", "たぶんまだここに住んでいます。"], ["I might change jobs.", "転職するかもしれません。"], ["I hope I'll be healthy.", "健康でいられたらと思います。"], ["I need to start ~ing now.", "今から〜を始める必要があります。"]],
+      f: "5年後の仕事 → 5年後の生活 → 分からないこと → 今から始めること" },
+    { t: "これから挑戦したいこと",
+      w: "11週目のまとめです。したいこと・理由・最初の一歩を、未来の表現で話します。",
+      p: ["挑戦したいことを1つにしぼる", "不安な点も正直に話す", "最初の一歩を、いつするかと一緒に言う"],
+      e: [["I want to try ~ing.", "〜に挑戦してみたいです。"], ["I've never done it before.", "今まで一度もしたことがありません。"], ["It looks difficult.", "難しそうです。"], ["I'm a little scared, but I want to do it.", "少しこわいですが、やってみたいです。"], ["I'm going to start next month.", "来月から始めるつもりです。"]],
+      f: "挑戦したいこと → 理由 → 不安な点 → 最初の一歩" },
+
+    /* ===== Week 12 意見と理由（身近な話題） ===== */
+    { t: "Is breakfast important?", tj: "朝ごはんは大切ですか？",
+      w: "ここからは英語の質問に答えます。意見 → 理由 → 例 → 結論の型を、身近な話題で覚えます。",
+      p: ["最初の1文で、自分の答えをはっきり言う", "理由を2つ、First / Second で分けて話す", "最後にもう一度、自分の意見を言う"],
+      e: [["I think breakfast is important.", "朝ごはんは大切だと思います。"], ["I have two reasons.", "理由は2つあります。"], ["First, ~. Second, ~.", "1つ目は〜。2つ目は〜。"], ["That's why I think ~.", "だから私は〜だと思います。"]],
+      f: "意見 → 理由① → 理由② → 自分の例 → 結論" },
+    { t: "Is it better to live alone or with family?", tj: "一人暮らしと家族と暮らすのは、どちらがいいですか？",
+      w: "どちらかを選ぶ質問です。選ばなかったほうの良さにもふれると、話が深くなります。",
+      p: ["どちらがいいと思うかを最初に言う", "理由を自分の経験と結びつける", "もう一方の良い点にも、ひとことふれる"],
+      e: [["In my opinion, ~.", "私の意見では、〜。"], ["It's better to ~.", "〜するほうがいいです。"], ["One reason is that ~.", "理由の1つは〜です。"], ["You can save money.", "お金を節約できます。"], ["You have more freedom.", "自由が増えます。"]],
+      f: "意見 → 理由 → 自分の経験 → もう一方の良い点 → 結論" },
+    { t: "Do you think people should exercise every day?", tj: "人は毎日運動するべきだと思いますか？",
+      w: "should（〜すべき）を使った質問です。「必ずしもそうではない」という答え方も練習します。",
+      p: ["賛成か反対かを最初に言う", "自分の運動の習慣を例にする", "できない人の事情にもふれる"],
+      e: [["I think people should ~.", "人は〜するべきだと思います。"], ["I don't think it's necessary to ~.", "〜する必要はないと思います。"], ["It's good for your health.", "健康に良いです。"], ["Even a short walk is enough.", "短い散歩でも十分です。"], ["It's hard to find time.", "時間を見つけるのが難しいです。"]],
+      f: "意見 → 理由 → 自分の例 → 難しい点 → 結論" },
+    { t: "Which is better, shopping online or shopping in stores?", tj: "ネットで買うのと店で買うのは、どちらがいいですか？",
+      w: "「場合による」と答える練習です。場面を分けて、それぞれ理由を言います。",
+      p: ["買うものによって分けて答える", "それぞれの良い点を1つずつ言う", "最近の買い物を例にする"],
+      e: [["It depends on what I buy.", "買うものによります。"], ["You can compare prices easily.", "値段を簡単に比べられます。"], ["You can't try things on.", "試着ができません。"], ["For clothes, I prefer stores.", "服は店のほうが好きです。"]],
+      f: "意見（場合による） → ネットが良い場面 → 店が良い場面 → 最近の例 → 結論" },
+    { t: "Do you think pets make people happier?", tj: "ペットは人をもっと幸せにすると思いますか？",
+      w: "良い面と大変な面の両方がある話題です。Still（それでも）で自分の意見にもどります。",
+      p: ["自分の意見を最初に言う", "大変な面を1つ挙げる", "Still を使って、自分の意見にもどる"],
+      e: [["I believe ~.", "私は〜だと強く思います。"], ["Pets make people feel less lonely.", "ペットがいると、さびしさがやわらぎます。"], ["Taking care of a pet is a lot of work.", "ペットの世話は大変です。"], ["It costs a lot.", "お金がたくさんかかります。"], ["Still, I think ~.", "それでも私は〜だと思います。"]],
+      f: "意見 → 理由 → 具体例 → 大変な面 → それでも、の結論" },
+    { t: "Is it important to have a hobby?", tj: "趣味を持つことは大切ですか？",
+      w: "1週目の「趣味」を、今度は意見として話します。同じ話題でも、深く話せるようになったかを確かめます。",
+      p: ["最初にはっきり答える", "趣味がある場合とない場合を比べる", "自分の趣味を例にして話す"],
+      e: [["Yes, I think so.", "はい、そう思います。"], ["A hobby helps you relax.", "趣味はリラックスの助けになります。"], ["You can meet new people through your hobby.", "趣味を通して新しい人に出会えます。"], ["Even if you are busy, ~.", "たとえ忙しくても、〜。"]],
+      f: "意見 → 理由① → 理由② → 自分の趣味の例 → 結論" },
+    { t: "Is it better to have many friends or a few close friends?", tj: "友人は多いほうがいいですか、少なくても親しい友人がいいですか？",
+      w: "人によって答えが変わる質問です。ほかの考えを認めたうえで、自分の意見を言います。",
+      p: ["自分はどちらかを最初に言う", "自分の友人を例にして話す", "ちがう考えの人にもふれてから、結論を言う"],
+      e: [["Personally, I ~.", "私としては、〜。"], ["I'd rather have a few close friends.", "少なくても親しい友人がいるほうがいいです。"], ["I can be myself with them.", "一緒にいると自分らしくいられます。"], ["Some people may think ~, but ~.", "〜と考える人もいるかもしれませんが、〜。"]],
+      f: "意見 → 理由 → 自分の友人の例 → ちがう考え → 結論" },
+
+    /* ===== Week 13 意見と理由（社会の話題） ===== */
+    { t: "Should children have smartphones?", tj: "子どもはスマホを持つべきですか？",
+      w: "賛成と反対に分かれる話題です。両方の面を言ったうえで、自分の立場を伝えます。",
+      p: ["自分の立場を最初に言う", "良い面と心配な面を1つずつ言う", "条件（年齢・ルール）を付けて答える"],
+      e: [["I think it depends on their age.", "年齢によると思います。"], ["It's useful in an emergency.", "緊急のときに役立ちます。"], ["They may spend too much time on it.", "使いすぎてしまうかもしれません。"], ["Parents should set rules.", "親がルールを決めるべきです。"]],
+      f: "意見 → 良い面 → 心配な面 → 条件 → 結論" },
+    { t: "Is it better to work from home or at the office?", tj: "家で働くのと職場で働くのは、どちらがいいですか？",
+      w: "働き方は話題に上がりやすいテーマです。自分の経験を理由にして答えます。",
+      p: ["どちらがいいかを最初に言う", "時間・集中・人とのやりとりの面から理由を話す", "反対の意見にもふれてから、結論を言う"],
+      e: [["Working from home saves time.", "家で働くと時間の節約になります。"], ["It's hard to communicate online.", "オンラインだとやりとりが難しいです。"], ["I can focus better at the office.", "職場のほうが集中できます。"], ["Some people say ~, but I think ~.", "〜と言う人もいますが、私は〜だと思います。"], ["A mix of both is the best.", "両方を組み合わせるのがいちばんです。"]],
+      f: "意見 → 理由① → 理由② → 反対の意見 → 結論" },
+    { t: "Do you think AI will change the way we work?", tj: "AIは私たちの働き方を変えると思いますか？",
+      w: "未来を予想して意見を言います。はっきり分からないことを、分からないと言う練習にもなります。",
+      p: ["変わると思うかどうかを最初に言う", "変わること・変わらないことを1つずつ挙げる", "自分はどうしたいかを最後に話す"],
+      e: [["I think AI will change ~.", "AIは〜を変えると思います。"], ["It can do some tasks faster than people.", "人より速くできる作業があります。"], ["We still need people to ~.", "〜するには、やはり人が必要です。"], ["I'm not sure, but ~.", "はっきりとは分かりませんが、〜。"], ["We should learn how to use it.", "使い方を学ぶべきです。"]],
+      f: "意見 → 変わること → 変わらないこと → 自分はどうしたいか → 結論" },
+    { t: "Is social media good for people?", tj: "SNSは人にとって良いものですか？",
+      w: "良い面と悪い面を整理して話します。自分の使い方を例にすると、話が具体的になります。",
+      p: ["良い面と悪い面の両方を言う", "自分の使い方を例にする", "どう使うのがいいか、自分の考えで締める"],
+      e: [["It has both good and bad sides.", "良い面も悪い面もあります。"], ["We can keep in touch with friends.", "友人と連絡を取り合えます。"], ["Some people compare themselves with others.", "自分と他人を比べてしまう人もいます。"], ["We should be careful about how we use it.", "使い方に気をつけるべきです。"]],
+      f: "意見 → 良い面 → 悪い面 → 自分の使い方 → 結論" },
+    { t: "Do you think we should stop using cash?", tj: "現金を使うのをやめるべきだと思いますか？",
+      w: "生活に近い社会の話題です。困る人の立場も考えて、自分の意見を言います。",
+      p: ["賛成か反対かを最初に言う", "便利な点を、自分の例で話す", "困る人や場面にふれてから、結論を言う"],
+      e: [["Paying by phone is quick and easy.", "スマホで払うのは速くて簡単です。"], ["I don't have to carry coins.", "小銭を持ち歩かなくていいです。"], ["Some small shops only take cash.", "現金しか使えない小さな店もあります。"], ["Older people may have trouble.", "お年寄りは困るかもしれません。"], ["I don't think we should stop completely.", "完全にやめるべきではないと思います。"]],
+      f: "意見 → 便利な点 → 困る人・場面 → 自分の考え → 結論" },
+    { t: "この90日間をふり返る",
+      w: "最後の日です。最初のころの録画を見返してから、自分の変化を自分の言葉で話しましょう。",
+      p: ["Day 1 の録画を見てから話す", "できるようになったことを具体的に1つ言う", "これから続けたいことを話して締める"],
+      e: [["At first, I couldn't ~.", "最初は〜できませんでした。"], ["Now I can ~.", "今は〜できます。"], ["The hardest part was ~.", "いちばん大変だったのは〜です。"], ["I'm glad I kept going.", "続けてよかったです。"], ["From now on, I want to ~.", "これからは〜したいです。"]],
+      f: "始めたころの自分 → 大変だったこと → できるようになったこと → これから続けたいこと" }
+  ];
+
+  var TOTAL = DAYS.length;
+  var KEY = "hitorigoto90_done_v1";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 保存 ---------- */
+  var done = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (Array.isArray(raw)) raw.forEach(function (n) { if (n >= 1 && n <= TOTAL) done[n] = true; });
+  } catch (e) { done = {}; }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(done).map(Number))); } catch (e) {}
+  }
+  function doneCount() { return Object.keys(done).length; }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function weekOf(n) { return Math.floor((n - 1) / 7); }       /* 0〜12 */
+  function weekRange(w) { return [w * 7 + 1, Math.min(w * 7 + 7, TOTAL)]; }
+
+  /* ---------- 進み具合 ---------- */
+  function paintProgress() {
+    var c = doneCount();
+    $("cnt").textContent = c;
+    $("meterFill").style.width = (c / TOTAL * 100) + "%";
+    $("meter").setAttribute("aria-valuenow", c);
+    var next = 0;
+    for (var n = 1; n <= TOTAL; n++) { if (!done[n]) { next = n; break; } }
+    var r = $("resume");
+    if (!next) {
+      r.innerHTML = "90日、すべて終わりました<small>気になる日を選んで、もう一度話してみましょう。</small>";
+      r.dataset.day = "";
+    } else {
+      r.innerHTML = (c === 0 ? "Day 1 から始める" : "つづきから：Day " + next) +
+        "<small>" + esc(DAYS[next - 1].t) + "</small>";
+      r.dataset.day = next;
+    }
+  }
+
+  /* ---------- 一覧 ---------- */
+  function renderList() {
+    var html = "", nextUp = 0;
+    for (var k = 1; k <= TOTAL; k++) { if (!done[k]) { nextUp = k; break; } }
+    WEEKS.forEach(function (wk, w) {
+      var range = weekRange(w), rows = "", got = 0, size = range[1] - range[0] + 1;
+      for (var n = range[0]; n <= range[1]; n++) {
+        var d = DAYS[n - 1], isDone = !!done[n];
+        if (isDone) got++;
+        rows += '<li class="' + (isDone ? "done" : (n === nextUp ? "nextup" : "")) + '">' +
+          '<button class="day-row" type="button" data-day="' + n + '" aria-label="Day ' + n + "：" + esc(d.t) + (isDone ? "（済み）" : "") + '">' +
+          n + '<span class="chk" aria-hidden="true">✓</span></button></li>';
+      }
+      html += '<section class="week" id="w' + (w + 1) + '">' +
+        '<div class="week-head"><div class="week-meta"><span><span class="wk">WEEK ' + (w + 1) + "</span>" + wk[1] + "分で話す</span>" +
+        "<span>" + got + " / " + size + "</span></div>" +
+        "<h2>" + esc(wk[0]) + "</h2></div>" +
+        '<ul class="days">' + rows + "</ul></section>";
+    });
+    $("weeks").innerHTML = html;
+    paintProgress();
+  }
+
+  /* ---------- 1日分 ---------- */
+  var current = 0;
+  function renderDay(n) {
+    current = n;
+    var d = DAYS[n - 1], w = weekOf(n), wk = WEEKS[w];
+    var view = $("dayView");
+    var flow = d.f.split(" → ").map(esc).join("<i>→</i>");
+    $("dayBody").innerHTML =
+      '<div class="d-head"><p class="d-week">WEEK ' + (w + 1) + "｜" + esc(wk[0]) + "</p>" +
+      '<h1 class="d-day">Day ' + n + (done[n] ? "<small>✓ 済み</small>" : "") + "</h1></div>" +
+      '<section class="card topic"><h3>トピック</h3><p class="t">' + esc(d.t) + "</p>" +
+      (d.tj ? '<p class="tj">' + esc(d.tj) + "</p>" : "") +
+      '<span class="time">' + (d.tj ? wk[1] + "分で答える" : wk[1] + "分で話す") + "</span></section>" +
+      '<section class="card"><h3>出題の理由・目的</h3><p>' + esc(d.w) + "</p></section>" +
+      '<section class="card"><h3>話すときに意識するポイント</h3><ul>' +
+      d.p.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>" +
+      '<section class="card"><h3>よく使われる表現</h3><ul class="ex">' +
+      d.e.map(function (x) { return '<li><b lang="en">' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ul></section>" +
+      '<section class="card"><h3>ミニ構成テンプレ</h3><p class="flow">' + flow + "</p></section>";
+    var m = $("mark");
+    m.textContent = done[n] ? "✓ 終わった（押すと取り消し）" : "この日を終わったことにする";
+    m.classList.toggle("on", !!done[n]);
+    m.setAttribute("aria-pressed", done[n] ? "true" : "false");
+    $("prev").disabled = n <= 1;
+    $("next").disabled = n >= TOTAL;
+  }
+
+  /* ---------- 画面の切り替え（#day-12 の形） ---------- */
+  var listScroll = 0;
+  function route() {
+    var m = /^#day-(\d+)$/.exec(location.hash);
+    var n = m ? parseInt(m[1], 10) : 0;
+    if (n >= 1 && n <= TOTAL) {
+      renderDay(n);
+      $("listView").hidden = true;
+      $("dayView").hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      $("dayView").hidden = true;
+      $("listView").hidden = false;
+      renderList();
+      window.scrollTo(0, listScroll);
+    }
+  }
+  function openDay(n) {
+    if ($("dayView").hidden) listScroll = window.pageYOffset;
+    location.hash = "day-" + n;
+  }
+
+  $("weeks").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".day-row");
+    if (b) openDay(parseInt(b.dataset.day, 10));
+  });
+  $("resume").addEventListener("click", function () {
+    var n = parseInt(this.dataset.day, 10);
+    if (n) openDay(n);
+  });
+  $("back").addEventListener("click", function () { location.hash = ""; });
+  $("prev").addEventListener("click", function () { if (current > 1) location.hash = "day-" + (current - 1); });
+  $("next").addEventListener("click", function () { if (current < TOTAL) location.hash = "day-" + (current + 1); });
+  $("mark").addEventListener("click", function () {
+    if (done[current]) delete done[current]; else done[current] = true;
+    save();
+    renderDay(current);
+    paintProgress();
+  });
+  $("reset").addEventListener("click", function () {
+    if (!doneCount()) return;
+    if (!window.confirm("終わった日の印をすべて消します。よろしいですか？")) return;
+    done = {};
+    save();
+    renderList();
+  });
+  window.addEventListener("hashchange", route);
+
+  route();
+})();
+</script>
+</body>
+</html>
