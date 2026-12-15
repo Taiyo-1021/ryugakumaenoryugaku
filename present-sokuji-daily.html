@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日常生活のための瞬間英作文</title>
+<style>
+  :root {
+    --q-color: #2563eb;
+    --a-color: #16a34a;
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg);
+    font-family: "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hidden { display: none !important; }
+  button { font-family: inherit; }
+
+  /* ---------- 一覧 ---------- */
+  .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 20px 64px;
+  }
+  .title {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    color: #f1f5f9;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .title span { display: inline-block; }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    max-width: 560px;
+  }
+  .mode {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 8px;
+  }
+  .mode button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mode button.on {
+    background: linear-gradient(135deg, #2563eb, #16a34a);
+    color: #fff;
+  }
+  .mode-note {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 22px;
+    min-height: 1.5em;
+  }
+  .total {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 920px;
+  }
+  button.group-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  button.group-card:hover { transform: translateY(-2px); border-color: var(--q-color); }
+  button.group-card.cleared { border-color: rgba(22,163,74,0.6); }
+  .group-name { font-size: 19px; font-weight: 800; color: #f1f5f9; line-height: 1.4; }
+  .group-num { color: #93c5fd; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+  .group-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .group-status { font-size: 13px; font-weight: 700; color: #cbd5e1; }
+  .group-status.ok { color: #4ade80; }
+  .group-status.mid { color: #93c5fd; }
+  .reset {
+    margin-top: 32px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* ---------- 出題 ---------- */
+  .screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 84px 20px 28px;
+  }
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--bg);
+    z-index: 5;
+  }
+  .back-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .progress-top {
+    color: var(--muted);
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .block-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(37,99,235,0.18);
+    border: 1px solid rgba(96,165,250,0.4);
+    color: #93c5fd;
+    font-weight: 800;
+    font-size: 13px;
+    max-width: 44vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phase-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .card {
+    width: min(90vw, 820px);
+    min-height: 38vh;
+    border-radius: 24px;
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card.question { box-shadow: 0 0 0 6px var(--q-color), 0 20px 60px rgba(0,0,0,0.35); }
+  .card.answer   { box-shadow: 0 0 0 6px var(--a-color), 0 20px 60px rgba(0,0,0,0.35); }
+  .card-inner { width: 100%; min-width: 0; }
+  .card-text {
+    font-size: clamp(22px, 4.2vw, 42px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  .card.question .card-text { color: var(--q-color); }
+  .card.answer .card-text { color: var(--a-color); }
+  .card-jp-small {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+  .point {
+    width: min(90vw, 820px);
+    margin-top: 16px;
+    background: var(--panel);
+    border-left: 5px solid var(--a-color);
+    border-radius: 12px;
+    padding: 12px 16px 14px;
+    text-align: left;
+  }
+  .point.off { visibility: hidden; }
+  .point-label {
+    display: block;
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .point-text {
+    color: #e2e8f0;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  .bar-wrap {
+    width: min(90vw, 820px);
+    height: 10px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    margin-top: 26px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    width: 100%;
+    background: var(--q-color);
+    border-radius: 6px;
+  }
+  .bar.answer-bar { background: var(--a-color); }
+  .timer-num {
+    margin-top: 14px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #e2e8f0;
+    font-variant-numeric: tabular-nums;
+    min-height: 1.3em;
+  }
+  button.big-btn {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #16a34a);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+  }
+  button.big-btn:active { transform: scale(0.97); }
+  #nextBtn { margin-top: 22px; min-width: 240px; }
+  button.sub-btn {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
+  .done-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .done-sub {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .done-btns { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+</style>
+</head>
+<body>
+
+  <!-- 一覧 -->
+  <div class="wrap" id="homeScreen">
+    <div class="title" id="homeTitle"></div>
+    <div class="sub" id="homeSub"></div>
+    <div class="mode" role="group" aria-label="進め方">
+      <button type="button" id="modeTap">自分のペースでめくる</button>
+      <button type="button" id="modeAuto">自動で進む</button>
+    </div>
+    <div class="mode-note" id="modeNote"></div>
+    <div class="total" id="totalLine"></div>
+    <div class="grid" id="grid"></div>
+    <button type="button" class="reset" id="resetBtn">記録をリセットする</button>
+  </div>
+
+  <!-- 出題 -->
+  <div class="screen hidden" id="playScreen">
+    <div class="topbar">
+      <button type="button" class="back-btn" id="backBtn">← 一覧</button>
+      <div class="progress-top" id="progressTop"></div>
+      <div class="block-badge" id="blockBadge"></div>
+    </div>
+    <div class="phase-label" id="phaseLabel"></div>
+    <div class="card question" id="card">
+      <div class="card-inner">
+        <div class="card-text" id="cardText"></div>
+        <div class="card-jp-small hidden" id="cardJp"></div>
+      </div>
+    </div>
+    <div class="point off" id="point">
+      <span class="point-label">ポイント</span>
+      <div class="point-text" id="pointText"></div>
+    </div>
+    <div class="bar-wrap hidden" id="barWrap"><div class="bar" id="bar"></div></div>
+    <div class="timer-num hidden" id="timerNum"></div>
+    <button type="button" class="big-btn" id="nextBtn"></button>
+  </div>
+
+  <!-- おわり -->
+  <div class="screen hidden" id="doneScreen">
+    <div class="done-title">お疲れさまでした！</div>
+    <div class="done-sub" id="doneSub"></div>
+    <div class="done-btns">
+      <button type="button" class="big-btn" id="nextGroupBtn"></button>
+      <button type="button" class="sub-btn" id="againBtn">もう一度</button>
+      <button type="button" class="sub-btn" id="homeBtn">一覧にもどる</button>
+    </div>
+  </div>
+
+<script>
+const APP = {
+ "key": "presentSokujiDaily_v1",
+ "title": "日常生活のための瞬間英作文",
+ "titleLines": [
+  "日常生活のための",
+  "瞬間英作文"
+ ],
+ "sub": "場面を選んでください。全50問（場面ごとに10問）。日本語を見て、すぐ英語で言ってみましょう。答えには一言の解説がつきます。",
+ "unitWord": "場面",
+ "groups": [
+  {
+   "id": "home",
+   "name": "家のこと",
+   "desc": "朝から夜までの、家でのひとこと",
+   "items": [
+    [
+     "起きる時間だよ。",
+     "It's time to get up.",
+     "It's time to 〜 で「〜する時間だ」。"
+    ],
+    [
+     "鍵が見つからない。",
+     "I can't find my keys.",
+     "「見つからない」は「私が見つけられない」と自分を主語にする。"
+    ],
+    [
+     "洗濯物を干さなきゃ。",
+     "I have to hang up the laundry.",
+     "「〜しなきゃ」は have to。「洗濯物を干す」は hang up the laundry。"
+    ],
+    [
+     "電気を消してくれる？",
+     "Can you turn off the light?",
+     "「消す」は turn off、「つける」は turn on。"
+    ],
+    [
+     "部屋が散らかっている。",
+     "My room is messy.",
+     "「散らかっている」は messy の一語で言える。"
+    ],
+    [
+     "お風呂の準備ができたよ。",
+     "The bath is ready.",
+     "「準備ができた」は be ready。「わいた」もこれで言える。"
+    ],
+    [
+     "今夜は早く寝るつもり。",
+     "I'm going to go to bed early tonight.",
+     "「〜するつもり」は be going to。「寝る」は go to bed。"
+    ],
+    [
+     "冷蔵庫に何もない。",
+     "There's nothing in the fridge.",
+     "「何もない」は There's nothing。fridge は冷蔵庫（refrigerator の短い形）。"
+    ],
+    [
+     "今、荷物が届いた。",
+     "A package just arrived.",
+     "「今〜したところ」は just ＋過去形で言える。「荷物」は package。"
+    ],
+    [
+     "テレビの音を小さくしてくれる？",
+     "Can you turn down the TV?",
+     "「音を小さくする」は turn down。大きくするのは turn up。"
+    ]
+   ]
+  },
+  {
+   "id": "weather",
+   "name": "天気・予定",
+   "desc": "空模様と、待ち合わせや約束",
+   "items": [
+    [
+     "今日は雨が降りそう。",
+     "It looks like it's going to rain today.",
+     "It looks like 〜 で「〜しそうだ」。後ろには文が来る。"
+    ],
+    [
+     "外はすごく寒い。",
+     "It's really cold outside.",
+     "天気や気温は It's で始める。「すごく」は really。"
+    ],
+    [
+     "傘を持っていったほうがいいよ。",
+     "You should take an umbrella.",
+     "「〜したほうがいいよ」は should。「持っていく」は take。"
+    ],
+    [
+     "今週末は空いてる？",
+     "Are you free this weekend?",
+     "「空いてる？」は free。this weekend の前に前置詞はいらない。"
+    ],
+    [
+     "土曜日は予定があるんだ。",
+     "I have plans on Saturday.",
+     "「予定がある」は have plans（複数形）。曜日には on。"
+    ],
+    [
+     "何時に待ち合わせする？",
+     "What time should we meet?",
+     "「待ち合わせる」は meet だけでいい。"
+    ],
+    [
+     "10分くらい遅れそう。",
+     "I'm going to be about ten minutes late.",
+     "「遅れそう」は be going to be late。「〜くらい」は about。"
+    ],
+    [
+     "来週、歯医者の予約がある。",
+     "I have a dentist appointment next week.",
+     "病院などの予約は appointment。レストランの予約は reservation。"
+    ],
+    [
+     "日曜日は一日中家にいた。",
+     "I stayed home all day on Sunday.",
+     "「一日中」は all day。「家にいる」は stay home。"
+    ],
+    [
+     "だんだん暖かくなってきたね。",
+     "It's getting warmer.",
+     "get ＋比較級で「だんだん〜になる」。今の変化なので be ＋ ing 形。"
+    ]
+   ]
+  },
+  {
+   "id": "feeling",
+   "name": "気持ち・体調",
+   "desc": "今の気分を、そのまま言う",
+   "items": [
+    [
+     "今日はなんだか疲れた。",
+     "I'm kind of tired today.",
+     "kind of は「なんだか・ちょっと」。はっきり言い切らないときに使う。"
+    ],
+    [
+     "それを聞いてうれしい。",
+     "I'm glad to hear that.",
+     "be glad to 〜 で「〜してうれしい」。"
+    ],
+    [
+     "ちょっと緊張している。",
+     "I'm a little nervous.",
+     "「緊張している」は nervous。「ちょっと」は a little。"
+    ],
+    [
+     "頭が痛い。",
+     "I have a headache.",
+     "「頭が痛い」は「頭痛を持っている」have a headache と捉える。"
+    ],
+    [
+     "昨日の夜はよく眠れなかった。",
+     "I couldn't sleep well last night.",
+     "「〜できなかった」は couldn't。「昨日の夜」は last night。"
+    ],
+    [
+     "気にしないで。",
+     "Don't worry about it.",
+     "Don't ＋動詞で「〜しないで」。about it をつけると自然。"
+    ],
+    [
+     "それは残念だったね。",
+     "That's too bad.",
+     "相手の残念な話を受けるときの決まり文句。"
+    ],
+    [
+     "楽しみで待ちきれない。",
+     "I can't wait.",
+     "「待ちきれない」＝「楽しみ」。短いけれどよく使う。"
+    ],
+    [
+     "少し元気になってきた。",
+     "I'm feeling a little better.",
+     "「元気になってきた」は「少し良く感じている」feel better と捉える。"
+    ],
+    [
+     "最近、ちょっとストレスがたまっている。",
+     "I've been a little stressed lately.",
+     "「最近ずっと〜」は have been ＋ lately。「ストレスがたまっている」は stressed。"
+    ]
+   ]
+  },
+  {
+   "id": "food",
+   "name": "食事",
+   "desc": "作る・食べる・誘う",
+   "items": [
+    [
+     "お腹がすいてきた。",
+     "I'm getting hungry.",
+     "get ＋形容詞で「〜になる」。be getting で「〜になってきた」。"
+    ],
+    [
+     "今日の晩ごはんは何にする？",
+     "What should we have for dinner tonight?",
+     "「食べる」は have でも言える。「晩ごはんに」は for dinner。"
+    ],
+    [
+     "これ、すごくおいしい。",
+     "This is really good.",
+     "「おいしい」は good で十分。ふだんは delicious よりよく使う。"
+    ],
+    [
+     "今日は料理する気分じゃない。",
+     "I don't feel like cooking today.",
+     "feel like ＋ ing 形で「〜したい気分」。"
+    ],
+    [
+     "今夜は外に食べに行かない？",
+     "Do you want to eat out tonight?",
+     "「外食する」は eat out。"
+    ],
+    [
+     "もうお腹いっぱい。",
+     "I'm full.",
+     "「お腹いっぱい」は full の一語。"
+    ],
+    [
+     "辛いものはあまり好きじゃない。",
+     "I don't really like spicy food.",
+     "don't really like で「あまり好きじゃない」。やわらかい言い方。"
+    ],
+    [
+     "塩を取ってくれる？",
+     "Can you pass me the salt?",
+     "「（手渡しで）取って」は pass。pass 人 物 の順。"
+    ],
+    [
+     "コーヒーをもう一杯飲みたい。",
+     "I want another cup of coffee.",
+     "「もう一杯」は another cup of 〜。"
+    ],
+    [
+     "昨日の残りを食べよう。",
+     "Let's eat the leftovers from yesterday.",
+     "「残りもの」は leftovers。Let's 〜 で「〜しよう」。"
+    ]
+   ]
+  },
+  {
+   "id": "hobby",
+   "name": "趣味・休みの日",
+   "desc": "好きなことを話す",
+   "items": [
+    [
+     "休みの日はよく映画を見る。",
+     "I often watch movies on my days off.",
+     "often は動詞の前。「休みの日に」は on my days off。"
+    ],
+    [
+     "最近、ランニングを始めた。",
+     "I started running recently.",
+     "start ＋ ing 形で「〜を始める」。「最近」は recently。"
+    ],
+    [
+     "音楽を聞くとリラックスできる。",
+     "Listening to music helps me relax.",
+     "「〜すると…できる」は「〜が私を…させてくれる」help me ＋動詞と捉える。"
+    ],
+    [
+     "何かおすすめの本はある？",
+     "Can you recommend a good book?",
+     "「おすすめある？」は「おすすめしてくれる？」と recommend を動詞で使う。"
+    ],
+    [
+     "写真を撮るのが好き。",
+     "I like taking pictures.",
+     "like ＋ ing 形で「〜するのが好き」。「写真を撮る」は take pictures。"
+    ],
+    [
+     "週に2回ジムに行っている。",
+     "I go to the gym twice a week.",
+     "「週に2回」は twice a week。習慣なので現在形。"
+    ],
+    [
+     "このドラマにはまっている。",
+     "I'm really into this drama.",
+     "be into 〜 で「〜にはまっている」。"
+    ],
+    [
+     "今度の休みは温泉に行きたい。",
+     "I want to go to a hot spring on my next day off.",
+     "「温泉」は hot spring。「今度の休み」は my next day off。"
+    ],
+    [
+     "昔はピアノを習っていた。",
+     "I used to take piano lessons.",
+     "「昔は〜していた」は used to。「習う」は take lessons。"
+    ],
+    [
+     "一人で散歩するのが好き。",
+     "I like taking walks by myself.",
+     "「散歩する」は take a walk。「一人で」は by myself。"
+    ]
+   ]
+  }
+ ]
+};
+
+const Q_SEC = 7;
+const A_SEC = 8;
+
+/* ---------- 記録（localStorage） ---------- */
+let state = { mode: "tap", g: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(APP.key) || "null");
+  if (saved && typeof saved === "object") {
+    state.mode = saved.mode === "auto" ? "auto" : "tap";
+    if (saved.g && typeof saved.g === "object") state.g = saved.g;
+  }
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem(APP.key, JSON.stringify(state)); } catch (e) {}
+}
+function rec(id) {
+  if (!state.g[id]) state.g[id] = { pos: 0, clears: 0 };
+  return state.g[id];
+}
+
+/* ---------- 要素 ---------- */
+const $ = (id) => document.getElementById(id);
+const homeScreen = $("homeScreen"), playScreen = $("playScreen"), doneScreen = $("doneScreen");
+const card = $("card"), cardText = $("cardText"), cardJp = $("cardJp");
+const bar = $("bar"), barWrap = $("barWrap"), timerNum = $("timerNum");
+const nextBtn = $("nextBtn"), phaseLabel = $("phaseLabel");
+
+let gi = 0;        // 今の場面・単元
+let idx = 0;       // 今の問題
+let phase = "question";
+let timerInterval = null;
+
+/* ---------- 一覧 ---------- */
+function renderHome() {
+  const ht = $("homeTitle");
+  ht.textContent = "";
+  APP.titleLines.forEach((t) => { const sp = document.createElement("span"); sp.textContent = t; ht.appendChild(sp); });
+  $("homeSub").textContent = APP.sub;
+  $("modeTap").classList.toggle("on", state.mode === "tap");
+  $("modeAuto").classList.toggle("on", state.mode === "auto");
+  $("modeNote").textContent = state.mode === "tap"
+    ? "日本語を見て英語を言ってから、答えをめくります。"
+    : "問題" + Q_SEC + "秒 → 答え" + A_SEC + "秒で自動的に進みます。";
+
+  const grid = $("grid");
+  grid.textContent = "";
+  let cleared = 0;
+  APP.groups.forEach((g, i) => {
+    const r = rec(g.id);
+    if (r.clears > 0) cleared++;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "group-card" + (r.clears > 0 ? " cleared" : "");
+    const num = document.createElement("span");
+    num.className = "group-num";
+    num.textContent = APP.unitWord + " " + (i + 1);
+    const name = document.createElement("span");
+    name.className = "group-name";
+    name.textContent = g.name;
+    const desc = document.createElement("span");
+    desc.className = "group-desc";
+    desc.textContent = g.desc;
+    const st = document.createElement("span");
+    st.className = "group-status";
+    let s = g.items.length + "問";
+    if (r.pos > 0) { s += "　つづきから（" + (r.pos + 1) + "問目）"; st.classList.add("mid"); }
+    else if (r.clears > 0) { s += "　クリア " + r.clears + "回"; st.classList.add("ok"); }
+    if (r.pos > 0 && r.clears > 0) s += "　クリア " + r.clears + "回";
+    st.textContent = s;
+    b.append(num, name, desc, st);
+    b.addEventListener("click", () => startGroup(i, false));
+    grid.appendChild(b);
+  });
+  $("totalLine").textContent = "クリアした" + APP.unitWord + "　" + cleared + " / " + APP.groups.length;
+}
+
+function show(screen) {
+  [homeScreen, playScreen, doneScreen].forEach((s) => s.classList.toggle("hidden", s !== screen));
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  renderHome();
+  show(homeScreen);
+}
+
+/* ---------- 出題 ---------- */
+function startGroup(i, fromTop) {
+  gi = i;
+  const g = APP.groups[gi];
+  const r = rec(g.id);
+  if (fromTop || r.pos >= g.items.length) r.pos = 0;
+  idx = r.pos;
+  save();
+  $("blockBadge").textContent = g.name;
+  const auto = state.mode === "auto";
+  barWrap.classList.toggle("hidden", !auto);
+  timerNum.classList.toggle("hidden", !auto);
+  nextBtn.classList.toggle("hidden", auto);
+  show(playScreen);
+  showQuestion();
+}
+
+function showQuestion() {
+  phase = "question";
+  const g = APP.groups[gi];
+  const item = g.items[idx];
+  $("progressTop").textContent = (idx + 1) + " / " + g.items.length;
+  phaseLabel.textContent = "英語で言ってみよう";
+  card.classList.remove("answer");
+  card.classList.add("question");
+  cardText.textContent = item[0];
+  cardText.lang = "ja";
+  cardJp.classList.add("hidden");
+  $("pointText").textContent = item[2];
+  $("point").classList.add("off");
+  nextBtn.textContent = "答えを見る";
+  if (state.mode === "auto") {
+    bar.classList.remove("answer-bar");
+    runTimer(Q_SEC, showAnswer);
+  }
+}
+
+function showAnswer() {
+  phase = "answer";
+  const item = APP.groups[gi].items[idx];
+  phaseLabel.textContent = "答え（声に出して言おう）";
+  card.classList.remove("question");
+  card.classList.add("answer");
+  cardText.textContent = item[1];
+  cardText.lang = "en";
+  cardJp.textContent = item[0];
+  cardJp.classList.remove("hidden");
+  $("point").classList.remove("off");
+  nextBtn.textContent = idx + 1 >= APP.groups[gi].items.length ? "おわり" : "次の問題へ";
+  if (state.mode === "auto") {
+    bar.classList.add("answer-bar");
+    runTimer(A_SEC, nextItem);
+  }
+}
+
+function nextItem() {
+  const g = APP.groups[gi];
+  const r = rec(g.id);
+  idx++;
+  if (idx >= g.items.length) {
+    r.pos = 0;
+    r.clears = (r.clears || 0) + 1;
+    save();
+    finishGroup();
+    return;
+  }
+  r.pos = idx;
+  save();
+  showQuestion();
+}
+
+function advance() {
+  if (state.mode === "auto") return;
+  if (phase === "question") showAnswer(); else nextItem();
+}
+
+function finishGroup() {
+  clearInterval(timerInterval);
+  const g = APP.groups[gi];
+  $("doneSub").textContent = "「" + g.name + "」の" + g.items.length + "問が終わりました";
+  const hasNext = gi + 1 < APP.groups.length;
+  const nb = $("nextGroupBtn");
+  nb.classList.toggle("hidden", !hasNext);
+  if (hasNext) nb.textContent = "次の" + APP.unitWord + "へ";
+  show(doneScreen);
+}
+
+function runTimer(seconds, onComplete) {
+  clearInterval(timerInterval);
+  let remaining = seconds;
+  timerNum.textContent = remaining;
+  bar.style.transition = "none";
+  bar.style.width = "100%";
+  void bar.offsetWidth;
+  bar.style.transition = "width " + seconds + "s linear";
+  bar.style.width = "0%";
+  timerInterval = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      onComplete();
+    } else {
+      timerNum.textContent = remaining;
+    }
+  }, 1000);
+}
+
+/* ---------- 操作 ---------- */
+function setMode(m) { state.mode = m; save(); renderHome(); }
+$("modeTap").addEventListener("click", () => setMode("tap"));
+$("modeAuto").addEventListener("click", () => setMode("auto"));
+$("resetBtn").addEventListener("click", () => {
+  if (confirm("この画面の記録をすべて消します。よろしいですか？")) {
+    state.g = {};
+    save();
+    renderHome();
+  }
+});
+$("backBtn").addEventListener("click", goHome);
+$("homeBtn").addEventListener("click", goHome);
+$("againBtn").addEventListener("click", () => startGroup(gi, true));
+$("nextGroupBtn").addEventListener("click", () => startGroup(gi + 1, true));
+nextBtn.addEventListener("click", advance);
+card.addEventListener("click", advance);
+document.addEventListener("keydown", (e) => {
+  if (playScreen.classList.contains("hidden")) return;
+  if (e.target === nextBtn) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); advance(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

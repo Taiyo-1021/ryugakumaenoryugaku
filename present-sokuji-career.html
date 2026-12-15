@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キャリアアップのための瞬間英作文</title>
+<style>
+  :root {
+    --q-color: #2563eb;
+    --a-color: #16a34a;
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg);
+    font-family: "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hidden { display: none !important; }
+  button { font-family: inherit; }
+
+  /* ---------- 一覧 ---------- */
+  .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 20px 64px;
+  }
+  .title {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    color: #f1f5f9;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .title span { display: inline-block; }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    max-width: 560px;
+  }
+  .mode {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 8px;
+  }
+  .mode button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mode button.on {
+    background: linear-gradient(135deg, #2563eb, #16a34a);
+    color: #fff;
+  }
+  .mode-note {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 22px;
+    min-height: 1.5em;
+  }
+  .total {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 920px;
+  }
+  button.group-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  button.group-card:hover { transform: translateY(-2px); border-color: var(--q-color); }
+  button.group-card.cleared { border-color: rgba(22,163,74,0.6); }
+  .group-name { font-size: 19px; font-weight: 800; color: #f1f5f9; line-height: 1.4; }
+  .group-num { color: #93c5fd; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+  .group-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .group-status { font-size: 13px; font-weight: 700; color: #cbd5e1; }
+  .group-status.ok { color: #4ade80; }
+  .group-status.mid { color: #93c5fd; }
+  .reset {
+    margin-top: 32px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* ---------- 出題 ---------- */
+  .screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 84px 20px 28px;
+  }
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--bg);
+    z-index: 5;
+  }
+  .back-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .progress-top {
+    color: var(--muted);
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .block-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(37,99,235,0.18);
+    border: 1px solid rgba(96,165,250,0.4);
+    color: #93c5fd;
+    font-weight: 800;
+    font-size: 13px;
+    max-width: 44vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phase-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .card {
+    width: min(90vw, 820px);
+    min-height: 38vh;
+    border-radius: 24px;
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card.question { box-shadow: 0 0 0 6px var(--q-color), 0 20px 60px rgba(0,0,0,0.35); }
+  .card.answer   { box-shadow: 0 0 0 6px var(--a-color), 0 20px 60px rgba(0,0,0,0.35); }
+  .card-inner { width: 100%; min-width: 0; }
+  .card-text {
+    font-size: clamp(22px, 4.2vw, 42px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  .card.question .card-text { color: var(--q-color); }
+  .card.answer .card-text { color: var(--a-color); }
+  .card-jp-small {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+  .point {
+    width: min(90vw, 820px);
+    margin-top: 16px;
+    background: var(--panel);
+    border-left: 5px solid var(--a-color);
+    border-radius: 12px;
+    padding: 12px 16px 14px;
+    text-align: left;
+  }
+  .point.off { visibility: hidden; }
+  .point-label {
+    display: block;
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .point-text {
+    color: #e2e8f0;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  .bar-wrap {
+    width: min(90vw, 820px);
+    height: 10px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    margin-top: 26px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    width: 100%;
+    background: var(--q-color);
+    border-radius: 6px;
+  }
+  .bar.answer-bar { background: var(--a-color); }
+  .timer-num {
+    margin-top: 14px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #e2e8f0;
+    font-variant-numeric: tabular-nums;
+    min-height: 1.3em;
+  }
+  button.big-btn {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #16a34a);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+  }
+  button.big-btn:active { transform: scale(0.97); }
+  #nextBtn { margin-top: 22px; min-width: 240px; }
+  button.sub-btn {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
+  .done-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .done-sub {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .done-btns { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+</style>
+</head>
+<body>
+
+  <!-- 一覧 -->
+  <div class="wrap" id="homeScreen">
+    <div class="title" id="homeTitle"></div>
+    <div class="sub" id="homeSub"></div>
+    <div class="mode" role="group" aria-label="進め方">
+      <button type="button" id="modeTap">自分のペースでめくる</button>
+      <button type="button" id="modeAuto">自動で進む</button>
+    </div>
+    <div class="mode-note" id="modeNote"></div>
+    <div class="total" id="totalLine"></div>
+    <div class="grid" id="grid"></div>
+    <button type="button" class="reset" id="resetBtn">記録をリセットする</button>
+  </div>
+
+  <!-- 出題 -->
+  <div class="screen hidden" id="playScreen">
+    <div class="topbar">
+      <button type="button" class="back-btn" id="backBtn">← 一覧</button>
+      <div class="progress-top" id="progressTop"></div>
+      <div class="block-badge" id="blockBadge"></div>
+    </div>
+    <div class="phase-label" id="phaseLabel"></div>
+    <div class="card question" id="card">
+      <div class="card-inner">
+        <div class="card-text" id="cardText"></div>
+        <div class="card-jp-small hidden" id="cardJp"></div>
+      </div>
+    </div>
+    <div class="point off" id="point">
+      <span class="point-label">ポイント</span>
+      <div class="point-text" id="pointText"></div>
+    </div>
+    <div class="bar-wrap hidden" id="barWrap"><div class="bar" id="bar"></div></div>
+    <div class="timer-num hidden" id="timerNum"></div>
+    <button type="button" class="big-btn" id="nextBtn"></button>
+  </div>
+
+  <!-- おわり -->
+  <div class="screen hidden" id="doneScreen">
+    <div class="done-title">お疲れさまでした！</div>
+    <div class="done-sub" id="doneSub"></div>
+    <div class="done-btns">
+      <button type="button" class="big-btn" id="nextGroupBtn"></button>
+      <button type="button" class="sub-btn" id="againBtn">もう一度</button>
+      <button type="button" class="sub-btn" id="homeBtn">一覧にもどる</button>
+    </div>
+  </div>
+
+<script>
+const APP = {
+ "key": "presentSokujiCareer_v1",
+ "title": "キャリアアップのための瞬間英作文",
+ "titleLines": [
+  "キャリアアップのための",
+  "瞬間英作文"
+ ],
+ "sub": "場面を選んでください。全50問（場面ごとに10問）。日本語を見て、すぐ英語で言ってみましょう。答えには一言の解説がつきます。",
+ "unitWord": "場面",
+ "groups": [
+  {
+   "id": "intro",
+   "name": "自己紹介・あいさつ",
+   "desc": "はじめて会う人に、自分の仕事を伝える",
+   "items": [
+    [
+     "営業部で働いています。",
+     "I work in the sales department.",
+     "「〜部で働いている」は work in ＋部署。会社名を言うなら work for / at。"
+    ],
+    [
+     "この会社に入って3年になります。",
+     "I've been with this company for three years.",
+     "「入って3年」は「3年ずっとこの会社にいる」と捉えて have been with。"
+    ],
+    [
+     "新しいプロジェクトを担当しています。",
+     "I'm in charge of a new project.",
+     "「担当している」は be in charge of 〜。"
+    ],
+    [
+     "前は別の部署にいました。",
+     "I used to be in a different department.",
+     "「前は〜だった（今はちがう）」は used to ＋動詞の原形。"
+    ],
+    [
+     "お話はよく聞いています。",
+     "I've heard a lot about you.",
+     "「あなたについてたくさん聞いている」と捉える。初対面でよく使うひとこと。"
+    ],
+    [
+     "主にお客さんとのやりとりをしています。",
+     "I mainly deal with customers.",
+     "「やりとりする・対応する」は deal with 〜。"
+    ],
+    [
+     "質問があれば、いつでも聞いてください。",
+     "If you have any questions, feel free to ask me anytime.",
+     "feel free to 〜 で「遠慮なく〜してください」。"
+    ],
+    [
+     "何とお呼びすればいいですか？",
+     "What should I call you?",
+     "「何と呼べばいい？」は How ではなく What で聞く。"
+    ],
+    [
+     "先月、東京のオフィスから移ってきました。",
+     "I moved here from the Tokyo office last month.",
+     "「移ってきた」は move here from 〜。先月のことなので過去形 moved。"
+    ],
+    [
+     "一緒に働けるのを楽しみにしています。",
+     "I'm looking forward to working with you.",
+     "look forward to の後ろは動詞の ing 形（to work にしない）。"
+    ]
+   ]
+  },
+  {
+   "id": "meeting",
+   "name": "会議",
+   "desc": "意見を言う・聞き返す・確認する",
+   "items": [
+    [
+     "そろそろ始めましょうか。",
+     "Shall we get started?",
+     "Shall we 〜? で「〜しましょうか」。get started は「始める」のやわらかい言い方。"
+    ],
+    [
+     "今日は話したいことが2つあります。",
+     "I have two things to talk about today.",
+     "「話したいこと」は things to talk about。最後の about を忘れない。"
+    ],
+    [
+     "もう一度言ってもらえますか？",
+     "Could you say that again?",
+     "聞き返すときの基本。Could you 〜? でていねいなお願いになる。"
+    ],
+    [
+     "その点については賛成です。",
+     "I agree with you on that point.",
+     "人に賛成するときは agree with。「その点について」は on that point。"
+    ],
+    [
+     "ひとつ質問してもいいですか？",
+     "Can I ask a question?",
+     "「〜してもいいですか」は Can I 〜? で十分伝わる。"
+    ],
+    [
+     "別の案が必要だと思います。",
+     "I think we need another plan.",
+     "「別の案が必要」は need another plan。I think を前に置くと言い方がやわらぐ。"
+    ],
+    [
+     "それは来週までに決めないといけません。",
+     "We have to decide that by next week.",
+     "期限の「〜までに」は by。until は「〜までずっと」なので使い分ける。"
+    ],
+    [
+     "すみません、話についていけませんでした。",
+     "Sorry, I couldn't follow you.",
+     "「話についていく」は follow。わからなかったときにそのまま使える。"
+    ],
+    [
+     "この件は誰が担当しますか？",
+     "Who is going to take care of this?",
+     "「担当する」は「面倒を見る」と捉えて take care of。"
+    ],
+    [
+     "今日決まったことを確認させてください。",
+     "Let me check what we decided today.",
+     "Let me 〜 で「〜させてください」。what we decided は「私たちが決めたこと」。"
+    ]
+   ]
+  },
+  {
+   "id": "mail",
+   "name": "メール・連絡",
+   "desc": "お礼・お願い・お知らせの一言",
+   "items": [
+    [
+     "早いお返事ありがとうございます。",
+     "Thank you for your quick reply.",
+     "Thank you for ＋名詞。「早い返事」は quick reply。"
+    ],
+    [
+     "資料を添付しました。",
+     "I've attached the file.",
+     "「添付しました」は have attached。今ついている状態なので現在完了がよく使われる。"
+    ],
+    [
+     "返事が遅くなってすみません。",
+     "I'm sorry for the late reply.",
+     "「返事が遅くなって」は「遅い返事」late reply と名詞で言える。"
+    ],
+    [
+     "金曜日までにお返事をいただけますか？",
+     "Could you get back to me by Friday?",
+     "get back to 人 で「（人に）返事をする」。期限は by。"
+    ],
+    [
+     "会議の時間を変えられますか？",
+     "Could we change the time of the meeting?",
+     "Could we 〜? は「（一緒に）〜できますか」。相手に押しつけない頼み方。"
+    ],
+    [
+     "詳しいことは、あとで送ります。",
+     "I'll send you the details later.",
+     "send 人 物 の順。「詳しいこと」は details。"
+    ],
+    [
+     "明日はお休みをいただきます。",
+     "I'll be off tomorrow.",
+     "「お休みをいただく」は「休みです」と捉えて be off。"
+    ],
+    [
+     "何か問題があれば知らせてください。",
+     "Please let me know if there are any problems.",
+     "let me know で「知らせてください」。if の中は現在形。"
+    ],
+    [
+     "念のため、もう一度送ります。",
+     "I'm sending it again just in case.",
+     "「念のため」は just in case。文の最後に置く。"
+    ],
+    [
+     "今、少しお時間ありますか？",
+     "Do you have a minute now?",
+     "「少し時間ある？」は have a minute。声をかけるときの定番。"
+    ]
+   ]
+  },
+  {
+   "id": "interview",
+   "name": "面接",
+   "desc": "自分の経験と強みを伝える",
+   "items": [
+    [
+     "私の強みは、始めたことを最後までやりきるところです。",
+     "My strength is that I always finish what I start.",
+     "「やりきる」は「始めたことを終える」finish what I start と言い換える。"
+    ],
+    [
+     "5年間、接客の仕事をしてきました。",
+     "I've worked in customer service for five years.",
+     "今まで続いている経験は have worked ＋ for 期間。"
+    ],
+    [
+     "人と話すのが好きなので、この仕事を選びました。",
+     "I chose this job because I like talking with people.",
+     "理由は because ＋文。like の後ろは ing 形で「〜するのが好き」。"
+    ],
+    [
+     "新しいことを覚えるのが得意です。",
+     "I'm good at learning new things.",
+     "be good at ＋ ing 形で「〜するのが得意」。"
+    ],
+    [
+     "前の仕事では、チームをまとめていました。",
+     "In my last job, I led a team.",
+     "「まとめていた」は「率いていた」と捉える。lead の過去形は led。"
+    ],
+    [
+     "英語を使える仕事がしたいです。",
+     "I want a job where I can use English.",
+     "a job where 〜 で「〜できる仕事」。where の後ろには文が来る。"
+    ],
+    [
+     "失敗から多くのことを学びました。",
+     "I learned a lot from my mistakes.",
+     "「〜から学ぶ」は learn from 〜。「多くのこと」は a lot で足りる。"
+    ],
+    [
+     "忙しいときこそ、落ち着くようにしています。",
+     "I try to stay calm, especially when I'm busy.",
+     "「〜するようにしている」は try to 〜。「落ち着いている」は stay calm。"
+    ],
+    [
+     "来月から働けます。",
+     "I can start next month.",
+     "「来月から働ける」は「来月始められる」と捉える。from は入れなくていい。"
+    ],
+    [
+     "チームには何人いますか？",
+     "How many people are on the team?",
+     "「チームにいる」は on the team。人数は How many people 〜?"
+    ]
+   ]
+  },
+  {
+   "id": "chat",
+   "name": "同僚との雑談",
+   "desc": "ちょっとした声かけ",
+   "items": [
+    [
+     "週末はどうでしたか？",
+     "How was your weekend?",
+     "How was 〜? で「〜はどうだった？」。月曜日の定番のひとこと。"
+    ],
+    [
+     "最近、仕事はどうですか？",
+     "How's work going these days?",
+     "How's 〜 going? で「〜の調子はどう？」。「最近」は these days。"
+    ],
+    [
+     "お昼、一緒にどうですか？",
+     "Do you want to have lunch together?",
+     "Do you want to 〜? は気軽な誘い。「〜しない？」の感覚で使える。"
+    ],
+    [
+     "今日は忙しそうですね。",
+     "You look busy today.",
+     "look ＋形容詞で「〜そうに見える」。"
+    ],
+    [
+     "何か手伝いましょうか？",
+     "Do you need any help?",
+     "「手伝いましょうか」は「助けが必要？」と相手を主語にして聞く。"
+    ],
+    [
+     "昨日は遅くまで会社に残っていました。",
+     "I stayed late at work yesterday.",
+     "「遅くまで残る」は stay late。「残業した」もこれで言える。"
+    ],
+    [
+     "やっと金曜日ですね。",
+     "It's finally Friday.",
+     "「やっと」は finally。曜日や天気は It's で始める。"
+    ],
+    [
+     "この近くでおいしいお店を知っていますか？",
+     "Do you know any good restaurants around here?",
+     "「この近くで」は around here。「おいしいお店」は good restaurants で十分。"
+    ],
+    [
+     "今日は少し早めに帰ります。",
+     "I'm leaving a little early today.",
+     "決まっている近い予定は be ＋ ing 形で言える。「帰る」は leave。"
+    ],
+    [
+     "今日はありがとう。また明日。",
+     "Thanks for today. See you tomorrow.",
+     "「お疲れさま」にぴったりの英語はないので、お礼とあいさつに言い換える。"
+    ]
+   ]
+  }
+ ]
+};
+
+const Q_SEC = 7;
+const A_SEC = 8;
+
+/* ---------- 記録（localStorage） ---------- */
+let state = { mode: "tap", g: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(APP.key) || "null");
+  if (saved && typeof saved === "object") {
+    state.mode = saved.mode === "auto" ? "auto" : "tap";
+    if (saved.g && typeof saved.g === "object") state.g = saved.g;
+  }
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem(APP.key, JSON.stringify(state)); } catch (e) {}
+}
+function rec(id) {
+  if (!state.g[id]) state.g[id] = { pos: 0, clears: 0 };
+  return state.g[id];
+}
+
+/* ---------- 要素 ---------- */
+const $ = (id) => document.getElementById(id);
+const homeScreen = $("homeScreen"), playScreen = $("playScreen"), doneScreen = $("doneScreen");
+const card = $("card"), cardText = $("cardText"), cardJp = $("cardJp");
+const bar = $("bar"), barWrap = $("barWrap"), timerNum = $("timerNum");
+const nextBtn = $("nextBtn"), phaseLabel = $("phaseLabel");
+
+let gi = 0;        // 今の場面・単元
+let idx = 0;       // 今の問題
+let phase = "question";
+let timerInterval = null;
+
+/* ---------- 一覧 ---------- */
+function renderHome() {
+  const ht = $("homeTitle");
+  ht.textContent = "";
+  APP.titleLines.forEach((t) => { const sp = document.createElement("span"); sp.textContent = t; ht.appendChild(sp); });
+  $("homeSub").textContent = APP.sub;
+  $("modeTap").classList.toggle("on", state.mode === "tap");
+  $("modeAuto").classList.toggle("on", state.mode === "auto");
+  $("modeNote").textContent = state.mode === "tap"
+    ? "日本語を見て英語を言ってから、答えをめくります。"
+    : "問題" + Q_SEC + "秒 → 答え" + A_SEC + "秒で自動的に進みます。";
+
+  const grid = $("grid");
+  grid.textContent = "";
+  let cleared = 0;
+  APP.groups.forEach((g, i) => {
+    const r = rec(g.id);
+    if (r.clears > 0) cleared++;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "group-card" + (r.clears > 0 ? " cleared" : "");
+    const num = document.createElement("span");
+    num.className = "group-num";
+    num.textContent = APP.unitWord + " " + (i + 1);
+    const name = document.createElement("span");
+    name.className = "group-name";
+    name.textContent = g.name;
+    const desc = document.createElement("span");
+    desc.className = "group-desc";
+    desc.textContent = g.desc;
+    const st = document.createElement("span");
+    st.className = "group-status";
+    let s = g.items.length + "問";
+    if (r.pos > 0) { s += "　つづきから（" + (r.pos + 1) + "問目）"; st.classList.add("mid"); }
+    else if (r.clears > 0) { s += "　クリア " + r.clears + "回"; st.classList.add("ok"); }
+    if (r.pos > 0 && r.clears > 0) s += "　クリア " + r.clears + "回";
+    st.textContent = s;
+    b.append(num, name, desc, st);
+    b.addEventListener("click", () => startGroup(i, false));
+    grid.appendChild(b);
+  });
+  $("totalLine").textContent = "クリアした" + APP.unitWord + "　" + cleared + " / " + APP.groups.length;
+}
+
+function show(screen) {
+  [homeScreen, playScreen, doneScreen].forEach((s) => s.classList.toggle("hidden", s !== screen));
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  renderHome();
+  show(homeScreen);
+}
+
+/* ---------- 出題 ---------- */
+function startGroup(i, fromTop) {
+  gi = i;
+  const g = APP.groups[gi];
+  const r = rec(g.id);
+  if (fromTop || r.pos >= g.items.length) r.pos = 0;
+  idx = r.pos;
+  save();
+  $("blockBadge").textContent = g.name;
+  const auto = state.mode === "auto";
+  barWrap.classList.toggle("hidden", !auto);
+  timerNum.classList.toggle("hidden", !auto);
+  nextBtn.classList.toggle("hidden", auto);
+  show(playScreen);
+  showQuestion();
+}
+
+function showQuestion() {
+  phase = "question";
+  const g = APP.groups[gi];
+  const item = g.items[idx];
+  $("progressTop").textContent = (idx + 1) + " / " + g.items.length;
+  phaseLabel.textContent = "英語で言ってみよう";
+  card.classList.remove("answer");
+  card.classList.add("question");
+  cardText.textContent = item[0];
+  cardText.lang = "ja";
+  cardJp.classList.add("hidden");
+  $("pointText").textContent = item[2];
+  $("point").classList.add("off");
+  nextBtn.textContent = "答えを見る";
+  if (state.mode === "auto") {
+    bar.classList.remove("answer-bar");
+    runTimer(Q_SEC, showAnswer);
+  }
+}
+
+function showAnswer() {
+  phase = "answer";
+  const item = APP.groups[gi].items[idx];
+  phaseLabel.textContent = "答え（声に出して言おう）";
+  card.classList.remove("question");
+  card.classList.add("answer");
+  cardText.textContent = item[1];
+  cardText.lang = "en";
+  cardJp.textContent = item[0];
+  cardJp.classList.remove("hidden");
+  $("point").classList.remove("off");
+  nextBtn.textContent = idx + 1 >= APP.groups[gi].items.length ? "おわり" : "次の問題へ";
+  if (state.mode === "auto") {
+    bar.classList.add("answer-bar");
+    runTimer(A_SEC, nextItem);
+  }
+}
+
+function nextItem() {
+  const g = APP.groups[gi];
+  const r = rec(g.id);
+  idx++;
+  if (idx >= g.items.length) {
+    r.pos = 0;
+    r.clears = (r.clears || 0) + 1;
+    save();
+    finishGroup();
+    return;
+  }
+  r.pos = idx;
+  save();
+  showQuestion();
+}
+
+function advance() {
+  if (state.mode === "auto") return;
+  if (phase === "question") showAnswer(); else nextItem();
+}
+
+function finishGroup() {
+  clearInterval(timerInterval);
+  const g = APP.groups[gi];
+  $("doneSub").textContent = "「" + g.name + "」の" + g.items.length + "問が終わりました";
+  const hasNext = gi + 1 < APP.groups.length;
+  const nb = $("nextGroupBtn");
+  nb.classList.toggle("hidden", !hasNext);
+  if (hasNext) nb.textContent = "次の" + APP.unitWord + "へ";
+  show(doneScreen);
+}
+
+function runTimer(seconds, onComplete) {
+  clearInterval(timerInterval);
+  let remaining = seconds;
+  timerNum.textContent = remaining;
+  bar.style.transition = "none";
+  bar.style.width = "100%";
+  void bar.offsetWidth;
+  bar.style.transition = "width " + seconds + "s linear";
+  bar.style.width = "0%";
+  timerInterval = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      onComplete();
+    } else {
+      timerNum.textContent = remaining;
+    }
+  }, 1000);
+}
+
+/* ---------- 操作 ---------- */
+function setMode(m) { state.mode = m; save(); renderHome(); }
+$("modeTap").addEventListener("click", () => setMode("tap"));
+$("modeAuto").addEventListener("click", () => setMode("auto"));
+$("resetBtn").addEventListener("click", () => {
+  if (confirm("この画面の記録をすべて消します。よろしいですか？")) {
+    state.g = {};
+    save();
+    renderHome();
+  }
+});
+$("backBtn").addEventListener("click", goHome);
+$("homeBtn").addEventListener("click", goHome);
+$("againBtn").addEventListener("click", () => startGroup(gi, true));
+$("nextGroupBtn").addEventListener("click", () => startGroup(gi + 1, true));
+nextBtn.addEventListener("click", advance);
+card.addEventListener("click", advance);
+document.addEventListener("keydown", (e) => {
+  if (playScreen.classList.contains("hidden")) return;
+  if (e.target === nextBtn) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); advance(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

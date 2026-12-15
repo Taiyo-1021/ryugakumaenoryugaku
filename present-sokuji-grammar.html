@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文法項目別の瞬間英作文</title>
+<style>
+  :root {
+    --q-color: #2563eb;
+    --a-color: #16a34a;
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg);
+    font-family: "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hidden { display: none !important; }
+  button { font-family: inherit; }
+
+  /* ---------- 一覧 ---------- */
+  .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 20px 64px;
+  }
+  .title {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    color: #f1f5f9;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .title span { display: inline-block; }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    max-width: 560px;
+  }
+  .mode {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 8px;
+  }
+  .mode button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mode button.on {
+    background: linear-gradient(135deg, #2563eb, #16a34a);
+    color: #fff;
+  }
+  .mode-note {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 22px;
+    min-height: 1.5em;
+  }
+  .total {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 920px;
+  }
+  button.group-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  button.group-card:hover { transform: translateY(-2px); border-color: var(--q-color); }
+  button.group-card.cleared { border-color: rgba(22,163,74,0.6); }
+  .group-name { font-size: 19px; font-weight: 800; color: #f1f5f9; line-height: 1.4; }
+  .group-num { color: #93c5fd; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+  .group-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .group-status { font-size: 13px; font-weight: 700; color: #cbd5e1; }
+  .group-status.ok { color: #4ade80; }
+  .group-status.mid { color: #93c5fd; }
+  .reset {
+    margin-top: 32px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* ---------- 出題 ---------- */
+  .screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 84px 20px 28px;
+  }
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--bg);
+    z-index: 5;
+  }
+  .back-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .progress-top {
+    color: var(--muted);
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .block-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(37,99,235,0.18);
+    border: 1px solid rgba(96,165,250,0.4);
+    color: #93c5fd;
+    font-weight: 800;
+    font-size: 13px;
+    max-width: 44vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phase-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .card {
+    width: min(90vw, 820px);
+    min-height: 38vh;
+    border-radius: 24px;
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card.question { box-shadow: 0 0 0 6px var(--q-color), 0 20px 60px rgba(0,0,0,0.35); }
+  .card.answer   { box-shadow: 0 0 0 6px var(--a-color), 0 20px 60px rgba(0,0,0,0.35); }
+  .card-inner { width: 100%; min-width: 0; }
+  .card-text {
+    font-size: clamp(22px, 4.2vw, 42px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  .card.question .card-text { color: var(--q-color); }
+  .card.answer .card-text { color: var(--a-color); }
+  .card-jp-small {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+  .point {
+    width: min(90vw, 820px);
+    margin-top: 16px;
+    background: var(--panel);
+    border-left: 5px solid var(--a-color);
+    border-radius: 12px;
+    padding: 12px 16px 14px;
+    text-align: left;
+  }
+  .point.off { visibility: hidden; }
+  .point-label {
+    display: block;
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .point-text {
+    color: #e2e8f0;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  .bar-wrap {
+    width: min(90vw, 820px);
+    height: 10px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    margin-top: 26px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    width: 100%;
+    background: var(--q-color);
+    border-radius: 6px;
+  }
+  .bar.answer-bar { background: var(--a-color); }
+  .timer-num {
+    margin-top: 14px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #e2e8f0;
+    font-variant-numeric: tabular-nums;
+    min-height: 1.3em;
+  }
+  button.big-btn {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #16a34a);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+  }
+  button.big-btn:active { transform: scale(0.97); }
+  #nextBtn { margin-top: 22px; min-width: 240px; }
+  button.sub-btn {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
+  .done-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .done-sub {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .done-btns { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+</style>
+</head>
+<body>
+
+  <!-- 一覧 -->
+  <div class="wrap" id="homeScreen">
+    <div class="title" id="homeTitle"></div>
+    <div class="sub" id="homeSub"></div>
+    <div class="mode" role="group" aria-label="進め方">
+      <button type="button" id="modeTap">自分のペースでめくる</button>
+      <button type="button" id="modeAuto">自動で進む</button>
+    </div>
+    <div class="mode-note" id="modeNote"></div>
+    <div class="total" id="totalLine"></div>
+    <div class="grid" id="grid"></div>
+    <button type="button" class="reset" id="resetBtn">記録をリセットする</button>
+  </div>
+
+  <!-- 出題 -->
+  <div class="screen hidden" id="playScreen">
+    <div class="topbar">
+      <button type="button" class="back-btn" id="backBtn">← 一覧</button>
+      <div class="progress-top" id="progressTop"></div>
+      <div class="block-badge" id="blockBadge"></div>
+    </div>
+    <div class="phase-label" id="phaseLabel"></div>
+    <div class="card question" id="card">
+      <div class="card-inner">
+        <div class="card-text" id="cardText"></div>
+        <div class="card-jp-small hidden" id="cardJp"></div>
+      </div>
+    </div>
+    <div class="point off" id="point">
+      <span class="point-label">ポイント</span>
+      <div class="point-text" id="pointText"></div>
+    </div>
+    <div class="bar-wrap hidden" id="barWrap"><div class="bar" id="bar"></div></div>
+    <div class="timer-num hidden" id="timerNum"></div>
+    <button type="button" class="big-btn" id="nextBtn"></button>
+  </div>
+
+  <!-- おわり -->
+  <div class="screen hidden" id="doneScreen">
+    <div class="done-title">お疲れさまでした！</div>
+    <div class="done-sub" id="doneSub"></div>
+    <div class="done-btns">
+      <button type="button" class="big-btn" id="nextGroupBtn"></button>
+      <button type="button" class="sub-btn" id="againBtn">もう一度</button>
+      <button type="button" class="sub-btn" id="homeBtn">一覧にもどる</button>
+    </div>
+  </div>
+
+<script>
+const APP = {
+ "key": "presentSokujiGrammar_v1",
+ "title": "文法項目別の瞬間英作文",
+ "titleLines": [
+  "文法項目別の",
+  "瞬間英作文"
+ ],
+ "sub": "単元を選んでください。全12単元・各10問（合計120問）。日本語を見て、すぐ英語で言ってみましょう。答えには一言の解説がつきます。",
+ "unitWord": "単元",
+ "groups": [
+  {
+   "id": "g01",
+   "name": "現在形",
+   "desc": "ふだんのこと・習慣を言う",
+   "items": [
+    [
+     "私は毎朝6時に起きます。",
+     "I get up at six every morning.",
+     "毎日の習慣は現在形。時刻には at。"
+    ],
+    [
+     "彼は電車で会社に行きます。",
+     "He goes to work by train.",
+     "主語が He なので動詞に s（es）をつける。「電車で」は by train。"
+    ],
+    [
+     "私は朝ごはんを食べません。",
+     "I don't eat breakfast.",
+     "現在形の否定は don't ＋動詞の原形。"
+    ],
+    [
+     "彼女は肉を食べません。",
+     "She doesn't eat meat.",
+     "主語が She なので doesn't。後ろの動詞は原形（eats にしない）。"
+    ],
+    [
+     "あなたは毎日料理をしますか？",
+     "Do you cook every day?",
+     "現在形の疑問文は Do で始める。"
+    ],
+    [
+     "彼は土曜日も働きますか？",
+     "Does he work on Saturdays too?",
+     "主語が he なので Does。後ろの動詞は原形。"
+    ],
+    [
+     "私の姉は大阪に住んでいます。",
+     "My sister lives in Osaka.",
+     "「住んでいる」は現在形で言う。主語が My sister なので lives。"
+    ],
+    [
+     "私たちはたいてい家で夕食を食べます。",
+     "We usually have dinner at home.",
+     "usually は動詞の前。「家で」は at home。"
+    ],
+    [
+     "あなたは仕事のあと何をしますか？",
+     "What do you do after work?",
+     "最初の do は疑問文を作る do、2つ目の do が「する」。"
+    ],
+    [
+     "この店は10時に開きます。",
+     "This store opens at ten.",
+     "店の営業時間など、決まっていることも現在形。"
+    ]
+   ]
+  },
+  {
+   "id": "g02",
+   "name": "不定詞・動名詞",
+   "desc": "to ＋動詞／動詞 ＋ing で「〜すること」",
+   "items": [
+    [
+     "私は海外で働きたいです。",
+     "I want to work abroad.",
+     "want to ＋動詞で「〜したい」。abroad の前に to はいらない。"
+    ],
+    [
+     "英語を話すのは楽しいです。",
+     "Speaking English is fun.",
+     "動詞の ing 形を主語にすると「〜することは」。"
+    ],
+    [
+     "牛乳を買うのを忘れました。",
+     "I forgot to buy milk.",
+     "forget to 〜 で「（するはずのことを）し忘れる」。"
+    ],
+    [
+     "彼は去年タバコをやめました。",
+     "He stopped smoking last year.",
+     "stop ＋ ing 形で「〜するのをやめる」。stop to smoke は別の意味になる。"
+    ],
+    [
+     "早起きするのは私には難しいです。",
+     "It's hard for me to get up early.",
+     "It's ＋形容詞＋ for 人 ＋ to 〜 で「（人）には〜するのが…だ」。"
+    ],
+    [
+     "何か飲むものが欲しいです。",
+     "I want something to drink.",
+     "something to drink で「何か飲むもの」。to 〜 が後ろから説明する。"
+    ],
+    [
+     "友だちに会うために駅へ行きました。",
+     "I went to the station to meet my friend.",
+     "文の後ろの to 〜 で「〜するために」（目的）。"
+    ],
+    [
+     "料理は好きですが、皿洗いは好きではありません。",
+     "I like cooking, but I don't like washing the dishes.",
+     "like の後ろは ing 形で「〜するのが好き」。「皿洗い」は wash the dishes。"
+    ],
+    [
+     "車の運転の仕方を習いたいです。",
+     "I want to learn how to drive.",
+     "how to 〜 で「〜の仕方」。"
+    ],
+    [
+     "部屋の掃除を終えました。",
+     "I finished cleaning my room.",
+     "finish の後ろは ing 形（to clean にしない）。"
+    ]
+   ]
+  },
+  {
+   "id": "g03",
+   "name": "時制（今・過去・未来）",
+   "desc": "進行形・過去形・will／be going to",
+   "items": [
+    [
+     "今、夕食を作っています。",
+     "I'm making dinner now.",
+     "今している最中のことは be ＋ ing 形。"
+    ],
+    [
+     "昨日は10時間寝ました。",
+     "I slept for ten hours yesterday.",
+     "sleep の過去形は slept。「〜時間」は for。"
+    ],
+    [
+     "彼は今、電話で話しています。",
+     "He's talking on the phone now.",
+     "「電話で話す」は talk on the phone。今のことなので ing 形。"
+    ],
+    [
+     "先週、新しい靴を買いました。",
+     "I bought new shoes last week.",
+     "buy の過去形は bought。last week があるので過去形。"
+    ],
+    [
+     "明日、母に電話します。",
+     "I'll call my mother tomorrow.",
+     "その場で決めたことや意志は will。"
+    ],
+    [
+     "来月、京都に行く予定です。",
+     "I'm going to visit Kyoto next month.",
+     "前から決めている予定は be going to。visit の後ろに to はいらない。"
+    ],
+    [
+     "電話が鳴ったとき、私はお風呂に入っていました。",
+     "I was taking a bath when the phone rang.",
+     "「〜していた（最中）」は was ＋ ing 形。そこに起きたことは過去形（rang）。"
+    ],
+    [
+     "昨日の夜は何をしましたか？",
+     "What did you do last night?",
+     "過去の疑問文は did。後ろの動詞は原形。"
+    ],
+    [
+     "彼女は今朝、会社に来ませんでした。",
+     "She didn't come to the office this morning.",
+     "過去の否定は didn't ＋動詞の原形（came にしない）。"
+    ],
+    [
+     "今夜は何を食べるつもりですか？",
+     "What are you going to eat tonight?",
+     "be going to の疑問文は be 動詞を主語の前に出す。"
+    ]
+   ]
+  },
+  {
+   "id": "g04",
+   "name": "助動詞",
+   "desc": "can／should／have to／might／must",
+   "items": [
+    [
+     "私は少しスペイン語が話せます。",
+     "I can speak a little Spanish.",
+     "can ＋動詞の原形で「〜できる」。「少し」は a little。"
+    ],
+    [
+     "もっと水を飲んだほうがいいですよ。",
+     "You should drink more water.",
+     "should は「〜したほうがいい」というやわらかいアドバイス。"
+    ],
+    [
+     "今日中にこの仕事を終えなければなりません。",
+     "I have to finish this work today.",
+     "have to は「（事情があって）〜しなければならない」。「今日中に」は today で言える。"
+    ],
+    [
+     "明日は早く起きなくてもいいです。",
+     "I don't have to get up early tomorrow.",
+     "don't have to は「〜しなくてもいい」。「してはいけない」ではない。"
+    ],
+    [
+     "彼は今日来ないかもしれません。",
+     "He might not come today.",
+     "might は「〜かもしれない」。否定は might not。"
+    ],
+    [
+     "ここで写真を撮ってはいけません。",
+     "You must not take pictures here.",
+     "must not は「〜してはいけない」（禁止）。"
+    ],
+    [
+     "窓を開けてもいいですか？",
+     "May I open the window?",
+     "May I 〜? は Can I 〜? よりていねいな許可のもらい方。"
+    ],
+    [
+     "子どものころは泳げませんでした。",
+     "I couldn't swim when I was a child.",
+     "can の過去は could。「子どものころ」は when I was a child。"
+    ],
+    [
+     "彼女は疲れているにちがいありません。",
+     "She must be tired.",
+     "must be 〜 は「〜にちがいない」という強い推測。"
+    ],
+    [
+     "来年には、もっと上手に話せるようになるでしょう。",
+     "I will be able to speak better next year.",
+     "will と can は並べられないので、will be able to を使う。"
+    ]
+   ]
+  },
+  {
+   "id": "g05",
+   "name": "比較級・最上級",
+   "desc": "〜より…／いちばん…",
+   "items": [
+    [
+     "今日は昨日より暑いです。",
+     "It's hotter today than yesterday.",
+     "短い形容詞は -er ＋ than。hot は t を重ねて hotter。"
+    ],
+    [
+     "この本はあの本よりおもしろいです。",
+     "This book is more interesting than that one.",
+     "長い形容詞は more ＋形容詞。one は book のくり返しを避ける言い方。"
+    ],
+    [
+     "弟は私より背が高いです。",
+     "My brother is taller than me.",
+     "than の後ろは、会話では me がふつう。"
+    ],
+    [
+     "彼女は私より速く走ります。",
+     "She runs faster than I do.",
+     "than I do の do は run の代わり。"
+    ],
+    [
+     "夏と冬、どちらが好きですか？",
+     "Which do you like better, summer or winter?",
+     "「どちらが好き」は Which do you like better, A or B?"
+    ],
+    [
+     "これはこの店でいちばん安いかばんです。",
+     "This is the cheapest bag in this store.",
+     "「いちばん〜」は the ＋ -est。範囲は in 〜。"
+    ],
+    [
+     "家族の中で、父がいちばん早く起きます。",
+     "My father gets up the earliest in my family.",
+     "early の最上級は earliest（y を i に変える）。"
+    ],
+    [
+     "私は彼ほど忙しくありません。",
+     "I'm not as busy as he is.",
+     "not as 〜 as … で「…ほど〜ではない」。"
+    ],
+    [
+     "今日は昨日より気分がいいです。",
+     "I feel better today than yesterday.",
+     "good / well の比較級は better。"
+    ],
+    [
+     "東京は日本でいちばん大きい都市です。",
+     "Tokyo is the biggest city in Japan.",
+     "big は g を重ねて biggest。「日本で」は in Japan。"
+    ]
+   ]
+  },
+  {
+   "id": "g06",
+   "name": "If（もし〜なら）",
+   "desc": "ありそうな話と、想像の話",
+   "items": [
+    [
+     "時間があれば、手伝います。",
+     "If I have time, I'll help you.",
+     "ありそうな話は、If の中は現在形、後ろは will。"
+    ],
+    [
+     "急げば、電車に間に合いますよ。",
+     "If you hurry, you'll catch the train.",
+     "「間に合う」は catch the train。If の中に will は入れない。"
+    ],
+    [
+     "明日晴れたら、公園に行きましょう。",
+     "If it's sunny tomorrow, let's go to the park.",
+     "明日のことでも If の中は現在形（it's）。"
+    ],
+    [
+     "疲れているなら、休んだほうがいいですよ。",
+     "If you're tired, you should get some rest.",
+     "If の後ろの文には should も使える。「休む」は get some rest。"
+    ],
+    [
+     "彼に会ったら、よろしく伝えてください。",
+     "If you see him, please say hello for me.",
+     "「よろしく伝えて」は say hello for me。"
+    ],
+    [
+     "早く着いたら、連絡します。",
+     "If I get there early, I'll text you.",
+     "「着く」は get there。text は「メッセージを送る」。"
+    ],
+    [
+     "もし私があなたなら、その仕事を受けます。",
+     "If I were you, I would take the job.",
+     "現実とちがう想像は、If ＋過去形、後ろは would。I でも were を使う。"
+    ],
+    [
+     "もっとお金があったら、大きな家を買うのに。",
+     "If I had more money, I would buy a big house.",
+     "実際はお金がない、という想像なので had と would。"
+    ],
+    [
+     "もし1か月休めたら、何をしますか？",
+     "What would you do if you had a month off?",
+     "想像の質問は What would you do if ＋過去形。"
+    ],
+    [
+     "車を持っていたら、迎えに行けるのに。",
+     "If I had a car, I could pick you up.",
+     "「〜できるのに」は could。「迎えに行く」は pick up。"
+    ]
+   ]
+  },
+  {
+   "id": "g07",
+   "name": "現在完了",
+   "desc": "have ＋過去分詞（ずっと・したことがある・もう）",
+   "items": [
+    [
+     "私はここに10年住んでいます。",
+     "I have lived here for ten years.",
+     "過去から今まで続いていることは have ＋過去分詞。期間は for。"
+    ],
+    [
+     "北海道に行ったことがありますか？",
+     "Have you ever been to Hokkaido?",
+     "「行ったことがある」は have been to。gone ではなく been。"
+    ],
+    [
+     "その映画は一度も見たことがありません。",
+     "I have never seen that movie.",
+     "「一度も〜ない」は have never ＋過去分詞。"
+    ],
+    [
+     "もう昼ごはんを食べました。",
+     "I have already had lunch.",
+     "「もう〜した」は already。have と過去分詞の間に置く。"
+    ],
+    [
+     "まだメールを送っていません。",
+     "I haven't sent the email yet.",
+     "「まだ〜していない」は haven't 〜 yet。yet は文末。"
+    ],
+    [
+     "彼とは高校のときからの知り合いです。",
+     "I have known him since high school.",
+     "「〜から（ずっと）」は since。know は進行形にしない。"
+    ],
+    [
+     "ちょうど家に着いたところです。",
+     "I have just gotten home.",
+     "「ちょうど〜したところ」は have just ＋過去分詞。イギリスでは got も使う。"
+    ],
+    [
+     "財布をなくしてしまいました。",
+     "I have lost my wallet.",
+     "なくして今も手元にない、という今につながる結果を表す。"
+    ],
+    [
+     "もうその本を読みましたか？",
+     "Have you read the book yet?",
+     "疑問文の yet は「もう」。read の過去分詞は read（発音は「レッド」）。"
+    ],
+    [
+     "どのくらい英語を勉強していますか？",
+     "How long have you studied English?",
+     "期間をたずねるときは How long have you ＋過去分詞。"
+    ]
+   ]
+  },
+  {
+   "id": "g08",
+   "name": "関係詞",
+   "desc": "who／that／where／what で説明を足す",
+   "items": [
+    [
+     "私には東京に住んでいる友だちがいます。",
+     "I have a friend who lives in Tokyo.",
+     "人を説明するときは who。who の後ろに動詞が続く。"
+    ],
+    [
+     "これは私が昨日買った本です。",
+     "This is the book that I bought yesterday.",
+     "ものを説明するときは that。「私が昨日買った」を後ろから足す。"
+    ],
+    [
+     "隣に住んでいる人はとても親切です。",
+     "The person who lives next door is very kind.",
+     "主語（The person）に who 〜 の説明がついた形。文全体の動詞は is。"
+    ],
+    [
+     "昨日見た映画はおもしろかったです。",
+     "The movie I watched yesterday was interesting.",
+     "that は省略できる。The movie ＋ I watched yesterday。"
+    ],
+    [
+     "ここは私が生まれた町です。",
+     "This is the town where I was born.",
+     "場所を説明するときは where。「生まれた」は was born。"
+    ],
+    [
+     "彼が言ったことは本当です。",
+     "What he said is true.",
+     "What 〜 で「〜なこと」。What he said が主語。"
+    ],
+    [
+     "私が欲しいのは時間です。",
+     "What I want is time.",
+     "What I want で「私が欲しいもの」。"
+    ],
+    [
+     "英語を話せる人を探しています。",
+     "I'm looking for someone who can speak English.",
+     "someone who 〜 で「〜な人」。"
+    ],
+    [
+     "私たちが初めて会った日を覚えていますか？",
+     "Do you remember the day when we first met?",
+     "時を説明するときは when。"
+    ],
+    [
+     "母が作るカレーがいちばん好きです。",
+     "I like the curry my mother makes the best.",
+     "the curry ＋ my mother makes（母が作る）。that が省略されている。"
+    ]
+   ]
+  },
+  {
+   "id": "g09",
+   "name": "受動態",
+   "desc": "be ＋過去分詞（〜される）",
+   "items": [
+    [
+     "この寺は500年前に建てられました。",
+     "This temple was built five hundred years ago.",
+     "「〜された」は was ＋過去分詞。build の過去分詞は built。"
+    ],
+    [
+     "英語は多くの国で話されています。",
+     "English is spoken in many countries.",
+     "今のことは is ＋過去分詞。speak の過去分詞は spoken。"
+    ],
+    [
+     "私の自転車が盗まれました。",
+     "My bike was stolen.",
+     "誰がしたかわからないときに受動態が便利。steal の過去分詞は stolen。"
+    ],
+    [
+     "この部屋は毎日掃除されます。",
+     "This room is cleaned every day.",
+     "習慣的に「〜される」は is ＋過去分詞。"
+    ],
+    [
+     "私はそのパーティーに招待されました。",
+     "I was invited to the party.",
+     "「〜に招待される」は be invited to 〜。"
+    ],
+    [
+     "その店は日曜日は閉まっています。",
+     "The store is closed on Sundays.",
+     "closed は「閉まっている」という状態。「毎週日曜」は on Sundays。"
+    ],
+    [
+     "この写真はどこで撮られましたか？",
+     "Where was this picture taken?",
+     "受動態の疑問文は be 動詞を主語の前に。take の過去分詞は taken。"
+    ],
+    [
+     "会議は来週開かれます。",
+     "The meeting will be held next week.",
+     "未来の受動態は will be ＋過去分詞。hold（開く）の過去分詞は held。"
+    ],
+    [
+     "この本は有名な作家によって書かれました。",
+     "This book was written by a famous writer.",
+     "「〜によって」は by。write の過去分詞は written。"
+    ],
+    [
+     "私はその知らせに驚きました。",
+     "I was surprised at the news.",
+     "「驚く」は英語では「驚かされる」be surprised と言う。"
+    ]
+   ]
+  },
+  {
+   "id": "g10",
+   "name": "間接疑問・too〜to／enough to",
+   "desc": "文の中に入る疑問文と、程度の言い方",
+   "items": [
+    [
+     "駅がどこにあるか知っていますか？",
+     "Do you know where the station is?",
+     "文の中に入る疑問は「疑問詞＋主語＋動詞」の順（where is the station にしない）。"
+    ],
+    [
+     "彼女がいつ戻るかわかりません。",
+     "I don't know when she will be back.",
+     "when の後ろは she will の順。「戻る」は be back。"
+    ],
+    [
+     "彼女がなぜ怒っているのか知りたいです。",
+     "I want to know why she is angry.",
+     "why の後ろもふつうの文の順（she is）。"
+    ],
+    [
+     "これが何なのか教えてもらえますか？",
+     "Can you tell me what this is?",
+     "what this is の順。what is this にしない。"
+    ],
+    [
+     "彼が来るかどうかわかりません。",
+     "I don't know if he will come.",
+     "「〜かどうか」は if。"
+    ],
+    [
+     "疲れすぎて料理ができません。",
+     "I'm too tired to cook.",
+     "too 〜 to … で「〜すぎて…できない」。not は入れない。"
+    ],
+    [
+     "このコーヒーは熱すぎて飲めません。",
+     "This coffee is too hot to drink.",
+     "「熱すぎて飲めない」も too 〜 to …。drink の後ろに it はいらない。"
+    ],
+    [
+     "彼はもう一人で旅行できる年齢です。",
+     "He is old enough to travel alone.",
+     "形容詞＋ enough to 〜 で「〜できるくらい…だ」。enough は形容詞の後ろ。"
+    ],
+    [
+     "何と言えばいいかわかりませんでした。",
+     "I didn't know what to say.",
+     "what to 〜 で「何を〜すればいいか」。"
+    ],
+    [
+     "どうやってそこに行ったか覚えていますか？",
+     "Do you remember how you got there?",
+     "how の後ろは you got の順。「そこに行った」は「着いた」got there で言える。"
+    ]
+   ]
+  },
+  {
+   "id": "g11",
+   "name": "仮定法（I wish／as if）",
+   "desc": "「〜だったらいいのに」「まるで〜のように」",
+   "items": [
+    [
+     "もっと時間があればいいのに。",
+     "I wish I had more time.",
+     "今の現実とちがう願いは I wish ＋過去形。"
+    ],
+    [
+     "英語が上手に話せたらいいのに。",
+     "I wish I could speak English well.",
+     "「〜できたらいいのに」は I wish I could 〜。"
+    ],
+    [
+     "彼がここにいてくれたらなあ。",
+     "I wish he were here.",
+     "I wish の中の be 動詞は、主語が he でも were がよく使われる。"
+    ],
+    [
+     "もっと早く始めていればよかった。",
+     "I wish I had started earlier.",
+     "過去への後悔は I wish ＋ had ＋過去分詞。"
+    ],
+    [
+     "彼は何でも知っているかのように話します。",
+     "He talks as if he knew everything.",
+     "as if ＋過去形で「まるで〜かのように」（実際はちがう）。"
+    ],
+    [
+     "まるで夢を見ているような気分です。",
+     "I feel as if I were dreaming.",
+     "as if の中でも、I に were を使う。"
+    ],
+    [
+     "雨が降っていなければ、出かけるのに。",
+     "If it weren't raining, I would go out.",
+     "実際は降っているので、過去形（weren't）と would で言う。"
+    ],
+    [
+     "もっと近くに住んでいたらいいのに。",
+     "I wish I lived closer.",
+     "「住んでいたら」は過去形 lived。「もっと近くに」は closer。"
+    ],
+    [
+     "あのとき彼女に話しかけていればなあ。",
+     "If only I had talked to her then.",
+     "If only 〜 は I wish より気持ちが強い言い方。過去のことなので had ＋過去分詞。"
+    ],
+    [
+     "明日が休みならいいのに。",
+     "I wish I had tomorrow off.",
+     "have 〜 off で「〜が休み」。願いなので had にする。"
+    ]
+   ]
+  },
+  {
+   "id": "g12",
+   "name": "総まとめ",
+   "desc": "現在完了進行形と、ここまでの単元のミックス",
+   "items": [
+    [
+     "私は3時間ずっと勉強しています。",
+     "I have been studying for three hours.",
+     "今も続けている動作は have been ＋ ing 形。"
+    ],
+    [
+     "今朝からずっと雨が降っています。",
+     "It has been raining since this morning.",
+     "主語が It なので has been。始まりの時点は since。"
+    ],
+    [
+     "どのくらい待っているのですか？",
+     "How long have you been waiting?",
+     "今も待っている相手に、期間を聞く形。"
+    ],
+    [
+     "私が昨日会った男性は、3か国語を話せます。",
+     "The man I met yesterday can speak three languages.",
+     "The man ＋ I met yesterday（関係詞）と can（助動詞）の組み合わせ。"
+    ],
+    [
+     "もし選べるなら、海の近くに住みたいです。",
+     "If I could choose, I would live near the sea.",
+     "想像の話は If I could 〜, I would 〜。"
+    ],
+    [
+     "これは今まで食べた中でいちばんおいしいピザです。",
+     "This is the best pizza I have ever eaten.",
+     "最上級＋ I have ever ＋過去分詞で「今まで〜した中でいちばん」。"
+    ],
+    [
+     "もっと練習すれば、上手になりますよ。",
+     "You'll get better if you practice more.",
+     "if の文は後ろに置いてもいい。if の中は現在形。"
+    ],
+    [
+     "彼が何を考えているのか、私にはわかりません。",
+     "I don't know what he is thinking.",
+     "間接疑問。what の後ろは he is の順。"
+    ],
+    [
+     "最近、健康のためにもっと歩くようにしています。",
+     "I have been trying to walk more for my health lately.",
+     "「最近ずっと〜するようにしている」は have been trying to 〜。"
+    ],
+    [
+     "英語を学んで、私の世界は広がりました。",
+     "Learning English has made my world bigger.",
+     "ing 形の主語＋現在完了＋ make A B（AをBにする）の組み合わせ。"
+    ]
+   ]
+  }
+ ]
+};
+
+const Q_SEC = 7;
+const A_SEC = 8;
+
+/* ---------- 記録（localStorage） ---------- */
+let state = { mode: "tap", g: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(APP.key) || "null");
+  if (saved && typeof saved === "object") {
+    state.mode = saved.mode === "auto" ? "auto" : "tap";
+    if (saved.g && typeof saved.g === "object") state.g = saved.g;
+  }
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem(APP.key, JSON.stringify(state)); } catch (e) {}
+}
+function rec(id) {
+  if (!state.g[id]) state.g[id] = { pos: 0, clears: 0 };
+  return state.g[id];
+}
+
+/* ---------- 要素 ---------- */
+const $ = (id) => document.getElementById(id);
+const homeScreen = $("homeScreen"), playScreen = $("playScreen"), doneScreen = $("doneScreen");
+const card = $("card"), cardText = $("cardText"), cardJp = $("cardJp");
+const bar = $("bar"), barWrap = $("barWrap"), timerNum = $("timerNum");
+const nextBtn = $("nextBtn"), phaseLabel = $("phaseLabel");
+
+let gi = 0;        // 今の場面・単元
+let idx = 0;       // 今の問題
+let phase = "question";
+let timerInterval = null;
+
+/* ---------- 一覧 ---------- */
+function renderHome() {
+  const ht = $("homeTitle");
+  ht.textContent = "";
+  APP.titleLines.forEach((t) => { const sp = document.createElement("span"); sp.textContent = t; ht.appendChild(sp); });
+  $("homeSub").textContent = APP.sub;
+  $("modeTap").classList.toggle("on", state.mode === "tap");
+  $("modeAuto").classList.toggle("on", state.mode === "auto");
+  $("modeNote").textContent = state.mode === "tap"
+    ? "日本語を見て英語を言ってから、答えをめくります。"
+    : "問題" + Q_SEC + "秒 → 答え" + A_SEC + "秒で自動的に進みます。";
+
+  const grid = $("grid");
+  grid.textContent = "";
+  let cleared = 0;
+  APP.groups.forEach((g, i) => {
+    const r = rec(g.id);
+    if (r.clears > 0) cleared++;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "group-card" + (r.clears > 0 ? " cleared" : "");
+    const num = document.createElement("span");
+    num.className = "group-num";
+    num.textContent = APP.unitWord + " " + (i + 1);
+    const name = document.createElement("span");
+    name.className = "group-name";
+    name.textContent = g.name;
+    const desc = document.createElement("span");
+    desc.className = "group-desc";
+    desc.textContent = g.desc;
+    const st = document.createElement("span");
+    st.className = "group-status";
+    let s = g.items.length + "問";
+    if (r.pos > 0) { s += "　つづきから（" + (r.pos + 1) + "問目）"; st.classList.add("mid"); }
+    else if (r.clears > 0) { s += "　クリア " + r.clears + "回"; st.classList.add("ok"); }
+    if (r.pos > 0 && r.clears > 0) s += "　クリア " + r.clears + "回";
+    st.textContent = s;
+    b.append(num, name, desc, st);
+    b.addEventListener("click", () => startGroup(i, false));
+    grid.appendChild(b);
+  });
+  $("totalLine").textContent = "クリアした" + APP.unitWord + "　" + cleared + " / " + APP.groups.length;
+}
+
+function show(screen) {
+  [homeScreen, playScreen, doneScreen].forEach((s) => s.classList.toggle("hidden", s !== screen));
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  renderHome();
+  show(homeScreen);
+}
+
+/* ---------- 出題 ---------- */
+function startGroup(i, fromTop) {
+  gi = i;
+  const g = APP.groups[gi];
+  const r = rec(g.id);
+  if (fromTop || r.pos >= g.items.length) r.pos = 0;
+  idx = r.pos;
+  save();
+  $("blockBadge").textContent = g.name;
+  const auto = state.mode === "auto";
+  barWrap.classList.toggle("hidden", !auto);
+  timerNum.classList.toggle("hidden", !auto);
+  nextBtn.classList.toggle("hidden", auto);
+  show(playScreen);
+  showQuestion();
+}
+
+function showQuestion() {
+  phase = "question";
+  const g = APP.groups[gi];
+  const item = g.items[idx];
+  $("progressTop").textContent = (idx + 1) + " / " + g.items.length;
+  phaseLabel.textContent = "英語で言ってみよう";
+  card.classList.remove("answer");
+  card.classList.add("question");
+  cardText.textContent = item[0];
+  cardText.lang = "ja";
+  cardJp.classList.add("hidden");
+  $("pointText").textContent = item[2];
+  $("point").classList.add("off");
+  nextBtn.textContent = "答えを見る";
+  if (state.mode === "auto") {
+    bar.classList.remove("answer-bar");
+    runTimer(Q_SEC, showAnswer);
+  }
+}
+
+function showAnswer() {
+  phase = "answer";
+  const item = APP.groups[gi].items[idx];
+  phaseLabel.textContent = "答え（声に出して言おう）";
+  card.classList.remove("question");
+  card.classList.add("answer");
+  cardText.textContent = item[1];
+  cardText.lang = "en";
+  cardJp.textContent = item[0];
+  cardJp.classList.remove("hidden");
+  $("point").classList.remove("off");
+  nextBtn.textContent = idx + 1 >= APP.groups[gi].items.length ? "おわり" : "次の問題へ";
+  if (state.mode === "auto") {
+    bar.classList.add("answer-bar");
+    runTimer(A_SEC, nextItem);
+  }
+}
+
+function nextItem() {
+  const g = APP.groups[gi];
+  const r = rec(g.id);
+  idx++;
+  if (idx >= g.items.length) {
+    r.pos = 0;
+    r.clears = (r.clears || 0) + 1;
+    save();
+    finishGroup();
+    return;
+  }
+  r.pos = idx;
+  save();
+  showQuestion();
+}
+
+function advance() {
+  if (state.mode === "auto") return;
+  if (phase === "question") showAnswer(); else nextItem();
+}
+
+function finishGroup() {
+  clearInterval(timerInterval);
+  const g = APP.groups[gi];
+  $("doneSub").textContent = "「" + g.name + "」の" + g.items.length + "問が終わりました";
+  const hasNext = gi + 1 < APP.groups.length;
+  const nb = $("nextGroupBtn");
+  nb.classList.toggle("hidden", !hasNext);
+  if (hasNext) nb.textContent = "次の" + APP.unitWord + "へ";
+  show(doneScreen);
+}
+
+function runTimer(seconds, onComplete) {
+  clearInterval(timerInterval);
+  let remaining = seconds;
+  timerNum.textContent = remaining;
+  bar.style.transition = "none";
+  bar.style.width = "100%";
+  void bar.offsetWidth;
+  bar.style.transition = "width " + seconds + "s linear";
+  bar.style.width = "0%";
+  timerInterval = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      onComplete();
+    } else {
+      timerNum.textContent = remaining;
+    }
+  }, 1000);
+}
+
+/* ---------- 操作 ---------- */
+function setMode(m) { state.mode = m; save(); renderHome(); }
+$("modeTap").addEventListener("click", () => setMode("tap"));
+$("modeAuto").addEventListener("click", () => setMode("auto"));
+$("resetBtn").addEventListener("click", () => {
+  if (confirm("この画面の記録をすべて消します。よろしいですか？")) {
+    state.g = {};
+    save();
+    renderHome();
+  }
+});
+$("backBtn").addEventListener("click", goHome);
+$("homeBtn").addEventListener("click", goHome);
+$("againBtn").addEventListener("click", () => startGroup(gi, true));
+$("nextGroupBtn").addEventListener("click", () => startGroup(gi + 1, true));
+nextBtn.addEventListener("click", advance);
+card.addEventListener("click", advance);
+document.addEventListener("keydown", (e) => {
+  if (playScreen.classList.contains("hidden")) return;
+  if (e.target === nextBtn) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); advance(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>
