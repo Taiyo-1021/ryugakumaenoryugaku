@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Day4 最後のワーク</title>
+<style>
+  :root{ --red:#c0392b; --green:#1e8449; --gray:#8a8f98; --bg:#f7f3ee; --text:#1f2937; --blue:#dbe9f7; --blue2:#6b93c4; }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;padding:20px 16px 40px;}
+  .card{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  h1{font-size:1.3rem;margin:0 0 16px;text-align:center;}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .top .n{font-size:.8rem;color:var(--gray);font-weight:bold;white-space:nowrap;}
+  .dots{display:flex;gap:6px;flex:1;}
+  .dots span{flex:1;height:6px;border-radius:3px;background:#eee;}
+  .dots span.on{background:var(--red);}
+  /* 問題：言い換えトレーニングのPDFと同じ形（左に言葉、右にAさん・Bさん） */
+  .qbox{display:flex;border:1px solid var(--blue2);border-radius:12px;overflow:hidden;}
+  .qword{background:var(--blue);width:30%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.05rem;padding:10px 6px;text-align:center;}
+  .qbody{flex:1;padding:12px 12px 14px;font-size:.95rem;line-height:1.55;}
+  .who{font-size:.78rem;color:var(--gray);font-weight:bold;}
+  .ja{font-weight:bold;}
+  .en{font-weight:bold;font-family:"Segoe UI",Arial,sans-serif;font-size:.92rem;margin-bottom:10px;}
+  .target{color:var(--red);border-bottom:3px solid var(--red);}
+  .blank{color:var(--gray);font-weight:bold;letter-spacing:.1em;}
+  .q{font-weight:bold;font-size:1.05rem;margin:24px 0 10px;text-align:center;}
+  .sub{text-align:center;color:var(--gray);font-size:.82rem;margin:-4px 0 10px;}
+  input.txt, textarea.txt{width:100%;padding:14px;font-size:1.05rem;border:2px solid #e2e2e2;border-radius:12px;font-family:inherit;}
+  input.txt{text-align:center;}
+  textarea.txt{min-height:90px;resize:vertical;}
+  .txt:focus{outline:none;border-color:var(--red);}
+  .err{color:var(--red);font-size:.85rem;margin-top:6px;min-height:1.2em;text-align:center;}
+  .big{width:100%;padding:15px;font-size:1.05rem;font-weight:bold;border:none;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;margin-top:10px;font-family:inherit;}
+  .link{display:block;margin:12px auto 0;border:none;background:none;color:var(--gray);font-size:.88rem;text-decoration:underline;cursor:pointer;font-family:inherit;}
+  .hint{background:#fffaf0;border:1px solid #f3dfb2;border-radius:10px;padding:10px 12px;font-size:.92rem;line-height:1.7;margin-top:10px;}
+  .hint b{display:block;font-size:.8rem;color:#b9770e;margin-bottom:2px;}
+  .mine{text-align:center;color:var(--gray);font-size:.95rem;margin-top:20px;}
+  .mine b{color:var(--text);}
+  .answer{text-align:center;font-size:1.15rem;font-weight:bold;margin:6px 0 0;white-space:pre-wrap;}
+  .kon{margin-top:22px;background:#eef7f1;border-radius:12px;padding:14px;text-align:center;font-size:.95rem;line-height:1.7;}
+  .kon b{color:var(--green);}
+  textarea.out{width:100%;min-height:240px;padding:10px;font-size:.85rem;border:1px solid #e2e2e2;border-radius:10px;font-family:inherit;background:#fafafa;}
+  .flow{list-style:none;padding:0;margin:0 0 8px;}
+  .flow li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:1rem;}
+  .flow b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:.9rem;flex:none;}
+  .center{text-align:center;}
+
+  .lead{text-align:center;color:var(--gray);font-size:.9rem;line-height:1.7;margin:-6px 0 6px;}
+  .fld{margin-top:22px;}
+  .fld label{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:1rem;margin-bottom:8px;}
+  .fld label b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:.9rem;flex:none;}
+  .fld .note{color:var(--gray);font-size:.82rem;line-height:1.6;margin:-2px 0 8px 38px;}
+  textarea.txt{min-height:76px;text-align:left;}
+  textarea.txt.tall{min-height:130px;}
+  .txt.bad{border-color:var(--red);background:#fff6f5;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY = "spartan-day4-work";
+let d = { ja:"", en:"", kanso:"" };
+try { Object.assign(d, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} };
+const app = $("app");
+
+function form(){
+  app.innerHTML = `<div class="card"><h1>Day4 最後のワーク</h1>
+    <p class="lead">初日にオープンチャットに送った一言に、<br>もう一度挑戦します。単語は調べなくてOK</p>
+    <div class="fld"><label for="ja"><b>1</b>初日に送った一言（日本語のまま）</label>
+      <textarea class="txt" id="ja" placeholder="例）今日の飲み会、行くのめんどくさいわ">${esc(d.ja)}</textarea></div>
+    <div class="fld"><label for="en"><b>2</b>自分で考えた英語</label>
+      <div class="note">初日に返ってきた英語と違っていても大丈夫です</div>
+      <textarea class="txt" id="en" lang="en" autocapitalize="sentences" placeholder="言い換えや鳥の視点を使って、英語で">${esc(d.en)}</textarea></div>
+    <div class="fld"><label for="kanso"><b>3</b>4日間の感想</label>
+      <div class="note">合宿を通して感じたこと、学んだことを自由に</div>
+      <textarea class="txt tall" id="kanso">${esc(d.kanso)}</textarea></div>
+    <div class="err" id="msg"></div>
+    <button class="big" id="make">送る文章を作る</button></div>`;
+  ["ja","en","kanso"].forEach(k => $(k).addEventListener("input", e => { d[k] = e.target.value; e.target.classList.remove("bad"); $("msg").textContent = ""; save(); }));
+  $("make").onclick = () => {
+    const empty = ["ja","en","kanso"].filter(k => !d[k].trim());
+    if (empty.length){ empty.forEach(k => $(k).classList.add("bad")); $("msg").textContent = "まだ書いていない欄があります"; $(empty[0]).focus(); return; }
+    done();
+  };
+  window.scrollTo(0,0);
+}
+function done(){
+  const t = `【Day4 最後のワーク】\n\n初日に送った一言：\n${d.ja.trim()}\n\n自分で考えた英語：\n${d.en.trim()}\n\n4日間の感想：\n${d.kanso.trim()}\n`;
+  app.innerHTML = `<div class="card"><h1>できました！</h1>
+    <p class="center" style="margin:0 0 12px">コピーして、オープンチャットに送ってね<br><span style="color:var(--gray);font-size:.88rem">KONが確認して、フィードバックを返します</span></p>
+    <textarea class="out" id="out" readonly>${esc(t)}</textarea>
+    <div class="err" id="msg" style="color:var(--green)"></div>
+    <button class="big" id="copy">コピーする</button>
+    <button class="link" id="again">答えを書き直す</button></div>`;
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(t); } catch(e){ $("out").select(); document.execCommand("copy"); } $("msg").textContent = "コピーしました"; };
+  $("again").onclick = form;
+  window.scrollTo(0,0);
+}
+form();
+</script>
+</body>
+</html>
