@@ -1645,6 +1645,77 @@ WEEKS["アドバンス Week9"] = {
   }
 };
 
+// アドバンス Week11（Day71〜75 学校や暮らしの選択）。テーマは今週の教材と同じで、今週の型「意見と理由 → 反対側の見方」と Week11 の文法を自然に使えるかを見る
+const ADV11_UNITS = [
+  { name: "意見と理由 → 反対側の見方（今週の型）", week: "型", ex: "I think it's a good idea because … On the other hand, …" },
+  { name: "I wish／If only（願い・後悔）", week: "D71", ex: "I wish I could study abroad someday." },
+  { name: "疑問詞＋to不定詞", week: "D71", ex: "I don't know what to prepare first." },
+  { name: "助動詞の使い分け（may／have to／should など）", week: "D72", ex: "Students may work, but they have to keep their grades up." },
+  { name: "without／otherwise（ifを使わない仮定）", week: "D72", ex: "Without this job, I couldn't pay my phone bill." },
+  { name: "as ～ as／not as ～ as", week: "D73", ex: "Uniforms are not as comfortable as casual clothes." },
+  { name: "倍数・分数の比較", week: "D73", ex: "This uniform costs three times as much as a T-shirt." },
+  { name: "as if の仮定法", week: "D74", ex: "It feels as if time moves more slowly here." },
+  { name: "比較級＋than any other／than all the others", week: "D74", ex: "Tokyo is busier than any other city in Japan." },
+  { name: "現在完了進行形", week: "D75", ex: "I have been practicing tennis for three years." },
+  { name: "whether（〜かどうか・論点を示す）", week: "D75", ex: "The question is whether sports are necessary for everyone." }
+];
+WEEKS["アドバンス Week11"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "学校や暮らしの選択（留学・アルバイト・制服・都会と田舎・スポーツ）について、意見と理由を言い、反対側の見方にも触れる。Week11 の文法（I wish／If only・疑問詞＋to不定詞・助動詞の使い分け・without／otherwise・as ～ as・倍数の比較・as if・比較級＋than any other・現在完了進行形・whether）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "留学できたらいいのにと思います。でも、何を準備すればいいのかわかりません。", target: "① I wish（今の願い） ② 疑問詞＋to不定詞", en: "I wish I could study abroad. But I don't know what to prepare.", points: 2 },
+    { jp: "生徒はアルバイトをしてもいいけど、成績は保たなければなりません。このバイトがなければ、私はスマホ代を払えないでしょう。", target: "① 助動詞の使い分け（may／have to） ② without（ifを使わない仮定）", en: "Students may work part-time, but they have to keep their grades up. Without this job, I couldn't pay my phone bill.", points: 2 },
+    { jp: "アルバイトは時間を決めてやるべきです。そうしないと、勉強する時間がなくなります。もっと自由な時間があればなあ。", target: "① otherwise ② If only", en: "We should set a time limit for part-time work. Otherwise, we won't have time to study. If only I had more free time.", points: 2 },
+    { jp: "制服は私服ほど快適ではありません。それに、制服はTシャツの3倍の値段がします。", target: "① not as ～ as ② 倍数の比較（three times as ～ as）", en: "Uniforms are not as comfortable as casual clothes. Also, a uniform costs three times as much as a T-shirt.", points: 2 },
+    { jp: "田舎の生活は都会の生活と同じくらい楽しいです。田舎では、まるで時間がゆっくり流れているように感じます。", target: "① as ～ as ② as if", en: "Life in the countryside is as fun as life in the city. In the countryside, it feels as if time moves more slowly.", points: 2 },
+    { jp: "東京は日本の他のどの都市よりもにぎやかです。問題は、あなたがそこに住みたいかどうかです。", target: "① 比較級＋than any other ② whether（論点を示す）", en: "Tokyo is busier than any other city in Japan. The question is whether you want to live there.", points: 2 },
+    { jp: "私は3年間ずっとテニスを練習しています。もっと早く始めていればよかったです。", target: "① 現在完了進行形 ② I wish＋had＋過去分詞（過去の後悔）", en: "I have been practicing tennis for three years. I wish I had started earlier.", points: 2 },
+    { jp: "スポーツがすべての生徒に必要かどうかはわかりません。でも、スポーツがなかったら、私はこんなに友達を作れなかったでしょう。", target: "① whether（〜かどうか） ② without（過去の仮定）", en: "I'm not sure whether sports are necessary for every student. But without sports, I couldn't have made so many friends.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "留学は良い経験になると思います。自立できるようになるからです。", en: "I think studying abroad is a good experience because it helps us become independent." },
+    { jp: "英語がもっと上手に話せたらいいのに。", en: "I wish I could speak English better." },
+    { jp: "生徒はアルバイトより勉強を優先しなければなりません。", en: "Students have to put studying before part-time work." },
+    { jp: "早く寝なさい。そうしないと、明日起きられないよ。", en: "Go to bed early. Otherwise, you won't be able to get up tomorrow." },
+    { jp: "制服は、思っていたほど不便ではありません。", en: "Uniforms are not as inconvenient as I thought." },
+    { jp: "都会の家賃は、田舎の2倍の高さです。", en: "Rent in the city is twice as high as in the countryside." },
+    { jp: "都会は便利です。一方で、とても混んでいます。", en: "The city is convenient. On the other hand, it is very crowded." },
+    { jp: "彼はまるでプロのようにサッカーをします。", en: "He plays soccer as if he were a professional." },
+    { jp: "私は5年間ずっとサッカーをしています。", en: "I have been playing soccer for five years." },
+    { jp: "問題は、部活が本当に必要かどうかです。", en: "The question is whether club activities are really necessary." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week11-kakunin-ai.html",
+    questions: [
+      { q: "Do you think studying abroad is a good experience for students?", aim: "意見と理由→反対側・I wish／疑問詞＋to不定詞" },
+      { q: "Should high school students have part-time jobs?", aim: "助動詞の使い分け・without／otherwise" },
+      { q: "Do you think students should wear school uniforms?", aim: "as ～ as／not as ～ as・倍数の比較" },
+      { q: "Would you rather live in a big city or in the countryside?", aim: "as if・比較級＋than any other" },
+      { q: "Do you think playing sports helps build character?", aim: "現在完了進行形・whether" }
+    ],
+    units: ADV11_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "意見と理由を言う", detail: "最初に I think … because … などで、自分の意見と理由をはっきり言う" },
+    { title: "反対側の見方に触れる", detail: "On the other hand / That being said / However で、反対側の見方にも一言触れる" },
+    { title: "今週の文法を入れる", detail: "I wish・without・as ～ as・as if・現在完了進行形・whether など、Week11 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What do you think? などで相手の意見を聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV11_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
