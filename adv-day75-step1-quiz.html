@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Advanced 復習テスト</title>
+<style>
+  :root{
+    --blue:#a38200;
+    --blue-dark:#806600;
+    --green:#16a34a;
+    --red:#dc2626;
+    --gray:#6b7280;
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --text:#1f2937;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+  }
+  #app{
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    padding:20px 16px 40px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:24px 20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  }
+  h1{
+    font-size:1.4rem;
+    margin:0 0 8px;
+  }
+  h2{
+    font-size:1.1rem;
+    margin:0 0 12px;
+  }
+  p{
+    line-height:1.6;
+  }
+  .muted{color:var(--gray);font-size:0.9rem;}
+
+  /* start screen */
+  #start-screen ul{
+    padding-left:1.2em;
+    line-height:1.8;
+    color:var(--text);
+  }
+  .big-btn{
+    width:100%;
+    padding:16px;
+    font-size:1.1rem;
+    font-weight:bold;
+    border:none;
+    border-radius:12px;
+    background:var(--blue);
+    color:#fff;
+    cursor:pointer;
+    margin-top:20px;
+    transition:background 0.15s;
+  }
+  .big-btn:active{background:var(--blue-dark);}
+  .big-btn:disabled{background:#9ca3af;cursor:not-allowed;}
+
+  /* progress */
+  .progress-wrap{
+    margin-bottom:16px;
+  }
+  .progress-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.85rem;
+    color:var(--gray);
+    margin-bottom:6px;
+  }
+  .progress-bar-bg{
+    width:100%;
+    height:8px;
+    background:#e5e7eb;
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .progress-bar-fill{
+    height:100%;
+    background:var(--blue);
+    transition:width 0.2s;
+  }
+  .timer-bar-bg{
+    width:100%;
+    height:5px;
+    background:#e5e7eb;
+    border-radius:3px;
+    overflow:hidden;
+    margin-top:8px;
+  }
+  .timer-bar-fill{
+    height:100%;
+    background:var(--green);
+    transition:width 1s linear;
+  }
+  .section-tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:bold;
+    padding:3px 10px;
+    border-radius:999px;
+    margin-bottom:10px;
+    color:#fff;
+  }
+  .tag-pattern{background:#7c3aed;}
+  .tag-chunk{background:#16a34a;}
+  .tag-grammar{background:#ea580c;}
+  .day-tag{
+    display:inline-block;
+    font-size:0.7rem;
+    font-weight:bold;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-left:6px;
+    background:#e5e7eb;
+    color:var(--gray);
+  }
+
+  .question-text{
+    font-size:1.15rem;
+    line-height:1.7;
+    margin:0 0 20px;
+    white-space:pre-wrap;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .option-btn{
+    text-align:left;
+    padding:16px;
+    font-size:1rem;
+    border:2px solid #e5e7eb;
+    border-radius:12px;
+    background:#fff;
+    cursor:pointer;
+    transition:border-color 0.15s, background 0.15s;
+    line-height:1.5;
+  }
+  .option-btn:active{background:#f3f4f6;}
+  .option-btn.selected-correct{
+    border-color:var(--green);
+    background:#f0fdf4;
+  }
+  .option-btn.selected-wrong{
+    border-color:var(--red);
+    background:#fef2f2;
+  }
+  .option-btn.reveal-correct{
+    border-color:var(--green);
+    background:#f0fdf4;
+  }
+  .option-btn:disabled{cursor:default;}
+
+  .feedback-box{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+  .feedback-correct{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;}
+  .feedback-wrong{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;}
+
+  /* result screen */
+  .score-circle{
+    text-align:center;
+    margin:10px 0 24px;
+  }
+  .score-num{
+    font-size:2.6rem;
+    font-weight:bold;
+    color:var(--blue);
+  }
+  .score-sub{
+    color:var(--gray);
+    font-size:0.95rem;
+  }
+  .result-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:16px;
+  }
+  .result-item-correct{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    background:#f0fdf4;
+    border-radius:10px;
+    font-size:0.9rem;
+    color:#166534;
+  }
+  .result-item-correct .mark{font-weight:bold;font-size:1.1rem;}
+  .result-item-wrong{
+    padding:14px 16px;
+    background:#fef2f2;
+    border:1px solid #fecaca;
+    border-radius:12px;
+  }
+  .result-item-wrong .q-num{
+    font-weight:bold;
+    color:var(--red);
+    margin-bottom:6px;
+    font-size:0.9rem;
+  }
+  .result-item-wrong .q-text{
+    margin:0 0 10px;
+    font-size:0.98rem;
+    line-height:1.6;
+    white-space:pre-wrap;
+  }
+  .answer-row{
+    font-size:0.9rem;
+    margin:4px 0;
+  }
+  .answer-row .label{
+    color:var(--gray);
+    margin-right:4px;
+  }
+  .your-answer{color:var(--red);font-weight:bold;}
+  .correct-answer{color:var(--green);font-weight:bold;}
+  .explain-box{
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px dashed #fecaca;
+    font-size:0.88rem;
+    color:#7f1d1d;
+    line-height:1.6;
+  }
+  .retry-btn{
+    margin-top:24px;
+  }
+  .copy-btn{
+    background:var(--green);
+    margin-top:16px;
+  }
+  .copy-btn:active{
+    background:#128a45;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const QUESTIONS = [
+  // ---- チャンク問題（10問：Day73 5問 ＋ Day74 5問） ----
+  { id:1, day:73, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「大切なのは、生徒が学校で居心地よく感じるかどうかだ」",
+    options:["What matters is whether students feel comfortable at school.", "What matters is whether do students feel comfortable at school.", "What matter is whether students feel comfortable at school."], correct:0,
+    explanation:"What matters は単数扱い。whether の後ろは「主語＋動詞」の順。" },
+  { id:2, day:73, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「ひとつの欠点として考えられるのは、制服が自己表現を制限することだ」",
+    options:["One possible drawback is that uniforms limit self-expression.", "One possible drawback are that uniforms limit self-expression.", "One possible drawback is that uniforms limits self-expression."], correct:0,
+    explanation:"主語は One possible drawback なので is。uniforms は複数なので limit。" },
+  { id:3, day:73, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「ある程度は、制服が同調圧力を減らすことに賛成だ」",
+    options:["To some extent, I agree that uniforms reduce peer pressure.", "In some extent, I agree that uniforms reduce peer pressure.", "To some extent, I agree with that uniforms reduce peer pressure."], correct:0,
+    explanation:"「ある程度」は to some extent。agree that＋文（with はいらない）。" },
+  { id:4, day:73, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「厳しい服装規定は、授業中に気が散ることを減らす傾向がある」",
+    options:["A strict dress code tends to reduce distractions in class.", "A strict dress code tends reducing distractions in class.", "A strict dress code is tend to reduce distractions in class."], correct:0,
+    explanation:"tend to＋動詞の原形。tend は動詞なので be はいらない。" },
+  { id:5, day:73, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「学校によって、制服のルールは大きく違うことがある」",
+    options:["Depending on the school, rules about uniforms can vary a lot.", "Depend on the school, rules about uniforms can vary a lot.", "Depending the school, rules about uniforms can vary a lot."], correct:0,
+    explanation:"「～によって」は Depending on ～。on を忘れない。" },
+  { id:6, day:74, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「便利さの点では、都市に明らかな利点がある」",
+    options:["In terms of convenience, the city has a clear advantage.", "In term of convenience, the city has a clear advantage.", "In terms with convenience, the city has a clear advantage."], correct:0,
+    explanation:"「～の点では」は in terms of（terms は複数形）。" },
+  { id:7, day:74, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「それは結局、どんな生活スタイルが好きかの問題だ」",
+    options:["It comes down to what kind of lifestyle you prefer.", "It comes down to what kind of lifestyle do you prefer.", "It comes down what kind of lifestyle you prefer."], correct:0,
+    explanation:"come down to ～ の to を忘れない。what の後ろは「主語＋動詞」の順。" },
+  { id:8, day:74, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「都市に住むことが、必ずしも心の健康に良いわけではない」",
+    options:["Living in the city is not necessarily better for your mental health.", "Live in the city is not necessarily better for your mental health.", "Living in the city is necessarily not better for your mental health."], correct:0,
+    explanation:"主語に動詞を使うなら -ing形。「必ずしも～ではない」は not necessarily の順。" },
+  { id:9, day:74, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「もし選ぶとしたら、自然に近い静かな町を選ぶだろう」",
+    options:["If I were to choose, I would pick a quiet town near nature.", "If I were to choose, I will pick a quiet town near nature.", "If I were to choose, I would picked a quiet town near nature."], correct:0,
+    explanation:"If I were to ～, I would＋動詞の原形。" },
+  { id:10, day:74, type:"chunk",
+    question:"次の意味になる正しいチャンクはどれ？（チャンク表より）\n「この街は、私が住んだ他のどの場所よりも多くの機会がある」",
+    options:["This city offers more opportunities than any other place I've lived.", "This city offers more opportunities than any other places I've lived.", "This city offers most opportunities than any other place I've lived."], correct:0,
+    explanation:"比較級＋than any other＋単数名詞。" },
+  // ---- 文法問題（10問：Day73 5問 ＋ Day74 5問） ----
+  { id:11, day:73, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「制服は私服ほど快適ではない。」\nUniforms are not as (　) as casual clothes.",
+    options:["comfortable", "more comfortable", "most comfortable"], correct:0,
+    explanation:"as ～ as の間は形容詞のもとの形（原級）。" },
+  { id:12, day:73, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「この学校はあの学校と同じくらい古い。」\nThis school is (　) old as that one.",
+    options:["as", "so", "more"], correct:0,
+    explanation:"「同じくらい～」は as ～ as。" },
+  { id:13, day:73, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「この制服はTシャツの3倍の値段がする。」\nThis uniform costs three times (　) much as a T-shirt.",
+    options:["as", "more", "so"], correct:0,
+    explanation:"「～倍」は X times as ～ as。" },
+  { id:14, day:73, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「この部屋はあの部屋の半分の広さだ。」\nThis room is (　) as large as that one.",
+    options:["half", "half times", "a half of"], correct:0,
+    explanation:"「半分」は half as ～ as。" },
+  { id:15, day:73, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「兄は私の2倍の本を持っている。」\nMy brother has (　) as many books as I do.",
+    options:["twice", "two times more", "double times"], correct:0,
+    explanation:"「2倍」は twice as ～ as。" },
+  { id:16, day:74, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「彼はまるで何でも知っているかのように話す。」\nHe talks as if he (　) everything.",
+    options:["knew", "know", "has known"], correct:0,
+    explanation:"事実とちがう「まるで～のように」は as if＋過去形。" },
+  { id:17, day:74, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「彼女はまるで幽霊を見たかのような顔をしていた。」\nShe looked as if she (　) a ghost.",
+    options:["had seen", "has seen", "sees"], correct:0,
+    explanation:"それより前のことは as if＋had＋過去分詞。" },
+  { id:18, day:74, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「東京は日本の他のどの都市よりも忙しい。」\nTokyo is busier than any other (　) in Japan.",
+    options:["city", "cities", "the city"], correct:0,
+    explanation:"than any other の後ろは単数名詞。" },
+  { id:19, day:74, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「富士山は日本の他のどの山よりも高い。」\nMt. Fuji is (　) than any other mountain in Japan.",
+    options:["higher", "highest", "more high"], correct:0,
+    explanation:"than any other の前は比較級。" },
+  { id:20, day:74, type:"grammar",
+    question:"（　）に入る正しいものはどれ？\n「彼はクラスの他の全員よりも速く走る。」\nHe runs faster than (　) in his class.",
+    options:["all the others", "any other students", "all the other"], correct:0,
+    explanation:"「他の全員」は all the others。any other なら単数（any other student）。" },
+];
+
+const TYPE_LABEL = { chunk:"チャンク", pattern:"文型", grammar:"文法" };
+const TYPE_TAGCLASS = { chunk:"tag-chunk", pattern:"tag-pattern", grammar:"tag-grammar" };
+
+const DAYS = Array.from(new Set(QUESTIONS.map(q => q.day))).sort((a,b)=>a-b);
+const DAY_LABEL = DAYS.map(d => "Day" + d).join("・");
+const CHUNK_COUNT = QUESTIONS.filter(q => q.type === "chunk").length;
+const PATTERN_COUNT = QUESTIONS.filter(q => q.type === "pattern").length;
+const GRAMMAR_COUNT = QUESTIONS.filter(q => q.type === "grammar").length;
+const TYPE_SUMMARY = [["チャンク問題", CHUNK_COUNT], ["文型判定問題", PATTERN_COUNT], ["文法問題", GRAMMAR_COUNT]]
+  .filter(([, n]) => n > 0);
+
+const TIME_PER_Q = 40; // seconds, visual only
+
+let state = {
+  screen: "start", // start | quiz | result
+  quizOrder: [],
+  current: 0,
+  answers: [], // { selected, isCorrect }
+  locked: false,
+  timeLeft: TIME_PER_Q,
+  timerId: null,
+};
+
+const app = document.getElementById("app");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function shuffleOptions(q){
+  const idxs = shuffle(q.options.map((_, i) => i));
+  return { ...q, options: idxs.map(i => q.options[i]), correct: idxs.indexOf(q.correct) };
+}
+
+function buildQuizOrder(){
+  const chunkQs = shuffle(QUESTIONS.filter(q => q.type === "chunk"));
+  const patternQs = shuffle(QUESTIONS.filter(q => q.type === "pattern"));
+  const grammarQs = shuffle(QUESTIONS.filter(q => q.type === "grammar"));
+  return [...chunkQs, ...patternQs, ...grammarQs].map(shuffleOptions);
+}
+
+function render(){
+  if(state.screen === "start") renderStart();
+  else if(state.screen === "quiz") renderQuiz();
+  else renderResult();
+}
+
+function renderStart(){
+  app.innerHTML = `
+    <div class="card" id="start-screen">
+      <h1>Advanced ${DAY_LABEL} STEP1 復習テスト</h1>
+      <p class="muted">教材に取り組んだ翌日に受けるテストです。${DAYS.length > 1 ? "直近2日分" : "前回"}（${DAY_LABEL}）の${TYPE_SUMMARY.map(([l]) => l.replace(/判定?問題$|問題$/, "")).join("・")}が身についているか確認します。</p>
+      <ul>
+        <li>${TYPE_SUMMARY.map(([l, n]) => l + " " + n + "問").join(" → ")} の順（合計${QUESTIONS.length}問・約10分）</li>
+        <li>1問ずつ進み、選んだらすぐ次に進みます</li>
+        <li>前の問題には戻れません</li>
+        <li>終了後、間違えた問題だけ解説つきで確認できます</li>
+      </ul>
+      <button class="big-btn" id="start-btn">テストを始める</button>
+    </div>
+  `;
+  document.getElementById("start-btn").onclick = () => {
+    state.screen = "quiz";
+    state.quizOrder = buildQuizOrder();
+    state.current = 0;
+    state.answers = [];
+    startQuestion();
+  };
+}
+
+function startQuestion(){
+  state.locked = false;
+  state.timeLeft = TIME_PER_Q;
+  clearInterval(state.timerId);
+  render();
+  state.timerId = setInterval(()=>{
+    state.timeLeft--;
+    updateTimerBar();
+    if(state.timeLeft <= 0){
+      clearInterval(state.timerId);
+    }
+  }, 1000);
+}
+
+function updateTimerBar(){
+  const fill = document.getElementById("timer-bar-fill");
+  const label = document.getElementById("timer-label");
+  if(!fill) return;
+  const pct = Math.max(0, (state.timeLeft / TIME_PER_Q) * 100);
+  fill.style.width = pct + "%";
+  if(label) label.textContent = Math.max(0, state.timeLeft) + "秒";
+}
+
+function renderQuiz(){
+  const q = state.quizOrder[state.current];
+  const total = state.quizOrder.length;
+  const idx = state.current + 1;
+
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>問題 ${idx} / ${total}</span>
+        <span id="timer-label">${state.timeLeft}秒</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width:${(state.current/total)*100}%"></div>
+      </div>
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" id="timer-bar-fill" style="width:100%"></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="section-tag ${TYPE_TAGCLASS[q.type]}">${TYPE_LABEL[q.type]}</span>
+      <p class="question-text">${escapeHtml(q.question)}</p>
+      <div class="options" id="options"></div>
+      <div id="feedback-area"></div>
+      <button class="big-btn" id="next-btn" style="display:none;">次へ</button>
+    </div>
+  `;
+
+  const optionsWrap = document.getElementById("options");
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = opt;
+    btn.onclick = () => selectOption(i);
+    optionsWrap.appendChild(btn);
+  });
+}
+
+function selectOption(i){
+  if(state.locked) return;
+  state.locked = true;
+  clearInterval(state.timerId);
+
+  const q = state.quizOrder[state.current];
+  const isCorrect = i === q.correct;
+  state.answers[state.current] = { selected: i, isCorrect };
+
+  const optionBtns = document.querySelectorAll("#options .option-btn");
+  optionBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === i && isCorrect) btn.classList.add("selected-correct");
+    else if(idx === i && !isCorrect) btn.classList.add("selected-wrong");
+    else if(idx === q.correct) btn.classList.add("reveal-correct");
+  });
+
+  const feedbackArea = document.getElementById("feedback-area");
+  feedbackArea.innerHTML = `
+    <div class="feedback-box ${isCorrect ? "feedback-correct" : "feedback-wrong"}">
+      ${isCorrect ? "○ 正解！" : "× 不正解"}　${escapeHtml(q.explanation)}
+    </div>
+  `;
+
+  const nextBtn = document.getElementById("next-btn");
+  nextBtn.style.display = "block";
+  nextBtn.textContent = (state.current === state.quizOrder.length - 1) ? "結果を見る" : "次へ";
+  nextBtn.onclick = goNext;
+}
+
+function goNext(){
+  if(state.current === state.quizOrder.length - 1){
+    state.screen = "result";
+    render();
+  } else {
+    state.current++;
+    startQuestion();
+  }
+}
+
+function renderResult(){
+  const total = state.quizOrder.length;
+  const correctCount = state.answers.filter(a => a && a.isCorrect).length;
+  const scorePct = Math.round((correctCount/total)*100);
+
+  const wrongItems = [];
+  const correctItems = [];
+  const wrongPhrases = [];
+
+  state.quizOrder.forEach((q, i) => {
+    const a = state.answers[i];
+    if(a && a.isCorrect){
+      correctItems.push(`
+        <div class="result-item-correct">
+          <span class="mark">○</span>
+          <span>${escapeHtml(shorten(q.question))}</span>
+        </div>
+      `);
+    } else {
+      wrongPhrases.push(q.options[q.correct]);
+      const yourAnswerText = a ? q.options[a.selected] : "(未回答)";
+      wrongItems.push(`
+        <div class="result-item-wrong">
+          <div class="q-num">${TYPE_LABEL[q.type]}<span class="day-tag">Day${q.day}</span></div>
+          <p class="q-text">${escapeHtml(q.question)}</p>
+          <div class="answer-row"><span class="label">あなたの回答：</span><span class="your-answer">${escapeHtml(yourAnswerText)}</span></div>
+          <div class="answer-row"><span class="label">正解：</span><span class="correct-answer">${escapeHtml(q.options[q.correct])}</span></div>
+          <div class="explain-box">${escapeHtml(q.explanation)}</div>
+        </div>
+      `);
+    }
+  });
+
+  app.innerHTML = `
+    <div class="card">
+      <h1>結果</h1>
+      <div class="score-circle">
+        <div class="score-num">${correctCount} / ${total}</div>
+        <div class="score-sub">正答率 ${scorePct}点</div>
+      </div>
+      <button class="big-btn copy-btn" id="copy-result-btn">結果をコピーする</button>
+
+      ${wrongItems.length > 0 ? `
+        <h2>間違えた問題（${wrongItems.length}問）</h2>
+        <div class="result-list">${wrongItems.join("")}</div>
+      ` : `<p>全問正解です！素晴らしいです。</p>`}
+
+      ${correctItems.length > 0 ? `
+        <h2 style="margin-top:24px;">正解した問題（${correctItems.length}問）</h2>
+        <div class="result-list">${correctItems.join("")}</div>
+      ` : ``}
+
+      <button class="big-btn retry-btn" id="retry-btn">もう一度挑戦する</button>
+    </div>
+  `;
+
+  document.getElementById("retry-btn").onclick = () => {
+    state = { screen:"start", quizOrder:[], current:0, answers:[], locked:false, timeLeft:TIME_PER_Q, timerId:null };
+    render();
+  };
+
+  document.getElementById("copy-result-btn").onclick = (e) => {
+    let text = `Advanced ${DAY_LABEL} STEP1復習テスト結果\n${correctCount} / ${total}（正答率${scorePct}点）`;
+    if(wrongPhrases.length > 0){
+      text += `\n\n復習が必要な項目：\n` + wrongPhrases.map(p => "・" + p).join("\n");
+    }
+    copyTextToClipboard(text, e.currentTarget);
+  };
+}
+
+function shorten(text){
+  const oneLine = text.replace(/\n/g, " ");
+  return oneLine.length > 40 ? oneLine.slice(0,40) + "…" : oneLine;
+}
+
+function copyTextToClipboard(text, btn){
+  function fallbackCopy(){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  fallbackCopy();
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(function(){}); } }catch(e){}
+  const original = btn.textContent;
+  btn.textContent = "コピーしました！";
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.disabled = false;
+  }, 2000);
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+render();
+</script>
+</body>
+</html>
