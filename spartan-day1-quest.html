@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>冬のスパルタ英語合宿 Day1 イラスト復習資料</title>
+<title>冬のスパルタ英語合宿 Day1 復習スライド</title>
 <style>
 :root{
   --navy:#14213D; --blue:#2F6FEB; --sky:#EAF2FF; --ice:#F6F9FF;
@@ -138,26 +138,90 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
 .next .lbl{font-size:12px;font-weight:900;color:var(--orange);letter-spacing:.12em}
 .next .t{font-size:19px;font-weight:900;margin-top:6px;line-height:1.5}
 .next .s{font-size:14px;font-weight:600;color:#45506A;margin-top:6px;line-height:1.65}
+
+/* ===== スライド形式 ===== */
+.app{padding-bottom:104px;min-height:100dvh}
+.progress i{width:auto;flex:1;max-width:18px;height:6px}
+.slide .card{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:14px;padding:30px 22px;position:relative;overflow:hidden}
+.slide .pno{position:absolute;right:16px;top:12px;font-size:12px;font-weight:900;color:#B9C4D9;letter-spacing:.08em}
+.slide .lbl{align-self:flex-start;font-size:13px;font-weight:900;border-radius:9px;padding:5px 12px;background:var(--sky);color:var(--blue)}
+.slide .lbl.red{background:#FDECEC;color:var(--red)}
+.slide h2{font-size:29px;font-weight:900;line-height:1.38;margin-top:14px}
+.slide h2 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.slide .eq{font-size:25px;font-weight:900;color:var(--red);margin-top:10px}
+.slide .note{font-size:16px;font-weight:700;color:#45506A;line-height:1.75;margin-top:14px}
+.slide .ill{margin:20px auto 6px}
+.slide .flow{font-size:18px;margin-top:20px}
+.slide .flow span{padding:9px 13px}
+.slide .enbox{font-size:21px;padding:18px 18px;margin-top:14px}
+.slide .aikotoba{font-size:19px;padding:14px 16px;margin-top:16px}
+.slide .twin{margin-top:18px}
+.slide .twin .cap{font-size:12px}
+.quiz .card{margin-top:14px}
+.quiz .q{font-size:19px}
+.sumbox{background:var(--navy);color:#fff;border-radius:16px;padding:18px 16px;text-align:center;margin-top:12px}
+.sumbox .t{font-size:20px;font-weight:900;line-height:1.55}
+.sumbox .t span{color:var(--yellow)}
+.sumbox .s{font-size:13px;font-weight:700;color:#BFD5FF;margin-top:8px}
+.hint{color:#DCE7FF;font-size:13px;font-weight:700;text-align:center;margin-top:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:26px 18px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(18,32,70,0),rgba(14,24,54,.92) 45%)}
+.nav .in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.nav button{height:52px;border-radius:16px;border:none;font-family:inherit;font-weight:900;cursor:pointer;transition:transform .1s}
+.nav button:active{transform:scale(.96)}
+.nav .prev{width:56px;background:rgba(255,255,255,.16);color:#fff;font-size:20px}
+.nav .pg{width:64px;text-align:center;color:#fff;font-weight:900;font-size:14px;letter-spacing:.04em}
+.nav .next{flex:1;background:var(--yellow);color:var(--navy);font-size:17px;box-shadow:0 5px 0 #D9A900}
+.nav .next.wait{background:rgba(255,255,255,.16);color:#DCE7FF;box-shadow:none}
+.nav button:disabled{opacity:.35;pointer-events:none}
+
+/* ===== v2：中身を厚く ===== */
+.slide .card{justify-content:flex-start;padding:26px 20px 24px}
+.slide h2{font-size:25px;margin-top:12px}
+.slide .note{font-size:15px;margin-top:12px}
+.slide .note b{color:var(--navy)}
+.bubble{position:relative;background:var(--sky);border-radius:18px;padding:14px 16px;font-size:19px;font-weight:900;margin-top:16px;line-height:1.5}
+.bubble small{display:block;font-size:12px;font-weight:800;color:var(--blue);margin-bottom:2px}
+.bubble.me{background:#FFF1E5}
+.bubble.me small{color:var(--orange)}
+.think{margin-top:10px;border:2px dashed #C9D3E6;border-radius:16px;padding:12px 14px;font-size:16px;font-weight:800;color:#45506A;line-height:1.6}
+.think b{color:var(--red)}
+.steps{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.steps div{display:flex;gap:12px;align-items:flex-start;background:var(--ice);border-radius:14px;padding:12px 13px;font-size:15.5px;font-weight:800;line-height:1.55}
+.steps div i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
+.steps div small{display:block;font-size:12.5px;font-weight:700;color:#5A6680;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chips span{background:#FFF1E5;border:2px solid var(--orange);border-radius:10px;padding:6px 10px;font-size:14.5px;font-weight:800}
+.chips span.g{background:#EEF1F6;border-color:#EEF1F6;color:#5A6680}
+.numrow{display:flex;align-items:center;gap:16px;margin-top:16px}
+.pair{display:flex;gap:9px;margin-top:14px}
+.pair > div{flex:1;border-radius:16px;padding:13px 12px;background:var(--ice)}
+.pair .k{font-size:12px;font-weight:900;color:var(--blue)}
+.pair .v{font-size:16px;font-weight:900;line-height:1.45;margin-top:5px}
+.pair .w{font-size:12.5px;font-weight:700;color:#5A6680;margin-top:6px;line-height:1.5}
+.pair .ng{background:#FDECEC}.pair .ng .k{color:var(--red)}
+.rule{margin-top:14px;background:var(--navy);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
+.rule .t{font-size:21px;font-weight:900;line-height:1.5}
+.rule .t span{color:var(--yellow)}
+.rule .s{font-size:13px;font-weight:700;color:#BFD5FF;margin-top:8px;line-height:1.6}
+.endhead{color:#fff;text-align:center;margin-top:10px}
+.endhead .lead{font-size:13px;font-weight:800;color:var(--yellow);letter-spacing:.18em}
+.endhead h2{font-size:30px;font-weight:900;margin-top:4px}
+.cheat{margin-top:12px}
+.cheat .card{padding:16px 16px;margin-top:10px}
+.cheat .when{font-size:13px;font-weight:900;color:var(--red)}
+.cheat .ask{font-size:19px;font-weight:900;margin-top:4px;line-height:1.4}
+.cheat .ex{font-size:13px;font-weight:700;color:#5A6680;margin-top:6px;line-height:1.55}
+.cheat .ex .en{color:var(--navy)}
 </style>
 </head>
 <body>
-<canvas id="snow"></canvas>
-<canvas id="confetti"></canvas>
-
+<canvas id="snow"></canvas><canvas id="confetti"></canvas>
 <div class="app">
-  <div class="top">
-    <span>冬のスパルタ英語合宿</span><span class="tag">Day1</span>
-    <div class="progress" id="prog"></div>
-  </div>
-
-  <!-- ========== スタート ========== -->
-  <section class="screen show" id="s0">
-    <div class="hero">
-      <div class="lead">DAY1 イラスト復習資料</div>
-      <h1>落とし穴から<br><span>抜け出せるか？</span></h1>
-      <p>イラストでパッと思い出して、<br>クエストで力だめし。</p>
-    </div>
-    <svg class="ill" width="300" height="190" viewBox="0 0 300 190">
+<div class="top"><span>冬のスパルタ英語合宿</span><span class="tag">Day1</span><div class="progress" id="prog"></div></div>
+<section class="screen show" id="cover">
+<div class="hero"><div class="lead">DAY1 復習スライド</div><h1>落とし穴から<br><span>抜け出せるか？</span></h1>
+<p>ワークで迷ったら、ここを開く。<br>Day1の中身を、15枚でおさらい。</p></div><svg class="ill" width="300" height="190" viewBox="0 0 300 190">
       <ellipse cx="150" cy="176" rx="120" ry="12" fill="#000" opacity=".15"/>
       <!-- 穴 -->
       <ellipse cx="96" cy="150" rx="62" ry="16" fill="#0C1530"/>
@@ -174,111 +238,74 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
       <!-- 鳥 -->
       <g transform="translate(250 30) scale(.4)"><path d="M-120 -10 Q-60 -80 0 -10 Q60 -80 120 -10 Q60 -35 0 10 Q-60 -35 -120 -10Z" fill="#fff"/><path d="M30 4 L52 10 L30 16Z" fill="#FF7A1A"/></g>
     </svg>
-    <div class="map"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b class="goal">GOAL</b></div>
-    <div style="margin-top:auto">
-      <button class="btn btn-w" onclick="matome()">📖 イラストでおさらい<span class="sm">言い換え・鳥の視点を1分で思い出す</span></button>
-      <button class="btn btn-y pulse" style="margin-top:16px" onclick="go(1)">⚔️ 力だめしクエスト ▶<span class="sm">全5ステージ・約3分／単語は調べずにどうぞ</span></button>
-    </div>
-  </section>
-
-  <!-- ========== Q1 ========== -->
-  <section class="screen" id="s1">
-    <div class="card">
-      <div class="qhead"><span class="stage">STAGE 1</span><span class="qtype">あなたはどっち？</span></div>
-      <div class="q">会話中、「<span class="hl">積ん読</span>」って言いたくなった！<br>最初に頭に浮かぶのは？</div>
-      <div class="choices" data-q="1">
-        <button class="choice" data-v="a"><span class="k">A</span>「積ん読って、英語で何て言うんやっけ？」</button>
-        <button class="choice" data-v="b"><span class="k">B</span>「積ん読って、どういうこと？」</button>
-      </div>
-      <div class="ans" id="a1">
-        <div class="verdict info" id="v1"><span class="mark">!</span><span id="v1t"></span></div>
-        <div class="exp" id="e1"></div>
-        <div class="exp">「積ん読」も、どういうことかを考えれば<br>
-          <div class="flow"><span>積ん読</span><i>→</i><span class="hot">本を買っても、読まない</span></div></div>
-        <div class="enbox en">I buy books, but I <span class="y">don't read</span> them.<small>全部、中学で習う単語</small></div>
-        <button class="btn btn-n" onclick="go(2)">次のステージへ ▶</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Q2 ========== -->
-  <section class="screen" id="s2">
-    <div class="card">
-      <div class="qhead"><span class="stage">STAGE 2</span><span class="qtype">数字クイズ</span></div>
-      <div class="q">日常会話に出てくる言葉の<span class="hl">95％以上</span>。<br>よく使われる、およそ何語でカバーできる？</div>
-      <div class="choices" data-q="2" data-ok="b">
-        <button class="choice" data-v="a"><span class="k">A</span>約 1,000語</button>
-        <button class="choice" data-v="b"><span class="k">B</span>約 3,000語</button>
-        <button class="choice" data-v="c"><span class="k">C</span>約 10,000語</button>
-        <button class="choice" data-v="d"><span class="k">D</span>約 30,000語</button>
-      </div>
-      <div class="ans" id="a2">
-        <div class="verdict" id="v2"><span class="mark"></span><span class="vt"></span></div>
-        <div style="display:flex;align-items:center;gap:16px;margin-top:12px">
-          <div><div class="big en">3,000</div><div style="font-size:12px;font-weight:800;color:var(--gray);margin-top:4px">＋人の名前・地名など</div></div>
-          <div>
-            <div class="books"><i></i><i class="half"></i></div>
-            <div style="font-size:12px;font-weight:800;color:var(--gray);margin-top:4px">ターゲット1900<br>の1冊半くらい</div>
-          </div>
-        </div>
-        <div class="exp">中には go・get・make のような、<b>もう知っている単語</b>がたくさん。<br>
-          つまり、<span class="hl">会話に必要な英語は、すでにかなり手元にある。</span></div>
-        <button class="btn btn-n" onclick="go(3)">次のステージへ ▶</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Q3 ========== -->
-  <section class="screen" id="s3">
-    <div class="card">
-      <div class="qhead"><span class="stage">STAGE 3</span><span class="qtype">○×クイズ</span></div>
-      <div class="q">英語がペラペラな人は、<br>言いたい単語を<span class="hl">全部知っている</span>から<br>止まらずに話せる。</div>
-      <svg class="ill" width="250" height="120" viewBox="0 0 250 120">
-        <g transform="translate(70 70)"><circle r="36" fill="#FFB86B"/><circle cx="-12" cy="-6" r="5" fill="#14213D"/><circle cx="12" cy="-6" r="5" fill="#14213D"/><path d="M-9 10 q9 8 18 0" stroke="#14213D" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-        <g transform="translate(170 36)"><rect x="-62" y="-24" width="124" height="46" rx="22" fill="#14213D"/><text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">Blah blah!</text></g>
+<div style="margin-top:auto"><button class="btn btn-y pulse" onclick="move(1)">スライドをめくる ▶<span class="sm">全15枚・約4分</span></button>
+<div class="hint">右下の「次へ」でも、左右のスワイプでも進めます</div></div></section>
+<section class="screen slide" id="p1"><div class="card"><span class="pno">01</span><span class="lbl"> はじまり</span><h2>3秒で、英語にできた？</h2> <div class="bubble"><small>動画で出たお題</small>「優柔不断」</div> <div class="think">意味は分かるのに、頭が真っ白。<br>→ <b>「やっぱり、単語が足りないんだ」</b></div> <div class="note">会話で詰まったとき、まずこう考えやすい。<br><b>でも、本当に単語が足りないのか？</b></div></div></section>
+<section class="screen slide" id="p2"><div class="card"><span class="pno">02</span><span class="lbl">会話で使われる単語</span><h2>ネイティブの会話、<br>ほとんど<span class="hl">簡単な3,000語</span>？</h2>
+<div class="numrow"><div><div class="big en">3,000</div><div style="font-size:12px;font-weight:800;color:var(--gray);margin-top:4px">＋人の名前・地名など</div></div>
+<div><div class="books"><i></i><i class="half"></i></div><div style="font-size:12px;font-weight:800;color:var(--gray);margin-top:4px">ターゲット1900<br>の1冊半くらい</div></div></div>
+<div class="chips"><span class="g">go</span><span class="g">get</span><span class="g">make</span><span class="g">…</span></div>
+<div class="note">日常の会話に出てくる言葉の<b>95％以上</b>が、よく使う約3,000語でカバーされていた、という研究がある。<br>中身は go・get・make のような、一度は習った単語がたくさん。</div></div></section>
+<section class="screen slide" id="p3"><div class="card"><span class="pno">03</span><span class="lbl red">落とし穴</span><h2>「○○って、<br>英語で何て言う？」</h2><div class="eq">＝ 単語探しゲーム</div><svg class="ill" width="300" height="150" viewBox="0 0 300 150">
+        <rect x="140" y="10" width="150" height="128" rx="12" fill="#EEF1F6"/>
+        <g fill="#fff" stroke="#D5DEEE" stroke-width="2">
+          <rect x="152" y="22" width="38" height="28" rx="5"/><rect x="196" y="22" width="38" height="28" rx="5"/><rect x="240" y="22" width="38" height="28" rx="5"/>
+          <rect x="152" y="58" width="38" height="28" rx="5"/><rect x="196" y="58" width="38" height="28" rx="5"/><rect x="240" y="58" width="38" height="28" rx="5"/>
+          <rect x="152" y="94" width="38" height="28" rx="5"/><rect x="196" y="94" width="38" height="28" rx="5"/><rect x="240" y="94" width="38" height="28" rx="5"/>
+        </g>
+        <g transform="translate(70 100)"><circle r="32" fill="#7FB2FF"/><circle cx="-11" cy="-5" r="4.5" fill="#14213D"/><circle cx="11" cy="-5" r="4.5" fill="#14213D"/><circle cx="-20" cy="7" r="4.5" fill="#FF9FB0" opacity=".8"/><circle cx="20" cy="7" r="4.5" fill="#FF9FB0" opacity=".8"/></g>
+        <path d="M100 76 q7 10 0 15 q-7 -5 0 -15z" fill="#7FB2FF"/>
+        <g transform="translate(66 34)"><rect x="-58" y="-20" width="116" height="38" rx="18" fill="#fff" stroke="#D5DEEE" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D">どれだっけ…？</text></g>
       </svg>
-      <div class="choices ox" data-q="3" data-ok="x">
-        <button class="choice" data-v="o" style="color:var(--green)"><span class="k"></span>○</button>
-        <button class="choice" data-v="x" style="color:var(--red)"><span class="k"></span>×</button>
-      </div>
-      <div class="ans" id="a3">
-        <div class="verdict" id="v3"><span class="mark"></span><span class="vt"></span></div>
-        <div class="exp">答えは <b>×</b>。英語が話せる人も、<b>単語が思い出せない</b>ことや、<b>文がうまくつながらない</b>ことはある。<br>
-          違うのはそのあと。<br>
-          <span class="hl">今出てくる言葉で伝え直したり、話の出発点を変えたりして、会話を続けている。</span></div>
-        <button class="btn btn-n" onclick="go(4)">次のステージへ ▶</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Q4 ========== -->
-  <section class="screen" id="s4">
-    <div class="card">
-      <div class="qhead"><span class="stage">STAGE 4</span><span class="qtype">視点① 言い換え</span></div>
-      <div class="q">「<span class="hl">夜型</span>なんです」を言い換えたい。<br>英語にしやすくなったのはどれ？</div>
-      <div class="choices" data-q="4" data-ok="c">
-        <button class="choice" data-v="a"><span class="k">A</span>夜間に活動するタイプ</button>
-        <button class="choice" data-v="b"><span class="k">B</span>ナイトタイプの人間</button>
-        <button class="choice" data-v="c"><span class="k">C</span>夜になると、元気が出てくる</button>
-      </div>
-      <div class="ans" id="a4">
-        <div class="verdict" id="v4"><span class="mark"></span><span class="vt"></span></div>
-        <div class="exp"><b>A</b>は漢字を入れかえただけで、<b>英語にしにくいまま</b>。<br>
-          <b>B</b>はカタカナにしただけ。英語っぽくても、そのままでは通じにくい。<br>
-          <b>C</b>は「実際にどうなるのか」まで説明できている。</div>
-        <div class="flow"><span>夜型</span><i>→</i><span class="hot">夜になると、元気が出てくる</span></div>
-        <div class="enbox en">I have more <span class="y">energy</span> at night.<small>言い換えのコツ：「それって、どういうこと？」</small></div>
-        <button class="btn btn-n" onclick="go(5)">次のステージへ ▶</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Q5 ========== -->
-  <section class="screen" id="s5">
-    <div class="card">
-      <div class="qhead"><span class="stage">STAGE 5</span><span class="qtype">視点② 鳥の視点</span></div>
-      <div class="q">「このカレー、<span class="hl">辛すぎて汗かいた</span>わ」<br>上から見て、映画のときと同じ形にするなら、主役（主語）は？</div>
-      <svg class="ill" width="300" height="150" viewBox="0 0 300 150">
+<div class="note">単語帳では <b>indecisive ＝ 優柔不断な</b> とセットで覚えた。<br>だから「優柔不断」と聞くと、逆向きに<b>その一語</b>を探しにいく。<br>見つからない間、会話はストップ。</div></div></section>
+<section class="screen slide" id="p4"><div class="card"><span class="pno">04</span><span class="lbl">視点① 言い換え</span><h2>一語を探さず、<br>「<span class="hl">意味</span>」を見にいく</h2>
+<div class="bubble"><small>自分に聞く</small>「優柔不断って、どういうこと？」</div>
+<div class="chips"><span>簡単に決められない</span><span class="g">決めるのに時間がかかる</span><span class="g">いつも迷ってしまう</span></div>
+<div class="enbox en">I can&#39;t <span class="y">decide</span> easily.<small>新しい単語は覚えていない。知っていた decide が使えた</small></div>
+<div class="note">変えたのは、<b>英語にする前に、どこに目を向けるか</b>。</div></div></section>
+<section class="screen slide" id="p5"><div class="card"><span class="pno">05</span><span class="lbl">言い換えのやり方</span><h2>止まったら、この順番</h2>
+<div class="steps"><div><i>1</i><span>「英語で何て言う？」と思ったら、探すのをやめる</span></div>
+<div><i>2</i><span>「それって、どういうこと？」<small>友だちに説明するつもりで、簡単な日本語にする</small></span></div>
+<div><i>3</i><span>その日本語を、今知っている英語で言う<small>ぴったりの一語じゃなくていい。意味が伝わればOK</small></span></div></div>
+<div class="aikotoba"><small>合言葉</small>「それって、どういうこと？」</div></div></section>
+<section class="screen quiz" id="q1"><div class="card">
+<div class="qhead" style="margin-top:0"><span class="stage">やってみよう 1</span><span class="qtype">視点① 言い換え</span></div>
+<div class="q">「<span class="hl">方向音痴</span>なんです」と言いたい。<br>英語にしやすくなる言い換えは？</div>
+<div class="choices" data-q="1" data-ok="c"><button class="choice" data-v="a"><span class="k">A</span>方向感覚に欠ける</button><button class="choice" data-v="b"><span class="k">B</span>ナビが苦手なタイプ</button><button class="choice" data-v="c"><span class="k">C</span>すぐ道に迷う</button></div>
+<div class="ans" id="a1"><div class="verdict" id="v1"><span class="mark"></span><span class="vt"></span></div><div class="exp"><b>A</b>は別のむずかしい言葉に替えただけ。<br><b>B</b>はカタカナまじりで、文にしにくいまま。<br><b>C</b>は「実際にどうなるのか」まで説明できている。</div><div class="enbox en">I get <span class="y">lost</span> easily.<small>全部、中学で習う単語</small></div></div></div></section>
+<section class="screen slide" id="p6"><div class="card"><span class="pno">06</span><span class="lbl">もう1つの止まり方</span><h2>単語は知ってるのに、<br>文が途中で止まる</h2>
+<div class="bubble"><small>動画で出たお題</small>「あの映画、めっちゃ泣いたわ。」</div>
+<div class="bubble me"><small>頭の中</small>泣いたのは自分 → <span class="en">I cried</span> …<br>「あの映画を見て」は、どうつなげる？</div>
+<div class="note">最初に <span class="en">I</span> が浮かぶのは、自然なこと。<br>理由は、次のスライドで。</div></div></section>
+<section class="screen slide" id="p7"><div class="card"><span class="pno">07</span><span class="lbl">なぜ I から始めるのか</span><h2>日本語は、<br>「<span class="hl">自分の目</span>」から語る</h2>
+<div class="pair"><div><div class="k">日本語</div><div class="v">「あの映画、めっちゃ泣いたわ」</div><div class="w">「私は」と言わなくても、誰の話か伝わる</div></div>
+<div class="ng"><div class="k">そのまま英語に</div><div class="v en">I cried …？</div><div class="w">自分から始めて、続きで止まる</div></div></div>
+<div class="note">日本語は、その場にいる自分が<b>見たまま・感じたまま</b>を話すことが多い。<br>その目線のまま英語にすると、<b>主語は I になりやすい</b>。</div></div></section>
+<section class="screen slide" id="p8"><div class="card"><span class="pno">08</span><span class="lbl">視点② 鳥の視点</span><h2>場面を上から見て、<br>「<span class="hl">主役</span>」を選びなおす</h2>
+<div class="twin"><div><svg width="100%" viewBox="0 0 150 110">
+            <rect x="2" y="2" width="146" height="106" rx="12" fill="#1E2A44"/>
+            <rect x="18" y="14" width="114" height="56" rx="5" fill="#EAF2FF"/>
+            <circle cx="66" cy="44" r="11" fill="#FFB86B"/><circle cx="88" cy="48" r="8" fill="#7FB2FF"/>
+            <g fill="#2E3D61"><rect x="8" y="82" width="40" height="24" rx="7"/><rect x="55" y="82" width="40" height="24" rx="7"/><rect x="102" y="82" width="40" height="24" rx="7"/></g>
+          </svg><div class="cap">自分の目から → <span class="en">I cried …？</span></div></div><div><svg width="100%" viewBox="0 0 150 110">
+            <rect x="2" y="2" width="146" height="106" rx="12" fill="#EAF2FF"/>
+            <g stroke="#2F6FEB" stroke-width="3" fill="none" stroke-linecap="round"><path d="M10 22 V10 H22"/><path d="M128 10 H140 V22"/><path d="M10 88 V100 H22"/><path d="M140 88 V100 H128"/></g>
+            <rect x="30" y="16" width="90" height="10" rx="4" fill="#FF7A1A"/>
+            <path d="M75 34 V62" stroke="#FFD84D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M67 56 L75 66 L83 56" fill="none" stroke="#FFC400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#C9D6EE"><rect x="24" y="72" width="24" height="20" rx="5"/><rect x="102" y="72" width="24" height="20" rx="5"/></g>
+            <circle cx="75" cy="82" r="12" fill="#7FB2FF"/>
+          </svg><div class="cap b">上から → 映画が主役</div></div></div>
+<div class="note">上から見ると、泣いている自分も、<b>泣くきっかけになった映画</b>も見える。どっちが主役かは決まっていない。</div>
+<div class="enbox en"><span class="o">That movie</span> made me cry.<small>あの映画が、私を泣かせた</small></div></div></section>
+<section class="screen slide" id="p9"><div class="card"><span class="pno">09</span><span class="lbl">話が長いときほど効く</span><h2>まず一言。<br>続きは、そのあとで</h2>
+<div class="bubble"><small>言いたいこと</small>「最後、離れ離れだった親子がやっと再会するシーンで、めっちゃ泣いたわ」</div>
+<div class="think"><span class="en">I cried</span> から全部つなごうとすると、<br>どこから入れるか迷う。<br>→ <b>自分を泣かせたのは、何？</b></div>
+<div class="enbox en"><span class="o">That last scene</span> made me cry.<small>That movie が That last scene に変わっただけ</small></div>
+<div class="aikotoba"><small>合言葉</small>「上から見たら、何を主役にする？」</div></div></section>
+<section class="screen quiz" id="q2"><div class="card">
+<div class="qhead" style="margin-top:0"><span class="stage">やってみよう 2</span><span class="qtype">視点② 鳥の視点</span></div>
+<div class="q">「このカレー、<span class="hl">辛すぎて汗かいた</span>わ」<br>映画のときと同じ形にするなら、主役（主語）は？</div><svg class="ill" width="300" height="150" viewBox="0 0 300 150">
         <rect x="4" y="4" width="292" height="142" rx="18" fill="#EAF2FF"/>
         <g stroke="#2F6FEB" stroke-width="4" fill="none" stroke-linecap="round"><path d="M16 34 V16 H34"/><path d="M266 16 H284 V34"/><path d="M16 116 V134 H34"/><path d="M284 116 V134 H266"/></g>
         <!-- テーブルとカレー（上から） -->
@@ -292,183 +319,67 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
         <path d="M168 116 q8 6 4 12" stroke="#2F6FEB" stroke-width="3" fill="none"/>
         <path d="M132 116 q-8 6 -4 12" stroke="#2F6FEB" stroke-width="3" fill="none"/>
       </svg>
-      <div class="choices" data-q="5" data-ok="b">
-        <button class="choice" data-v="a"><span class="k">A</span>私</button>
-        <button class="choice" data-v="b"><span class="k">B</span>このカレー</button>
-        <button class="choice" data-v="c"><span class="k">C</span>汗</button>
-      </div>
-      <div class="ans" id="a5">
-        <div class="verdict" id="v5"><span class="mark"></span><span class="vt"></span></div>
-        <div class="exp">上から見ると、汗をかいている自分と、<b>その原因のカレー</b>が見える。<br>
-          映画が「私を泣かせた」のと同じように、<span class="hl">カレーが「私に汗をかかせた」</span>。</div>
-        <div class="enbox en"><span class="o">This curry</span> made me sweat.<small>That movie made me cry. と同じ形</small></div>
-        <div class="exp" style="font-size:13px;color:var(--gray)">「私」から始めても、もちろん伝わる。続きで止まったら、上から見直してみよう。</div>
-        <button class="btn btn-y" onclick="finish()">ゴールへ ▶</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== クリア ========== -->
-  <section class="screen" id="s6">
-    <div class="clear">
-      <div class="lead">QUEST CLEAR</div>
-      <h2>Day1 クリア！</h2>
-      <div class="score">クイズ正解 <b id="sc">0</b> / 4</div>
-      <div class="rank" id="rank"></div>
-    </div>
-    <div class="keys">
-      <div class="card"><div class="lbl">視点① 言い換え</div><div class="w">「それって、<br>どういうこと？」</div></div>
-      <div class="card"><div class="lbl">視点② 鳥の視点</div><div class="w">「上から見たら、<br>何を主役にする？」</div></div>
-    </div>
-    <div class="mission">
-      <div class="lbl">NEXT ▶ Day2</div>
-      <div class="t">今日は僕のヒントで言い換えた。<br>明日は、あなた自身で言い換えてみる日。</div>
-      <div class="s">「自分の知ってる英語で、どこまで言えるんやろ？」<br>ワークで迷ったら、いつでもここに戻ってきてください。</div>
-    </div>
-    <button class="btn btn-w" style="margin-top:16px" onclick="matome()">📖 イラストでおさらいを見る</button>
-    <button class="again" onclick="restart()">もう一度チャレンジする</button>
-  </section>
-
-  <!-- ========== イラストでおさらい ========== -->
-  <section class="screen" id="s7">
-    <div class="mhead">
-      <div class="lead">ILLUSTRATED REVIEW</div>
-      <h2>詰まったら、<br>ここを思い出す</h2>
-    </div>
-
-    <div class="card mcard">
-      <span class="lbl red">落とし穴</span>
-      <h3>「○○って、英語で何て言う？」<br>＝ 単語探しゲーム</h3>
-      <svg class="ill" width="300" height="150" viewBox="0 0 300 150">
-        <rect x="140" y="10" width="150" height="128" rx="12" fill="#EEF1F6"/>
-        <g fill="#fff" stroke="#D5DEEE" stroke-width="2">
-          <rect x="152" y="22" width="38" height="28" rx="5"/><rect x="196" y="22" width="38" height="28" rx="5"/><rect x="240" y="22" width="38" height="28" rx="5"/>
-          <rect x="152" y="58" width="38" height="28" rx="5"/><rect x="196" y="58" width="38" height="28" rx="5"/><rect x="240" y="58" width="38" height="28" rx="5"/>
-          <rect x="152" y="94" width="38" height="28" rx="5"/><rect x="196" y="94" width="38" height="28" rx="5"/><rect x="240" y="94" width="38" height="28" rx="5"/>
-        </g>
-        <g transform="translate(70 100)"><circle r="32" fill="#7FB2FF"/><circle cx="-11" cy="-5" r="4.5" fill="#14213D"/><circle cx="11" cy="-5" r="4.5" fill="#14213D"/><circle cx="-20" cy="7" r="4.5" fill="#FF9FB0" opacity=".8"/><circle cx="20" cy="7" r="4.5" fill="#FF9FB0" opacity=".8"/></g>
-        <path d="M100 76 q7 10 0 15 q-7 -5 0 -15z" fill="#7FB2FF"/>
-        <g transform="translate(66 34)"><rect x="-58" y="-20" width="116" height="38" rx="18" fill="#fff" stroke="#D5DEEE" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D">どれだっけ…？</text></g>
-      </svg>
-      <div class="note">一語を探している間、会話はストップ。<br>知っている英語は、もう手元にあるのに。</div>
-    </div>
-
-    <div class="card mcard">
-      <span class="lbl">視点① 言い換え</span>
-      <h3>一語を探さず、<br>「意味」を見にいく</h3>
-      <div class="flow"><span>優柔不断</span><i>→</i><span class="hot">簡単に決められない</span></div>
-      <div class="enbox en">I can't <span class="y">decide</span> easily.<small>新しい単語は覚えていない。知っていた decide が使えた</small></div>
-      <div class="aikotoba"><small>合言葉</small>「それって、どういうこと？」</div>
-    </div>
-
-    <div class="card mcard">
-      <span class="lbl">視点② 鳥の視点</span>
-      <h3>場面を上から見て、<br>「主役」を選びなおす</h3>
-      <div class="twin">
-        <div>
-          <svg width="100%" viewBox="0 0 150 110">
-            <rect x="2" y="2" width="146" height="106" rx="12" fill="#1E2A44"/>
-            <rect x="18" y="14" width="114" height="56" rx="5" fill="#EAF2FF"/>
-            <circle cx="66" cy="44" r="11" fill="#FFB86B"/><circle cx="88" cy="48" r="8" fill="#7FB2FF"/>
-            <g fill="#2E3D61"><rect x="8" y="82" width="40" height="24" rx="7"/><rect x="55" y="82" width="40" height="24" rx="7"/><rect x="102" y="82" width="40" height="24" rx="7"/></g>
-          </svg>
-          <div class="cap">自分の目から → <span class="en">I cried …？</span></div>
-        </div>
-        <div>
-          <svg width="100%" viewBox="0 0 150 110">
-            <rect x="2" y="2" width="146" height="106" rx="12" fill="#EAF2FF"/>
-            <g stroke="#2F6FEB" stroke-width="3" fill="none" stroke-linecap="round"><path d="M10 22 V10 H22"/><path d="M128 10 H140 V22"/><path d="M10 88 V100 H22"/><path d="M140 88 V100 H128"/></g>
-            <rect x="30" y="16" width="90" height="10" rx="4" fill="#FF7A1A"/>
-            <path d="M75 34 V62" stroke="#FFD84D" stroke-width="7" stroke-linecap="round"/>
-            <path d="M67 56 L75 66 L83 56" fill="none" stroke="#FFC400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <g fill="#C9D6EE"><rect x="24" y="72" width="24" height="20" rx="5"/><rect x="102" y="72" width="24" height="20" rx="5"/></g>
-            <circle cx="75" cy="82" r="12" fill="#7FB2FF"/>
-          </svg>
-          <div class="cap b">上から → 映画が主役</div>
-        </div>
-      </div>
-      <div class="enbox en" style="font-size:19px"><span class="o">That movie</span> made me cry.<small>話が長いときも<br><span class="en" style="color:#fff">That last scene made me cry.</span></small></div>
-      <div class="aikotoba"><small>合言葉</small>「上から見たら、何を主役にする？」</div>
-    </div>
-
-    <div class="card mcard" style="background:var(--navy);color:#fff;text-align:center">
-      <div style="font-size:13px;font-weight:800;color:#BFD5FF">2つに共通していること</div>
-      <div style="font-size:19px;font-weight:900;margin-top:6px;line-height:1.55">英語にする前に、視点を変えたら<br><span style="color:var(--yellow)">知っていた英語が使えた。</span></div>
-      <div style="font-size:13px;font-weight:700;color:#BFD5FF;margin-top:10px">ワーク中に調べたくなったら、そこが練習</div>
-    </div>
-
-    <button class="btn btn-y" style="margin-top:18px" onclick="go(1)">⚔️ 力だめしクエストへ ▶</button>
-    <button class="again" onclick="restart()">スタートに戻る</button>
-  </section>
+<div class="choices" data-q="2" data-ok="b"><button class="choice" data-v="a"><span class="k">A</span>私</button><button class="choice" data-v="b"><span class="k">B</span>このカレー</button><button class="choice" data-v="c"><span class="k">C</span>汗</button></div>
+<div class="ans" id="a2"><div class="verdict" id="v2"><span class="mark"></span><span class="vt"></span></div><div class="exp">上から見ると、汗をかいている自分と、<b>その原因のカレー</b>が見える。<br>映画が「私を泣かせた」のと同じように、<span class="hl">カレーが「私に汗をかかせた」</span>。</div><div class="enbox en"><span class="o">This curry</span> made me sweat.<small>That movie made me cry. と同じ形</small></div><div class="exp" style="font-size:13px;color:var(--gray)">「私」から始めても、もちろん伝わる。続きで止まったら、上から見直してみよう。</div></div></div></section>
+<section class="screen slide" id="p10"><div class="card"><span class="pno">10</span><span class="lbl">今日いちばん大事なこと</span><h2>2つに共通していたこと</h2>
+<div class="rule"><div class="t">英語にする前に、視点を変えたら<br><span>知っていた英語が使えた。</span></div></div>
+<div class="pair"><div class="ng"><div class="k">落とし穴</div><div class="v">「単語が足りない」<br>→ 新しい単語帳へ</div><div class="w">増やしても、同じ所でまた止まる</div></div>
+<div><div class="k">話せる人</div><div class="v">止まったら、<br>言い直す・出発点を変える</div><div class="w">話せる人も、単語は出てこない</div></div></div></div></section>
+<section class="screen slide" id="p11"><div class="card"><span class="pno">11</span><span class="lbl">4日間のルール</span><h2>ワークでは、<br>単語を<span class="hl">調べない</span></h2>
+<div class="note">すぐ調べると、答えは分かる。<br>でも「知っている英語でどう伝えよう？」と考える機会がなくなる。</div>
+<div class="rule"><div class="t">「調べたいな」と思ったら、<br><span>そこが練習のタイミング</span></div></div>
+<div class="steps"><div><i>？</i><span>「これって、どういう意味やろう？」</span></div><div><i>？</i><span>「この場面、ほかに何から話せそうかな？」</span></div></div></div></section>
+<section class="screen" id="end"><div class="endhead"><div class="lead">DAY1 COMPLETE</div><h2>迷ったら、この2つ</h2></div>
+<div class="cheat"><div class="card"><div class="when">単語が出てこないとき</div><div class="ask">「それって、どういうこと？」</div>
+<div class="ex">優柔不断 → 簡単に決められない<br><span class="en">I can&#39;t decide easily.</span></div></div>
+<div class="card"><div class="when">文が途中で止まったとき</div><div class="ask">「上から見たら、何を主役にする？」</div>
+<div class="ex">あの映画、めっちゃ泣いたわ → 映画が主役<br><span class="en">That movie made me cry.</span></div></div></div>
+<div class="mission"><div class="lbl">NEXT ▶ Day2</div><div class="t">今日は僕のヒントで言い換えた。<br>明日は、あなた自身で言い換えてみる日。</div></div>
+<button class="again" onclick="restart()">最初からもう一度</button></section>
 </div>
-
+<div class="nav"><div class="in"><button class="prev" id="bp" onclick="move(-1)" aria-label="前へ">◀</button><div class="pg" id="pg"></div><button class="next" id="bn" onclick="move(1)">次へ ▶</button></div></div>
 <script>
-const TOTAL = 5;
-let cur = 0, score = 0;
-const prog = document.getElementById('prog');
-function drawProg(){
-  prog.innerHTML = '';
-  for (let i = 1; i <= TOTAL; i++){
-    const e = document.createElement('i');
-    if (i < cur || cur > TOTAL) e.className = 'done'; else if (i === cur) e.className = 'now';
-    prog.appendChild(e);
-  }
+const ORDER=['cover', 'p1', 'p2', 'p3', 'p4', 'p5', 'q1', 'p6', 'p7', 'p8', 'p9', 'q2', 'p10', 'p11', 'end'];
+let idx=0, done={};
+const prog=document.getElementById('prog'), bp=document.getElementById('bp'), bn=document.getElementById('bn'), pg=document.getElementById('pg');
+function label(){ const last=idx===ORDER.length-1; return last?'おしまい':'次へ ▶'; }
+function draw(){
+  prog.innerHTML='';
+  for(let i=1;i<ORDER.length;i++){const e=document.createElement('i'); if(i<idx)e.className='done'; else if(i===idx)e.className='now'; prog.appendChild(e);}
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));
+  const id=ORDER[idx]; document.getElementById(id).classList.add('show'); window.scrollTo({top:0});
+  bp.disabled=idx===0; pg.textContent=(idx+1)+' / '+ORDER.length;
+  const last=idx===ORDER.length-1, waiting=id[0]==='q'&&!done[id];
+  bn.disabled=last; bn.classList.toggle('wait',waiting); bn.textContent=waiting?'答えを選んでください':label();
+  if(last) confetti();
 }
-function show(id){
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('show'));
-  document.getElementById(id).classList.add('show');
-  window.scrollTo({top:0, behavior:'smooth'});
+function move(d){
+  const id=ORDER[idx];
+  if(d>0&&id[0]==='q'&&!done[id]){ document.querySelector('#'+id+' .choices').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300}); return; }
+  const n=idx+d; if(n<0||n>=ORDER.length) return; idx=n; draw();
 }
-function go(n){ if (n === 1) resetQuiz(); cur = n; drawProg(); show('s' + n); }
-function matome(){ cur = 0; drawProg(); show('s7'); }
-function finish(){
-  cur = TOTAL + 1; drawProg(); show('s6');
-  document.getElementById('sc').textContent = score;
-  document.getElementById('rank').textContent =
-    score === 4 ? '称号：鳥の目を持つ人 🦅' : score >= 2 ? '称号：落とし穴脱出中' : '称号：伸びしろのかたまり';
-  confetti();
+function restart(){
+  done={};
+  document.querySelectorAll('.choices').forEach(c=>{c.classList.remove('locked'); c.querySelectorAll('.choice').forEach(b=>b.classList.remove('ok','ng','dim'));});
+  document.querySelectorAll('.ans').forEach(a=>a.classList.remove('show')); idx=0; draw();
 }
-function restart(){ resetQuiz(); cur = 0; drawProg(); show('s0'); }
-function resetQuiz(){
-  score = 0;
-  document.querySelectorAll('.choices').forEach(c => {
-    c.classList.remove('locked');
-    c.querySelectorAll('.choice').forEach(b => b.classList.remove('ok','ng','dim'));
-  });
-  document.querySelectorAll('.ans').forEach(a => a.classList.remove('show'));
-}
-
-document.querySelectorAll('.choices').forEach(box => {
-  box.querySelectorAll('.choice').forEach(btn => btn.addEventListener('click', () => {
-    if (box.classList.contains('locked')) return;
-    box.classList.add('locked');
-    const q = box.dataset.q, v = btn.dataset.v, ok = box.dataset.ok;
-    const ans = document.getElementById('a' + q);
-    if (q === '1'){
-      btn.classList.add(v === 'a' ? 'ng' : 'ok');
-      box.querySelectorAll('.choice').forEach(b => { if (b !== btn) b.classList.add('dim'); });
-      document.getElementById('v1t').textContent = v === 'a' ? 'それが「単語探しゲーム」！' : 'いい視点！それが「言い換え」';
-      document.getElementById('e1').innerHTML = v === 'a'
-        ? 'ぴったりの一語を探しにいくと、見つからない間、会話はそこでストップ。<b>頑張ってきた人ほどハマる落とし穴</b>です。'
-        : '一語を探さず、<b>意味</b>を見にいけています。動画の「優柔不断 → 簡単に決められない」と同じ動き。';
-    } else {
-      const right = v === ok;
-      if (right) score++;
-      box.querySelectorAll('.choice').forEach(b => {
-        if (b.dataset.v === ok) b.classList.add('ok');
-        else if (b === btn) b.classList.add('ng');
-        else b.classList.add('dim');
-      });
-      const vd = document.getElementById('v' + q);
-      vd.className = 'verdict ' + (right ? 'good' : 'bad');
-      vd.querySelector('.mark').textContent = right ? '○' : '×';
-      vd.querySelector('.vt').textContent = right ? '正解！' : '惜しい！';
-      if (right) burst(btn);
-    }
-    setTimeout(() => { ans.classList.add('show'); ans.scrollIntoView({behavior:'smooth', block:'start'}); }, 350);
+document.querySelectorAll('.choices').forEach(box=>{
+  box.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+    if(box.classList.contains('locked'))return; box.classList.add('locked');
+    const q=box.dataset.q, v=btn.dataset.v, ok=box.dataset.ok, ans=document.getElementById('a'+q), right=v===ok;
+    box.querySelectorAll('.choice').forEach(b=>{ if(b.dataset.v===ok)b.classList.add('ok'); else if(b===btn)b.classList.add('ng'); else b.classList.add('dim'); });
+    const vd=document.getElementById('v'+q); vd.className='verdict '+(right?'good':'bad');
+    vd.querySelector('.mark').textContent=right?'○':'×'; vd.querySelector('.vt').textContent=right?'正解！':'惜しい！';
+    if(right)burst(btn);
+    done['q'+q]=true;
+    setTimeout(()=>{ans.classList.add('show'); ans.scrollIntoView({behavior:'smooth',block:'start'}); bn.classList.remove('wait'); bn.textContent=label();},350);
   }));
 });
-
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight')move(1); if(e.key==='ArrowLeft')move(-1); });
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+addEventListener('touchend',e=>{ if(tx===null)return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8) move(dx<0?1:-1); },{passive:true});
 /* 雪 */
 const sc = document.getElementById('snow'), sx = sc.getContext('2d');
 let flakes = [];
@@ -510,8 +421,9 @@ function confetti(){
   spawn(cf.width*.2, cf.height*.35, 90, 14*d);
   setTimeout(() => spawn(cf.width*.8, cf.height*.35, 90, 14*d), 250);
 }
+
 addEventListener('resize', resize);
-resize(); snow(); drawProg();
+resize(); snow(); draw();
 </script>
 </body>
 </html>
