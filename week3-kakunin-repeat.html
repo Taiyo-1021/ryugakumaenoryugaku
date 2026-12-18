@@ -68,7 +68,7 @@
   try {
     const v = JSON.parse(localStorage.getItem(PLAY_KEY)); if (Array.isArray(v)) played = v;
     const at = Number(localStorage.getItem(AT_KEY));
-    if (played.length && !at) localStorage.setItem(AT_KEY, String(Date.now())); // 前の作りで聞いた記録は、今日から数える
+    if (played.length && !at) { played = []; localStorage.removeItem(PLAY_KEY); } // 日付のない記録は12/10より前（3日以上前）に聞いたものなので、最初から聞けるようにする
     else if (at && Date.now() - at >= AGAIN_MS) { played = []; localStorage.removeItem(PLAY_KEY); localStorage.removeItem(AT_KEY); }
   } catch (e) { /* 保存できない環境でも動かす */ }
   const savePlayed = () => { try { localStorage.setItem(PLAY_KEY, JSON.stringify(played)); if (!localStorage.getItem(AT_KEY)) localStorage.setItem(AT_KEY, String(Date.now())); } catch (e) { /* 無視 */ } };
