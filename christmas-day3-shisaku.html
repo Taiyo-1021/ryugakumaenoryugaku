@@ -15,7 +15,7 @@
   #view canvas{display:block;width:100%;height:100%;}
   .lab{position:absolute;transform:translate(-50%,-100%);padding:3px 9px;border-radius:11px;background:#fff;font-size:.74rem;font-weight:bold;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .4s;}
   .lab.show{opacity:1;} .lab.on{background:var(--org);color:#fff;} .lab.me{background:#eef1f4;color:var(--gray);}
-  .tip{position:absolute;left:8px;bottom:8px;font-size:.7rem;color:#5b7083;background:rgba(255,255,255,.75);padding:2px 8px;border-radius:9px;}
+  .tip{position:absolute;left:8px;bottom:8px;font-size:.7rem;color:#5b7083;background:rgba(255,255,255,.75);padding:2px 8px;border-radius:9px;pointer-events:none;}
   .q{font-weight:bold;font-size:1.05rem;margin:16px 0 8px;text-align:center;}
   .sub{text-align:center;color:var(--gray);font-size:.82rem;margin:-2px 0 10px;}
   .chips{display:flex;gap:8px;}
@@ -268,19 +268,28 @@ function loadScene(){
 const LOW = { el:9, r:7.6 }, HIGH = { el:50, r:11 };
 let az = 28, rise = 0, riseTo = 0;
 const tgt = new THREE.Vector3(0,.5,0);
-function placeCam(){ const t = rise*rise*(3-2*rise), el = (LOW.el + (HIGH.el-LOW.el)*t) * Math.PI/180, r = LOW.r + (HIGH.r-LOW.r)*t, a = az*Math.PI/180;
-  cam.position.set(tgt.x + r*Math.cos(el)*Math.sin(a), tgt.y + r*Math.sin(el), tgt.z + r*Math.cos(el)*Math.cos(a)); cam.lookAt(tgt); }
+const eye = new THREE.Vector3(), look0 = new THREE.Vector3(), hi = new THREE.Vector3(), look = new THREE.Vector3();
+function placeCam(){ const t = rise*rise*(3-2*rise), el = HIGH.el*Math.PI/180, r = HIGH.r, a = az*Math.PI/180;
+  hi.set(tgt.x + r*Math.cos(el)*Math.sin(a), tgt.y + r*Math.sin(el), tgt.z + r*Math.cos(el)*Math.cos(a));
+  if (me){ eye.set(me.position.x, 1.45, me.position.z); look0.set(0,0,0); things.forEach(g => look0.add(g.position)); if (things.length) look0.multiplyScalar(1/things.length); look0.y = .8;
+    if (look0.distanceTo(eye) < 1.2) look0.set(eye.x - Math.sin(a)*3, .8, eye.z - Math.cos(a)*3);
+    me.visible = t > .12; } else { eye.copy(hi); look0.copy(tgt); }
+  cam.position.lerpVectors(eye, hi, t); look.lerpVectors(look0, tgt, t); cam.lookAt(look);
+  const fov = 62 + (38-62)*t; if (Math.abs(cam.fov - fov) > .01){ cam.fov = fov; cam.updateProjectionMatrix(); } }
 function resize(){ const w = view.clientWidth || 300, h = view.clientHeight || 300; renderer.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
 addEventListener("resize", resize);
 
 // 指で回す・タップでえらぶ
 let down = null; const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
 renderer.domElement.addEventListener("pointerdown", e => { down = { x:e.clientX, az, moved:false }; });
-addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 6) down.moved = true; if (down.moved && rise > .9) az = Math.max(-25, Math.min(75, down.az - dx*.4)); });
+addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 12) down.moved = true; if (down.moved && rise > .9) az = Math.max(-25, Math.min(75, down.az - dx*.4)); });
 addEventListener("pointerup", e => { if (!down) return; const d = down; down = null; if (d.moved || step !== "pick") return;
   const b = renderer.domElement.getBoundingClientRect(); pt.set((e.clientX-b.left)/b.width*2-1, -((e.clientY-b.top)/b.height*2-1));
-  ray.setFromCamera(pt, cam); const hit = ray.intersectObjects(things, true)[0]; if (!hit) return;
-  let o = hit.object; while (o && o.userData.i === undefined) o = o.parent; if (o){ data[qi].pick = o.userData.i; ui(); } });
+  let pick = -1, best = 60; const px = e.clientX-b.left, py = e.clientY-b.top;
+  things.forEach((g,i) => { const H = g.userData.h; [0, H*.5, H].forEach((h,k) => { v3.copy(g.position); v3.y += h; v3.project(cam);
+      const sx = (v3.x+1)/2*b.width, sy = (1-v3.y)/2*b.height; [[sx,sy]].concat(k === 2 ? [[sx,sy-14]] : []).forEach(([x,y]) => { const dd = Math.hypot(x-px, y-py); if (dd < best){ best = dd; pick = i; } }); }); });
+  if (pick < 0){ ray.setFromCamera(pt, cam); const hit = ray.intersectObjects(things, true)[0]; let o = hit ? hit.object : null; while (o && o.userData.i === undefined) o = o.parent; if (o) pick = o.userData.i; }
+  if (pick >= 0){ data[qi].pick = pick; ui(); } });
 
 const v3 = new THREE.Vector3();
 function place(el, obj, h){ v3.copy(obj.position); v3.y += h; v3.project(cam); el.style.left = ((v3.x+1)/2*view.clientWidth)+"px"; el.style.top = ((1-v3.y)/2*view.clientHeight)+"px"; }
