@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week6 確認問題プラス</title>
+<style>
+  :root{
+    --pink:#cc007e; --pink-light:#ff66c4; --pink-bg:#fff0f8;
+    --gray:#6b7280; --bg:#f6f4f5; --card:#ffffff; --text:#1f2937;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"Segoe UI",Arial,sans-serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px;}
+  header{background:var(--card);border-radius:16px;padding:20px 20px 16px;
+    border-top:6px solid var(--pink);box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  .week{color:var(--pink);font-weight:800;letter-spacing:2px;font-size:14px;}
+  h1{margin:4px 0 12px;font-size:22px;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .tab{flex:1 1 0;min-width:56px;border:2px solid var(--pink);background:#fff;color:var(--pink);
+    border-radius:10px;padding:8px 4px;font-size:15px;font-weight:800;cursor:pointer;}
+  .tab.active{background:var(--pink);color:#fff;}
+  .theme{color:var(--gray);font-size:14px;margin-bottom:12px;}
+  .howto{background:var(--pink-bg);border-radius:10px;padding:12px 14px;font-size:14px;}
+  .howto ol{margin:4px 0 0;padding-left:20px;}
+  .q{background:var(--card);border-radius:14px;margin:12px 0;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .q-head{background:var(--pink);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:baseline;font-weight:700;}
+  .q-num{background:rgba(255,255,255,.25);border-radius:6px;padding:0 8px;font-size:14px;flex-shrink:0;}
+  .q-a{font-size:16px;word-break:break-word;}
+  .q-body{padding:12px 16px 14px;}
+  .b-jp{font-size:16px;margin-bottom:8px;}
+  .b-label{color:var(--gray);font-size:13px;overflow:hidden;white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="week">WEEK 6</div>
+    <h1>確認問題プラス（各Day 20問）</h1>
+    <div class="tabs" id="tabs"></div>
+    <div class="theme" id="theme"></div>
+    <div class="howto">
+      <b>やり方</b>
+      <ol>
+        <li>AさんとBさんのセリフを読み、場面を想像する。</li>
+        <li>Grammar Focusで学んだ表現から、場面に合う文法を選ぶ。</li>
+        <li>Bさんの返事を英訳し、ノートに書く。</li>
+      </ol>
+    </div>
+  </header>
+  <div id="list"></div>
+</div>
+<script>
+const DAYS = {
+ "36": {
+  "theme": "If + 現在, will / be going to（現実の未来）と If + 過去, would / might / could（想像）",
+  "qs": [
+   {
+    "a": "What will you do if you finish work early today?",
+    "b": "もし今日早く仕事が終わったら、映画を見ようかな。"
+   },
+   {
+    "a": "What are your plans if it's sunny on Sunday?",
+    "b": "もし日曜日に晴れたら、友達とピクニックに行く予定です。"
+   },
+   {
+    "a": "What will you do if you feel tired tonight?",
+    "b": "もし今夜疲れていたら、早く寝ます。"
+   },
+   {
+    "a": "What will you do if you have free time tomorrow?",
+    "b": "もし明日自由時間があれば、英語を勉強します。"
+   },
+   {
+    "a": "What are you going to do if your friend visits?",
+    "b": "もし友達が来たら、一緒に料理をする予定です。"
+   },
+   {
+    "a": "What will you do if the store is closed?",
+    "b": "もしお店が閉まっていたら、別のお店に行きます。"
+   },
+   {
+    "a": "What will you do if you get a day off next week?",
+    "b": "もし来週休みが取れたら、家でのんびりします。"
+   },
+   {
+    "a": "What will you do if you can't sleep tonight?",
+    "b": "もし今夜眠れなかったら、本を読みます。"
+   },
+   {
+    "a": "What will you do if the train is late?",
+    "b": "もし電車が遅れたら、上司に連絡します。"
+   },
+   {
+    "a": "What are you going to do if you pass the test?",
+    "b": "もしテストに合格したら、家族とお祝いする予定です。"
+   },
+   {
+    "a": "What would you do if you had a full day off?",
+    "b": "もし丸一日休みがあったら、短い旅行に行くでしょう。"
+   },
+   {
+    "a": "What would you do if you had more free time?",
+    "b": "もしもっと自由な時間があったら、写真を習うでしょう。"
+   },
+   {
+    "a": "What would you do if you lived near the sea?",
+    "b": "もし海の近くに住んでいたら、毎朝散歩するでしょう。"
+   },
+   {
+    "a": "What would you do if you had a lot of money?",
+    "b": "もしたくさんお金があったら、大きな家を買うでしょう。"
+   },
+   {
+    "a": "What would you do if you had a week off?",
+    "b": "もし1週間休みがあったら、家でゆっくりするかもしれません。"
+   },
+   {
+    "a": "What would you do if you had more time to study?",
+    "b": "もしもっと勉強する時間があったら、新しい言語を学べるのに。"
+   },
+   {
+    "a": "What would you do if you had a car?",
+    "b": "もし車があったら、週末に山へ行けるのに。"
+   },
+   {
+    "a": "What would you do if you had no work tomorrow?",
+    "b": "もし明日仕事がなかったら、遅くまで寝ているかもしれません。"
+   },
+   {
+    "a": "Do you have time to exercise?",
+    "b": "いいえ。でも、もし時間があったら、毎日ジムに行くでしょう。"
+   },
+   {
+    "a": "How do you usually spend your free time?",
+    "b": "自由時間には、たいてい音楽を聞きます。リラックスできるからです。"
+   }
+  ]
+ },
+ "37": {
+  "theme": "If + 過去, would（非現実の仮定・If I were）と If + 現在, will / be going to（現実の未来）の使い分け",
+  "qs": [
+   {
+    "a": "What would you do if you were rich?",
+    "b": "もし私がお金持ちなら、世界中を旅するでしょう。"
+   },
+   {
+    "a": "What would you do if you had a big house?",
+    "b": "もし大きな家があったら、友達をたくさん呼ぶでしょう。"
+   },
+   {
+    "a": "What would you do if you were the president?",
+    "b": "もし私が大統領なら、学校を無料にするでしょう。"
+   },
+   {
+    "a": "What would you do if you were a teacher?",
+    "b": "もし私が先生なら、生徒の話をたくさん聞くでしょう。"
+   },
+   {
+    "a": "What would you do if you won the lottery?",
+    "b": "もし宝くじに当たったら、家族に家を買うでしょう。"
+   },
+   {
+    "a": "What would you do if you were younger?",
+    "b": "もし私がもっと若ければ、海外に留学するでしょう。"
+   },
+   {
+    "a": "What would you do if you were me?",
+    "b": "もし私があなたなら、その仕事を受けるでしょう。"
+   },
+   {
+    "a": "What would you do if you had your own company?",
+    "b": "もし自分の会社があったら、社員を大切にするでしょう。"
+   },
+   {
+    "a": "Would you buy a new car if you were rich?",
+    "b": "いいえ。もしお金持ちなら、ただ物を買うだけではないでしょう。"
+   },
+   {
+    "a": "Who would you help if you had a lot of money?",
+    "b": "もしたくさんお金があったら、がんばっている学生を助けるでしょう。"
+   },
+   {
+    "a": "What will you do if you get a bonus?",
+    "b": "もしボーナスをもらったら、新しいパソコンを買います。"
+   },
+   {
+    "a": "What are you going to do if you save more money this year?",
+    "b": "もし今年もっと貯金できたら、それを投資する予定です。"
+   },
+   {
+    "a": "What will you do if you have time this evening?",
+    "b": "もし今晩時間があれば、母に電話します。"
+   },
+   {
+    "a": "What will you do if you get a raise?",
+    "b": "もし給料が上がったら、少し貯金します。"
+   },
+   {
+    "a": "What are you going to do if you get the job?",
+    "b": "もしその仕事に就けたら、東京に引っ越す予定です。"
+   },
+   {
+    "a": "What will you do if you have extra money this month?",
+    "b": "もし今月お金が余ったら、寄付します。"
+   },
+   {
+    "a": "Are you rich now?",
+    "b": "いいえ。でも、今はお金持ちでなくても、働き続けます。"
+   },
+   {
+    "a": "How are you going to save money?",
+    "b": "少しずつ貯金するつもりです。"
+   },
+   {
+    "a": "Why do you want to help others?",
+    "b": "他の人のために機会を作りたいからです。"
+   },
+   {
+    "a": "Why do you want to support students?",
+    "b": "教育はとても大切だからです。"
+   }
+  ]
+ },
+ "38": {
+  "theme": "If + could（もし〜できるなら）と、主節の would / could / might の強さの違い",
+  "qs": [
+   {
+    "a": "What would you do if you could travel anywhere?",
+    "b": "もしどこでも旅行できるなら、スペインに行くでしょう。"
+   },
+   {
+    "a": "What would you do if you could speak Spanish?",
+    "b": "もしスペイン語を話せるなら、現地の人と話すでしょう。"
+   },
+   {
+    "a": "Where would you live if you could live anywhere?",
+    "b": "もしどこでも住めるなら、静かな島に住むでしょう。"
+   },
+   {
+    "a": "What would you do if you could fly?",
+    "b": "もし空を飛べるなら、毎朝海の上を飛ぶでしょう。"
+   },
+   {
+    "a": "Who would you meet if you could meet anyone?",
+    "b": "もし誰にでも会えるなら、祖父に会うでしょう。"
+   },
+   {
+    "a": "What would you do if you could take a month off?",
+    "b": "もし1か月休めるなら、一人で旅をするでしょう。"
+   },
+   {
+    "a": "What would you learn if you could learn anything?",
+    "b": "もし何でも学べるなら、ピアノを習うでしょう。"
+   },
+   {
+    "a": "What would you eat if you could eat anything?",
+    "b": "もし何でも食べられるなら、お寿司を食べるでしょう。"
+   },
+   {
+    "a": "Where would you go if you could travel anywhere?",
+    "b": "もしどこでも旅行できるなら、静かな島を選ぶかもしれません。"
+   },
+   {
+    "a": "What would you do if you had more time?",
+    "b": "もしもっと時間があれば、もっと多くの国を訪れることができるでしょう。"
+   },
+   {
+    "a": "What would you do if you lost your job?",
+    "b": "もし仕事を失ったら、海外で働くかもしれません。"
+   },
+   {
+    "a": "What would you do if you had more money?",
+    "b": "もしもっとお金があれば、両親を旅行に連れて行けるでしょう。"
+   },
+   {
+    "a": "What would you do if you faced a big problem?",
+    "b": "もし大きな問題に直面したら、一人で歩くかもしれません。"
+   },
+   {
+    "a": "What would you do if you lived abroad?",
+    "b": "もし海外に住んでいたら、毎日英語を話せるでしょう。"
+   },
+   {
+    "a": "What would you do if you had a free weekend?",
+    "b": "もし自由な週末があれば、温泉に行くかもしれません。"
+   },
+   {
+    "a": "What would you do if you could speak English well?",
+    "b": "もし英語が上手に話せるなら、外国人の友達を作れるでしょう。"
+   },
+   {
+    "a": "Would a long trip be expensive?",
+    "b": "いいえ、旅行はそんなにお金がかかる必要はありません。"
+   },
+   {
+    "a": "When do you want to travel alone?",
+    "b": "まだ若いうちに、一人で旅行したいです。"
+   },
+   {
+    "a": "Why do you want to try such a hard trip?",
+    "b": "大変です。だからこそ挑戦したいんです。"
+   },
+   {
+    "a": "How would you feel after the trip?",
+    "b": "挑戦したことを誇らしく感じるでしょう。"
+   }
+  ]
+ },
+ "39": {
+  "theme": "If節の省略（一度仮定の場面を作ったあと／状況・主語・to不定詞が仮定の要素になる形）",
+  "qs": [
+   {
+    "a": "What would you do if you met your future self?",
+    "b": "もし未来の自分に会えたら、たくさん質問をするでしょう。"
+   },
+   {
+    "a": "What would you say first?",
+    "b": "たぶん「こんにちは」と言うでしょう。"
+   },
+   {
+    "a": "How would you feel?",
+    "b": "緊張するかもしれません。"
+   },
+   {
+    "a": "What would you ask?",
+    "b": "成功するかどうかを聞くでしょう。"
+   },
+   {
+    "a": "What would you learn from him?",
+    "b": "彼のアドバイスから学べるかもしれません。"
+   },
+   {
+    "a": "What would he tell you?",
+    "b": "心配するのをやめるように言うでしょう。"
+   },
+   {
+    "a": "How would you feel if he said, \"You'll be fine\"?",
+    "b": "もし大丈夫だと言われたら、安心するでしょう。"
+   },
+   {
+    "a": "Would you write down his advice?",
+    "b": "はい、小さな行動を一つ書き出すでしょう。"
+   },
+   {
+    "a": "Would you tell your family about it?",
+    "b": "はい、きっと家族に話すでしょう。"
+   },
+   {
+    "a": "Would you feel happy?",
+    "b": "はい、とてもうれしいでしょう。"
+   },
+   {
+    "a": "What would you do in that situation?",
+    "b": "その状況なら、私はアドバイスを求めるでしょう。"
+   },
+   {
+    "a": "Can one person change your life?",
+    "b": "はい。彼のような人なら、私の人生を変えるかもしれません。"
+   },
+   {
+    "a": "How would you feel to meet your future self?",
+    "b": "未来の自分に会えば、たぶん緊張するでしょう。"
+   },
+   {
+    "a": "What would you do without your phone?",
+    "b": "携帯がなければ、もっと本を読むでしょう。"
+   },
+   {
+    "a": "What would you do with more free time?",
+    "b": "もっと自由時間があれば、毎日運動するでしょう。"
+   },
+   {
+    "a": "What would you do in my position?",
+    "b": "私の立場なら、上司に相談するでしょう。"
+   },
+   {
+    "a": "Would a good teacher help you?",
+    "b": "はい。いい先生がいれば、英語がもっと上達するでしょう。"
+   },
+   {
+    "a": "What would you do without your family?",
+    "b": "家族がいなければ、とてもさびしいでしょう。"
+   },
+   {
+    "a": "Why would that question mean a lot?",
+    "b": "大切に思っているから、その質問は大きな意味を持つでしょう。"
+   },
+   {
+    "a": "How do you want to live?",
+    "b": "未来の自分が誇りに思うように生きたいです。"
+   }
+  ]
+ },
+ "40": {
+  "theme": "When と If の違い・If + 現在, will / be going to・If + 過去, would（今週のまとめ）",
+  "qs": [
+   {
+    "a": "What will you do if it rains tomorrow?",
+    "b": "もし明日雨が降ったら、家にいます。"
+   },
+   {
+    "a": "What happens when it rains?",
+    "b": "雨が降ると、電車が混みます。"
+   },
+   {
+    "a": "What do you do when you feel tired?",
+    "b": "疲れたときは、お風呂にゆっくり入ります。"
+   },
+   {
+    "a": "What will you do if you're tired after work?",
+    "b": "もし仕事のあと疲れていたら、すぐに寝ます。"
+   },
+   {
+    "a": "What do you usually do when you get home?",
+    "b": "家に帰ると、まず手を洗います。"
+   },
+   {
+    "a": "What will you do if the weather is bad?",
+    "b": "もし天気が悪ければ、傘を持っていきます。"
+   },
+   {
+    "a": "What are you going to do if it rains on Saturday?",
+    "b": "もし土曜日に雨が降ったら、予定をキャンセルするつもりです。"
+   },
+   {
+    "a": "What are you going to do if the weather is terrible?",
+    "b": "もし天気がひどければ、外には出ないつもりです。"
+   },
+   {
+    "a": "What are you going to do if your friend calls?",
+    "b": "もし友達から電話があったら、家にいて話すつもりです。"
+   },
+   {
+    "a": "What will you do if it snows tonight?",
+    "b": "もし今夜雪が降ったら、明日は早く家を出ます。"
+   },
+   {
+    "a": "What will you do if the rain stops?",
+    "b": "もし雨がやんだら、外の空気を吸いに行きます。"
+   },
+   {
+    "a": "What do you do when it's hot?",
+    "b": "暑いときは、冷たいお茶を飲みます。"
+   },
+   {
+    "a": "What would you do if it were sunny today?",
+    "b": "もし今日晴れていたら、友達に会うでしょう。"
+   },
+   {
+    "a": "What would you do if it were summer now?",
+    "b": "もし今が夏なら、海に行くでしょう。"
+   },
+   {
+    "a": "What would you do if you didn't have work today?",
+    "b": "もし今日仕事がなかったら、ずっと寝ているでしょう。"
+   },
+   {
+    "a": "What would you do if it were warmer?",
+    "b": "もしもっと暖かければ、公園を散歩するでしょう。"
+   },
+   {
+    "a": "Do you like going out on rainy days?",
+    "b": "いいえ、雨の日に出かけるのは好きではありません。"
+   },
+   {
+    "a": "What will you do at home if it rains?",
+    "b": "雨なら、避けてきたタスクを終えるつもりです。"
+   },
+   {
+    "a": "Why do you like rainy days?",
+    "b": "雨の日はゆっくりする時間をくれるので好きです。"
+   },
+   {
+    "a": "Do rainy days have good points?",
+    "b": "はい、雨の日にもそれなりの良い点があります。"
+   }
+  ]
+ }
+};
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys = Object.keys(DAYS);
+const tabs = document.getElementById('tabs');
+keys.forEach(d => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.textContent = 'Day' + d; b.dataset.day = d;
+  b.onclick = () => { location.hash = 'day' + d; };
+  tabs.appendChild(b);
+});
+function show(d){
+  if (!DAYS[d]) d = keys[0];
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.day === d));
+  document.getElementById('theme').textContent = 'Day' + d + ' の文法：' + DAYS[d].theme;
+  document.title = 'Week6 Day' + d + ' 確認問題プラス';
+  document.getElementById('list').innerHTML = DAYS[d].qs.map((q, i) => `
+    <div class="q">
+      <div class="q-head"><span class="q-num">Q${i+1}</span><span class="q-a">A: "${esc(q.a)}"</span></div>
+      <div class="q-body">
+        <div class="b-jp">B: 「${esc(q.b)}」</div>
+        <div class="b-label">B (English)：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+      </div>
+    </div>`).join('');
+  window.scrollTo(0, 0);
+}
+function fromHash(){ show((location.hash.match(/day(\d+)/) || [])[1]); }
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
