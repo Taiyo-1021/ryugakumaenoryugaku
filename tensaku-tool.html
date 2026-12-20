@@ -1976,6 +1976,73 @@ WEEKS["アドバンス Week11"] = {
   }
 };
 
+// アドバンス Week4（Day22〜26 昨日・週末・思い出・家族旅行・最近学んだこと）。テーマは今週の教材と同じで、今週の型「まず出来事を言う → 気持ちや理由を足す」と Week4 の文法を自然に使えるかを見る
+const ADV4_UNITS = [
+  { name: "出来事→気持ち・理由（今週の型）", week: "型", ex: "I went to the beach. I felt happy because the weather was nice." },
+  { name: "can・be able to・was able to・will be able to", week: "D22", ex: "I was able to catch the last train." },
+  { name: "should・had better・be supposed to・shouldn't", week: "D23", ex: "You'd better take an umbrella." },
+  { name: "might・will・be going to・would", week: "D24", ex: "I might watch a movie this weekend." },
+  { name: "have to・must・don't have to・must not", week: "D25", ex: "I don't have to get up early tomorrow." },
+  { name: "I think you should・You could・You might want to・There's no need to", week: "D26", ex: "You might want to check the weather." },
+  { name: "過去形・つなぎ語（After that／Then）", week: "D22〜D25", ex: "After that, I went home and cooked dinner." }
+];
+WEEKS["アドバンス Week4"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "昨日のこと・先週末・一番の思い出・家族旅行・最近学んだことについて、まず出来事を言ってから気持ちや理由を足す。Week4 の文法（can・be able to・was able to・will be able to・should・had better・be supposed to・might・will・be going to・would・have to・must・don't have to・must not・I think you should・You could・You might want to・There's no need to）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "昨日は仕事が多かったけれど、なんとか全部終えることができました。来年には、もっと早く仕事ができるようになるでしょう。", target: "① was able to（過去に実際にできたこと） ② will be able to", en: "Yesterday I had a lot of work, but I was able to finish all of it. I'll be able to work faster next year.", points: 2 },
+    { jp: "毎朝練習したので、今は英語で自己紹介ができます。前は緊張して話せませんでした。", target: "① be able to（努力してできるようになったこと） ② couldn't（過去にできなかったこと）", en: "I practiced every morning, so now I'm able to introduce myself in English. Before, I couldn't speak because I was nervous.", points: 2 },
+    { jp: "先週末は夜更かしをしたので、とても疲れました。早く寝るべきだし、夜にコーヒーを飲むべきではありませんね。", target: "① should ② shouldn't", en: "I stayed up late last weekend, so I was very tired. I should go to bed early, and I shouldn't drink coffee at night.", points: 2 },
+    { jp: "明日は大事な会議があるので、早めに家を出たほうがいいです。私は9時に資料を出すことになっています。", target: "① had better ② be supposed to", en: "I have an important meeting tomorrow, so I'd better leave home early. I'm supposed to hand in the documents at nine.", points: 2 },
+    { jp: "一番の思い出は、去年友達と行った沖縄旅行です。来年もみんなで行くつもりで、今度は石垣島にも行くかもしれません。", target: "① be going to（予定） ② might（〜かもしれない）", en: "My best memory is the trip to Okinawa with my friends last year. We're going to go again next year, and we might visit Ishigaki Island this time.", points: 2 },
+    { jp: "家族旅行では、朝6時に起きなければなりませんでした。でも休みの日だったので、仕事のメールを確認する必要はありませんでした。", target: "① had to（have to の過去） ② didn't have to", en: "On our family trip, we had to get up at six in the morning. But it was my day off, so I didn't have to check my work emails.", points: 2 },
+    { jp: "その美術館の中では、写真を撮ってはいけません。また行くなら、前もって予約しなければなりません。", target: "① must not ② must", en: "You must not take pictures inside that museum. If you go again, you must book in advance.", points: 2 },
+    { jp: "最近、新しいアプリで英語の勉強を始めました。あなたも試してみてもいいかもね。毎日長い時間やる必要はないよ。", target: "① You could ② There's no need to", en: "Recently, I started studying English with a new app. You could try it too. There's no need to study for a long time every day.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "昨日は早起きして、朝ごはんを作りました。", en: "I woke up early and made breakfast yesterday." },
+    { jp: "昨日、私はなんとか終電に間に合いました。", en: "I was able to catch the last train yesterday." },
+    { jp: "先週末は友達に会えたので、楽しかったです。", en: "I had fun last weekend because I met my friends." },
+    { jp: "今夜は早く寝たほうがいいよ。", en: "You should go to bed early tonight." },
+    { jp: "私は3時に報告書を出すことになっています。", en: "I'm supposed to hand in the report at three." },
+    { jp: "今週末は、家で映画を見るかもしれません。", en: "I might watch a movie at home this weekend." },
+    { jp: "その仕事はあなたにぴったりでしょう。", en: "That job would be perfect for you." },
+    { jp: "明日は休みなので、早く起きる必要はありません。", en: "I don't have to get up early tomorrow because it's my day off." },
+    { jp: "出かける前に、天気予報を確認したほうがいいかもしれないよ。", en: "You might want to check the weather before you go out." },
+    { jp: "家族と過ごした時間は、今でも私にとって大切です。", en: "The time with my family is still important to me." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week4-kakunin-ai.html",
+    questions: [
+      { q: "What did you do yesterday, and how did you feel?", aim: "出来事→気持ち・was able to" },
+      { q: "How was your last weekend?", aim: "過去形＋because・should／had better" },
+      { q: "What is one of your best memories?", aim: "出来事→気持ち・might／would" },
+      { q: "Tell me about a trip you took with your family.", aim: "had to／didn't have to・It made me feel" },
+      { q: "What did you learn recently, and do you have any advice for me?", aim: "Now I can・You could／You might want to" }
+    ],
+    units: ADV4_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "出来事を先に言う", detail: "最初に I went … / I was able to … など、過去形で何をしたかを言う" },
+    { title: "気持ちや理由を足す", detail: "I felt … because … / It was … で、気持ちか理由を1つ以上足す" },
+    { title: "今週の文法を入れる", detail: "was able to・had better・might・had to・You could など、Week4 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What about you? などで相手の考えを聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV4_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
