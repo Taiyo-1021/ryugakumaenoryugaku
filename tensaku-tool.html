@@ -4098,12 +4098,12 @@ $("pubBtn").addEventListener("click", async () => {
     const dr = store.drafts[week + "|" + student] || {};
     const head = json.updated ? "公開済みのページを上書きしました（リンクは前と同じです）" : "公開しました";
     const skippedNote = json.skipped ? `<br>※ 画像など${json.skipped}個はコピーできませんでした。必要なら生徒のページに直接入れてください。` : "";
-    const showLink = link => {
+    const showLink = (link, old) => {
       const el = $("pubMsg");
       el.className = "msg show ok";
       el.innerHTML = `${head}：<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a> ` +
         `<button class="btn sub" type="button" id="copyPubUrl" style="padding:4px 10px;margin-left:6px">リンクをコピー</button><br>` +
-        `${esc(student)}さん専用のページ（全部の週のFBが入ります）のリンクです。このリンクをテスト提出部屋に送ってください。` + skippedNote;
+        (old ? "" : `${esc(student)}さん専用のページ（全部の週のFBが入ります）のリンクです。このリンクをテスト提出部屋に送ってください。`) + skippedNote;
       $("copyPubUrl").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(link));
       // 講師がSlackに送る文面（FBのリンク＋レッスンで確定した課題）
       $("pubText").value = slackMessage(week, link, json.tasks || [], !!dr.again);
@@ -4114,7 +4114,7 @@ $("pubBtn").addEventListener("click", async () => {
       showLink(json.studentPublicUrl);
     } else if (!("studentPublicUrl" in json)) {
       // 中継が古い（生徒用のリンクを返さない）。前と同じリンクを出して、貼り替えを案内する
-      showLink(json.url);
+      showLink(json.url, true);
       const note = $("pubNote");
       note.className = "msg show warn";
       note.innerHTML = `<strong>上のリンクは講師用（notion.so）で、生徒に送るリンクではありません。</strong>中継（Apps Script）が古いためです。最新の notion-relay.gs に貼り替えてデプロイし直すと、生徒専用ページのWeb公開リンクが出るようになります。` +
