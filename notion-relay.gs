@@ -42,6 +42,12 @@ function doPost(e) {
       return reply(res);
     }
     if (body.action === 'drafts') return reply(listDrafts(conf.getProperty('NOTION_DB_ID'), body.week));
+    if (body.action === 'studentLink') {
+      // 生徒専用ページのWeb公開リンクを取り直す（講師がNotionでWeb公開したあとに使う）。ページは作らない
+      const sp = alivePage(conf.getProperty('STUDENT_PAGE_' + body.student));
+      if (!sp) return reply({ error: 'この生徒の専用ページがまだありません。' });
+      return reply({ studentUrl: sp.url, studentPublicUrl: sp.public_url || '' });
+    }
     if (body.action === 'publish') {
       const lock = LockService.getScriptLock();
       lock.waitLock(30000);
@@ -273,14 +279,15 @@ function studentRoot(conf) {
 function studentPage(conf, student) {
   const key = 'STUDENT_PAGE_' + student;
   const page = alivePage(conf.getProperty(key));
-  if (page) return { id: page.id, url: page.url, isNew: false };
+  // public_url は、Notionで「Web公開」したときに出る生徒用のリンク（まだ公開していなければ空）
+  if (page) return { id: page.id, url: page.url, publicUrl: page.public_url || '', isNew: false };
   const created = notion('post', 'pages', {
     parent: { page_id: studentRoot(conf) },
     icon: { type: 'emoji', emoji: '🎓' },
     properties: { title: { title: [plain(student + 'さんのフィードバック')] } }
   });
   conf.setProperty(key, created.id);
-  return { id: created.id, url: created.url, isNew: true };
+  return { id: created.id, url: created.url, publicUrl: '', isNew: true };
 }
 
 // ============================================================
@@ -494,7 +501,7 @@ function publish(conf, body) {
       if (!/archived/i.test(String(e.message))) throw e;
     }
   });
-  return { url: target.url, studentUrl: sp.url, newStudent: sp.isNew, updated: !!existing, skipped: skipped.n, tasks: tasks };
+  return { url: target.url, studentUrl: sp.url, studentPublicUrl: sp.publicUrl, newStudent: sp.isNew, updated: !!existing, skipped: skipped.n, tasks: tasks };
 }
 
 function reply(obj) {

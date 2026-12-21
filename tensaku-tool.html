@@ -4094,22 +4094,54 @@ $("pubBtn").addEventListener("click", async () => {
       json = await (await fetch(relay.url, { method: "POST", body: JSON.stringify(req) })).json();
     }
     if (json.error) throw new Error(json.error);
-    const el = $("pubMsg");
-    el.className = "msg show ok";
-    el.innerHTML = `${json.updated ? "公開済みのページを上書きしました（リンクは前と同じです）" : "公開しました"}：<a href="${esc(json.url)}" target="_blank" rel="noopener">${esc(json.url)}</a> ` +
-      `<button class="btn sub" type="button" id="copyPubUrl" style="padding:4px 10px;margin-left:6px">リンクをコピー</button><br>このリンクをテスト提出部屋に送ってください。` +
-      (json.skipped ? `<br>※ 画像など${json.skipped}個はコピーできませんでした。必要なら生徒のページに直接入れてください。` : "");
-    $("copyPubUrl").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(json.url));
-    // 講師がSlackに送る文面（FBのリンク＋レッスンで確定した課題）
+    // 生徒に送るのは、生徒専用ページ（全部の週のFBが入る）のWeb公開リンク。週ごとのページのリンクや notion.so のリンクは生徒が開けない
     const dr = store.drafts[week + "|" + student] || {};
-    $("pubText").value = slackMessage(week, json.url, json.tasks || [], !!dr.again);
-    $("pubTextBox").style.display = "";
-    if (json.newStudent) {
+    const head = json.updated ? "公開済みのページを上書きしました（リンクは前と同じです）" : "公開しました";
+    const skippedNote = json.skipped ? `<br>※ 画像など${json.skipped}個はコピーできませんでした。必要なら生徒のページに直接入れてください。` : "";
+    const showLink = link => {
+      const el = $("pubMsg");
+      el.className = "msg show ok";
+      el.innerHTML = `${head}：<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a> ` +
+        `<button class="btn sub" type="button" id="copyPubUrl" style="padding:4px 10px;margin-left:6px">リンクをコピー</button><br>` +
+        `${esc(student)}さん専用のページ（全部の週のFBが入ります）のリンクです。このリンクをテスト提出部屋に送ってください。` + skippedNote;
+      $("copyPubUrl").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(link));
+      // 講師がSlackに送る文面（FBのリンク＋レッスンで確定した課題）
+      $("pubText").value = slackMessage(week, link, json.tasks || [], !!dr.again);
+      $("pubTextBox").style.display = "";
+      hideMsg("pubNote");
+    };
+    if (json.studentPublicUrl) {
+      showLink(json.studentPublicUrl);
+    } else if (!("studentPublicUrl" in json)) {
+      // 中継が古い（生徒用のリンクを返さない）
+      const el = $("pubMsg");
+      el.className = "msg show warn";
+      el.innerHTML = `${head}。<br><strong>生徒に送るリンクを出せませんでした。</strong>中継（Apps Script）が古いので、最新の notion-relay.gs に貼り替えて、デプロイし直してください。` +
+        `それまでは、<a href="${esc(json.studentUrl)}" target="_blank" rel="noopener">専用ページ</a>を開き、右上の「共有」→「Web公開」に出るリンクをコピーして送ってください。` + skippedNote;
+    } else {
+      // 専用ページがまだWeb公開されていない
+      const el = $("pubMsg");
+      el.className = "msg show ok";
+      el.innerHTML = `${head}。` + skippedNote;
       const note = $("pubNote");
       note.className = "msg show warn";
-      note.innerHTML = `<strong>${esc(student)}さんの専用ページを新しく作りました。このままでは生徒が開けません。</strong><br>` +
-        `<a href="${esc(json.studentUrl)}" target="_blank" rel="noopener">専用ページを開き</a>、右上の「共有」→「Web公開」→「公開」を押してください。` +
-        `そのあと「編集を許可」「複製を許可」「検索エンジンのインデックス作成」をすべてオフにします（この生徒については最初の1回だけです）。`;
+      note.innerHTML = `<strong>${esc(student)}さんの専用ページが、まだWeb公開されていません。このままでは生徒が開けません。</strong><br>` +
+        `1. <a href="${esc(json.studentUrl)}" target="_blank" rel="noopener">専用ページを開き</a>、右上の「共有」→「Web公開」→「公開」を押す。<br>` +
+        `2. 「編集を許可」「複製を許可」「検索エンジンのインデックス作成」をすべてオフにする（この生徒については最初の1回だけです）。<br>` +
+        `3. ここに戻って <button class="btn sub" type="button" id="pubLinkBtn" style="padding:4px 10px">生徒に送るリンクを出す</button>`;
+      $("pubLinkBtn").addEventListener("click", async () => {
+        $("pubLinkBtn").disabled = true;
+        try {
+          const r = await (await fetch(relay.url, { method: "POST", body: JSON.stringify({ pass: relay.pass, action: "studentLink", student: req.asStudent || student }) })).json();
+          if (r.error) throw new Error(r.error);
+          if (!r.studentPublicUrl) { alert("まだWeb公開されていないようです。専用ページの「共有」→「Web公開」→「公開」を押してから、もう一度押してください。"); return; }
+          showLink(r.studentPublicUrl);
+        } catch (e) {
+          alert("リンクを取れませんでした：" + e.message);
+        } finally {
+          if ($("pubLinkBtn")) $("pubLinkBtn").disabled = false;
+        }
+      });
     }
     const k = week + "|" + student;
     if (store.drafts[k]) { store.drafts[k].status = "published"; if (k === draftKey(state)) state.status = "published"; saveState(); }
