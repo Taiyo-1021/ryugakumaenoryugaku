@@ -4113,11 +4113,12 @@ $("pubBtn").addEventListener("click", async () => {
     if (json.studentPublicUrl) {
       showLink(json.studentPublicUrl);
     } else if (!("studentPublicUrl" in json)) {
-      // 中継が古い（生徒用のリンクを返さない）
-      const el = $("pubMsg");
-      el.className = "msg show warn";
-      el.innerHTML = `${head}。<br><strong>生徒に送るリンクを出せませんでした。</strong>中継（Apps Script）が古いので、最新の notion-relay.gs に貼り替えて、デプロイし直してください。` +
-        `それまでは、<a href="${esc(json.studentUrl)}" target="_blank" rel="noopener">専用ページ</a>を開き、右上の「共有」→「Web公開」に出るリンクをコピーして送ってください。` + skippedNote;
+      // 中継が古い（生徒用のリンクを返さない）。前と同じリンクを出して、貼り替えを案内する
+      showLink(json.url);
+      const note = $("pubNote");
+      note.className = "msg show warn";
+      note.innerHTML = `<strong>上のリンクは講師用（notion.so）で、生徒に送るリンクではありません。</strong>中継（Apps Script）が古いためです。最新の notion-relay.gs に貼り替えてデプロイし直すと、生徒専用ページのWeb公開リンクが出るようになります。` +
+        `それまでは、<a href="${esc(json.studentUrl)}" target="_blank" rel="noopener">専用ページ</a>を開き、右上の「共有」→「Web公開」に出るリンクをコピーして送ってください。`;
     } else {
       // 専用ページがまだWeb公開されていない
       const el = $("pubMsg");
