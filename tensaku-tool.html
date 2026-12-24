@@ -2114,6 +2114,76 @@ WEEKS["アドバンス Week5"] = {
   }
 };
 
+// アドバンス Week6（Day36〜40 自由時間・お金持ちだったら・どこでも旅行できたら・未来の自分・明日の天気）。テーマは今週の教材と同じで、今週の型「条件や想像に合わせて言う → 理由・具体例を足す」と Week6 の文法（If＋現在, will／be going to・If＋過去, would／could／might）を自然に使えるかを見る
+const ADV6_UNITS = [
+  { name: "条件や想像に合わせて言う → 理由・具体例を足す（今週の型）", week: "型", ex: "If I have time, I will … because … For example, …" },
+  { name: "If＋現在形, will（現実の条件）", week: "D36", ex: "If I have time, I will call you." },
+  { name: "If＋現在形, be going to（前から決めている予定）", week: "D36", ex: "If I finish early, I'm going to meet my friend." },
+  { name: "If＋過去形, would（現実ではない想像）", week: "D36", ex: "If I had more time, I would learn photography." },
+  { name: "might／could（想像の幅を出す）", week: "D36", ex: "If I had a day off, I might stay home." },
+  { name: "If I were ～, I would ～", week: "D37", ex: "If I were rich, I would travel the world." },
+  { name: "If I could ～, I would ～", week: "D38", ex: "If I could travel anywhere, I would go to Spain." },
+  { name: "If を省略した想像（would だけで続ける・In that situation など）", week: "D39", ex: "I would probably feel nervous." },
+  { name: "When と If の使い分け", week: "D40", ex: "When it rains, the train gets crowded." },
+  { name: "If＋現在形, won't／be going to（予定の変更）", week: "D40", ex: "If it rains tomorrow, I'm going to cancel my plan." }
+];
+WEEKS["アドバンス Week6"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "自由時間・お金・旅行・未来の自分・明日の天気について、条件や想像に合わせてどうするかを言い、理由と具体例を足す。Week6 の文法（If＋現在, will／be going to・If＋過去, would／could／might・If I were ～・If I could ～・If を省略した想像・When と If の使い分け）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "もし今週末に時間があれば、新しいカフェに行きます。もし疲れていたら、家で映画を見るつもりです。", target: "① If＋現在形, will ② If＋現在形, be going to", en: "If I have time this weekend, I will go to a new café. If I'm tired, I'm going to watch a movie at home.", points: 2 },
+    { jp: "もっと自由な時間があったら、ギターを習うのに。毎日練習できるかもしれません。", target: "① If＋過去形, would ② could（想像の幅）", en: "If I had more free time, I would learn the guitar. I could practice every day.", points: 2 },
+    { jp: "もし私がお金持ちなら、両親に家を買うのに。もし今年ボーナスをもらったら、両親を旅行に連れて行きます。", target: "① If I were ～, I would ～ ② If＋現在形, will（現実の話）", en: "If I were rich, I would buy a house for my parents. If I get a bonus this year, I will take my parents on a trip.", points: 2 },
+    { jp: "もしどこでも旅行できるなら、カナダに行きます。そこで大自然の中を歩くかもしれません。", target: "① If I could ～, I would ～ ② might＋動詞の原形", en: "If I could travel anywhere, I would go to Canada. I might walk in the wild nature there.", points: 2 },
+    { jp: "もし未来の自分に会ったら、仕事について聞くでしょう。きっと緊張すると思います。", target: "① If＋過去形（met）, would ② If を省略して would だけで続ける", en: "If I met my future self, I would ask about my job. I would probably feel nervous.", points: 2 },
+    { jp: "その状況なら、私はアドバイスを求めるでしょう。もし彼がアドバイスをくれたら、それに従います。", target: "① In that situation, would ② If＋過去形, would", en: "In that situation, I would ask for advice. If he gave me advice, I would follow it.", points: 2 },
+    { jp: "雨が降ると、電車はいつも混みます。だから、もし明日雨が降ったら、早めに家を出ます。", target: "① When（いつも起こること） ② If＋現在形, will", en: "When it rains, the trains are always crowded. So if it rains tomorrow, I will leave home early.", points: 2 },
+    { jp: "もし明日天気が悪ければ、買い物の予定をキャンセルするつもりです。もし晴れていたら、海に行くのに。", target: "① If＋現在形, be going to（予定の変更） ② If＋過去形, would（現実とちがう想像）", en: "If the weather is bad tomorrow, I'm going to cancel my shopping plan. If it were sunny, I would go to the beach.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "もし時間があれば、散歩に行きます。", en: "If I have time, I will go for a walk." },
+    { jp: "もし疲れていたら、昼寝をするつもりです。", en: "If I'm tired, I'm going to take a nap." },
+    { jp: "もっと時間があったら、本をたくさん読むのに。", en: "If I had more time, I would read a lot of books." },
+    { jp: "もし私がお金持ちなら、世界を旅するのに。", en: "If I were rich, I would travel around the world." },
+    { jp: "もしお金があったら、自分の会社を始めるかもしれません。", en: "If I had money, I might start my own business." },
+    { jp: "もしどこでも行けるなら、イタリアに行くのに。", en: "If I could go anywhere, I would go to Italy." },
+    { jp: "もし未来の自分に会ったら、たくさん質問するでしょう。", en: "If I met my future self, I would ask a lot of questions." },
+    { jp: "もし明日雨が降ったら、家にいます。", en: "If it rains tomorrow, I will stay home." },
+    { jp: "もし雨が止んだら、買い物に行くつもりです。", en: "If the rain stops, I'm going to go shopping." },
+    { jp: "もし晴れていたら、友達に会うのに。", en: "If it were sunny, I would meet my friends." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week6-kakunin-ai.html",
+    questions: [
+      { q: "What will you do if you have free time this weekend?", aim: "条件に合わせて言う・If＋現在形, will／be going to" },
+      { q: "What would you do if you had more free time?", aim: "想像の話・If＋過去形, would／might／could" },
+      { q: "What would you do if you were rich?", aim: "If I were ～, I would ～・お金の使い方を理由付きで" },
+      { q: "Where would you go if you could travel anywhere?", aim: "If I could ～, I would ～・行き先とやりたいこと" },
+      { q: "What will you do if it rains tomorrow?", aim: "If＋現在形, will／be going to・雨の代案と晴れの想像" }
+    ],
+    units: ADV6_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "条件や想像に合わせて言う", detail: "最初に If I have time, I will … / If I were rich, I would … などで、現実の条件か想像かに合わせてどうするかを言う" },
+    { title: "理由と具体例を足す", detail: "because … で理由を言い、For example, … で具体例を1つ足す" },
+    { title: "今週の文法を入れる", detail: "If＋過去, would／could／might・If I were ～・If I could ～ など、Week6 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What do you think? などで相手の意見を聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV6_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
