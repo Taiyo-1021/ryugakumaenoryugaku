@@ -119,7 +119,7 @@ a.back{color:#fff;font-size:13px;text-decoration:underline}
 <body>
 <header class="top"><div class="in">
   <h1>スタート前 4週間トレーニング</h1>
-  <p>3つの質問に答えて、1日に1つ、文法を入れます。 <a class="back" href="junbi-guide.html">使い方を見る</a></p>
+  
   <div class="prog"><i id="progBar"></i></div>
   <div class="progtxt" id="progTxt"></div>
 </div></header>
@@ -139,12 +139,12 @@ a.back{color:#fff;font-size:13px;text-decoration:underline}
 
   <section id="viewNote" class="hidden">
     <h2>文法ノート</h2>
-    <p class="note">毎日開く必要はありません。説明をもう一度読みたいときに使ってください。</p>
+    
     <h3 class="sec">文型</h3>
-    <p class="note">S・V・O・C・M と、5つの文型のまとめです。</p>
+    
     <div id="patList"></div>
     <h3 class="sec">文法</h3>
-    <p class="note">ChatGPT が出す文法と同じ番号・同じ名前で並んでいます。タップすると、説明と確認3問が開きます。</p>
+    
     <div id="noteList"></div>
     <div id="noteCard"></div>
     <button class="btn line" id="copyProg">進み具合をコピーする</button>
@@ -539,13 +539,12 @@ function renderDay(){
   }
   /* 答えを書く */
   var s1=el("div","step"); s1.appendChild(el("span","lab",String(++n))); s1.appendChild(el("h3",null,"3つの質問に、英語で答えを書く"));
-  s1.appendChild(el("p","note","間違えて大丈夫です。分からないときは、日本語で書いてください。"));
-  if(!S.ans[d])S.ans[d]=[];
+    if(!S.ans[d])S.ans[d]=[];
   dayQs(d).forEach(function(q,i){
     var box=el("div","qa");
     box.appendChild(el("div","eq",(i+1)+". "+esc(q[0])));
     box.appendChild(el("div","jq",esc(q[1])));
-    var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ここに書く";
+    var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ここに書く（日本語でもOK）";
     ta.setAttribute("autocapitalize","off"); ta.setAttribute("autocorrect","off"); ta.setAttribute("autocomplete","off"); ta.spellcheck=false;
     ta.value=S.ans[d][i]||"";
     ta.oninput=function(){S.ans[d][i]=ta.value; save()};
@@ -561,17 +560,16 @@ function renderDay(){
     op.href=gptUrl(d);
   };
   s2.appendChild(op);
-  s2.appendChild(el("div","after","<b>ボタンを押したあと</b><ol><li>ChatGPT が開いたら、<b>送信ボタン（↑）</b>を押す</li><li>返ってきた 📘「今日の文法」を読む</li><li>最後の確認3問に、まとめて1回で答える</li></ol>"));
+  s2.appendChild(el("p","note","開いたら、送信ボタン（↑）を押します。"));
   var det=el("details","alt"); det.appendChild(el("summary",null,"ChatGPT が開いても、文が入っていないとき"));
-  det.appendChild(el("p","note","「文をコピーする」を押してから ChatGPT を開き、入力欄に貼り付けて送ってください。"));
-  var cp=el("button","btn line","文をコピーする"); cp.onclick=function(){copyText(sendText(d)).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした")})};
+    var cp=el("button","btn line","文をコピーする"); cp.onclick=function(){copyText(sendText(d)).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした")})};
   det.appendChild(cp);
   var op2=el("a","btn line","ChatGPT を開く"); op2.href="https://chatgpt.com/"; op2.target="_blank"; op2.rel="noopener"; det.appendChild(op2);
   s2.appendChild(det);
   c.appendChild(s2);
 
   /* 完了 */
-  var s3=el("div","step"); s3.appendChild(el("span","lab",String(++n))); s3.appendChild(el("h3",null,"このページにもどって、おわりを押す"));
+  var s3=el("div","step"); s3.appendChild(el("span","lab",String(++n))); s3.appendChild(el("h3",null,"おわったら押す"));
   var fin=el("button","btn "+(S.done[d]?"line":"main"),S.done[d]?"✓ 今日はおわり（もう一度押すと取り消し）":"今日はおわり！");
   fin.onclick=function(){ if(S.done[d]){delete S.done[d]} else {S.done[d]=1; toast("おつかれさまでした！")} save(); render() };
   s3.appendChild(fin);
