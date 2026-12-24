@@ -80,6 +80,9 @@ h2{font-size:18px;margin:22px 0 8px}
 .done{background:#e6f5ec;border:1px solid var(--ok);color:#14573a;border-radius:12px;padding:12px;text-align:center;font-weight:700;margin:12px 0}
 .cnt{font-size:12px;color:var(--acc);font-weight:700;margin-left:auto;white-space:nowrap}
 .hidden{display:none}
+details.alt{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+details.alt summary{cursor:pointer;font-size:14px;color:var(--main-d);font-weight:700}
+.qbox.full{max-height:220px;overflow:auto;font-size:12px}
 h3.sec{font-size:16px;margin:18px 0 2px;color:var(--main-d)}
 .gcard.pat{border-color:#2f5d8a}
 .gcard.pat .gh{background:#2f5d8a}
@@ -525,13 +528,18 @@ function renderDay(){
     c.appendChild(s0);
   }
   /* 質問を送る */
-  var s1=el("div","step"); s1.appendChild(el("span","lab","STEP "+(++n))); s1.appendChild(el("h3",null,"今日の質問を ChatGPT に送る"));
-  s1.appendChild(el("p",null,"下のボタンでコピーして、ChatGPT の新しいチャットに貼って送ります。"));
-  s1.appendChild(el("div","qbox",esc(dayText(d))));
-  s1.appendChild(el("p","note","コピーされる文には、この質問といっしょに、ChatGPT への進め方のお願いも入っています。長い文ですが、そのまま全部貼って送ってください。"));
-  var cp=el("button","btn main","① 今日の質問をコピーする"); cp.onclick=function(){copyText(sendText(d)).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした。上の文を長押ししてコピーしてください")})};
-  s1.appendChild(cp);
-  var op=el("a","btn acc","② ChatGPT を開く"); op.href="https://chatgpt.com/"; op.target="_blank"; op.rel="noopener"; s1.appendChild(op);
+  var s1=el("div","step"); s1.appendChild(el("span","lab","STEP "+(++n))); s1.appendChild(el("h3",null,"ボタンを押して、ChatGPT に送る"));
+  s1.appendChild(el("p",null,"下のボタンを押すと、今日の質問と進め方のお願いが入った状態で ChatGPT が開きます。そのまま送信ボタン（↑）を押してください。"));
+  var op=el("a","btn acc","▶ 今日のトレーニングを始める"); op.href="https://chatgpt.com/?q="+encodeURIComponent(sendText(d)).replace(/'/g,"%27"); op.target="_blank"; op.rel="noopener"; s1.appendChild(op);
+  s1.appendChild(el("div","qbox","<b>今日の質問</b>\n"+esc(dayText(d).split("\n").slice(1).join("\n"))));
+  var det=el("details","alt"); det.appendChild(el("summary",null,"ChatGPT が開いても文が入っていないとき"));
+  det.appendChild(el("p","note","下のボタンで文をコピーして、ChatGPT の入力欄に貼って送ってください。進め方のお願いと今日の質問が、まとめてコピーされます。"));
+  var cp=el("button","btn line","文をコピーする"); cp.onclick=function(){copyText(sendText(d)).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした。下の文を長押ししてコピーしてください")})};
+  det.appendChild(cp);
+  var op2=el("a","btn line","ChatGPT を開く"); op2.href="https://chatgpt.com/"; op2.target="_blank"; op2.rel="noopener"; det.appendChild(op2);
+  det.appendChild(el("p","note","コピーされる文（全部）"));
+  det.appendChild(el("div","qbox full",esc(sendText(d))));
+  s1.appendChild(det);
   c.appendChild(s1);
 
   /* 答える */
