@@ -106,12 +106,20 @@ h3.sec{font-size:16px;margin:18px 0 2px;color:var(--main-d)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22302b;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
 a.back{color:#fff;font-size:13px;text-decoration:underline}
+.qa{margin:16px 0}
+.qa .eq{font-weight:700;font-size:17px;line-height:1.5}
+.qa .jq{font-size:14px;color:var(--sub);margin:0 0 6px}
+.qa textarea{display:block;width:100%;font-size:16px;line-height:1.6;padding:10px 12px;border:2px solid #cfc8b6;border-radius:12px;font-family:inherit;resize:vertical;background:#fff;color:var(--ink)}
+.qa textarea:focus{outline:none;border-color:var(--main)}
+.btn.huge{font-size:19px;padding:18px 12px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.after{background:var(--acc-l);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.after ol{margin:4px 0;padding-left:22px}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <h1>スタート前 4週間トレーニング</h1>
-  <p>1日15〜20分。ChatGPT の質問に答えて、自分に必要な文法と文型を入れていきます。 <a class="back" href="junbi-guide.html">使い方を見る</a></p>
+  <p>3つの質問に答えて、1日に1つ、文法を入れます。 <a class="back" href="junbi-guide.html">使い方を見る</a></p>
   <div class="prog"><i id="progBar"></i></div>
   <div class="progtxt" id="progTxt"></div>
 </div></header>
@@ -295,14 +303,14 @@ var CARDS = [
 var WEEKS = [
  {name:"1週目", theme:"文型", aim:"ねらい：5つの文型で、自分のことを言う。（S・V・O・C・M／第1〜第5文型）", focus:[1,12,13], pq:[0,6]},
  {name:"2週目", theme:"今・いつも・昨日", aim:"ねらい：時間に合わせて動詞の形を変える。（三単現／進行形／過去）", focus:[2,4,3], pq:[6,9]},
- {name:"3週目", theme:"これから・できる", aim:"ねらい：予定・できること・したいことを言う。（未来／助動詞／不定詞／動名詞）", focus:[5,6,7], pq:[9,12]},
+ {name:"3週目", theme:"これから・できる", aim:"ねらい：予定・できること・したいことを言う。（未来／助動詞／不定詞／動名詞）", focus:[5,6,7], pri:[5,6,7,8], pq:[9,12]},
  {name:"4週目", theme:"くらべる・理由・経験", aim:"ねらい：2〜3文で、理由や経験まで言う。（比較／接続詞／現在完了）", focus:[9,10,11], pq:[0,0]}
 ];
 var DAYS = [
  {t:"自己紹介と朝", pat:["A","B"], q:[["What is your name, and where are you from?","お名前と出身を教えてください。"],["What time do you usually get up?","ふだん何時に起きますか？"],["Where do you live?","どこに住んでいますか？"],["How do you go to work?","どうやって仕事に行きますか？"],["What do you do after you get home?","家に帰ったあと、何をしますか？"]]},
  {t:"自分のこと・気分", pat:["C"], q:[["What is your job?","お仕事は何ですか？"],["How do you feel today?","今日はどんな気分ですか？"],["Are you a morning person or a night person?","朝型ですか、夜型ですか？"],["What is your town like?","あなたの町はどんな所ですか？"],["What are you good at?","何が得意ですか？"]]},
  {t:"好きなこと・毎日すること", pat:["D"], q:[["What food do you like?","どんな食べ物が好きですか？"],["What do you usually eat for breakfast?","朝食にはふだん何を食べますか？"],["What do you do on your days off?","休みの日は何をしますか？"],["What do you watch on TV or YouTube?","テレビやYouTubeで何を見ますか？"],["What do you want to buy now?","今、何が買いたいですか？"]]},
- {t:"家族とのこと", pat:["E","F"], q:[["Who do you live with?","だれと住んでいますか？"],["What do you cook for your family?","家族に何を作りますか？"],["What do you teach your son?","息子さんに何を教えますか？"],["What makes you happy?","何があなたを幸せな気持ちにしますか？"],["What makes you tired?","何があなたをつかれさせますか？"]]},
+ {t:"家族とのこと", pat:["E","F"], pick:[1,2,3], q:[["Who do you live with?","だれと住んでいますか？"],["What do you cook for your family?","家族に何を作りますか？"],["What do you teach your son?","息子さんに何を教えますか？"],["What makes you happy?","何があなたを幸せな気持ちにしますか？"],["What makes you tired?","何があなたをつかれさせますか？"]]},
  {review:true},
  {t:"息子さんのこと", q:[["How old is your son, and what is he like?","息子さんは何才で、どんな子ですか？"],["What does he like to do?","彼は何をするのが好きですか？"],["What does he do after school?","彼は放課後、何をしますか？"],["What doesn't he like?","彼が苦手なものは何ですか？"],["What does he usually eat for breakfast?","彼は朝食にふだん何を食べますか？"]]},
  {t:"今していること", q:[["What are you doing now?","今、何をしていますか？"],["Where are you sitting now?","今、どこに座っていますか？"],["What is your son doing now?","息子さんは今、何をしていますか？"],["What are you studying these days?","最近、何を勉強していますか？"],["What were you doing at eight last night?","昨日の夜8時、何をしていましたか？"]]},
@@ -314,8 +322,8 @@ var DAYS = [
  {t:"したいこと・目標", q:[["Why do you study English?","なぜ英語を勉強していますか？"],["What do you want to do in America?","アメリカで何がしたいですか？"],["Where do you want to live in the future?","将来、どこに住みたいですか？"],["What do you want to show your son?","息子さんに何を見せたいですか？"],["What do you need to do to speak English?","英語を話すために、何をする必要がありますか？"]]},
  {t:"楽しんでいること", q:[["What do you enjoy doing on weekends?","週末は何をして楽しみますか？"],["What does your son like doing?","息子さんは何をするのが好きですか？"],["What did you enjoy doing when you were a student?","学生のころ、何をして楽しみましたか？"],["Is cooking fun for you? Why?","料理は楽しいですか？なぜですか？"],["What do you want to start doing?","何を始めたいですか？"]]},
  {review:true},
- {t:"くらべる", q:[["Which do you like better, summer or winter? Why?","夏と冬、どちらのほうが好きですか？なぜですか？"],["Which is more difficult for you, speaking or listening?","話すことと聞くこと、どちらのほうがむずかしいですか？"],["Which is more fun for you, cooking or eating out?","料理と外食、どちらのほうが楽しいですか？"],["What is the best food in your town?","あなたの町でいちばんおいしい食べ物は何ですか？"],["What is the most important thing in your life?","人生でいちばん大切なものは何ですか？"]]},
- {t:"理由・もしも", q:[["Why do you like your town?","なぜ自分の町が好きですか？"],["What do you do when you are tired?","つかれたとき、何をしますか？"],["What do you do when you have free time?","時間があるとき、何をしますか？"],["If you have a long holiday, what will you do?","長い休みがあったら、何をしますか？"],["If it rains this weekend, what will you do?","今週末に雨がふったら、何をしますか？"]]},
+ {t:"くらべる", pick:[0,1,3], q:[["Which do you like better, summer or winter? Why?","夏と冬、どちらのほうが好きですか？なぜですか？"],["Which is more difficult for you, speaking or listening?","話すことと聞くこと、どちらのほうがむずかしいですか？"],["Which is more fun for you, cooking or eating out?","料理と外食、どちらのほうが楽しいですか？"],["What is the best food in your town?","あなたの町でいちばんおいしい食べ物は何ですか？"],["What is the most important thing in your life?","人生でいちばん大切なものは何ですか？"]]},
+ {t:"理由・もしも", pick:[0,1,3], q:[["Why do you like your town?","なぜ自分の町が好きですか？"],["What do you do when you are tired?","つかれたとき、何をしますか？"],["What do you do when you have free time?","時間があるとき、何をしますか？"],["If you have a long holiday, what will you do?","長い休みがあったら、何をしますか？"],["If it rains this weekend, what will you do?","今週末に雨がふったら、何をしますか？"]]},
  {t:"これまでの経験", q:[["Have you ever been abroad? Where?","外国に行ったことがありますか？どこですか？"],["Have you ever eaten American food? What did you eat?","アメリカの食べ物を食べたことがありますか？何を食べましたか？"],["How long have you lived in your town?","今の町にどのくらい住んでいますか？"],["How long have you studied English?","英語をどのくらい勉強していますか？"],["What have you never done but want to try?","まだしたことがなくて、やってみたいことは何ですか？"]]},
  {t:"3文で話す", q:[["Please tell me about your morning in three sentences.","朝のことを3文で教えてください。"],["What did you do yesterday? Please use three sentences.","昨日は何をしましたか？3文で教えてください。"],["Please tell me about your son in three sentences.","息子さんのことを3文で教えてください。"],["What are you going to do next summer? Please use three sentences.","次の夏は何をする予定ですか？3文で教えてください。"],["Why do you study English? Please use three sentences.","なぜ英語を勉強していますか？3文で教えてください。"]]},
  {review:true, final:true}
@@ -335,8 +343,8 @@ var FINAL = [
 
 /* ===== 保存 ===== */
 var KEY="junbi-training-v2";
-var S={done:{},taps:{},quiz:{}};
-try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); S.done=o.done||{}; S.taps=o.taps||{}; S.quiz=o.quiz||{}}}catch(e){}
+var S={done:{},taps:{},quiz:{},ans:{}};
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); S.done=o.done||{}; S.taps=o.taps||{}; S.quiz=o.quiz||{}; S.ans=o.ans||{}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ===== 小道具 ===== */
@@ -444,52 +452,8 @@ function buildQuiz(items,quizKey,seed,onAll){
   return box;
 }
 
-/* ===== ChatGPT に送るルール（毎日の質問といっしょにコピーする） ===== */
-var PROMPT = [
-"【この会話のルール】",
-"この会話では、下のルールを最後まで守ってください。",
-"あなたは、中学校で習う英語をやり直している大人のための、やさしい先生です。",
-"返事はすべて日本語で、短く、やさしい言葉で書いてください。英語の例文だけ英語で書きます。",
-"",
-"【進め方】",
-"1. いちばん下に「今日の質問」があります。質問を1つずつ、英語と日本語訳をつけて出してください。一度に出すのは1問だけです。",
-"2. 私は英語を文字で打って、2文くらいで答えます。答えのたびに直したり解説したりしないでください。「OK!」「Nice!」など一言だけ返して、すぐ次の質問を出します。",
-"3. 私が日本語で答えたとき、または「わからない」と言ったときは、私の言いたいことを中学校で習う英語の1〜2文で見せてから、次の質問に進んでください。",
-"4. 全部の質問が終わったら、「あなたに必要な文法」「今日の文型」「確認3問」を、この順番で1回だけ出してください。答えを1問ずつ直して並べる「振り返り」や「添削の一覧」は出しません。",
-"",
-"【あなたに必要な文法 の作り方】",
-"・私の答えの間違いの中から、下の「文法リスト」にあるものを、最大2つだけ選びます。2つより多いときは、番号が小さいものを優先します。全部を直そうとしないでください。添削が中心にならないようにします。",
-"・間違いが1つもなければ、今日の質問でいちばん大事だった文法を、リストから1つ選びます。",
-"・文法リストにない文法、つづり、大文字と小文字、細かい単語の選び方は取り上げません。",
-"・選んだ文法1つにつき、必ず次の形で書きます。教科書の1ページのように、見やすく整えてください。",
-"",
-"## 📘 あなたに必要な文法：【番号 文法の名前】",
-"**ルール**：1〜2文。むずかしい言葉を使わない。文法の言葉を使うときは、（ ）で意味を足す。",
-"**形**：小さな表。",
-"**例文**：3つ。1文は6〜10語。中学校で習う単語と文法だけ。日本語訳をつける。",
-"**あなたの文**：私の文 → 正しい文。1〜2個だけ。直した所を太字にする。責める言い方はしない。",
-"",
-"【今日の文型 の作り方】",
-"・私の答え（正しく直した形）から、短い文を2つ選びます。because や when でつながった長い文は選びません。",
-"・必ず次の形で書きます。",
-"",
-"## 🧩 今日の文型",
-"文ごとに表を1つ。1行目に英文を部品ごとに区切って書き、2行目に S・V・O・C・M を書く。M（修飾語）は（ ）でくくる。",
-"表の下に「第◯文型（S＋V＋…）」と、見分けた理由を1行で書く。（例：me ＝ happy と結べるので、happy は C）",
-"",
-"・文型は、次の5つの言い方だけを使います。",
-"第1文型（S＋V）：だれが＋どうする",
-"第2文型（S＋V＋C）：S＝C",
-"第3文型（S＋V＋O）：だれが＋どうする＋何を。S≠O",
-"第4文型（S＋V＋O＋O）：人に＋物を",
-"第5文型（S＋V＋O＋C）：O＝C",
-"・S＝主語、V＝動詞、O＝目的語、C＝補語、M＝修飾語（いつ・どこで・どのように）。",
-"",
-"【確認3問 の作り方】",
-"・最後に「✏️ 確認3問」を出します。今日選んだ文法を使う、日本語を英語にする問題を3問、まとめて出してください。私が答えたら、○か×と、正しい文だけを返します。",
-"・私が答え終わったら、最後に「今日はここまでです。おつかれさまでした！」と書いてください。",
-"",
-"【文法リスト】（番号と名前は、このまま使ってください）",
+/* ===== ChatGPT に送る文（答えを書いてから、1回で送る） ===== */
+var GLIST = [
 "1 be動詞と一般動詞（まぜない）",
 "2 三単現の s と don't / doesn't",
 "3 過去の文（過去形・didn't・was / were）",
@@ -504,68 +468,112 @@ var PROMPT = [
 "12 品詞（名詞・形容詞・副詞の使い分け）",
 "13 前置詞（at / in / on / with / to）",
 "14 a / an / the と、2つ以上の s"
-].join("\n");
+];
+function prompt(d){
+  var w=Math.floor(d/5), wk=WEEKS[w], pri=(wk.pri||wk.focus).join("・"), pat=(w===0);
+  var L=[
+"あなたは、中学校の英語をやり直している大人の、やさしい先生です。",
+"いちばん下に、今日の質問と、私が書いた答えがあります。下の【返事の形】どおりに、1回だけ返事をしてください。",
+"返事は日本語で、短く、やさしい言葉で書きます。スマホの画面で、少しスクロールすれば読み終わる長さにしてください。",
+"",
+"【返事の形】",
+"（最初に、ほめる一言を1行だけ）",
+"",
+"## 📘 今日の文法：【番号 文法の名前】",
+"**ルール**：1文だけ。むずかしい言葉を使わない。",
+"**形**：2行までの小さな表。",
+"**例文**：2つだけ。1文は6〜10語。中学校で習う単語だけ。日本語訳をつける。",
+"**あなたの文**：私の文 → 正しい文。1つだけ。直した所を太字にする。",
+""];
+  if(pat){ L=L.concat([
+"## 🧩 今日の文型",
+"私の答え（正しく直した形）から短い文を1つだけ選び、表を1つ書く。1行目に英文を部品ごとに区切って書き、2行目に S・V・O・C・M を書く。M（修飾語）は（ ）でくくる。",
+"表の下に「第◯文型（S＋V＋…）」と、見分けた理由を1行だけ書く。",
+""]) }
+  L=L.concat([
+"## ✏️ 最後に1問",
+"今日の文法を使う、日本語を英語にする問題を1問だけ出す。",
+"",
+"【決まり】",
+"・取り上げる文法は1つだけです。私の答えの間違いの中から、下の【文法リスト】にあるものを1つ選びます。いくつもあるときは、"+pri+" 番を先に選びます。",
+"・間違いが1つもないときは、"+pri+" 番の中から1つ選びます。",
+"・私の答えを1つずつ直して並べる一覧は出しません。リストにない文法、つづり、大文字と小文字は取り上げません。",
+"・私が日本語で書いた答えと「（わからない）」の答えだけは、📘 の前に「こう言えます」として、中学校で習う英語の1文を1行ずつ見せます。",
+"・私が最後の1問に答えたら、○か×と正しい文を1行で返し、「今日はここまでです。おつかれさまでした！」と書いて終わります。新しい問題や説明は足しません。"]);
+  if(pat){ L=L.concat([
+"・文型は、次の言い方だけを使います。第1文型（S＋V）／第2文型（S＋V＋C：S＝C）／第3文型（S＋V＋O：S≠O）／第4文型（S＋V＋O＋O：人に＋物を）／第5文型（S＋V＋O＋C：O＝C）。S＝主語、V＝動詞、O＝目的語、C＝補語、M＝修飾語。"]) }
+  L=L.concat(["","【文法リスト】（番号と名前は、このまま使ってください）"]).concat(GLIST);
+  return L.join("\n");
+}
 
 /* ===== 画面：1日分 ===== */
-function dayText(d){
-  var day=DAYS[d], lines=["今日の質問（"+(d+1)+"日目："+day.t+"）"];
-  day.q.forEach(function(q,i){lines.push((i+1)+". "+q[0]+"（"+q[1]+"）")});
+function dayQs(d){ var day=DAYS[d], pk=day.pick||[0,1,2]; return pk.map(function(i){return day.q[i]}) }
+function getAns(d){ var a=S.ans[d]||[]; return dayQs(d).map(function(q,i){return (a[i]||"").trim()}) }
+function sendText(d){
+  var day=DAYS[d], a=getAns(d), lines=[prompt(d),"","――――――――","【今日の質問と、私の答え】（"+(d+1)+"日目："+day.t+"）"];
+  dayQs(d).forEach(function(q,i){ lines.push((i+1)+". "+q[0]+"（"+q[1]+"）"); lines.push("私の答え："+(a[i]||"（わからない）")) });
   return lines.join("\n");
 }
-function sendText(d){ return PROMPT+"\n\n――――――――\n"+dayText(d)+"\n\n1問目から、1問ずつ出してください。" }
+function gptUrl(d){ return "https://chatgpt.com/?q="+encodeURIComponent(sendText(d)).replace(/'/g,"%27") }
 function renderDay(){
   var d=cur, day=DAYS[d], body=$("dayBody"); body.innerHTML="";
   var c=el("div","card");
   if(day.review){ renderReview(c,d); body.appendChild(c); return }
-  c.appendChild(el("div","daytitle",'<span class="no">'+(d+1)+'日目</span><h2>'+esc(day.t)+'</h2><span class="time">15〜20分</span>'));
+  c.appendChild(el("div","daytitle",'<span class="no">'+(d+1)+'日目</span><h2>'+esc(day.t)+'</h2>'));
 
   var n=0;
   /* 文型（1週目だけ） */
   if(day.pat){
-    var s0=el("div","step"); s0.appendChild(el("span","lab","STEP "+(++n))); s0.appendChild(el("h3",null,"今日の文型を読む"));
-    s0.appendChild(el("p",null,"先に、今日の文型を読みます。色のついた例文を声に出して読み、確認3問を解いてください。"));
+    var s0=el("div","step"); s0.appendChild(el("span","lab",String(++n))); s0.appendChild(el("h3",null,"今日の文型を読む"));
     day.pat.forEach(function(id){s0.appendChild(buildPat(pat(id),"d"+d+"p"+id))});
     c.appendChild(s0);
   }
-  /* 質問を送る */
-  var s1=el("div","step"); s1.appendChild(el("span","lab","STEP "+(++n))); s1.appendChild(el("h3",null,"ボタンを押して、ChatGPT に送る"));
-  s1.appendChild(el("p",null,"下のボタンを押すと、今日の質問と進め方のお願いが入った状態で ChatGPT が開きます。そのまま送信ボタン（↑）を押してください。"));
-  var op=el("a","btn acc","▶ 今日のトレーニングを始める"); op.href="https://chatgpt.com/?q="+encodeURIComponent(sendText(d)).replace(/'/g,"%27"); op.target="_blank"; op.rel="noopener"; s1.appendChild(op);
-  s1.appendChild(el("div","qbox","<b>今日の質問</b>\n"+esc(dayText(d).split("\n").slice(1).join("\n"))));
-  var det=el("details","alt"); det.appendChild(el("summary",null,"ChatGPT が開いても文が入っていないとき"));
-  det.appendChild(el("p","note","下のボタンで文をコピーして、ChatGPT の入力欄に貼って送ってください。進め方のお願いと今日の質問が、まとめてコピーされます。"));
-  var cp=el("button","btn line","文をコピーする"); cp.onclick=function(){copyText(sendText(d)).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした。下の文を長押ししてコピーしてください")})};
-  det.appendChild(cp);
-  var op2=el("a","btn line","ChatGPT を開く"); op2.href="https://chatgpt.com/"; op2.target="_blank"; op2.rel="noopener"; det.appendChild(op2);
-  det.appendChild(el("p","note","コピーされる文（全部）"));
-  det.appendChild(el("div","qbox full",esc(sendText(d))));
-  s1.appendChild(det);
+  /* 答えを書く */
+  var s1=el("div","step"); s1.appendChild(el("span","lab",String(++n))); s1.appendChild(el("h3",null,"3つの質問に、英語で答えを書く"));
+  s1.appendChild(el("p","note","間違えて大丈夫です。分からないときは、日本語で書いてください。"));
+  if(!S.ans[d])S.ans[d]=[];
+  dayQs(d).forEach(function(q,i){
+    var box=el("div","qa");
+    box.appendChild(el("div","eq",(i+1)+". "+esc(q[0])));
+    box.appendChild(el("div","jq",esc(q[1])));
+    var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ここに書く";
+    ta.setAttribute("autocapitalize","off"); ta.setAttribute("autocorrect","off"); ta.setAttribute("autocomplete","off"); ta.spellcheck=false;
+    ta.value=S.ans[d][i]||"";
+    ta.oninput=function(){S.ans[d][i]=ta.value; save()};
+    box.appendChild(ta); s1.appendChild(box);
+  });
   c.appendChild(s1);
 
-  /* 答える */
-  var s2=el("div","step"); s2.appendChild(el("span","lab","STEP "+(++n))); s2.appendChild(el("h3",null,"5つの質問に、英語で答える"));
-  s2.appendChild(el("p",null,"ChatGPT が質問を1つずつ出します。文字で打って、2文くらいで答えてください。間違えて大丈夫です。間違えた所が、今日の勉強になります。"));
-  s2.appendChild(el("p","note","声で入力すると、間違いが自動で直されてしまうことがあります。自分の今の英語をそのまま見てもらうために、文字で打ちます。"));
-  s2.appendChild(el("p","note","言い方が分からないときは、日本語で答えるか「わからない」と送ってください。ChatGPT が英語の文を見せてくれます。"));
+  /* 送る */
+  var s2=el("div","step"); s2.appendChild(el("span","lab",String(++n))); s2.appendChild(el("h3",null,"ChatGPT に送る"));
+  var op=el("a","btn acc huge","▶ ChatGPT に送る"); op.href="https://chatgpt.com/"; op.target="_blank"; op.rel="noopener";
+  op.onclick=function(e){
+    if(!getAns(d).join("")){ e.preventDefault(); toast("先に、答えを1つ書いてください"); var t=s1.querySelector("textarea"); if(t)t.focus(); return }
+    op.href=gptUrl(d);
+  };
+  s2.appendChild(op);
+  s2.appendChild(el("div","after","<b>ボタンを押したあと</b><ol><li>ChatGPT が開いたら、<b>送信ボタン（↑）</b>を押す</li><li>返ってきた 📘「今日の文法」を読む</li><li>最後に1問出るので、英語で答える</li></ol>"));
+  var det=el("details","alt"); det.appendChild(el("summary",null,"ChatGPT が開いても、文が入っていないとき"));
+  det.appendChild(el("p","note","「文をコピーする」を押してから ChatGPT を開き、入力欄に貼り付けて送ってください。"));
+  var cp=el("button","btn line","文をコピーする"); cp.onclick=function(){copyText(sendText(d)).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした")})};
+  det.appendChild(cp);
+  var op2=el("a","btn line","ChatGPT を開く"); op2.href="https://chatgpt.com/"; op2.target="_blank"; op2.rel="noopener"; det.appendChild(op2);
+  s2.appendChild(det);
   c.appendChild(s2);
 
-  /* 文法ページ */
-  var s3=el("div","step"); s3.appendChild(el("span","lab","STEP "+(++n))); s3.appendChild(el("h3",null,"返ってきたページを読んで、確認3問に答える"));
-  s3.appendChild(el("p",null,"5問が終わると、ChatGPT が 📘「あなたに必要な文法」と 🧩「今日の文型」を出します。例文を声に出して読み、最後の確認3問に答えたら、今日はおわりです。"));
-  s3.appendChild(el("p","note","説明が分かりにくいときは、ChatGPT に「もっとかんたんに説明してください」と送るか、上の「文法ノート」で同じ文法を開いてください。"));
-  c.appendChild(s3);
-
   /* 完了 */
-  var fin=el("button","btn "+(S.done[d]?"line":"main"),S.done[d]?"✓ 今日はおわり（もう一度押すと取り消し）":"今日はおわり！チェックを付ける");
+  var s3=el("div","step"); s3.appendChild(el("span","lab",String(++n))); s3.appendChild(el("h3",null,"このページにもどって、おわりを押す"));
+  var fin=el("button","btn "+(S.done[d]?"line":"main"),S.done[d]?"✓ 今日はおわり（もう一度押すと取り消し）":"今日はおわり！");
   fin.onclick=function(){ if(S.done[d]){delete S.done[d]} else {S.done[d]=1; toast("おつかれさまでした！")} save(); render() };
-  c.appendChild(fin);
+  s3.appendChild(fin);
+  c.appendChild(s3);
   body.appendChild(c);
 }
 
 /* ===== 画面：ふり返りの日・最終チェック ===== */
 function renderReview(c,d){
   var w=Math.floor(d/5), wk=WEEKS[w], day=DAYS[d], from=w*5, to=w*5+3;
-  c.appendChild(el("div","daytitle",'<span class="no">'+(d+1)+'日目</span><h2>'+(day.final?"最終チェック":wk.name+"のふり返り")+'</h2><span class="time">15〜20分</span>'));
+  c.appendChild(el("div","daytitle",'<span class="no">'+(d+1)+'日目</span><h2>'+(day.final?"最終チェック":wk.name+"のふり返り")+'</h2>'));
   c.appendChild(el("p",null,"今日は ChatGPT を使いません。このページだけで進めます。"));
   var list=wk.focus.map(card);
   var s1=el("div","step"); s1.appendChild(el("span","lab","STEP 1")); s1.appendChild(el("h3",null,"今週の文法を3つ、もう一度読む"));
