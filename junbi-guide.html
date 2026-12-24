@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>スタート前 4週間トレーニング 使い方ガイド</title>
+<style>
+:root{
+  --bg:#f6f3ec; --card:#ffffff; --ink:#22302b; --sub:#5d6b65; --line:#e2ddd0;
+  --main:#1f6f5c; --main-d:#17574a; --main-l:#e4f1ec; --acc:#e08a2b; --acc-l:#fdf1df;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;font-size:16px;line-height:1.8}
+.hero{background:var(--main);color:#fff;padding:30px 16px 26px}
+.hero .in,.wrap{max-width:640px;margin:0 auto}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 12px;font-size:13px}
+.hero h1{margin:0 0 6px;font-size:25px;line-height:1.4}
+.hero p{margin:0;font-size:15px;opacity:.95}
+.wrap{padding:0 16px 80px}
+h2{font-size:20px;margin:34px 0 10px;display:flex;align-items:center;gap:10px}
+h2 .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card p{margin:6px 0}
+/* 大きなリンク */
+.big{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:18px 16px;margin:12px 0;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.big .ic{flex:none;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px}
+.big .tx b{display:block;font-size:19px;line-height:1.4}
+.big .tx span{font-size:13px;opacity:.95}
+.big .ar{margin-left:auto;font-size:24px}
+.big.main{background:var(--main)}
+.big.acc{background:var(--acc)}
+.big:active{transform:translateY(2px);box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.tool .ic{font-size:30px}
+.tool b{display:block;font-size:16px}
+.tool span{font-size:13px;color:var(--sub);display:block;line-height:1.6}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dotted var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--main-l);color:var(--main-d);font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps li b{display:block}
+ol.steps li span{font-size:14px;color:var(--sub)}
+.prompt{background:#faf8f2;border:1px dashed #cfc8b6;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;max-height:240px;overflow:auto;margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 12px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin:8px 0;background:var(--main);color:#fff}
+.btn.acc{background:var(--acc)}
+.flow{display:grid;gap:10px}
+.flow .f{background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:12px 14px}
+.flow .f .lab{display:inline-block;background:var(--main);color:#fff;font-weight:700;font-size:12px;border-radius:6px;padding:1px 9px}
+.flow .f b{display:block;font-size:17px;margin:4px 0 2px}
+.flow .f span{font-size:14px;color:var(--sub)}
+.flow .where{float:right;font-size:12px;font-weight:700;color:var(--main-d);background:var(--main-l);border-radius:99px;padding:1px 10px}
+.flow .where.gpt{color:#8a5210;background:var(--acc-l)}
+.sample{border:2px solid var(--main);border-radius:14px;overflow:hidden;background:#fff;margin:12px 0}
+.sample .sh{background:var(--main);color:#fff;font-weight:700;padding:8px 14px}
+.sample .sb{padding:12px 14px;font-size:14px}
+.sample .sb h4{margin:10px 0 2px;font-size:13px;color:var(--main-d)}
+.sample .sb h4:first-child{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--main-l);color:var(--main-d);font-size:13px}
+.hint{background:var(--acc-l);border-radius:12px;padding:12px 14px;font-size:14px}
+.q{font-weight:700;margin:12px 0 2px}
+.a{font-size:14px;color:var(--sub);margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22302b;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+  <h1>スタート前<br>4週間トレーニング</h1>
+  <p>プログラムが始まるまでに、「土台トレーニング」を進められる英語の土台を作ります。</p>
+</div></div>
+
+<div class="wrap">
+
+  <a class="big main" href="junbi-training.html">
+    <span class="ic">▶</span>
+    <span class="tx"><b>今日のトレーニングを開く</b><span>毎日ここから始めます（1日15〜20分）</span></span>
+    <span class="ar">›</span>
+  </a>
+
+  <h2><span class="n">1</span>何をするの？</h2>
+  <div class="card">
+    <p>毎日、ChatGPT が<b>自分のことについての質問を5つ</b>出します。あなたは英語で、2文くらいで答えます。</p>
+    <p>答えの中で間違えた所から、ChatGPT が<b>「あなたに必要な文法」</b>を1つか2つ選んで、教科書のページのように見やすくまとめて返します。あわせて、あなたの文がどの<b>文型</b>でできているかも見せてくれます。</p>
+    <p>問題集を最初から順番に解くのではなく、<b>自分が実際に間違えた所から、必要な文法だけを入れていく</b>やり方です。内容は、中学校で習う英語の範囲です。</p>
+  </div>
+
+  <h2><span class="n">2</span>使うものは2つだけ</h2>
+  <div class="two">
+    <div class="tool"><div class="ic">📱</div><b>このサイト</b><span>今日やることを見る<br>文法と文型のまとめを読む</span></div>
+    <div class="tool"><div class="ic">💬</div><b>ChatGPT</b><span>質問に答える<br>文法ページをもらう</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--sub)">本や問題集は使いません。ChatGPT は無料のままで大丈夫です。</p>
+
+  <h2><span class="n">3</span>最初に1回だけやること</h2>
+  <div class="card">
+    <p>ChatGPT の中に、このトレーニング専用の部屋（プロジェクト）を作ります。<b>やるのは最初の1回だけ</b>です。</p>
+    <ol class="steps">
+      <li><b>下のボタンで「指示文」をコピーする</b><span>ChatGPT へのお願いが、全部入っています。</span></li>
+      <li><b>ChatGPT を開いて、ログインする</b><span>下のオレンジのボタンから開けます。</span></li>
+      <li><b>左のメニューの「新しいプロジェクト」を押す</b><span>スマホは、左上の「≡」を押すとメニューが出ます。</span></li>
+      <li><b>名前に「英語の準備」と入れて、作成する</b></li>
+      <li><b>「指示を追加する」を押して、コピーした指示文を貼る</b></li>
+      <li><b>「保存する」を押す</b><span>これで準備は終わりです。次の日からは、この作業はいりません。</span></li>
+    </ol>
+    <div class="prompt" id="prompt"></div>
+    <button class="btn" id="copyPrompt">① 指示文をコピーする</button>
+    <a class="btn acc" href="https://chatgpt.com/" target="_blank" rel="noopener">② ChatGPT を開く</a>
+  </div>
+
+  <h2><span class="n">4</span>毎日のやり方（3ステップ）</h2>
+  <div class="flow">
+    <div class="f"><span class="where">このサイト</span><span class="lab">STEP 1</span><b>今日の質問をコピーして、ChatGPT に送る</b><span>トレーニングのページで「今日の質問をコピーする」を押す → ChatGPT の「英語の準備」プロジェクトを開く → 貼って送る。</span></div>
+    <div class="f"><span class="where gpt">ChatGPT</span><span class="lab">STEP 2</span><b>5つの質問に、英語で答える</b><span>質問は1問ずつ出ます。文字で打って、2文くらいで答えます。分からないときは、日本語で答えても「わからない」と送っても進みます。</span></div>
+    <div class="f"><span class="where gpt">ChatGPT</span><span class="lab">STEP 3</span><b>返ってきたページを読んで、確認3問に答える</b><span>5問が終わると「あなたに必要な文法」と「今日の文型」のページが返ってきます。例文を声に出して読み、確認3問に答えたら終わりです。</span></div>
+  </div>
+
+  <p style="font-size:14px;color:var(--sub)">1週目だけは、STEP 1 の前に「今日の文型を読む」が入ります。サイトの中で、色つきの例文を見ながら5つの文型を1つずつ覚えます。</p>
+  <p style="margin-top:18px">ChatGPT からは、こんなページが返ってきます。</p>
+  <div class="sample">
+    <div class="sh">📘 あなたに必要な文法：【2 三単現の s と don't / doesn't】</div>
+    <div class="sb">
+      <h4>ルール</h4>
+      今のことを言う文で、主語が自分でも相手でもない1人・1つのとき、動詞に s をつけます。
+      <h4>形</h4>
+      <table><tr><td>I / You / We / They</td><td>play</td></tr><tr><td>He / She / My son</td><td>plays</td></tr></table>
+      <h4>例文</h4>
+      My son plays soccer.（息子はサッカーをします。）
+      <h4>あなたの文</h4>
+      My son like games. → My son <b>likes</b> games.
+    </div>
+  </div>
+  <div class="sample" style="border-color:#2f5d8a">
+    <div class="sh" style="background:#2f5d8a">🧩 今日の文型</div>
+    <div class="sb">
+      <table><tr><td>My son</td><td>likes</td><td>games</td></tr><tr><td><b>S</b></td><td><b>V</b></td><td><b>O</b></td></tr></table>
+      <p style="margin:6px 0 0">第3文型（S＋V＋O）。My son ≠ games なので、games は O です。</p>
+      <h4>✏️ 確認3問</h4>
+      1. 息子は英語が好きです。　2. …
+    </div>
+  </div>
+  <div class="hint">答えは<b>文字で打ちます</b>。声で入力すると間違いが自動で直されてしまい、今の英語がそのまま伝わらないことがあるためです。<br>間違いは、全部は直されません。<b>今のあなたにいちばん大事な文法だけ</b>が選ばれます。1日に入れるのは1つか2つで十分です。</div>
+
+  <a class="big main" href="junbi-training.html">
+    <span class="ic">▶</span>
+    <span class="tx"><b>今日のトレーニングを開く</b><span>1日目「自己紹介と朝」から始めます</span></span>
+    <span class="ar">›</span>
+  </a>
+
+  <h2><span class="n">5</span>4週間の流れ</h2>
+  <table>
+    <tr><th>週</th><th>話すこと</th><th>ねらいの文法</th></tr>
+    <tr><td>1週目</td><td>自己紹介・朝・好きなこと・家族</td><td><b>文型</b><br>S・V・O・C・M／第1〜第5文型</td></tr>
+    <tr><td>2週目</td><td>息子さん・今していること・昨日・子どものころ</td><td>三単現の s／進行形／過去</td></tr>
+    <tr><td>3週目</td><td>予定・できること・したいこと・楽しんでいること</td><td>未来／助動詞／不定詞／動名詞</td></tr>
+    <tr><td>4週目</td><td>くらべる・理由・これまでの経験</td><td>比較／接続詞／現在完了</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--sub)">1週間は、質問に答える日が4日、ふり返りの日が1日です。ふり返りの日は ChatGPT を使わず、サイトだけで進めます。週に5日できれば十分で、残りの2日はお休みか、できなかった日の分に使ってください。</p>
+
+  <h2><span class="n">6</span>こまったとき</h2>
+  <div class="card">
+    <p class="q">質問の英語が読めません。</p>
+    <p class="a">質問には日本語がついています。日本語を見て答えて大丈夫です。</p>
+    <p class="q">英語でどう言うか、まったく分かりません。</p>
+    <p class="a">日本語で答えるか、「わからない」と送ってください。ChatGPT が英語の文を見せて、次の質問に進みます。</p>
+    <p class="q">ChatGPT の説明がむずかしいです。</p>
+    <p class="a">「もっとかんたんに説明してください」と送ってください。それでも分かりにくいときは、トレーニングのページの「文法ノート」で同じ番号を開くと、同じ文法のまとめが読めます。</p>
+    <p class="q">できない日がありました。</p>
+    <p class="a">大丈夫です。次にできる日に、続きの日から進めてください。まとめてやる必要はありません。</p>
+    <p class="q">前の日の文法を忘れてしまいました。</p>
+    <p class="a">トレーニングのページの「文法ノート」に、5つの文型と14個の文法のまとめが並んでいます。</p>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var PROMPT = [
+"あなたは、中学校で習う英語をやり直している大人のための、やさしい先生です。",
+"返事はすべて日本語で、短く、やさしい言葉で書いてください。英語の例文だけ英語で書きます。",
+"",
+"【進め方】",
+"1. 私が「今日の質問」を送ります。質問を1つずつ、英語と日本語訳をつけて出してください。一度に出すのは1問だけです。",
+"2. 私は英語を文字で打って、2文くらいで答えます。答えのたびに直したり解説したりしないでください。「OK!」「Nice!」など一言だけ返して、すぐ次の質問を出します。",
+"3. 私が日本語で答えたとき、または「わからない」と言ったときは、私の言いたいことを中学校で習う英語の1〜2文で見せてから、次の質問に進んでください。",
+"4. 全部の質問が終わったら、「あなたに必要な文法」「今日の文型」「確認3問」を、この順番で1回だけ出してください。",
+"",
+"【あなたに必要な文法 の作り方】",
+"・私の答えの間違いの中から、下の「文法リスト」にあるものを、最大2つだけ選びます。2つより多いときは、番号が小さいものを優先します。全部を直そうとしないでください。添削が中心にならないようにします。",
+"・間違いが1つもなければ、今日の質問でいちばん大事だった文法を、リストから1つ選びます。",
+"・文法リストにない文法、つづり、大文字と小文字、細かい単語の選び方は取り上げません。",
+"・選んだ文法1つにつき、必ず次の形で書きます。教科書の1ページのように、見やすく整えてください。",
+"",
+"## 📘 あなたに必要な文法：【番号 文法の名前】",
+"**ルール**：1〜2文。むずかしい言葉を使わない。文法の言葉を使うときは、（ ）で意味を足す。",
+"**形**：小さな表。",
+"**例文**：3つ。1文は6〜10語。中学校で習う単語と文法だけ。日本語訳をつける。",
+"**あなたの文**：私の文 → 正しい文。1〜2個だけ。直した所を太字にする。責める言い方はしない。",
+"",
+"【今日の文型 の作り方】",
+"・私の答え（正しく直した形）から、短い文を2つ選びます。because や when でつながった長い文は選びません。",
+"・必ず次の形で書きます。",
+"",
+"## 🧩 今日の文型",
+"文ごとに表を1つ。1行目に英文を部品ごとに区切って書き、2行目に S・V・O・C・M を書く。M（修飾語）は（ ）でくくる。",
+"表の下に「第◯文型（S＋V＋…）」と、見分けた理由を1行で書く。（例：me ＝ happy と結べるので、happy は C）",
+"",
+"・文型は、次の5つの言い方だけを使います。",
+"第1文型（S＋V）：だれが＋どうする",
+"第2文型（S＋V＋C）：S＝C",
+"第3文型（S＋V＋O）：だれが＋どうする＋何を。S≠O",
+"第4文型（S＋V＋O＋O）：人に＋物を",
+"第5文型（S＋V＋O＋C）：O＝C",
+"・S＝主語、V＝動詞、O＝目的語、C＝補語、M＝修飾語（いつ・どこで・どのように）。",
+"",
+"【確認3問 の作り方】",
+"・最後に「✏️ 確認3問」を出します。今日選んだ文法を使う、日本語を英語にする問題を3問、まとめて出してください。私が答えたら、○か×と、正しい文だけを返します。",
+"・私が答え終わったら、最後に「今日はここまでです。おつかれさまでした！」と書いてください。",
+"",
+"【文法リスト】（番号と名前は、このまま使ってください）",
+"1 be動詞と一般動詞（まぜない）",
+"2 三単現の s と don't / doesn't",
+"3 過去の文（過去形・didn't・was / were）",
+"4 進行形（be動詞 ＋ 動詞のing形）",
+"5 未来の文（will / be going to）",
+"6 助動詞（can / have to / should）",
+"7 to ＋ 動詞（不定詞）",
+"8 動詞のing形（動名詞）",
+"9 比較（-er / more / the -est）",
+"10 接続詞（because / when / if / but）",
+"11 現在完了（have ＋ 過去分詞）",
+"12 品詞（名詞・形容詞・副詞の使い分け）",
+"13 前置詞（at / in / on / with / to）",
+"14 a / an / the と、2つ以上の s"
+].join("\n");
+document.getElementById("prompt").textContent = PROMPT;
+function toast(msg){var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},1800)}
+function copyText(text){
+  var ok=false;
+  try{var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; ta.style.top="0"; ta.style.fontSize="16px";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); ok=document.execCommand("copy"); document.body.removeChild(ta)}catch(e){}
+  if(ok) return Promise.resolve(true);
+  try{return navigator.clipboard.writeText(text).then(function(){return true},function(){return false})}catch(e){return Promise.resolve(false)}
+}
+document.getElementById("copyPrompt").onclick=function(){copyText(PROMPT).then(function(ok){toast(ok?"指示文をコピーしました":"コピーできませんでした。上の文を長押ししてコピーしてください")})};
+</script>
+</body>
+</html>
