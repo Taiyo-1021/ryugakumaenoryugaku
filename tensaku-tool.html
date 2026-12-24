@@ -2254,6 +2254,76 @@ WEEKS["アドバンス Week7"] = {
   }
 };
 
+// アドバンス Week8（Day50〜54 影響を受けた人・好きな場所・毎日使う物・助けてくれる友達・人生を変えた本）。テーマは今週の教材と同じで、今週の型「経験を短く答える → 関係詞で詳しく説明する」と Week8 の文法（関係代名詞・関係副詞・複合関係詞・現在完了）を自然に使えるかを見る
+const ADV8_UNITS = [
+  { name: "経験を短く答える → 関係詞で詳しく説明する（今週の型）", week: "型", ex: "I have a teacher who … He has … That's why …" },
+  { name: "関係代名詞 who（主格・目的格・前置詞が残る形）", week: "D50", ex: "He is someone who I can rely on." },
+  { name: "関係代名詞 whose（所有格）", week: "D50", ex: "I know a teacher whose lessons are fun." },
+  { name: "関係代名詞 which／that（主格・目的格）", week: "D51", ex: "It is a café that makes me feel calm." },
+  { name: "関係副詞 where／when", week: "D51", ex: "This is a place where I can relax." },
+  { name: "関係代名詞 what（～すること・もの）とその定型表現", week: "D52", ex: "What I use every day is my phone." },
+  { name: "関係副詞 how／why・the way・関係詞の後ろの語順", week: "D53", ex: "That is why I trust him." },
+  { name: "複合関係詞（whoever／whatever／wherever など）・no matter ～", week: "D54", ex: "Wherever I go, I take this book." },
+  { name: "現在完了（経験・継続）で積み重ねや変化を伝える", week: "D50", ex: "I have read it several times." },
+  { name: "過去形＋時の表現で具体例を1つ足す・That's why でまとめる", week: "D50", ex: "Last month, I went there. That's why I love it." }
+];
+WEEKS["アドバンス Week8"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "影響を受けた人・好きな場所・毎日使う物・助けてくれる友達・人生を変えた本について、経験を短く答えてから関係詞で詳しく説明し、具体例を足す。Week8 の文法（who／whose／which／that・where／when・what・how／why・whoever などの複合関係詞・現在完了）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "私には、何度も私を助けてくれた友達がいます。彼は私が一番信頼している人です。", target: "① 人＋who＋has＋過去分詞（主格・現在完了） ② 人＋who＋主語＋動詞（目的格）", en: "I have a friend who has helped me many times. He is the person who I trust the most.", points: 2 },
+    { jp: "私は、授業が楽しい先生を知っています。彼女は私が頼れる人です。", target: "① 人＋whose＋名詞（所有格） ② 人＋who＋主語＋動詞＋前置詞", en: "I know a teacher whose lessons are fun. She is someone who I can rely on.", points: 2 },
+    { jp: "ここは私がリラックスできる場所です。私はそこに何度も行ったことがあります。", target: "① 場所＋where＋主語＋動詞 ② have been ～ many times（経験と回数）", en: "This is a place where I can relax. I have been there many times.", points: 2 },
+    { jp: "私は、初めてその公園に行った日を覚えています。そこは私の気持ちを落ち着かせてくれる場所です。", target: "① 時＋when＋主語＋動詞 ② 名詞＋that／which＋動詞（主格）", en: "I remember the day when I first went to the park. It is a place that makes me feel calm.", points: 2 },
+    { jp: "私が毎日使っているものはスマホです。私はそれを5年間使っています。", target: "① What＋主語＋動詞（「～するもの」） ② have＋過去分詞＋for（継続）", en: "What I use every day is my smartphone. I have used it for five years.", points: 2 },
+    { jp: "私は、彼がどうやってストレスに対処しているのかを学びました。それが、私が彼を尊敬している理由です。", target: "① how＋主語＋動詞 ② That is why＋主語＋動詞", en: "I learned how he deals with stress. That is why I respect him.", points: 2 },
+    { jp: "これは、夢を追いかける少年の話です。私はこの本を3回読んだことがあります。", target: "① 人＋who＋動詞（主格） ② have＋過去分詞＋回数（経験）", en: "This is a story about a boy who follows his dream. I have read this book three times.", points: 2 },
+    { jp: "どこへ行っても、私はこの本を持っていきます。それ以来、私は新しいことに挑戦してきました。", target: "① Wherever＋主語＋動詞 ② Since then, I have＋過去分詞", en: "Wherever I go, I take this book with me. Since then, I have tried new things.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "彼はよく笑う先生です。", en: "He is a teacher who smiles a lot." },
+    { jp: "彼女は私が一番尊敬している人です。", en: "She is the person who I respect the most." },
+    { jp: "これは私の人生を変えた本です。", en: "This is a book that changed my life." },
+    { jp: "ここは私が勉強できる場所です。", en: "This is a place where I can study." },
+    { jp: "私に必要なのは、もっと練習することです。", en: "What I need is more practice." },
+    { jp: "私は彼女が言ったことを覚えています。", en: "I remember what she said." },
+    { jp: "私はなぜ彼が助けてくれたのかわかりません。", en: "I don't know why he helped me." },
+    { jp: "彼は私の考え方を変えてくれました。", en: "He has changed the way I think." },
+    { jp: "彼女は何度も私を支えてくれました。", en: "She has supported me many times." },
+    { jp: "何を読んでも、私は何かを学ぼうとします。", en: "Whatever I read, I try to learn something." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week8-kakunin-ai.html",
+    questions: [
+      { q: "Who has inspired you?", aim: "経験を答えてから who で人物を説明・現在完了（He has ～）" },
+      { q: "What place do you really love?", aim: "where／that で場所を説明・I've been there ～（経験）" },
+      { q: "What thing do you use every day?", aim: "that／which／what で物を説明・I've used it for ～（継続）" },
+      { q: "Who helps you a lot?", aim: "the kind of friend who ～・how／why＋主語＋動詞・He has supported me ～" },
+      { q: "What book changed you?", aim: "that／which で本・who で登場人物を説明・Since then, I have ～" }
+    ],
+    units: ADV8_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "経験を短く答える", detail: "最初に My teacher has inspired me. / I really love a small café. などで、経験を短く答える" },
+    { title: "関係詞で詳しく説明する", detail: "He is a person who … / It is a place where … などで説明を足し、For example, … で具体例を1つ足す" },
+    { title: "今週の文法を入れる", detail: "who／which／that／where／what・I have ～（経験・継続）など、Week8 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What do you think? などで相手の意見を聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV8_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
