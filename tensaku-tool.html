@@ -2184,6 +2184,76 @@ WEEKS["アドバンス Week6"] = {
   }
 };
 
+// アドバンス Week7（Day43〜47 英語を勉強する理由・自分の街・尊敬する友達・運動・人を助けること）。テーマは今週の教材と同じで、今週の型「理由付きで意見を言う → 具体例・気持ちを足す」と Week7 の文法（because／since／so／because of・現在完了の経験／継続／完了）を自然に使えるかを見る
+const ADV7_UNITS = [
+  { name: "理由付きで意見を言う → 具体例・気持ちを足す（今週の型）", week: "型", ex: "I study English because … For example, … I feel …" },
+  { name: "because／since で理由を言う", week: "D43", ex: "Since English is useful, I practice every day." },
+  { name: "so／so that／That's why で結果や目的につなげる", week: "D43", ex: "I study English so that I can travel." },
+  { name: "because of＋名詞", week: "D45", ex: "Because of her kindness, I became more positive." },
+  { name: "One reason is that … / Another reason is that …", week: "D44", ex: "One reason is that the food is great." },
+  { name: "現在完了（経験）have＋過去分詞・never・ever・回数", week: "D43", ex: "I have been to Kyoto twice." },
+  { name: "現在完了と過去形の使い分け（ago／last ～）", week: "D44", ex: "I went there last week." },
+  { name: "現在完了（継続）for／since・How long", week: "D45", ex: "I have known her for ten years." },
+  { name: "現在完了（完了・結果）just／already／yet／so far", week: "D46", ex: "I have already run three times this week." },
+  { name: "the＋最上級＋I have ever＋過去分詞", week: "D47", ex: "It was the best feeling I have ever had." }
+];
+WEEKS["アドバンス Week7"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "英語の勉強・自分の街・尊敬する友達・運動・人を助けることについて、理由付きで意見を言い、具体例と気持ちを足す。Week7 の文法（because／since／so／because of・One reason is that ～・現在完了の経験／継続／完了・現在完了と過去形の使い分け・the＋最上級＋I have ever ～）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "私は英語の映画を字幕なしで見たことがあります。もっと深く文化を理解したいので、英語を勉強しています。", target: "① have＋過去分詞（経験） ② because＋主語＋動詞（理由）", en: "I have watched an English movie without subtitles. I study English because I want to understand the culture more deeply.", points: 2 },
+    { jp: "英語はどこでも役に立つので、毎日練習しています。だから、英語の勉強を続けています。", target: "① Since ～, ～（理由が先） ② That's why ～（結論）", en: "Since English is useful everywhere, I practice every day. That's why I keep studying English.", points: 2 },
+    { jp: "私は3年前にこの街に引っ越してきました。駅に近いので、生活しやすいです。", target: "① 過去形＋～ ago（いつしたか） ② ～, so ～ または because（理由）", en: "I moved to this city three years ago. It is near the station, so life is easy.", points: 2 },
+    { jp: "私はその公園に何度も行ったことがあります。ひとつの理由は、景色がきれいなことです。", target: "① have been to ～ many times（経験と回数） ② One reason is that ～", en: "I have been to that park many times. One reason is that the view is beautiful.", points: 2 },
+    { jp: "私は彼女を10年間知っています。彼女のやさしさのおかげで、前向きになれました。", target: "① have＋過去分詞＋for（継続） ② Because of＋名詞", en: "I have known her for ten years. Because of her kindness, I became more positive.", points: 2 },
+    { jp: "私たちは中学で出会って以来、ずっと友達です。彼はいつも私の話を聞いてくれるので、尊敬しています。", target: "① since＋主語＋過去形（継続） ② because（理由）", en: "We have been friends since we met in junior high school. I respect him because he always listens to me.", points: 2 },
+    { jp: "私は今週もう3回走りました。運動を始めてから、よく眠れるようになりました。", target: "① have already＋過去分詞（完了） ② Since I started ～ing, ～", en: "I have already run three times this week. Since I started exercising, I can sleep better.", points: 2 },
+    { jp: "それは私が今までにもらった中で一番うれしい言葉でした。だから、私も人を助けたいと思っています。", target: "① the＋最上級＋I have ever＋過去分詞 ② so ～（結果）", en: "That was the kindest word I have ever received, so I want to help others too.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "私は将来のために英語を勉強しています。", en: "I study English for my future." },
+    { jp: "私は一度も海外に行ったことがありません。", en: "I have never been abroad." },
+    { jp: "私は京都に2回行ったことがあります。", en: "I have been to Kyoto twice." },
+    { jp: "私の街は安全なので、夜でも歩いて帰れます。", en: "My city is safe, so I can walk home at night." },
+    { jp: "私は先週そのカフェに行きました。", en: "I went to that café last week." },
+    { jp: "私は彼を5年間知っています。", en: "I have known him for five years." },
+    { jp: "彼女のおかげで、自信がつきました。", en: "Thanks to her, I became more confident." },
+    { jp: "私はちょうど散歩から帰ってきたところです。", en: "I have just come back from a walk." },
+    { jp: "私はまだ新しい靴をはいていません。", en: "I haven't worn my new shoes yet." },
+    { jp: "小さな助けでも、大きな違いを生むことができます。", en: "Even small help can make a big difference." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week7-kakunin-ai.html",
+    questions: [
+      { q: "Why do you study English?", aim: "because／since で理由・have＋過去分詞で経験を足す" },
+      { q: "Why do you like your city?", aim: "理由を2つ（One reason is that … Another reason is that …）・経験と過去形の使い分け" },
+      { q: "Why do you respect your friend?", aim: "because of＋名詞・have known ～ for／since（継続）" },
+      { q: "Why do you think exercise is important?", aim: "since／so で理由から結果へ・have already／just（完了）" },
+      { q: "Why do you think helping others matters?", aim: "because／since／so をつなげて価値観まで・the＋最上級＋I have ever ～" }
+    ],
+    units: ADV7_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "理由付きで意見を言う", detail: "最初に I study English because … / I like my city since … などで、意見と理由をセットで言う" },
+    { title: "具体例と気持ちを足す", detail: "For example, … で具体例を1つ足し、最後に自分の気持ちや考えを一言足す" },
+    { title: "今週の文法を入れる", detail: "since／so／because of・I have ～（経験）・I have known ～ for（継続）など、Week7 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What do you think? などで相手の意見を聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV7_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
