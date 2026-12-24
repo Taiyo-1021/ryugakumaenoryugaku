@@ -2043,6 +2043,77 @@ WEEKS["アドバンス Week4"] = {
   }
 };
 
+// アドバンス Week5（Day29〜33 地元・友達・学校生活・最高の日・自分の成長）。テーマは今週の教材と同じで、今週の型「理由付きで比べる → 具体例を足す」と Week5 の文法（比較級・最上級）を自然に使えるかを見る
+const ADV5_UNITS = [
+  { name: "理由付きで比べる → 具体例を足す（今週の型）", week: "型", ex: "My hometown is quieter than Tokyo because … For example, …" },
+  { name: "-er／more ～ than（形容詞の比較級）", week: "D29", ex: "My hometown is quieter than Tokyo." },
+  { name: "more＋名詞／a little・much＋比較級", week: "D29", ex: "This city has more shops. It is much busier." },
+  { name: "than I am／than I do（人と比べる）", week: "D30", ex: "He walks faster than I do." },
+  { name: "better at／worse at ～ing", week: "D30", ex: "I am better at planning than he is." },
+  { name: "than before／than I expected／than usual", week: "D31", ex: "It was harder than I expected." },
+  { name: "more／less＋数えられない名詞", week: "D31", ex: "I have less homework now." },
+  { name: "the＋最上級／the 最上級＋I have ever＋過去分詞", week: "D32", ex: "It was the best day I've ever had." },
+  { name: "one of the 最上級＋複数名詞／比較級＋than any other", week: "D32", ex: "It was one of the best days of my life." },
+  { name: "I have become＋比較級（成長を言う）", week: "D33", ex: "I have become more organized." },
+  { name: "Before, I … / Now, I …／I'll keep ～ing", week: "D33", ex: "Before, I often forgot tasks. Now, I manage my time better." }
+];
+WEEKS["アドバンス Week5"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "地元・友達・学校生活・最高の日・自分の成長について、理由付きで比べ、具体例を足す。Week5 の文法（-er／more ～ than・more＋名詞・much＋比較級・than I am／than I do・better at／worse at・than before／than I expected・more／less＋名詞・最上級・I have ever＋過去分詞・one of the 最上級・than any other・I have become＋比較級）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "私の地元は東京よりずっと静かです。それに、東京より緑が多いです。", target: "① much＋比較級 ② more＋名詞＋than", en: "My hometown is much quieter than Tokyo. Also, it has more green spaces than Tokyo.", points: 2 },
+    { jp: "電車は地元のバスより便利です。でも、地元の生活は東京の生活より少しのんびりしています。", target: "① more ～ than（長い形容詞） ② a little＋比較級", en: "Trains are more convenient than the buses in my hometown. But life in my hometown is a little more relaxed than life in Tokyo.", points: 2 },
+    { jp: "私の親友は私より社交的です。そして、彼は私より早く物事を決めます。", target: "① 形容詞の比較級＋than I am ② 副詞の比較級＋than I do", en: "My best friend is more outgoing than I am. And he decides things faster than I do.", points: 2 },
+    { jp: "私は彼より計画を立てるのが得意ですが、人前で話すのは彼より苦手です。", target: "① better at ～ing ② worse at ～ing", en: "I am better at making plans than he is, but I am worse at speaking in public than he is.", points: 2 },
+    { jp: "今は高校のときより宿題が少ないです。でも、大学の授業は思っていたより難しいです。", target: "① less＋数えられない名詞 ② than I expected", en: "I have less homework now than in high school. But my university classes are harder than I expected.", points: 2 },
+    { jp: "あれは私の人生で一番幸せな日でした。今まで見た中で一番きれいな花火を見ました。", target: "① the＋最上級＋of ② the 最上級＋I have ever＋過去分詞", en: "That was the happiest day of my life. I saw the most beautiful fireworks I have ever seen.", points: 2 },
+    { jp: "卒業式の日は、私の一番大切な思い出のひとつです。その日は、他のどの日よりも特別でした。", target: "① one of the 最上級＋複数名詞 ② 比較級＋than any other＋単数名詞", en: "My graduation day is one of my most important memories. That day was more special than any other day.", points: 2 },
+    { jp: "以前はよく間違いを怖がっていました。今は前より自信を持って話せるようになりました。これからも毎日練習を続けます。", target: "① Before, I ～ / Now, I ～ ② I'll keep ～ing", en: "Before, I was often afraid of making mistakes. Now, I can speak more confidently than before. I'll keep practicing every day.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "私の地元はこの街より小さいです。", en: "My hometown is smaller than this city." },
+    { jp: "東京は私の地元よりずっと忙しいです。", en: "Tokyo is much busier than my hometown." },
+    { jp: "この街には私の地元より多くのカフェがあります。", en: "This city has more cafés than my hometown." },
+    { jp: "私の姉は私より背が高いです。", en: "My sister is taller than I am." },
+    { jp: "彼は私より速く走ります。", en: "He runs faster than I do." },
+    { jp: "今は前より自由な時間が少ないです。", en: "I have less free time than before." },
+    { jp: "テストは思っていたより簡単でした。", en: "The test was easier than I expected." },
+    { jp: "それは私の人生で最高の日でした。", en: "It was the best day of my life." },
+    { jp: "これは今まで読んだ中で一番おもしろい本です。", en: "This is the most interesting book I have ever read." },
+    { jp: "私は前より英語を話すのがうまくなりました。", en: "I have become better at speaking English." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week5-kakunin-ai.html",
+    questions: [
+      { q: "How is your hometown different from a big city?", aim: "理由付きで比べる・-er／more ～ than・much＋比較級" },
+      { q: "How are you different from your best friend?", aim: "than I am／than I do・better at／worse at" },
+      { q: "How is your school life different now from before?", aim: "than before／than I expected・more／less＋名詞" },
+      { q: "What was the best day of your life?", aim: "the＋最上級・I have ever＋過去分詞・one of the 最上級" },
+      { q: "What have you become better at, and what do you want to improve next?", aim: "I have become＋比較級・Before／Now・I'll keep ～ing" }
+    ],
+    units: ADV5_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "理由付きで比べる", detail: "最初に A is ～er / more ～ than B because … などで、何と何をどう比べるかと理由をはっきり言う" },
+    { title: "具体例を足す", detail: "For example, … で、自分の経験から具体例を1つ足す" },
+    { title: "今週の文法を入れる", detail: "much＋比較級・than I expected・最上級・I have become＋比較級 など、Week5 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What do you think? などで相手の意見を聞く" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV5_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
