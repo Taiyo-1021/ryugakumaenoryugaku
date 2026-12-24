@@ -2043,6 +2043,76 @@ WEEKS["アドバンス Week4"] = {
   }
 };
 
+// アドバンス Week12（Day78〜82 学びと社会、将来）。テーマは今週の教材と同じで、今週の型「意見と理由・例 → 相手に問い返す」と Week12 の文法（総まとめ）を自然に使えるかを見る
+const ADV12_UNITS = [
+  { name: "意見と理由・例 → 相手に問い返す（今週の型）", week: "型", ex: "I think … because … For example, … What do you think?" },
+  { name: "助動詞の使い分け（might／don't have to／had better／have to）", week: "D78", ex: "You don't have to study abroad to grow." },
+  { name: "比較表現（比較級＋than／not as ～ as）", week: "D79", ex: "Books are not as distracting as smartphones." },
+  { name: "The＋比較級, the＋比較級／one of the＋最上級", week: "D79", ex: "The more children use phones, the less they read." },
+  { name: "関係詞（who／that／where）", week: "D80", ex: "We need teachers who understand students." },
+  { name: "関係代名詞 what", week: "D80", ex: "What students need is encouragement." },
+  { name: "現在完了（経験・継続）", week: "D81", ex: "We have seen great progress in technology." },
+  { name: "現在完了（完了・未完了 already／yet）", week: "D81", ex: "We have not solved loneliness yet." },
+  { name: "If＋現在形, will（現実的な未来）", week: "D82", ex: "If I keep studying, I will have more choices." },
+  { name: "If＋過去形, would／could・If I were（仮定法）", week: "D82", ex: "If I could work abroad, I would broaden my horizons." }
+];
+WEEKS["アドバンス Week12"] = {
+  course: "advanced",
+  part1SheetId: "", // Part 1 のフォームの回答シート（フォームができたらIDを入れる）
+  focus: "学びと社会、将来（留学・子どもとスマホ・AIと教育・よりよい社会・将来のビジョン）について、意見を理由や例とともに言い、相手に問い返す。Week12 の文法（助動詞の使い分け・比較表現・関係詞・現在完了・If と仮定法の使い分け）を使って話す・書く",
+  part1Mode: "translate",
+  // 1問に問う文法が2つ。1つ正しく使えるごとに1点（1問2点・16点満点）
+  part1: [
+    { jp: "視野を広げるために、必ずしも留学しなくてもいいです。でも、海外で暮らすと考え方が変わるかもしれません。", target: "① don't have to（必要がない） ② might（控えめな可能性）", en: "You don't have to study abroad to broaden your perspective. But living abroad might change the way you think.", points: 2 },
+    { jp: "留学するなら、出発前にお金の計画を立てておいたほうがいいです。海外では、新しい環境に慣れなければなりません。", target: "① had better（強めの助言） ② have to（状況による必要）", en: "If you study abroad, you had better make a money plan before you leave. Abroad, you have to adapt to a new environment.", points: 2 },
+    { jp: "学習アプリは、本ほど役に立つとは限りません。スマホを使う時間が長いほど、子どもは本を読まなくなります。", target: "① not as ～ as ② The＋比較級, the＋比較級", en: "Learning apps are not always as helpful as books. The more time children spend on smartphones, the less they read.", points: 2 },
+    { jp: "夜遅くのスマホは、親が思うより有害です。でも、スマホは最も便利な学習ツールの一つにもなりえます。", target: "① 比較級＋than ② one of the＋最上級＋複数名詞", en: "Using smartphones late at night is more harmful than parents think. But smartphones can also be one of the most useful learning tools.", points: 2 },
+    { jp: "生徒の気持ちを理解できる先生が必要です。生徒が本当に必要としているのは、励ましです。", target: "① 関係代名詞 who ② 関係代名詞 what", en: "We need teachers who can understand students' feelings. What students really need is encouragement.", points: 2 },
+    { jp: "AIがうまく使われている学校では、先生が生徒と話す時間が増えます。私たちは、技術の大きな進歩を見てきました。", target: "① 関係副詞 where ② 現在完了（経験・変化）", en: "In schools where AI is used well, teachers have more time to talk with students. We have seen great progress in technology.", points: 2 },
+    { jp: "不平等は、長い間ずっと存在しています。私たちは、まだその問題を解決していません。", target: "① 現在完了（継続）＋for ② 現在完了（未完了）not ... yet", en: "Inequality has existed for a long time. We have not solved the problem yet.", points: 2 },
+    { jp: "英語の勉強を続ければ、将来もっと選択肢が増えるでしょう。もし海外で働いたら、視野が広がるだろうに。", target: "① If＋現在形, will（現実的な未来） ② If＋過去形, would（理想・想像）", en: "If I keep studying English, I will have more choices in the future. If I worked abroad, I would broaden my horizons.", points: 2 }
+  ],
+  // Part 2：瞬間英作文（文が長いので制限時間は10秒）
+  part2: [
+    { jp: "留学は全員に必要ではないと思います。国内でも成長できるからです。", en: "I don't think studying abroad is necessary for everyone because people can grow at home too." },
+    { jp: "そのテストのために、そんなに早く起きなくてもいいよ。", en: "You don't have to get up so early for the test." },
+    { jp: "今日は早く寝たほうがいいよ。", en: "You had better go to bed early today." },
+    { jp: "この本は、あの映画ほどおもしろくありません。", en: "This book is not as interesting as that movie." },
+    { jp: "練習すればするほど、上手になります。", en: "The more you practice, the better you get." },
+    { jp: "私には、いつも助けてくれる友達がいます。", en: "I have a friend who always helps me." },
+    { jp: "ここは、私が生まれた町です。", en: "This is the town where I was born." },
+    { jp: "私はこの映画を3回見たことがあります。", en: "I have seen this movie three times." },
+    { jp: "明日雨が降ったら、家にいます。", en: "If it rains tomorrow, I will stay home." },
+    { jp: "もし私があなたなら、その仕事を受けるでしょう。", en: "If I were you, I would take the job." }
+  ],
+  part2Seconds: 10,
+  // Part 3：AI 英会話（一問一答×5問）。1問ごとに「文法の自発使用」2／1／0 と「質問を返せたか」1／0（1問3点・15点満点）
+  talk: {
+    page: "adv-week12-kakunin-ai.html",
+    questions: [
+      { q: "Do you think studying abroad is necessary for every student?", aim: "意見と理由・例→問い返す・助動詞の使い分け" },
+      { q: "Do you think children should have smartphones?", aim: "比較表現（比較級・not as ～ as・The＋比較級）" },
+      { q: "Do you think AI can replace teachers?", aim: "関係詞（who／that／where／what）" },
+      { q: "Do you think society has become better than it was in the past?", aim: "現在完了（経験・継続・完了）" },
+      { q: "What is your vision for the future?", aim: "If＋現在形 will／If＋過去形 would・could" }
+    ],
+    units: ADV12_UNITS
+  },
+  supportLine: { part2: 17, part3: 13 }, // 9割未満（Part 2：18/20未満、Part 3：14/15未満）
+  part4theme: "",
+  speakingPoints: [
+    { title: "意見と理由を言う", detail: "最初に I think … because … / One reason is that … などで、自分の意見と理由をはっきり言う" },
+    { title: "例を加える", detail: "For example / For instance で、理由を支える具体例を一つ加える" },
+    { title: "今週の文法を入れる", detail: "might・had better・not as ～ as・who／where・現在完了・If ～ would など、Week12 の文法を1つ以上入れる" },
+    { title: "質問を返す", detail: "答えたら What do you think? / Why do you think so? などで相手に問い返す" }
+  ],
+  weakTypes: {
+    grammar: "正解／" + ADV12_UNITS.map(u => u.name).join("／") + "／時制（過去形・現在形）／語順／冠詞・名詞の形／単語の選び方／その他",
+    pattern: "",
+    sound: ""
+  }
+};
+
 // 2回目以降の受験：中身は元の週と同じ。週の名前を「Week2（2回目）」のように分けて、1回目の Notion・記録シート・生徒ページを上書きしない
 // 回答シートは元の週と同じ。生徒ごとに回答を日付順に並べ、前の回答から RETAKE_GAP_DAYS 日以上あとの回答を「次の回」とみなす
 // （週を手で足さなくても、どの生徒・どの週でも「〇回目」が自動でできる）
