@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>スタート前 4週間トレーニング</title>
+<style>
+:root{
+  --bg:#f6f3ec; --card:#ffffff; --ink:#22302b; --sub:#5d6b65; --line:#e2ddd0;
+  --main:#1f6f5c; --main-d:#17574a; --main-l:#e4f1ec; --acc:#e08a2b; --acc-l:#fdf1df;
+  --ok:#1f8a5b; --ng:#c8463c; --ng-l:#fbe9e7;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 96px}
+header.top{background:var(--main);color:#fff;padding:18px 16px 14px}
+header.top .in{max-width:640px;margin:0 auto}
+header.top h1{margin:0;font-size:19px;letter-spacing:.02em}
+header.top p{margin:2px 0 0;font-size:13px;opacity:.9}
+.prog{margin-top:10px;background:rgba(255,255,255,.25);border-radius:99px;height:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;border-radius:99px;width:0}
+.progtxt{font-size:12px;margin-top:4px;opacity:.9}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+nav.tabs button{flex:1;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:10px 4px;font-size:14px;font-weight:700;cursor:pointer}
+nav.tabs button.on{background:var(--main);border-color:var(--main);color:#fff}
+h2{font-size:18px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.weekrow{display:flex;gap:6px;margin:14px 0 6px;overflow-x:auto}
+.weekrow button{flex:1;min-width:74px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}
+.weekrow button.on{background:var(--main-l);border-color:var(--main);color:var(--main-d)}
+.dayrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 4px}
+.dayrow button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 2px;font-size:12px;color:var(--sub);cursor:pointer;line-height:1.35}
+.dayrow button b{display:block;font-size:15px;color:var(--ink)}
+.dayrow button.on{border:2px solid var(--main);background:var(--main-l)}
+.dayrow button.done b::after{content:" ✓";color:var(--ok)}
+.weekaim{font-size:14px;color:var(--sub);margin:4px 2px 0}
+.daytitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.daytitle .no{background:var(--main);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px}
+.daytitle h2{margin:0;font-size:20px}
+.time{font-size:13px;color:var(--sub)}
+.step{position:relative;border-left:4px solid var(--main);padding:2px 0 2px 14px;margin:18px 0}
+.step .lab{display:inline-block;background:var(--main);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:1px 9px;margin-bottom:4px}
+.step h3{margin:2px 0 6px;font-size:17px}
+.step p{margin:6px 0}
+.qbox{background:#faf8f2;border:1px dashed #cfc8b6;border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;line-height:1.7;margin:8px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 12px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin:8px 0}
+.btn.main{background:var(--main);color:#fff}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.line{background:#fff;color:var(--main-d);border:2px solid var(--main)}
+.btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:14px}
+.btn:active{transform:translateY(1px)}
+.note{font-size:13px;color:var(--sub)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.chips button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.4;cursor:pointer;color:var(--ink)}
+.chips button .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--main-l);color:var(--main-d);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.chips button.on{border:2px solid var(--acc);background:var(--acc-l)}
+.chips button.on .n{background:var(--acc);color:#fff}
+.gcard{border:2px solid var(--main);border-radius:14px;background:#fff;margin:14px 0;overflow:hidden}
+.gcard .gh{background:var(--main);color:#fff;padding:10px 14px;font-weight:700;font-size:16px;display:flex;gap:10px;align-items:center}
+.gcard .gh .n{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--main-d);display:flex;align-items:center;justify-content:center}
+.gcard .gb{padding:12px 14px}
+.gcard h4{margin:14px 0 4px;font-size:13px;color:var(--main-d);letter-spacing:.06em}
+.gcard h4:first-child{margin-top:0}
+.gcard table{width:100%;border-collapse:collapse;font-size:14px}
+.gcard td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.gcard td:first-child{background:#faf8f2;width:44%}
+.ex{margin:0;padding:0;list-style:none}
+.ex li{padding:6px 0;border-bottom:1px dotted var(--line)}
+.ex li:last-child{border-bottom:0}
+.ex .en{font-weight:700;font-size:16px}
+.ex .jp{font-size:13px;color:var(--sub)}
+.term{background:var(--acc-l);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px}
+.quiz .q{font-weight:700;margin:14px 0 6px}
+.quiz .opts button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px;cursor:pointer;color:var(--ink)}
+.quiz .opts button.ok{border-color:var(--ok);background:#e6f5ec;font-weight:700}
+.quiz .opts button.ng{border-color:var(--ng);background:var(--ng-l)}
+.quiz .exp{font-size:13px;color:var(--sub);margin:2px 2px 8px}
+.done{background:#e6f5ec;border:1px solid var(--ok);color:#14573a;border-radius:12px;padding:12px;text-align:center;font-weight:700;margin:12px 0}
+.cnt{font-size:12px;color:var(--acc);font-weight:700;margin-left:auto;white-space:nowrap}
+.hidden{display:none}
+details.alt{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+details.alt summary{cursor:pointer;font-size:14px;color:var(--main-d);font-weight:700}
+.qbox.full{max-height:220px;overflow:auto;font-size:12px}
+h3.sec{font-size:16px;margin:18px 0 2px;color:var(--main-d)}
+.gcard.pat{border-color:#2f5d8a}
+.gcard.pat .gh{background:#2f5d8a}
+.gcard.pat .gh .n{color:#2f5d8a}
+.gcard.pat h4{color:#2f5d8a}
+.one{font-size:17px;font-weight:700;line-height:1.6}
+.diag{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.diag .p{display:flex;flex-direction:column;align-items:center;border-radius:10px;overflow:hidden;border:2px solid;min-width:44px}
+.diag .p .w{padding:5px 9px;font-weight:700;font-size:16px;background:#fff;width:100%;text-align:center}
+.diag .p .r{width:100%;text-align:center;color:#fff;font-weight:700;font-size:13px;padding:1px 0}
+.r-S{border-color:#2f6fb5}.r-S .r{background:#2f6fb5}
+.r-V{border-color:#c8463c}.r-V .r{background:#c8463c}
+.r-O{border-color:#1f8a5b}.r-O .r{background:#1f8a5b}
+.r-C{border-color:#e08a2b}.r-C .r{background:#e08a2b}
+.r-M{border-color:#9aa39f;border-style:dashed}.r-M .r{background:#9aa39f}.r-M .w{color:#5d6b65;font-weight:400}
+.dj{font-size:13px;color:var(--sub);margin:0 0 8px}
+.how{margin:4px 0;padding-left:22px}
+.how li{margin:2px 0}
+.patchips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.patchips button{border:1px solid #c5d3e2;background:#f1f6fb;border-radius:10px;padding:9px 10px;font-size:13px;font-weight:700;color:#2f5d8a;cursor:pointer;text-align:left}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22302b;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+a.back{color:#fff;font-size:13px;text-decoration:underline}
+.qa{margin:16px 0}
+.qa .eq{font-weight:700;font-size:17px;line-height:1.5}
+.qa .jq{font-size:14px;color:var(--sub);margin:0 0 6px}
+.qa textarea{display:block;width:100%;font-size:16px;line-height:1.6;padding:10px 12px;border:2px solid #cfc8b6;border-radius:12px;font-family:inherit;resize:vertical;background:#fff;color:var(--ink)}
+.qa textarea:focus{outline:none;border-color:var(--main)}
+.btn.huge{font-size:19px;padding:18px 12px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.after{background:var(--acc-l);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.after ol{margin:4px 0;padding-left:22px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>スタート前 4週間トレーニング</h1>
+  
+  <div class="prog"><i id="progBar"></i></div>
+  <div class="progtxt" id="progTxt"></div>
+</div></header>
+
+<div class="wrap">
+  <nav class="tabs">
+    <button id="tabToday" class="on">今日のトレーニング</button>
+    <button id="tabNote">文法ノート</button>
+  </nav>
+
+  <section id="viewToday">
+    <div class="weekrow" id="weekRow"></div>
+    <div class="weekaim" id="weekAim"></div>
+    <div class="dayrow" id="dayRow"></div>
+    <div id="dayBody"></div>
+  </section>
+
+  <section id="viewNote" class="hidden">
+    <h2>文法ノート</h2>
+    
+    <h3 class="sec">文型</h3>
+    
+    <div id="patList"></div>
+    <h3 class="sec">文法</h3>
+    
+    <div id="noteList"></div>
+    <div id="noteCard"></div>
+    <button class="btn line" id="copyProg">進み具合をコピーする</button>
+    <p class="note">コピーした文は、チームに進み具合を伝えるときに使えます。</p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 文型カード（S・V・O・C・M と 5つの文型） ===== */
+var PL = {1:"第1文型（S＋V）",2:"第2文型（S＋V＋C）",3:"第3文型（S＋V＋O）",4:"第4文型（S＋V＋O＋O）",5:"第5文型（S＋V＋O＋C）"};
+var PATS = [
+ {id:"A", name:"文の部品：S・V・O・C・M", one:"英語の文は、5つの部品を決まった順番に並べて作ります。",
+  table:[["S（主語）","だれが・何が"],["V（動詞）","どうする・〜である"],["O（目的語）","何を・だれを"],["C（補語）","S や O が「どんなようすか」「何であるか」"],["M（修飾語）","いつ・どこで・どのように。足し算の情報で、なくても文は成り立つ"]],
+  how:["まず V（動詞）を探す。","V の前にあるのが S。","V のあとに「何を」があれば O、S と「＝」で結べる言葉があれば C。","残った言葉は M。（ ）でくくって、いったん外して考える。"],
+  ex:[[["I","S"],["usually","M"],["wake up","V"],["at seven","M"]],[["I","S"],["drink","V"],["coffee","O"],["every morning","M"]],[["I","S"],["am","V"],["busy","C"],["today","M"]]],
+  jp:["私はたいてい7時に起きます。","私は毎朝コーヒーを飲みます。","私は今日いそがしいです。"],
+  quiz:[["I eat breakfast at home.　V（動詞）はどれ？",["eat","breakfast","at home"],"「どうする」に当たる eat が V です。"],["I eat breakfast at home.　O（目的語）はどれ？",["breakfast","I","at home"],"「何を」に当たる breakfast が O です。"],["I eat breakfast at home.　at home はどれ？",["M（修飾語）","O（目的語）","C（補語）"],"「どこで」は足し算の情報なので M です。"]]},
+ {id:"B", name:"第1文型　S＋V", one:"「だれが＋どうする」だけで文ができる形です。",
+  point:"V のあとに「何を」がいりません。あとに続く言葉は、全部 M（いつ・どこで）です。",
+  verbs:"go / come / walk / run / live / sleep / work など",
+  ex:[[["I","S"],["walk","V"],["to the station","M"]],[["My son","S"],["sleeps","V"],["well","M"]],[["We","S"],["live","V"],["in Japan","M"]]],
+  jp:["私は駅まで歩きます。","息子はよく眠ります。","私たちは日本に住んでいます。"],
+  quiz:[["第1文型（S＋V）の文はどれ？",["I go to work by train.","I like coffee.","I am tired."],"to work と by train はどちらも M。残るのは I（S）と go（V）だけです。"],["I go to work by train.　to work はどれ？",["M（修飾語）","O（目的語）","C（補語）"],"「どこへ」は M です。「何を」ではありません。"],["She runs every morning.　この文は？",[PL[1],PL[3],PL[2]],"every morning は M。She（S）と runs（V）だけなので第1文型です。"]]},
+ {id:"C", name:"第2文型　S＋V＋C", one:"「S は C です」。S と C が「＝」で結べる形です。",
+  point:"見分け方は S＝C。I am busy. なら「I ＝ busy」。C には、ようすを言う言葉（形容詞）か、名前を言う言葉（名詞）が入ります。",
+  verbs:"be動詞（am / are / is）/ look（〜に見える）/ feel（〜に感じる）/ become（〜になる）/ get（〜になる）",
+  ex:[[["I","S"],["am","V"],["busy","C"]],[["My son","S"],["is","V"],["a student","C"]],[["You","S"],["look","V"],["tired","C"]]],
+  jp:["私はいそがしいです。（I ＝ busy）","息子は学生です。（My son ＝ a student）","あなたはつかれて見えます。（You ＝ tired）"],
+  quiz:[["I feel happy.　happy はどれ？",["C（補語）","O（目的語）","M（修飾語）"],"I ＝ happy と結べるので C です。"],["第2文型（S＋V＋C）の文はどれ？",["This soup is hot.","I make soup.","I go home."],"This soup ＝ hot と結べます。"],["He became a teacher.　He と a teacher の関係は？",["「＝」で結べる（a teacher は C）","「＝」で結べない（a teacher は O）","a teacher は M"],"He ＝ a teacher なので、第2文型です。"]]},
+ {id:"D", name:"第3文型　S＋V＋O", one:"「だれが＋どうする＋何を」。いちばんよく使う形です。",
+  point:"見分け方は S≠O。I drink coffee. なら「I ＝ coffee」にはなりません。「＝」で結べなければ O です。",
+  verbs:"like / have / eat / drink / play / study / watch / make / buy など",
+  ex:[[["I","S"],["drink","V"],["coffee","O"]],[["My son","S"],["plays","V"],["soccer","O"],["after school","M"]],[["I","S"],["study","V"],["English","O"],["at night","M"]]],
+  jp:["私はコーヒーを飲みます。","息子は放課後サッカーをします。","私は夜に英語を勉強します。"],
+  quiz:[["I watch TV at night.　TV はどれ？",["O（目的語）","C（補語）","M（修飾語）"],"「何を」見るのか、に当たるので O です。"],["第3文型（S＋V＋O）の文はどれ？",["I have a son.","I am a mother.","I live here."],"I ≠ a son なので a son は O。I am a mother. は I ＝ a mother なので第2文型です。"],["I like music.　I と music の関係は？",["「＝」で結べない（music は O）","「＝」で結べる（music は C）","music は M"],"I ＝ music にはなりません。"]]},
+ {id:"E", name:"第4文型　S＋V＋O＋O", one:"「だれが＋どうする＋人に＋物を」。O が2つ並ぶ形です。",
+  point:"V のあとに「人」→「物」の順で並べます。2つの O は「＝」で結べません（my son ≠ a snack）。",
+  verbs:"give（あげる）/ tell（伝える）/ show（見せる）/ teach（教える）/ send（送る）/ buy（買ってあげる）/ make（作ってあげる）",
+  ex:[[["I","S"],["give","V"],["my son","O"],["a snack","O"]],[["My mother","S"],["teaches","V"],["me","O"],["cooking","O"]],[["He","S"],["showed","V"],["me","O"],["a picture","O"]]],
+  jp:["私は息子におやつをあげます。","母は私に料理を教えてくれます。","彼は私に写真を見せてくれました。"],
+  quiz:[["正しい順番はどれ？",["I gave him a book.","I gave a book him.","I him gave a book."],"V のあとは「人に」→「物を」の順です。"],["She told me the story.　me はどれ？",["O（人に）","C（補語）","M（修飾語）"],"me（人に）と the story（物を）の2つが O です。"],["第4文型（S＋V＋O＋O）の文はどれ？",["I bought my son a bag.","I bought a bag.","I am a mother."],"my son（人に）＋ a bag（物を）で O が2つあります。"]]},
+ {id:"F", name:"第5文型　S＋V＋O＋C", one:"「S が、O を C にする」。O と C が「＝」で結べる形です。",
+  point:"見分け方は O＝C。This song makes me happy. なら「me ＝ happy」。第4文型とのちがいは、うしろの2つが「＝」で結べるかどうかです。",
+  verbs:"make（O を C にする）/ keep（O を C のままにする）/ call（O を C と呼ぶ）/ name（O を C と名づける）",
+  ex:[[["This song","S"],["makes","V"],["me","O"],["happy","C"]],[["This coat","S"],["keeps","V"],["me","O"],["warm","C"]],[["We","S"],["call","V"],["our dog","O"],["Momo","C"]]],
+  jp:["この曲は私を幸せな気持ちにします。（me ＝ happy）","このコートは私を温かくしてくれます。（me ＝ warm）","私たちはうちの犬をモモと呼びます。（our dog ＝ Momo）"],
+  quiz:[["This song makes me happy.　me と happy の関係は？",["「＝」で結べる（O と C）","「＝」で結べない（O と O）","happy は M"],"me ＝ happy。だから第5文型です。"],["We call our dog Momo.　この文は？",[PL[5],PL[4],PL[3]],"our dog ＝ Momo と結べるので、O＋C です。"],["正しい文はどれ？",["This movie made me sad.","This movie made me sadly.","This movie made sad me."],"C には、ようすを言う言葉（形容詞）の sad を置きます。順番は O → C。"]]}
+];
+/* 文型クイズ（ふり返りの日・最終チェックで使う） */
+var PATQ = [
+ ["I walk to the station.",1,3,2,"to the station は M。残るのは S と V だけ。"],
+ ["My son is a student.",2,3,1,"My son ＝ a student。"],
+ ["I drink coffee every morning.",3,1,2,"coffee は「何を」＝ O。every morning は M。"],
+ ["You look tired.",2,1,3,"You ＝ tired。look は be動詞の仲間です。"],
+ ["I gave my son a snack.",4,3,5,"my son（人に）＋ a snack（物を）。my son ≠ a snack。"],
+ ["This song makes me happy.",5,4,3,"me ＝ happy。"],
+ ["We live in Japan.",1,3,2,"in Japan は M。"],
+ ["My mother teaches me cooking.",4,5,3,"me（人に）＋ cooking（物を）。me ≠ cooking。"],
+ ["I study English at night.",3,1,4,"English は O。at night は M。"],
+ ["We call our dog Momo.",5,4,3,"our dog ＝ Momo。"],
+ ["The soup is hot.",2,1,3,"The soup ＝ hot。"],
+ ["He showed me a picture.",4,5,2,"me（人に）＋ a picture（物を）。"]
+];
+function patq(from,to){return PATQ.slice(from,to).map(function(p){return [p[0]+"　この文は？",[PL[p[1]],PL[p[2]],PL[p[3]]],p[4]]})}
+
+/* ===== 文法カード（14個。ChatGPT の指示文の「文法リスト」と番号・名前をそろえる） ===== */
+var CARDS = [
+ {id:1, name:"be動詞と一般動詞（まぜない）",
+  rule:"「A は B です」と言うときは be動詞（am / are / is）。「〜する」と言うときは一般動詞（go・like など）。1つの文の中で、両方をいっしょには使いません。",
+  form:[["be動詞","I am busy.　He is busy.　They are busy."],["一般動詞","I work.　I like coffee."],["まぜない","× I am work.　× I am like coffee."]],
+  ex:[["I am an office worker.","私は会社員です。"],["I work at a company.","私は会社で働いています。"],["My son is ten, and he likes games.","息子は10才で、ゲームが好きです。"]],
+  term:"be動詞の文は、第2文型（S＋V＋C）になることが多いです。一般動詞の文は、第1文型か第3文型になることが多いです。",
+  quiz:[["I ___ tired today.",["am","is","do"],"主語が I のときの be動詞は am。"],["正しい文はどれ？",["I like music.","I am like music.","I am likes music."],"like は一般動詞なので、am は入れません。"],["They ___ my friends.",["are","is","am"],"主語が They（2人以上）なので are。"]]},
+ {id:2, name:"三単現の s と don't / doesn't",
+  rule:"今のこと・いつものことを言う文で、主語が I と you 以外の1人・1つのとき、動詞に s をつけます。「〜しません」は doesn't ＋ 動詞の元の形です。",
+  form:[["I / You / We / They","play　don't play　Do you play?"],["He / She / It / My son","plays　doesn't play　Does he play?"],["形が変わる","have → has　go → goes　study → studies"]],
+  ex:[["My son plays soccer after school.","息子は放課後サッカーをします。"],["He doesn't like tomatoes.","彼はトマトが好きではありません。"],["This song makes me happy.","この曲は私を幸せな気持ちにします。"]],
+  term:"「三単現」は、三人称（I と you 以外）・単数（1人・1つ）・現在、を短くした言葉です。",
+  quiz:[["My son ___ games.",["likes","like","liking"],"主語が My son（1人）なので s をつけます。"],["She doesn't ___ TV.",["watch","watches","watching"],"doesn't のあとは s をつけない元の形。"],["My mother ___ a car.",["has","have","haves"],"have は has に変わります。"]]},
+ {id:3, name:"過去の文（過去形・didn't・was / were）",
+  rule:"昨日・先週など、もう終わったことを言うときは、動詞を過去の形にします。「〜しませんでした」は didn't ＋ 動詞の元の形。be動詞の過去は was / were です。",
+  form:[["ed をつける","played　watched　cooked"],["形が変わる","go → went　eat → ate　have → had　make → made　buy → bought"],["否定・質問","I didn't go.（元の形）　Did you go?"],["be動詞","am / is → was　are → were"]],
+  ex:[["We went to the park yesterday.","私たちは昨日公園に行きました。"],["I didn't want to go to school yesterday.","私は昨日、学校に行きたくありませんでした。"],["I was tired last night.","私は昨日の夜つかれていました。"]],
+  term:"yesterday（昨日）・last week（先週）・〜 ago（〜前）が文にあれば、動詞は過去の形です。",
+  quiz:[["I ___ to work yesterday.",["went","go","goed"],"go の過去は went。"],["She didn't ___ me.",["call","called","calls"],"didn't のあとは元の形。"],["It ___ rainy yesterday.",["was","is","were"],"昨日のことで、主語が It なので was。"]]},
+ {id:4, name:"進行形（be動詞 ＋ 動詞のing形）",
+  rule:"「今〜しているところです」は am / are / is ＋ 動詞のing形。「そのとき〜していました」は was / were ＋ 動詞のing形です。be動詞を忘れないこと。",
+  form:[["今","I am cooking.　He is sleeping."],["そのとき","I was cooking.　They were sleeping."],["be動詞を忘れない","× I cooking now."]],
+  ex:[["I am studying English now.","私は今、英語を勉強しています。"],["My son is playing a game.","息子はゲームをしています。"],["I was making dinner at seven.","私は7時に夕食を作っていました。"]],
+  term:"be動詞 ＋ ing の形を「進行形」と呼びます。「いつもすること」は進行形にせず、ふつうの現在の形で言います。",
+  quiz:[["My son ___ TV now.",["is watching","watching","watch"],"今していることは is ＋ ing。"],["I ___ dinner at seven last night.",["was cooking","am cooking","cook"],"昨日の夜のことなので was ＋ ing。"],["正しい文はどれ？",["She is reading a book.","She reading a book.","She is read a book."],"be動詞と ing の両方がいります。"]]},
+ {id:5, name:"未来の文（will / be going to）",
+  rule:"これからのことは、will ＋ 動詞の元の形、または be going to ＋ 動詞の元の形で言います。前から決めている予定は be going to、その場で決めたことや予想は will をよく使います。",
+  form:[["will","I will call you.　It will rain."],["be going to","I am going to visit my mother."],["否定","I won't go.（won't ＝ will not）"]],
+  ex:[["I am going to go shopping this weekend.","私は今週末、買い物に行く予定です。"],["I will make curry tonight.","今夜はカレーを作ります。"],["It will be cold tomorrow.","明日は寒くなるでしょう。"]],
+  term:"will のあとの動詞は、主語が He でも She でも元の形のままです。",
+  quiz:[["I ___ visit Kyoto next month.",["am going to","am going","going to"],"be動詞 ＋ going to ＋ 動詞の元の形。"],["It will ___ tomorrow.",["rain","rains","rained"],"will のあとは元の形。"],["She ___ going to study tonight.",["is","will","does"],"主語が She なので is going to。"]]},
+ {id:6, name:"助動詞（can / have to / should）",
+  rule:"動詞の前に置いて、意味を足す言葉です。あとに来る動詞は元の形。can は「できる」、have to は「しなければならない」、should は「したほうがいい」。",
+  form:[["can","I can swim.　I can't swim."],["have to","I have to work.　He has to work."],["should","You should sleep early."]],
+  ex:[["I can cook, but I can't drive.","私は料理はできますが、運転はできません。"],["I have to get up early tomorrow.","私は明日、早く起きなければなりません。"],["My son should do his homework.","息子は宿題をしたほうがいいです。"]],
+  term:"can / should / will のように、動詞を助ける言葉を「助動詞」と呼びます。",
+  quiz:[["He can ___ fast.",["run","runs","running"],"can のあとは元の形。"],["I ___ to go now.",["have","can","should"],"「〜しなければならない」は have to。can と should のあとに to はつけません。"],["正しい文はどれ？",["She has to study.","She have to study.","She has to studies."],"主語が She なので has to。そのあとは元の形。"]]},
+ {id:7, name:"to ＋ 動詞（不定詞）",
+  rule:"動詞を2つ続けるときは、間に to を入れます。「〜したい」は want to ＋ 動詞。「〜するために」「〜するための」も to ＋ 動詞で言えます。",
+  form:[["〜したい","I want to go."],["〜するために","I study English to help my son."],["〜するための","I have a lot of things to do."],["〜することは","It is fun to cook."]],
+  ex:[["I want to go to America.","私はアメリカに行きたいです。"],["I study English to help my son.","私は息子を助けるために英語を勉強しています。"],["I have a lot of things to do today.","今日はすることがたくさんあります。"]],
+  term:"to ＋ 動詞の元の形を「不定詞」と呼びます。土台トレーニングの Week2 でくわしく学びます。",
+  quiz:[["I want ___ English.",["to speak","speak","speaks"],"want のあとに動詞を続けるときは to を入れます。"],["I went there ___ my friend.",["to see","see","saw"],"「友だちに会うために」は to see。"],["I have no time ___ TV.",["to watch","watch","watched"],"「テレビを見るための時間」は time to watch。"]]},
+ {id:8, name:"動詞のing形（動名詞）",
+  rule:"動詞に ing をつけると「〜すること」という意味になります。enjoy と finish のあとは ing の形。like のあとは、ing でも to ＋ 動詞でも言えます。",
+  form:[["like","I like cooking. ＝ I like to cook."],["enjoy / finish","I enjoy cooking.　× I enjoy to cook."],["文の最初にも置ける","Cooking is fun."]],
+  ex:[["I enjoy walking in the morning.","私は朝に歩くのを楽しんでいます。"],["My son likes playing games.","息子はゲームをするのが好きです。"],["Studying English is fun.","英語を勉強することは楽しいです。"]],
+  term:"「〜すること」の意味で使う ing の形を「動名詞」と呼びます。進行形の ing とは役目がちがいます。",
+  quiz:[["I enjoy ___ music.",["listening to","to listen to","listen to"],"enjoy のあとは ing の形。"],["___ is fun.",["Cooking","Cook","Cooks"],"「料理をすること」は Cooking。"],["I finished ___ the dishes.",["washing","to wash","wash"],"finish のあとは ing の形。"]]},
+ {id:9, name:"比較（-er / more / the -est）",
+  rule:"2つをくらべて「〜より…」は、形容詞に er をつけて than を置きます。長い言葉は more を前に置きます。「いちばん…」は the ＋ est、または the most です。",
+  form:[["2つをくらべる","taller than ~　more interesting than ~"],["いちばん","the tallest　the most interesting"],["形が変わる","good → better → the best"],["同じくらい","as tall as ~"]],
+  ex:[["My son is taller than me.","息子は私より背が高いです。"],["I like summer better than winter.","私は冬より夏のほうが好きです。"],["This is the best restaurant in my town.","ここは私の町でいちばんいいレストランです。"]],
+  term:"er / more の形を「比較級」、est / most の形を「最上級」と呼びます。",
+  quiz:[["He is ___ than me.",["taller","tall","tallest"],"than があるので er の形。"],["This book is ___ interesting than that one.",["more","most","very"],"長い言葉は more を前に置きます。"],["I like dogs ___ than cats.",["better","good","best"],"「〜より好き」は like ~ better than。"]]},
+ {id:10, name:"接続詞（because / when / if / but）",
+  rule:"2つの文をつなぐ言葉です。because は「〜なので」、when は「〜のとき」、if は「もし〜なら」。この3つのあとには、S＋V のそろった文を置きます。",
+  form:[["because","I stayed home because I was tired."],["when","When I get home, I make dinner."],["if","If it rains, I will stay home."],["but / so","I was tired, but I was happy.　I was tired, so I went to bed."]],
+  ex:[["I like summer because I like the sea.","海が好きなので、私は夏が好きです。"],["When I get home, I make dinner.","家に帰ると、私は夕食を作ります。"],["If I have time, I will study English.","時間があれば、英語を勉強します。"]],
+  term:"文と文をつなぐ言葉を「接続詞」と呼びます。土台トレーニングの本文に毎日出てきます。",
+  quiz:[["I like him ___ he is kind.",["because","but","if"],"「やさしいから」と理由を言うので because。"],["___ I was a child, I liked reading.",["When","If","But"],"「子どものとき」は When。"],["正しい文はどれ？",["I stayed home because I was sick.","I stayed home because sick.","I stayed home because of I was sick."],"because のあとは S＋V のそろった文。"]]},
+ {id:11, name:"現在完了（have ＋ 過去分詞）",
+  rule:"「〜したことがあります」（経験）や、「ずっと〜しています」（続いていること）は、have ＋ 過去分詞で言います。主語が He / She のときは has です。",
+  form:[["経験","I have been to Korea.　I have never seen it."],["続いている","I have lived here for ten years."],["質問","Have you ever been to America?"]],
+  ex:[["I have been to Korea twice.","私は韓国に2回行ったことがあります。"],["I have never been to America.","私はアメリカに行ったことが一度もありません。"],["I have lived here for ten years.","私はここに10年住んでいます。"]],
+  term:"過去分詞は、動詞の3つ目の形です（go – went – gone、eat – ate – eaten、see – saw – seen）。ed をつける動詞は、過去形と同じ形です。",
+  quiz:[["I have ___ to Tokyo.",["been","went","go"],"「行ったことがある」は have been to。"],["She ___ lived here for five years.",["has","have","is"],"主語が She なので has。"],["Have you ever ___ sushi?",["eaten","ate","eat"],"eat の過去分詞は eaten。"]]},
+ {id:12, name:"品詞（名詞・形容詞・副詞の使い分け）",
+  rule:"名詞は、人や物の名前（song・son）。形容詞は、人や物のようすを言う言葉（happy・warm）。副詞は、動きのようすを言う言葉（slowly・well）。be動詞や make me のあとには、形容詞を置きます。",
+  form:[["be動詞 ＋ 形容詞","I am happy."],["make me ＋ 形容詞","This song makes me happy."],["動詞 ＋ 副詞","I walk slowly."]],
+  ex:[["This soup is warm.","このスープは温かいです。"],["My son is quiet.","息子は静かです。"],["He runs fast.","彼は速く走ります。"]],
+  term:"言葉の種類を「品詞」と呼びます。C（補語）になれるのは形容詞と名詞で、副詞は M（修飾語）になります。",
+  quiz:[["This song makes me ___.",["happy","happily","happiness"],"make me のあとは、ようすを言う言葉（形容詞）。"],["The room is ___.",["warm","warmly","warmth"],"is のあとは形容詞の warm。"],["形容詞（ようすを言う言葉）はどれ？",["busy","work","quickly"],"busy は「いそがしい」。quickly は副詞です。"]]},
+ {id:13, name:"前置詞（at / in / on / with / to）",
+  rule:"時間・場所・相手を文に足すときは、名詞の前に小さな言葉を置きます。これが前置詞です。like・eat・play のあとに「何を」を言うときは、前置詞はいりません。",
+  form:[["at","at seven（時刻）"],["in","in the morning / in Tokyo（広い時間・場所）"],["on","on Sunday（曜日）"],["with","with my son（いっしょに）"],["to / from","to school（行き先）　free from pain（〜から）"],["いらない","○ I like music.　× I like about music."]],
+  ex:[["I get up at six.","私は6時に起きます。"],["I play games with my son on Sunday.","私は日曜日に息子とゲームをします。"],["I go to work by train.","私は電車で仕事に行きます。"]],
+  term:"at six や with my son のような「前置詞＋名詞」のかたまりは、M（修飾語）です。文型を見るときは（ ）でくくります。",
+  quiz:[["I get up ___ six.",["at","in","on"],"時刻の前は at。"],["We go out ___ Sunday.",["on","at","in"],"曜日の前は on。"],["正しい文はどれ？",["I like coffee.","I like about coffee.","I like to coffee."],"like のあとは、そのまま「何を」を置きます。"]]},
+ {id:14, name:"a / an / the と、2つ以上の s",
+  rule:"数えられる物が1つのときは、前に a を置きます（a・i・u・e・o の音で始まる言葉の前は an）。2つ以上のときは、最後に s をつけます。すでに話に出た物・1つに決まる物には the を使います。",
+  form:[["1つ","a dog / a bag / an apple"],["2つ以上","two dogs / three bags / many apples"],["決まっている物","the dog（さっき話した、その犬）"]],
+  ex:[["I have a dog.","私は犬を1ぴき飼っています。"],["I have two bags.","私はかばんを2つ持っています。"],["I have a dog. The dog is small.","私は犬を飼っています。その犬は小さいです。"]],
+  term:"a / an / the は「冠詞」と呼ばれ、名詞の前に置きます。",
+  quiz:[["I have ___ cat.",["a","an","two"],"1ぴきなので a。"],["I have two ___.",["brothers","brother","a brother"],"2人なので s をつけます。"],["She is ___ office worker.",["an","a","two"],"office は「オ」の音で始まるので an。"]]}
+];
+
+/* ===== 4週間（1週＝4日のQ&A＋1日のふり返り） ===== */
+var WEEKS = [
+ {name:"1週目", theme:"文型", aim:"ねらい：5つの文型で、自分のことを言う。（S・V・O・C・M／第1〜第5文型）", focus:[1,12,13], pq:[0,6]},
+ {name:"2週目", theme:"今・いつも・昨日", aim:"ねらい：時間に合わせて動詞の形を変える。（三単現／進行形／過去）", focus:[2,4,3], pq:[6,9]},
+ {name:"3週目", theme:"これから・できる", aim:"ねらい：予定・できること・したいことを言う。（未来／助動詞／不定詞／動名詞）", focus:[5,6,7], pri:[5,6,7,8], pq:[9,12]},
+ {name:"4週目", theme:"くらべる・理由・経験", aim:"ねらい：2〜3文で、理由や経験まで言う。（比較／接続詞／現在完了）", focus:[9,10,11], pq:[0,0]}
+];
+var DAYS = [
+ {t:"自己紹介と朝", pat:["A","B"], q:[["What is your name, and where are you from?","お名前と出身を教えてください。"],["What time do you usually get up?","ふだん何時に起きますか？"],["Where do you live?","どこに住んでいますか？"],["How do you go to work?","どうやって仕事に行きますか？"],["What do you do after you get home?","家に帰ったあと、何をしますか？"]]},
+ {t:"自分のこと・気分", pat:["C"], q:[["What is your job?","お仕事は何ですか？"],["How do you feel today?","今日はどんな気分ですか？"],["Are you a morning person or a night person?","朝型ですか、夜型ですか？"],["What is your town like?","あなたの町はどんな所ですか？"],["What are you good at?","何が得意ですか？"]]},
+ {t:"好きなこと・毎日すること", pat:["D"], q:[["What food do you like?","どんな食べ物が好きですか？"],["What do you usually eat for breakfast?","朝食にはふだん何を食べますか？"],["What do you do on your days off?","休みの日は何をしますか？"],["What do you watch on TV or YouTube?","テレビやYouTubeで何を見ますか？"],["What do you want to buy now?","今、何が買いたいですか？"]]},
+ {t:"家族とのこと", pat:["E","F"], pick:[1,2,3], q:[["Who do you live with?","だれと住んでいますか？"],["What do you cook for your family?","家族に何を作りますか？"],["What do you teach your son?","息子さんに何を教えますか？"],["What makes you happy?","何があなたを幸せな気持ちにしますか？"],["What makes you tired?","何があなたをつかれさせますか？"]]},
+ {review:true},
+ {t:"息子さんのこと", q:[["How old is your son, and what is he like?","息子さんは何才で、どんな子ですか？"],["What does he like to do?","彼は何をするのが好きですか？"],["What does he do after school?","彼は放課後、何をしますか？"],["What doesn't he like?","彼が苦手なものは何ですか？"],["What does he usually eat for breakfast?","彼は朝食にふだん何を食べますか？"]]},
+ {t:"今していること", q:[["What are you doing now?","今、何をしていますか？"],["Where are you sitting now?","今、どこに座っていますか？"],["What is your son doing now?","息子さんは今、何をしていますか？"],["What are you studying these days?","最近、何を勉強していますか？"],["What were you doing at eight last night?","昨日の夜8時、何をしていましたか？"]]},
+ {t:"昨日のこと", q:[["What time did you get up yesterday?","昨日は何時に起きましたか？"],["What did you eat for dinner yesterday?","昨日の夕食は何を食べましたか？"],["Did you go to work yesterday? What did you do there?","昨日は仕事に行きましたか？そこで何をしましたか？"],["What did you do after dinner?","夕食のあと、何をしましたか？"],["How was your day yesterday?","昨日はどんな1日でしたか？"]]},
+ {t:"先週末・子どものころ", q:[["Where did you go last weekend?","先週末はどこに行きましたか？"],["Who did you go with, and what did you do?","だれと行って、何をしましたか？"],["Where did you live when you were a child?","子どものころ、どこに住んでいましたか？"],["What did you like to do when you were a child?","子どものころ、何をするのが好きでしたか？"],["Was school fun? Why?","学校は楽しかったですか？なぜですか？"]]},
+ {review:true},
+ {t:"これからの予定", q:[["What are you going to do this weekend?","今週末は何をする予定ですか？"],["What will you eat for dinner tonight?","今夜の夕食は何を食べますか？"],["Where are you going to go next month?","来月はどこに行く予定ですか？"],["What will you do after this training?","このトレーニングのあと、何をしますか？"],["What are you going to do next summer?","次の夏は何をする予定ですか？"]]},
+ {t:"できること・しなければならないこと", q:[["What can you cook?","何を料理できますか？"],["Can your son swim? What can he do well?","息子さんは泳げますか？彼は何が上手にできますか？"],["What do you have to do tomorrow?","明日、何をしなければなりませんか？"],["What time do you have to get up on weekdays?","平日は何時に起きなければなりませんか？"],["What should you do for your health?","健康のために、何をしたほうがいいですか？"]]},
+ {t:"したいこと・目標", q:[["Why do you study English?","なぜ英語を勉強していますか？"],["What do you want to do in America?","アメリカで何がしたいですか？"],["Where do you want to live in the future?","将来、どこに住みたいですか？"],["What do you want to show your son?","息子さんに何を見せたいですか？"],["What do you need to do to speak English?","英語を話すために、何をする必要がありますか？"]]},
+ {t:"楽しんでいること", q:[["What do you enjoy doing on weekends?","週末は何をして楽しみますか？"],["What does your son like doing?","息子さんは何をするのが好きですか？"],["What did you enjoy doing when you were a student?","学生のころ、何をして楽しみましたか？"],["Is cooking fun for you? Why?","料理は楽しいですか？なぜですか？"],["What do you want to start doing?","何を始めたいですか？"]]},
+ {review:true},
+ {t:"くらべる", pick:[0,1,3], q:[["Which do you like better, summer or winter? Why?","夏と冬、どちらのほうが好きですか？なぜですか？"],["Which is more difficult for you, speaking or listening?","話すことと聞くこと、どちらのほうがむずかしいですか？"],["Which is more fun for you, cooking or eating out?","料理と外食、どちらのほうが楽しいですか？"],["What is the best food in your town?","あなたの町でいちばんおいしい食べ物は何ですか？"],["What is the most important thing in your life?","人生でいちばん大切なものは何ですか？"]]},
+ {t:"理由・もしも", pick:[0,1,3], q:[["Why do you like your town?","なぜ自分の町が好きですか？"],["What do you do when you are tired?","つかれたとき、何をしますか？"],["What do you do when you have free time?","時間があるとき、何をしますか？"],["If you have a long holiday, what will you do?","長い休みがあったら、何をしますか？"],["If it rains this weekend, what will you do?","今週末に雨がふったら、何をしますか？"]]},
+ {t:"これまでの経験", q:[["Have you ever been abroad? Where?","外国に行ったことがありますか？どこですか？"],["Have you ever eaten American food? What did you eat?","アメリカの食べ物を食べたことがありますか？何を食べましたか？"],["How long have you lived in your town?","今の町にどのくらい住んでいますか？"],["How long have you studied English?","英語をどのくらい勉強していますか？"],["What have you never done but want to try?","まだしたことがなくて、やってみたいことは何ですか？"]]},
+ {t:"3文で話す", q:[["Please tell me about your morning in three sentences.","朝のことを3文で教えてください。"],["What did you do yesterday? Please use three sentences.","昨日は何をしましたか？3文で教えてください。"],["Please tell me about your son in three sentences.","息子さんのことを3文で教えてください。"],["What are you going to do next summer? Please use three sentences.","次の夏は何をする予定ですか？3文で教えてください。"],["Why do you study English? Please use three sentences.","なぜ英語を勉強していますか？3文で教えてください。"]]},
+ {review:true, final:true}
+];
+var FINAL = [
+ ["My son ___ soccer after school.",["plays","play","playing"],"主語が My son なので s をつけます。（2番）"],
+ ["I ___ go to school yesterday.",["didn't","don't","wasn't"],"昨日のことなので didn't。（3番）"],
+ ["My son ___ a game now.",["is playing","playing","plays"],"今していることは is ＋ ing。（4番）"],
+ ["I want ___ to America next summer.",["to go","go","going"],"want と go の間に to。（7番）"],
+ ["I like summer ___ than winter.",["better","good","best"],"than があるので better。（9番）"],
+ ["I stayed home ___ I was tired.",["because","if","at"],"理由を言うので because。（10番）"],
+ ["I usually wake up at seven.　この文は？",[PL[1],PL[3],PL[2]],"usually と at seven は M。残るのは I（S）と wake up（V）。"],
+ ["My mornings are busy.　この文は？",[PL[2],PL[1],PL[3]],"My mornings ＝ busy。"],
+ ["I eat breakfast with my family.　この文は？",[PL[3],PL[4],PL[1]],"breakfast が O。with my family は M。"],
+ ["Music makes me relaxed.　この文は？",[PL[5],PL[4],PL[3]],"me ＝ relaxed。"]
+];
+
+/* ===== 保存 ===== */
+var KEY="junbi-training-v2";
+var S={done:{},taps:{},quiz:{},ans:{}};
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); S.done=o.done||{}; S.taps=o.taps||{}; S.quiz=o.quiz||{}; S.ans=o.ans||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ===== 小道具 ===== */
+function $(id){return document.getElementById(id)}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function card(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i]}
+function toast(msg){var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},1600)}
+function copyText(text){
+  var ok=false;
+  try{var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; ta.style.top="0"; ta.style.fontSize="16px";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); ok=document.execCommand("copy"); document.body.removeChild(ta)}catch(e){}
+  if(ok) return Promise.resolve(true);
+  try{return navigator.clipboard.writeText(text).then(function(){return true},function(){return false})}catch(e){return Promise.resolve(false)}
+}
+function shuffled(arr,seed){ /* 同じ問題は毎回同じ並びにする */
+  var a=arr.map(function(v,i){return {v:v,i:i}}), s=seed*9301+49297;
+  for(var i=a.length-1;i>0;i--){s=(s*9301+49297)%233280; var j=Math.floor(s/233280*(i+1)); var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+
+/* ===== 画面：週・日の選択 ===== */
+var cur=0;
+function firstOpen(){for(var i=0;i<DAYS.length;i++)if(!S.done[i])return i; return DAYS.length-1}
+function renderProg(){
+  var n=0; for(var i=0;i<DAYS.length;i++)if(S.done[i])n++;
+  $("progBar").style.width=(n/DAYS.length*100)+"%";
+  $("progTxt").textContent=n+" / "+DAYS.length+" 日 おわり";
+}
+function renderNav(){
+  var w=Math.floor(cur/5), wr=$("weekRow"); wr.innerHTML="";
+  WEEKS.forEach(function(wk,i){var b=el("button",i===w?"on":"",wk.name+"<br>"+wk.theme); b.onclick=function(){cur=i*5; render()}; wr.appendChild(b)});
+  $("weekAim").textContent=WEEKS[w].aim;
+  var dr=$("dayRow"); dr.innerHTML="";
+  for(var d=w*5;d<w*5+5;d++){(function(d){
+    var day=DAYS[d], label=day.final?"最終チェック":(day.review?"ふり返り":day.t);
+    var b=el("button",(d===cur?"on ":"")+(S.done[d]?"done":""),"<b>"+(d+1)+"日目</b>"+label);
+    b.onclick=function(){cur=d; render(); window.scrollTo(0,0)}; dr.appendChild(b);
+  })(d)}
+}
+
+/* ===== 文法カードの表示 ===== */
+function buildCard(c,quizKey){
+  var g=el("div","gcard");
+  g.appendChild(el("div","gh",'<span class="n">'+c.id+'</span><span>'+esc(c.name)+'</span>'));
+  var b=el("div","gb");
+  b.appendChild(el("h4",null,"ルール")); b.appendChild(el("div",null,esc(c.rule)));
+  b.appendChild(el("h4",null,"形"));
+  var tb="<table>"; c.form.forEach(function(r){tb+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>"}); tb+="</table>";
+  b.appendChild(el("div",null,tb));
+  b.appendChild(el("h4",null,"例文（声に出して3回ずつ読む）"));
+  var ul=el("ul","ex"); c.ex.forEach(function(e){ul.appendChild(el("li",null,'<div class="en">'+esc(e[0])+'</div><div class="jp">'+esc(e[1])+'</div>'))}); b.appendChild(ul);
+  b.appendChild(el("div","term","<b>文法の言葉：</b>"+esc(c.term)));
+  b.appendChild(el("h4",null,"確認3問"));
+  b.appendChild(buildQuiz(c.quiz,quizKey,c.id*100));
+  g.appendChild(b); return g;
+}
+function pat(id){for(var i=0;i<PATS.length;i++)if(PATS[i].id===id)return PATS[i]}
+function diag(parts){
+  var h='<div class="diag">';
+  parts.forEach(function(p){var m=p[1]==="M"; h+='<span class="p r-'+p[1]+'"><span class="w">'+(m?"（":"")+esc(p[0])+(m?"）":"")+'</span><span class="r">'+p[1]+'</span></span>'});
+  return h+'</div>';
+}
+function buildPat(p,quizKey){
+  var g=el("div","gcard pat");
+  g.appendChild(el("div","gh",'<span class="n">'+(p.id==="A"?"★":"BCDEF".indexOf(p.id)+1)+'</span><span>'+esc(p.name)+'</span>'));
+  var b=el("div","gb");
+  b.appendChild(el("div","one",esc(p.one)));
+  if(p.table){
+    b.appendChild(el("h4",null,"5つの部品"));
+    var tb="<table>"; p.table.forEach(function(r){tb+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>"}); b.appendChild(el("div",null,tb+"</table>"));
+  }
+  if(p.how){
+    b.appendChild(el("h4",null,"見分ける順番"));
+    var ol="<ol class='how'>"; p.how.forEach(function(x){ol+="<li>"+esc(x)+"</li>"}); b.appendChild(el("div",null,ol+"</ol>"));
+  }
+  if(p.point){ b.appendChild(el("h4",null,"見分け方")); b.appendChild(el("div",null,esc(p.point))) }
+  b.appendChild(el("h4",null,"例文（声に出して3回ずつ読む）"));
+  p.ex.forEach(function(e,i){ b.appendChild(el("div",null,diag(e))); b.appendChild(el("p","dj",esc(p.jp[i]))) });
+  if(p.verbs){ b.appendChild(el("div","term","<b>よく使う動詞：</b>"+esc(p.verbs))) }
+  b.appendChild(el("h4",null,"確認3問"));
+  b.appendChild(buildQuiz(p.quiz,quizKey,p.id.charCodeAt(0)*100));
+  g.appendChild(b); return g;
+}
+function buildQuiz(items,quizKey,seed,onAll){
+  var box=el("div","quiz"), answered=0, right=0;
+  items.forEach(function(it,qi){
+    box.appendChild(el("div","q",(qi+1)+"．"+esc(it[0])));
+    var opts=el("div","opts"), exp=el("div","exp hidden",esc(it[2])), locked=false;
+    shuffled(it[1],seed+qi).forEach(function(o){
+      var btn=el("button",null,esc(o.v));
+      btn.onclick=function(){
+        if(locked)return; locked=true; answered++;
+        if(o.i===0){btn.classList.add("ok"); right++}
+        else{btn.classList.add("ng"); Array.prototype.forEach.call(opts.children,function(x){if(x.dataset.ok==="1")x.classList.add("ok")})}
+        exp.classList.remove("hidden");
+        if(answered===items.length){ if(quizKey){S.quiz[quizKey]=right; save()} res.textContent=items.length+"問中 "+right+"問 正解"; res.classList.remove("hidden"); if(onAll)onAll(right) }
+      };
+      if(o.i===0)btn.dataset.ok="1";
+      opts.appendChild(btn);
+    });
+    box.appendChild(opts); box.appendChild(exp);
+  });
+  var res=el("div","done hidden",""); box.appendChild(res);
+  return box;
+}
+
+/* ===== ChatGPT に送る文（答えを書いてから、1回で送る） ===== */
+var GLIST = [
+"1 be動詞と一般動詞（まぜない）",
+"2 三単現の s と don't / doesn't",
+"3 過去の文（過去形・didn't・was / were）",
+"4 進行形（be動詞 ＋ 動詞のing形）",
+"5 未来の文（will / be going to）",
+"6 助動詞（can / have to / should）",
+"7 to ＋ 動詞（不定詞）",
+"8 動詞のing形（動名詞）",
+"9 比較（-er / more / the -est）",
+"10 接続詞（because / when / if / but）",
+"11 現在完了（have ＋ 過去分詞）",
+"12 品詞（名詞・形容詞・副詞の使い分け）",
+"13 前置詞（at / in / on / with / to）",
+"14 a / an / the と、2つ以上の s"
+];
+function prompt(d){
+  var w=Math.floor(d/5), wk=WEEKS[w], pri=(wk.pri||wk.focus).join("・"), pat=(w===0);
+  var L=[
+"あなたは、中学校の英語をやり直している大人の、やさしくて教え方のうまい先生です。",
+"いちばん下に、今日の質問と、私が書いた答えがあります。下の【返事の形】どおりに、1回で返事をしてください。",
+"返事は日本語で、やさしい言葉で書きます。前置きやまとめの文は書かず、中身はしっかり書いてください。",
+"",
+"【返事の形】",
+"（最初に、ほめる一言を1行だけ）",
+"",
+"## ✅ あなたの文",
+"私の答えを、質問の番号順に全部見ます。答え1つにつき、次の3行で書きます。",
+"・私の文（そのまま）",
+"・→ 正しい文（直した所を太字にする。合っていたら「そのままでOK」と書く）",
+"・理由を1行（何が、なぜ違うのか。合っていたら、良かった所を1行）",
+"日本語で書いた答えと「（わからない）」の答えは、中学校で習う英語で言うとどうなるかを見せて、使った形を1行で説明します。",
+"",
+"## 📘 今日の文法：【番号 文法の名前】",
+"教科書の1ページのつもりで、ていねいに書きます。",
+"**ルール**：2〜3文。いつ使うのか、どう作るのかが分かるように。文法の言葉を使うときは（ ）で意味を足す。",
+"**形**：表。ふつうの文・否定の文・たずねる文がある文法は、3つとも入れる。",
+"**例文**：4つ。1文は6〜10語。中学校で習う単語だけ。日本語訳をつける。私の毎日（仕事・家族・朝や夜のこと）に近い内容にする。",
+"**よくある間違い**：2つ。× の文 → ○ の文 の形で。1つは私の今日の間違いを使う。",
+"**見分け方**：迷ったときに自分で確かめる方法を1行。",
+""];
+  if(pat){ L=L.concat([
+"## 🧩 今日の文型",
+"私の答え（正しく直した形）から短い文を2つ選び、文ごとに表を1つ書く。1行目に英文を部品ごとに区切って書き、2行目に S・V・O・C・M を書く。M（修飾語）は（ ）でくくる。",
+"表の下に「第◯文型（S＋V＋…）」と、見分けた理由を1〜2行で書く。（例：me ＝ happy と結べるので、happy は C）",
+""]) }
+  L=L.concat([
+"## ✏️ 確認3問",
+"今日の文法を使う、日本語を英語にする問題を3問、番号をつけてまとめて出す。やさしい順に並べる。最後に「3つの答えを、まとめて1回で送ってください」と書く。",
+"",
+"【決まり】",
+"・📘 で取り上げる文法は1つだけです。私の答えの間違いの中から、下の【文法リスト】にあるものを1つ選びます。いくつもあるときは、"+pri+" 番を先に選びます。",
+"・間違いが1つもないときは、"+pri+" 番の中から1つ選びます。",
+"・つづりと、大文字・小文字の間違いは「✅ あなたの文」で直すだけにして、📘 では取り上げません。",
+"・使う単語と文法は、中学校で習うものだけにします。",
+"・私が確認3問に答えたら、1問ずつ ○ か × と正しい文を書き、× のものだけ理由を1行足します。最後に「今日はここまでです。おつかれさまでした！」と書いて終わります。新しい問題は出しません。"]);
+  if(pat){ L=L.concat([
+"・文型は、次の言い方だけを使います。第1文型（S＋V）／第2文型（S＋V＋C：S＝C）／第3文型（S＋V＋O：S≠O）／第4文型（S＋V＋O＋O：人に＋物を）／第5文型（S＋V＋O＋C：O＝C）。S＝主語、V＝動詞、O＝目的語、C＝補語、M＝修飾語。"]) }
+  L=L.concat(["","【文法リスト】（番号と名前は、このまま使ってください）"]).concat(GLIST);
+  return L.join("\n");
+}
+
+/* ===== 画面：1日分 ===== */
+function dayQs(d){ var day=DAYS[d], pk=day.pick||[0,1,2]; return pk.map(function(i){return day.q[i]}) }
+function getAns(d){ var a=S.ans[d]||[]; return dayQs(d).map(function(q,i){return (a[i]||"").trim()}) }
+function sendText(d){
+  var day=DAYS[d], a=getAns(d), lines=[prompt(d),"","――――――――","【今日の質問と、私の答え】（"+(d+1)+"日目："+day.t+"）"];
+  dayQs(d).forEach(function(q,i){ lines.push((i+1)+". "+q[0]+"（"+q[1]+"）"); lines.push("私の答え："+(a[i]||"（わからない）")) });
+  return lines.join("\n");
+}
+function gptUrl(d){ return "https://chatgpt.com/?q="+encodeURIComponent(sendText(d)).replace(/'/g,"%27") }
+function renderDay(){
+  var d=cur, day=DAYS[d], body=$("dayBody"); body.innerHTML="";
+  var c=el("div","card");
+  if(day.review){ renderReview(c,d); body.appendChild(c); return }
+  c.appendChild(el("div","daytitle",'<span class="no">'+(d+1)+'日目</span><h2>'+esc(day.t)+'</h2>'));
+
+  var n=0;
+  /* 文型（1週目だけ） */
+  if(day.pat){
+    var s0=el("div","step"); s0.appendChild(el("span","lab",String(++n))); s0.appendChild(el("h3",null,"今日の文型を読む"));
+    day.pat.forEach(function(id){s0.appendChild(buildPat(pat(id),"d"+d+"p"+id))});
+    c.appendChild(s0);
+  }
+  /* 答えを書く */
+  var s1=el("div","step"); s1.appendChild(el("span","lab",String(++n))); s1.appendChild(el("h3",null,"3つの質問に、英語で答えを書く"));
+    if(!S.ans[d])S.ans[d]=[];
+  dayQs(d).forEach(function(q,i){
+    var box=el("div","qa");
+    box.appendChild(el("div","eq",(i+1)+". "+esc(q[0])));
+    box.appendChild(el("div","jq",esc(q[1])));
+    var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ここに書く（日本語でもOK）";
+    ta.setAttribute("autocapitalize","off"); ta.setAttribute("autocorrect","off"); ta.setAttribute("autocomplete","off"); ta.spellcheck=false;
+    ta.value=S.ans[d][i]||"";
+    ta.oninput=function(){S.ans[d][i]=ta.value; save()};
+    box.appendChild(ta); s1.appendChild(box);
+  });
+  c.appendChild(s1);
+
+  /* 送る */
+  var s2=el("div","step"); s2.appendChild(el("span","lab",String(++n))); s2.appendChild(el("h3",null,"ChatGPT に送る"));
+  var op=el("a","btn acc huge","▶ ChatGPT に送る"); op.href="https://chatgpt.com/"; op.target="_blank"; op.rel="noopener";
+  op.onclick=function(e){
+    if(!getAns(d).join("")){ e.preventDefault(); toast("先に、答えを1つ書いてください"); var t=s1.querySelector("textarea"); if(t)t.focus(); return }
+    op.href=gptUrl(d);
+  };
+  s2.appendChild(op);
+  s2.appendChild(el("p","note","開いたら、送信ボタン（↑）を押します。"));
+  var det=el("details","alt"); det.appendChild(el("summary",null,"ChatGPT が開いても、文が入っていないとき"));
+    var cp=el("button","btn line","文をコピーする"); cp.onclick=function(){copyText(sendText(d)).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした")})};
+  det.appendChild(cp);
+  var op2=el("a","btn line","ChatGPT を開く"); op2.href="https://chatgpt.com/"; op2.target="_blank"; op2.rel="noopener"; det.appendChild(op2);
+  s2.appendChild(det);
+  c.appendChild(s2);
+
+  /* 完了 */
+  var s3=el("div","step"); s3.appendChild(el("span","lab",String(++n))); s3.appendChild(el("h3",null,"おわったら押す"));
+  var fin=el("button","btn "+(S.done[d]?"line":"main"),S.done[d]?"✓ 今日はおわり（もう一度押すと取り消し）":"今日はおわり！");
+  fin.onclick=function(){ if(S.done[d]){delete S.done[d]} else {S.done[d]=1; toast("おつかれさまでした！")} save(); render() };
+  s3.appendChild(fin);
+  c.appendChild(s3);
+  body.appendChild(c);
+}
+
+/* ===== 画面：ふり返りの日・最終チェック ===== */
+function renderReview(c,d){
+  var w=Math.floor(d/5), wk=WEEKS[w], day=DAYS[d], from=w*5, to=w*5+3;
+  c.appendChild(el("div","daytitle",'<span class="no">'+(d+1)+'日目</span><h2>'+(day.final?"最終チェック":wk.name+"のふり返り")+'</h2>'));
+  c.appendChild(el("p",null,"今日は ChatGPT を使いません。このページだけで進めます。"));
+  var list=wk.focus.map(card);
+  var s1=el("div","step"); s1.appendChild(el("span","lab","STEP 1")); s1.appendChild(el("h3",null,"今週の文法を3つ、もう一度読む"));
+  s1.appendChild(el("p",null,"今週のねらいの文法です。例文を声に出して3回ずつ読み、確認3問を解きましょう。"));
+  list.forEach(function(k){s1.appendChild(buildCard(k,"r"+d+"c"+k.id))});
+  c.appendChild(s1);
+  if(wk.pq[1]>wk.pq[0]){
+    var sp=el("div","step"); sp.appendChild(el("span","lab","STEP 2")); sp.appendChild(el("h3",null,"文型クイズ"));
+    sp.appendChild(el("p",null,"文を見て、第何文型かを選びます。迷ったら、V のあとの言葉が S と「＝」で結べるかどうかを考えてください。"));
+    sp.appendChild(buildQuiz(patq(wk.pq[0],wk.pq[1]),"pq"+d,d*31+5));
+    var open=el("button","btn line small","文型のまとめをもう一度見る"); open.onclick=function(){$("tabNote").click()}; sp.appendChild(open);
+    c.appendChild(sp);
+  }
+  if(day.final){
+    var s2=el("div","step"); s2.appendChild(el("span","lab","STEP 2")); s2.appendChild(el("h3",null,"最終チェック10問"));
+    s2.appendChild(el("p",null,"前半6問は文法、後半4問は文型です。土台トレーニングの最初の週で使う見分け方の確認です。"));
+    s2.appendChild(buildQuiz(FINAL,"final",7777));
+    c.appendChild(s2);
+  }
+  var fin=el("button","btn "+(S.done[d]?"line":"main"),S.done[d]?"✓ 今日はおわり（もう一度押すと取り消し）":"今日はおわり！チェックを付ける");
+  fin.onclick=function(){ if(S.done[d]){delete S.done[d]} else {S.done[d]=1; toast(day.final?"4週間、おつかれさまでした！":"おつかれさまでした！")} save(); render() };
+  c.appendChild(fin);
+}
+
+/* ===== 画面：文法ノート ===== */
+function renderNote(){
+  var box=$("noteList"); box.innerHTML=""; $("noteCard").innerHTML="";
+  var pl=$("patList"); pl.innerHTML=""; var pc=el("div","patchips");
+  PATS.forEach(function(p){var b=el("button",null,esc(p.name)); b.onclick=function(){var h=$("noteCard"); h.innerHTML=""; h.appendChild(buildPat(p,null)); h.scrollIntoView({behavior:"smooth",block:"start"})}; pc.appendChild(b)});
+  pl.appendChild(pc);
+  var chips=el("div","chips");
+  CARDS.forEach(function(k){
+    var b=el("button",null,'<span class="n">'+k.id+'</span><span>'+esc(k.name)+'</span>');
+    b.onclick=function(){var h=$("noteCard"); h.innerHTML=""; h.appendChild(buildCard(k,null)); h.scrollIntoView({behavior:"smooth",block:"start"})};
+    chips.appendChild(b);
+  });
+  box.appendChild(chips);
+}
+function progText(){
+  var n=0,i; for(i=0;i<DAYS.length;i++)if(S.done[i])n++;
+  var lines=["【スタート前 4週間トレーニング】","おわった日："+n+" / "+DAYS.length+" 日"];
+  if(S.quiz.final!=null)lines.push("最終チェック："+FINAL.length+"問中 "+S.quiz.final+"問 正解");
+  return lines.join("\n");
+}
+
+/* ===== 起動 ===== */
+function render(){renderProg(); renderNav(); renderDay()}
+$("tabToday").onclick=function(){$("tabToday").classList.add("on");$("tabNote").classList.remove("on");$("viewToday").classList.remove("hidden");$("viewNote").classList.add("hidden")};
+$("tabNote").onclick=function(){$("tabNote").classList.add("on");$("tabToday").classList.remove("on");$("viewNote").classList.remove("hidden");$("viewToday").classList.add("hidden");renderNote()};
+$("copyProg").onclick=function(){copyText(progText()).then(function(ok){toast(ok?"コピーしました":"コピーできませんでした")})};
+cur=firstOpen(); render();
+</script>
+</body>
+</html>
