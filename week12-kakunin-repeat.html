@@ -81,7 +81,7 @@
     row.style.marginBottom = i < COUNT - 1 ? '18px' : '0';
     row.innerHTML = `<div class="q"><div class="no">Q${i + 1}</div><button class="play" data-i="${i}">▶ 再生</button></div><div class="status" data-s="${i}"></div>`;
     list.appendChild(row);
-    const a = new Audio(`audio/week12-repeat-q${i + 1}.mp3?v=1`);
+    const a = new Audio(`audio/week12-repeat-q${i + 1}.mp3?v=2`);
     a.preload = 'auto';
     audios.push(a);
   }
@@ -100,7 +100,7 @@
 
   // ピッのあとのポーズ（あなたの番）かどうかを、音の大きさの代わりに再生位置で判断する
   // 各音声の英文の長さ（秒）。q*.mp3 を作ったときの値
-  const CLIP = [1.66, 2.0, 1.96, 2.09, 2.54];
+  const CLIP = [1.95, 1.67, 2.49, 2.79, 2.54];
   const LEAD = 0.6, BEEP = 0.18;
   function phase(i, t) {
     const c = CLIP[i], pause = Math.max(4.0, c * 1.6 + 1.5) - BEEP;
