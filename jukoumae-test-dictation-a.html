@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>受講前テストA｜ディクテーション</title>
+<style>
+  :root {
+    --q-color: #2563eb;
+    --bg: #0f172a;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    font-family: "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { color: #fff; font-size: 20px; margin: 8px 0 16px; text-align: center; }
+  .card { background: var(--card-bg); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 10px; }
+  .card p, .card li { font-size: 15px; line-height: 1.8; }
+  .card ol { padding-left: 1.4em; margin: 0; }
+  .q { display: flex; align-items: center; gap: 12px; }
+  .q .no { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #e2e8f0; color: #334155; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .play {
+    flex: 1; border: 0; border-radius: 12px;
+    background: var(--q-color); color: #fff; font-size: 17px; font-weight: 800;
+    padding: 14px; cursor: pointer;
+  }
+  .play:disabled { background: #cbd5e1; cursor: default; }
+  .status { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+  .status.turn { color: #dc2626; font-weight: 800; font-size: 15px; }
+  .note { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>受講前テストA｜ディクテーション</h1>
+
+  <div class="card">
+    <h2>やり方</h2>
+    <ol>
+      <li>ノートに 1〜10 の番号を書いてください。</li>
+      <li>Q1 から順に再生して、聞こえた英文を<b>そのままノートに</b>書いてください。</li>
+      <li>再生できるのは、1問につき<b>2回まで</b>です。</li>
+      <li>10問終わったら、ノートの写真を提出してください。</li>
+    </ol>
+    <p class="note">英文の文字は表示されません。聞き取れなかった所は、空けたままで大丈夫です。</p>
+  </div>
+
+  <div class="card" id="list"></div>
+</div>
+
+<script>
+  const COUNT = 10, MAX = 2;
+  // 再生した回数はこのブラウザに残す（ページを開き直しても、3回目は聞けないように）
+  const PLAY_KEY = 'jukoumae-a-dictation-plays';
+  let plays = [];
+  try { const v = JSON.parse(localStorage.getItem(PLAY_KEY)); if (Array.isArray(v)) plays = v; } catch (e) { /* 保存できない環境でも動かす */ }
+  const save = () => { try { localStorage.setItem(PLAY_KEY, JSON.stringify(plays)); } catch (e) { /* 無視 */ } };
+  const n = i => Number(plays[i]) || 0;
+
+  const audios = [];
+  const list = document.getElementById('list');
+  for (let i = 0; i < COUNT; i++) {
+    const row = document.createElement('div');
+    row.style.marginBottom = i < COUNT - 1 ? '18px' : '0';
+    row.innerHTML = `<div class="q"><div class="no">Q${i + 1}</div><button class="play" data-i="${i}"></button></div><div class="status" data-s="${i}"></div>`;
+    list.appendChild(row);
+    const a = new Audio(`audio/jukoumae-a-dictation-q${i + 1}.mp3?v=1`);
+    a.preload = 'auto';
+    audios.push(a);
+  }
+
+  const buttons = [...document.querySelectorAll('.play')];
+  let busy = -1;
+  const status = i => document.querySelector(`[data-s="${i}"]`);
+  function refresh() {
+    buttons.forEach((b, i) => {
+      b.disabled = busy >= 0 || n(i) >= MAX;
+      if (busy !== i) b.textContent = n(i) >= MAX ? '2回再生しました' : n(i) === 1 ? '▶ もう一度再生（あと1回）' : '▶ 再生（あと2回）';
+    });
+  }
+
+  buttons.forEach((btn, i) => btn.addEventListener('click', () => {
+    if (busy >= 0 || n(i) >= MAX) return;
+    const a = audios[i];
+    busy = i;
+    refresh();
+    btn.textContent = '再生中…';
+    status(i).textContent = '';
+    a.currentTime = 0;
+    a.play().then(() => {
+      plays[i] = n(i) + 1; save();
+    }).catch(() => {
+      busy = -1; refresh();
+      status(i).textContent = '再生できませんでした。もう一度押してください。';
+    });
+  }));
+  audios.forEach((a, i) => {
+    const done = () => {
+      if (busy !== i) return;
+      busy = -1;
+      status(i).textContent = n(i) >= MAX ? (i < COUNT - 1 ? `Q${i + 2} へ進んでください。` : '10問終わりました。ノートの写真を提出してください。') : '';
+      refresh();
+    };
+    a.addEventListener('ended', done);
+    // 電話や画面ロックで途中で止まったときも、ボタンを押せる状態に戻す
+    a.addEventListener('pause', () => { if (!a.ended) done(); });
+  });
+  refresh();
+</script>
+</body>
+</html>
