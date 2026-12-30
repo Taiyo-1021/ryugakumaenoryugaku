@@ -59,7 +59,7 @@
 <script>
   const COUNT = 10, MAX = 2;
   // 再生した回数はこのブラウザに残す（ページを開き直しても、3回目は聞けないように）
-  const PLAY_KEY = 'jukoumae-b-dictation-plays';
+  const PLAY_KEY = 'jukoumae-b-dictation-plays-v2';
   let plays = [];
   try { const v = JSON.parse(localStorage.getItem(PLAY_KEY)); if (Array.isArray(v)) plays = v; } catch (e) { /* 保存できない環境でも動かす */ }
   const save = () => { try { localStorage.setItem(PLAY_KEY, JSON.stringify(plays)); } catch (e) { /* 無視 */ } };
@@ -72,7 +72,7 @@
     row.style.marginBottom = i < COUNT - 1 ? '18px' : '0';
     row.innerHTML = `<div class="q"><div class="no">Q${i + 1}</div><button class="play" data-i="${i}"></button></div><div class="status" data-s="${i}"></div>`;
     list.appendChild(row);
-    const a = new Audio(`audio/jukoumae-b-dictation-q${i + 1}.mp3?v=1`);
+    const a = new Audio(`audio/jukoumae-b-dictation-q${i + 1}.mp3?v=2`);
     a.preload = 'auto';
     audios.push(a);
   }
