@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>島づくりのセット</title>
+<meta name="claude:search" content="英会話の「言語の島」を自分で作るための無料ワークページ。AIに送るお願い文3つをワンタップでコピーでき、会話でよく聞かれる10テーマごとに話すヒントと見本の英文5つ、入れ替え例を見られる。見本を隠して自分で言う練習モードと、作った島のチェックがある。海に浮かぶ島のイラストが目次になっている。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#0a6e8a,#0b3b4f);--sea2:light-dark(#0f86a6,#0e4a62);--bg:light-dark(#fbf7ee,#0f1d24);--card:light-dark(#ffffff,#16272f);--ink:light-dark(#14262d,#e9f1f2);--mute:light-dark(#4d6169,#a9bcc2);--sand:light-dark(#f2dfb4,#c9b27d);--leaf:#2e9a5a;--coral:#ff6b4a;--line:light-dark(#e6dcc7,#28404a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;line-height:1.2;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--sea);color:#fff;padding:28px 0 0}
+header .wrap{display:grid;gap:6px}
+header h1{font-size:clamp(32px,6vw,50px)}
+header p{margin:0;color:#d8f1f6;max-width:40em}
+.map{display:block;width:100%;height:auto;margin-top:14px}
+.map g.isl{cursor:pointer}
+.map g.isl:focus{outline:none}
+.map g.isl:focus-visible .sandc,.map g.isl:hover .sandc{stroke:#fff;stroke-width:3}
+.map text{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;fill:#123;font-size:15px;pointer-events:none}
+.map g.done .flag{display:block}.flag{display:none}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(24px,4vw,32px);margin-bottom:10px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:42em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.step{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-family:"M PLUS Rounded 1c";margin-bottom:6px}
+.step h3{font-size:19px;margin-bottom:4px}.step p{margin:0;color:var(--mute);font-size:15px}
+.words{margin-top:16px;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:18px}
+.words span{color:var(--coral)}
+.prompts{display:grid;gap:14px}
+.pr{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:16px 18px}
+.pr .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.pr h3{font-size:19px}.pr .when{color:var(--mute);font-size:14px;margin:2px 0 0}
+.pr pre{white-space:pre-wrap;font:15px/1.7 "Noto Sans JP",sans-serif;background:light-dark(#eef7f9,#0f2129);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+button{font:700 15px "Noto Sans JP",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--sea2);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.ok{background:var(--leaf)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.tabs button{flex:none;scroll-snap-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.tabs button.made::after{content:" ✓";color:var(--leaf)}
+.tabs button[aria-selected=true].made::after{color:#bff0cf}
+.theme{background:var(--card);border-radius:22px;border:1px solid var(--line);padding:20px;margin-top:12px}
+.theme h3{font-size:26px}.theme .sub{color:var(--mute);margin:2px 0 14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box h4{margin:0 0 8px;font-size:15px;color:var(--sea2)}
+:root[data-theme=dark] .box h4{color:#7fd3e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .box h4{color:#7fd3e6}}
+.qs{margin:0;padding-left:1.2em}.qs li{margin:2px 0}
+.ask{margin-top:14px;background:light-dark(#fff4e0,#2a2418);border-radius:12px;padding:10px 12px;font-size:15px}
+.ex{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ex li{border-bottom:1px dashed var(--line);padding-bottom:8px}
+.ex .ja{font-size:15px;color:var(--mute)}
+.ex .en{font-weight:700;font-size:17px}
+.hide .ex .en{filter:blur(7px);cursor:pointer;user-select:none}
+.hide .ex .en.show{filter:none}
+.sw{margin-top:12px;font-size:15px}.sw s{text-decoration:none;color:var(--mute)}.sw em{font-style:normal;color:var(--coral);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.human{background:var(--sea);color:#fff;border-radius:22px;padding:24px}
+.human h2{color:#fff}.human p{color:#d8f1f6;margin:0 0 6px;max-width:44em}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#123;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap">
+<h1>島づくりのセット</h1>
+<p>動画で作った「朝の島」の続きを、ここで10テーマぶん作れます。島をタップすると、そのテーマの見本に飛びます。</p>
+</div>
+<svg class="map" id="map" viewBox="0 0 1000 340" role="img" aria-label="10テーマの島の地図"></svg>
+</header>
+
+<section><div class="wrap">
+<h2>やることは3ステップだけ</h2>
+<p class="lead">ChatGPTなどのAIを1つ開いて、下のお願いをコピーして貼るだけです。英語で考える必要はありません。</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>島を作る</h3><p>お願い①を送って、マイクでそのテーマのことを日本語で1分しゃべる。英文5つが返ってきます。</p></div>
+<div class="step"><b>2</b><h3>島から取り出す</h3><p>次の日から、同じチャットにお願い②を送る。日本語を見て英語を声に出す。1日5分。</p></div>
+<div class="step"><b>3</b><h3>島を広げる</h3><p>5文がスッと出るようになったら、お願い③。島の文を入れ替えて答える質問が来ます。</p></div>
+</div>
+<p class="words">合言葉は、しゃべる <span>→</span>「テスト」<span>→</span>「広げて」</p>
+</div></section>
+
+<section id="prompts"><div class="wrap">
+<h2>AIへのお願い3つ</h2>
+<p class="lead">ボタンを押すとコピーされます。そのままAIのチャットに貼って送ってください。</p>
+<div class="prompts" id="pl"></div>
+<p class="note">返ってきた英文に言いにくい文があったら「3つ目をもっと簡単にして」と送ってください。島に入れるのは、自分が本当に言える文だけです。</p>
+</div></section>
+
+<section id="islands"><div class="wrap">
+<h2>会話でよく聞かれる10テーマ</h2>
+<p class="lead">迷ったら、左から順に1日1つ。しゃべるときのヒントと、見本の島（英文5つ）を載せています。見本はあくまで例なので、あなたの島はあなたの話で作ってください。</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="th"></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="human">
+<h2>AIの英語、そのままで大丈夫？</h2>
+<p>AIの英語は便利ですが、ときどき不自然な言い方や、あなたの日本語のクセをそのまま英語にした文が混ざります。島の英語を一度人に見てもらうと、伸び方が大きく変わります。</p>
+<p>そのお話は、LINEでお届けしていきます。作った島をLINEに送ってもらうのも歓迎です。</p>
+</div>
+</div></section>
+<footer><div class="wrap">留学前の留学 ｜ 言語の島（Language Islands）動画の特典ページ</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D={"themes": [{"n": "朝", "sub": "起きてから家を出るまで", "q": ["何時に起きた？すぐ起きられた？", "朝ごはんは食べた？何を食べた？", "家を出るまでにバタバタした？"], "ex": [["なかなか布団から出られなかった。", "I had a hard time getting out of bed."], ["気づいたら二度寝していた。", "I ended up falling back asleep."], ["バタバタしていて、朝ごはんを食べる時間がなかった。", "I was in a rush, so I didn't have time for breakfast."], ["電車はいつも通り満員だった。", "The train was packed, as usual."], ["なんとかギリギリ間に合った。", "I barely made it on time."]], "sw": ["I had a hard time getting out of bed.", "I had a hard time [falling asleep last night]."], "ask": "How was your morning?"}, {"n": "仕事・学校", "sub": "今どんなことをしているか", "q": ["どんな仕事・勉強をしている？", "1日の中でいちばん忙しい時間は？", "最近うれしかったこと・大変だったことは？"], "ex": [["事務の仕事をしています。", "I work in an office."], ["ほとんど1日中パソコンに向かっています。", "I'm on my computer most of the day."], ["今週は締め切りがあって忙しいです。", "I'm busy this week because I have a deadline."], ["同僚はみんな話しやすいです。", "My coworkers are really easy to talk to."], ["いつか英語を使う仕事がしたいです。", "Someday, I want a job where I can use English."]], "sw": ["I'm busy this week because I have a deadline.", "I'm busy this week because [I have a lot of meetings]."], "ask": "What do you do?"}, {"n": "趣味", "sub": "好きなこと、ハマっていること", "q": ["休みの日、何をしていることが多い？", "最近ハマっていることは？", "始めたきっかけは？"], "ex": [["最近、カフェ巡りにハマっています。", "Lately, I've been into checking out cafés."], ["休みの日はたいてい新しいお店を探しています。", "On my days off, I usually look for new places."], ["きっかけは友だちに誘われたことです。", "It started when a friend invited me."], ["いちばんの楽しみは、家でのんびりすることです。", "What I enjoy most is relaxing at home."], ["いつか海外のカフェにも行ってみたいです。", "Someday, I'd like to try cafés abroad."]], "sw": ["Lately, I've been into checking out cafés.", "Lately, I've been into [watching Korean dramas]."], "ask": "What do you do for fun?"}, {"n": "週末", "sub": "先週末にしたこと、次の予定", "q": ["先週末は何をした？誰といた？", "いちばん楽しかったことは？", "次の週末の予定は？"], "ex": [["土曜日は友だちとランチに行きました。", "On Saturday, I went out for lunch with a friend."], ["思ったより混んでいました。", "It was more crowded than I expected."], ["日曜日は1日中家でゴロゴロしていました。", "On Sunday, I just stayed home and relaxed all day."], ["おかげでいい気分転換になりました。", "It was a nice change of pace."], ["次の週末は、まだ何も決めていません。", "I don't have any plans for next weekend yet."]], "sw": ["It was more crowded than I expected.", "It was [more fun] than I expected."], "ask": "How was your weekend?"}, {"n": "家族", "sub": "家族構成、家族との過ごし方", "q": ["何人家族？誰と住んでいる？", "家族とはよく話す？何をして過ごす？", "家族の中で自分はどんな役？"], "ex": [["4人家族です。", "There are four people in my family."], ["今は一人暮らしをしています。", "I live by myself now."], ["母とはほぼ毎日LINEしています。", "I text my mom almost every day."], ["妹とは性格が全然違います。", "My sister and I have totally different personalities."], ["年に2回は実家に帰っています。", "I go back to my parents' place twice a year."]], "sw": ["I text my mom almost every day.", "I [call my grandma] almost every [week]."], "ask": "Tell me about your family."}, {"n": "地元", "sub": "出身地、おすすめの場所や食べ物", "q": ["どこの出身？どんな所？", "地元で有名なものは？", "外国の人に勧めたい場所は？"], "ex": [["大阪の出身です。", "I'm from Osaka."], ["食べ物がおいしいことで有名です。", "It's famous for its good food."], ["人がにぎやかで、話しかけやすいです。", "People are lively and easy to talk to."], ["来るなら、ぜひたこ焼きを食べてみてください。", "If you come, you should try takoyaki."], ["今は離れて住んでいますが、時々恋しくなります。", "I don't live there anymore, but I miss it sometimes."]], "sw": ["It's famous for its good food.", "It's famous for [its hot springs]."], "ask": "Where are you from?"}, {"n": "食べ物", "sub": "好きな料理、よく行くお店", "q": ["いちばん好きな食べ物は？", "よく行くお店は？", "自分で料理はする？"], "ex": [["ラーメンが大好きです。", "I love ramen."], ["週に1回は食べています。", "I have it about once a week."], ["家の近くにお気に入りのお店があります。", "There's a place I really like near my house."], ["料理はあまり得意ではありません。", "I'm not very good at cooking."], ["でも、カレーだけはよく作ります。", "But I make curry a lot."]], "sw": ["I'm not very good at cooking.", "I'm not very good at [getting up early]."], "ask": "What's your favorite food?"}, {"n": "旅行", "sub": "行ってよかった場所、行きたい場所", "q": ["今までで一番よかった旅行は？", "そこで何をした？", "次に行きたい場所は？"], "ex": [["去年、初めて台湾に行きました。", "Last year, I went to Taiwan for the first time."], ["屋台の食べ物が最高でした。", "The street food was amazing."], ["英語が通じなくて、少し困りました。", "I couldn't get by in English, so it was a little hard."], ["それが英語を勉強し始めたきっかけです。", "That's what got me to start studying English."], ["次はオーストラリアに行ってみたいです。", "Next, I'd like to go to Australia."]], "sw": ["Last year, I went to Taiwan for the first time.", "Last [month], I [tried surfing] for the first time."], "ask": "Have you traveled anywhere recently?"}, {"n": "最近のこと", "sub": "ここ1週間であった出来事", "q": ["この1週間で印象に残ったことは？", "最近買ったもの・見たものは？", "最近ちょっと困ったことは？"], "ex": [["最近、新しいスマホを買いました。", "I got a new phone recently."], ["まだ使い方に慣れていません。", "I'm still getting used to it."], ["昨日、久しぶりに映画を見に行きました。", "Yesterday, I went to see a movie for the first time in a while."], ["思っていたより感動しました。", "It was more moving than I thought."], ["今週はなんだかあっという間でした。", "This week went by so fast."]], "sw": ["I'm still getting used to it.", "I'm still getting used to [my new job]."], "ask": "What's new with you?"}, {"n": "これから", "sub": "今年やりたいこと、英語を学ぶ理由", "q": ["今年やってみたいことは？", "なぜ英語を話せるようになりたい？", "英語が話せたら何をしたい？"], "ex": [["今年こそ英語を話せるようになりたいです。", "This year, I really want to be able to speak English."], ["海外の人と普通に雑談がしたいです。", "I want to have normal small talk with people from other countries."], ["いつか海外で働くのが夢です。", "My dream is to work abroad someday."], ["そのために、毎日少しずつ続けています。", "That's why I'm doing a little every day."], ["1年後には、自分の言葉で話せるようになっていたいです。", "A year from now, I want to be able to speak in my own words."]], "sw": ["My dream is to work abroad someday.", "My dream is to [live by the ocean] someday."], "ask": "Why are you learning English?"}], "prompts": [{"t": "お願い① 島を作る", "body": "今から、ある話題について日本語で話します。それを、私が英会話で使える短い英文5つにまとめてください。\n・ネイティブが雑談で使う、自然な話し言葉で\n・1文は、一息で言える長さで\n・難しい単語は使わず、中学〜高校で習う単語を中心に\n・日本語と英語を並べた表にしてください", "when": "最初に送ってから、マイクで日本語を1分しゃべる"}, {"t": "お願い② 取り出す", "body": "テストしてください。さっきの5文の日本語だけを、順番を変えて1つずつ出してください。私が英語で答えたら、答え合わせをしてください。", "when": "次の日からは、同じチャットに送るだけ。1日5分"}, {"t": "お願い③ 広げる", "body": "広げてください。さっきの5文の一部を入れ替えれば答えられる質問を、英語で1つずつ出してください。", "when": "5文がスッと出るようになったら"}]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let made={};try{made=JSON.parse(localStorage.getItem('shima-made')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('shima-made',JSON.stringify(made))}catch(e){}};
+let cur=0,hide=false;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)};
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(_){}ta.remove()}
+  const o=btn.textContent;btn.textContent='コピーしました';btn.classList.add('ok');
+  setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1500);
+}
+$('pl').innerHTML=D.prompts.map((p,i)=>`<div class="pr"><div class="top"><div><h3>${esc(p.t)}</h3><p class="when">${esc(p.when)}</p></div><button data-p="${i}">コピーする</button></div><pre>${esc(p.body)}</pre></div>`).join('');
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)copy(D.prompts[+b.dataset.p].body,b)});
+
+/* map */
+const pos=[[90,120],[230,230],[360,110],[480,240],[600,120],[700,245],[810,110],[910,235],[150,300],[530,330]];
+const P=[[95,95],[215,215],[345,85],[470,215],[590,95],[705,215],[815,85],[905,210],[120,262],[320,292]];
+const mq=matchMedia('(max-width:600px)');
+const PM=[[100,70],[300,120],[100,190],[300,240],[100,310],[300,360],[100,430],[300,480],[100,550],[300,600]];
+function drawMap(){
+  const m=mq.matches,PP=m?PM:P,H=m?660:340;
+  $('map').setAttribute('viewBox',`0 0 ${m?400:1000} ${H}`);
+  const w='<defs><pattern id="wv" width="60" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 q15 -8 30 0 t30 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/></pattern></defs><rect width="1000" height="'+H+'" fill="url(#wv)"/>';
+  $('map').innerHTML=w+D.themes.map((t,i)=>{const[x,y]=PP[i];const r=40+(i%3)*5;
+   return `<g class="isl${made[i]?' done':''}" tabindex="0" role="button" aria-label="${esc(t.n)}の島" data-i="${i}" transform="translate(${x},${y})">
+   <ellipse cx="0" cy="6" rx="${r+12}" ry="${r*0.42+8}" fill="rgba(255,255,255,.14)"/>
+   <ellipse class="sandc" cx="0" cy="0" rx="${r}" ry="${r*0.42}" fill="#f2dfb4"/>
+   <ellipse cx="${-r*0.25}" cy="${-r*0.12}" rx="${r*0.45}" ry="${r*0.22}" fill="#3fae6a"/>
+   <path d="M${r*0.35} ${-2} q-2 -22 4 -34" stroke="#7a5a32" stroke-width="4" fill="none"/>
+   <path d="M${r*0.35+4} -36 q-14 -2 -20 8 M${r*0.35+4} -36 q14 -4 20 6 M${r*0.35+4} -36 q-4 -12 -14 -14 M${r*0.35+4} -36 q6 -12 16 -12" stroke="#2e9a5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <g class="flag"><path d="M${-r*0.55} -4 v-30" stroke="#123" stroke-width="2"/><path d="M${-r*0.55} -34 l18 6 l-18 6z" fill="#ff6b4a"/></g>
+   <text x="0" y="${r*0.42+22}" text-anchor="middle" style="fill:#fff">${esc(t.n)}</text></g>`}).join('');
+}
+$('map').addEventListener('click',e=>{const g=e.target.closest('g.isl');if(g){show(+g.dataset.i);$('islands').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+$('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('g.isl')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+function tabs(){$('tabs').innerHTML=D.themes.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===cur}" class="${made[i]?'made':''}" data-i="${i}">${i+1}. ${esc(t.n)}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:9))%10;show(n);$('tab'+n).focus()}});
+
+function show(i){cur=i;const t=D.themes[i];tabs();
+  $('tab'+i).scrollIntoView({block:'nearest',inline:'nearest'});
+  const sw=t.sw[1].replace(/\[(.+?)\]/g,(m,a)=>`<em>${esc(a)}</em>`);
+  $('th').innerHTML=`<div class="theme${hide?' hide':''}" id="tcard">
+  <h3>${i+1}. ${esc(t.n)}の島</h3><p class="sub">${esc(t.sub)}</p>
+  <div class="cols">
+   <div class="box"><h4>しゃべるときのヒント（日本語でOK）</h4><ul class="qs">${t.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+   <div class="ask">会話ではこう聞かれます：<br><b>${esc(t.ask)}</b></div></div>
+   <div class="box"><h4>見本の島</h4><ul class="ex">${t.ex.map(([ja,en])=>`<li><div class="ja">${esc(ja)}</div><div class="en" tabindex="0">${esc(en)}</div></li>`).join('')}</ul>
+   <p class="sw">入れ替えると：<br><s>${esc(t.sw[0])}</s><br>→ ${sw}</p></div>
+  </div>
+  <div class="row">
+   <button id="hideb" class="ghost">${hide?'英語を全部見せる':'英語を隠して練習する'}</button>
+   <button id="madeb" class="${made[i]?'ok':''}">${made[i]?'この島は作った ✓':'この島を作った'}</button>
+   <button id="nextb" class="ghost">次のテーマへ</button>
+  </div>
+  ${hide?'<p class="note">英文をタップすると答えが見えます。日本語を見て、先に声に出してからタップしてください。</p>':''}
+  </div>`;
+}
+$('th').addEventListener('click',e=>{
+  if(e.target.id==='hideb'){hide=!hide;show(cur)}
+  else if(e.target.id==='madeb'){made[cur]=!made[cur];if(!made[cur])delete made[cur];save();drawMap();show(cur);if(made[cur])toast('島がひとつ増えました')}
+  else if(e.target.id==='nextb'){show((cur+1)%10)}
+  else if(e.target.classList.contains('en'))e.target.classList.toggle('show');
+});
+$('th').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('en'))e.target.classList.toggle('show')});
+mq.addEventListener('change',drawMap);drawMap();show(0);
+}
+</script></body></html>
