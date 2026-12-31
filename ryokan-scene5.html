@@ -8,7 +8,15 @@
 @media (prefers-color-scheme:dark){:root{--bg:#17191a;--ink:#e3e8e9;--sub:#9aa4a7;--teal:#6cc6d4;--teal-d:#8fd6e0;--teal-soft:#1b2a2d;--teal-line:#2c4a50;--panel:#202425;--panel-line:#353b3d;--card:#1c1f20;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.75;font-weight:500}
-.wrap{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 64px}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 80px}
+@media(max-width:560px){.wrap{padding-top:14px}.panel{padding:12px 13px;border-radius:14px}header{padding:12px 14px}.sc b{font-size:40px}.sc{padding-right:12px}ol.kp li{font-size:16px}}
+.flow{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:800;color:var(--teal-d)}
+.flow span{background:var(--teal-soft);border:1.5px solid var(--teal-line);border-radius:999px;padding:2px 12px}
+.flow i{font-style:normal;color:var(--sub)}
+.done{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-weight:800;font-size:14px;color:var(--sub);cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--teal)}
+.done:has(input:checked){color:var(--teal-d)}
+.flow span.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
 header{display:flex;gap:16px;align-items:stretch;border:2.5px solid var(--teal-line);border-radius:18px;padding:14px 18px;background:var(--card)}
 .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:16px;border-right:2.5px solid var(--teal-line);flex:none}
 .sc small{font-weight:900;letter-spacing:.12em;color:var(--teal);font-size:13px}
@@ -24,18 +32,22 @@ h1{margin:0;font-size:clamp(21px,5.6vw,30px);font-weight:900;line-height:1.3}
 .ibox .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:900;font-size:13px;border-radius:6px;padding:1px 10px;margin-bottom:6px}
 .ibox p{margin:0;font-size:14px}
 .ibox b{color:var(--teal-d)}
-section.step{margin-top:26px}
-.stephd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+section.step{margin-top:40px}
+section.step+section.step{border-top:2px dashed var(--panel-line);padding-top:32px}
+.stephd{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+@media(max-width:560px){.stephd{flex-direction:column;align-items:flex-start}.task{min-width:0}}
+.time{margin-left:auto;font-size:12px;font-weight:800;color:var(--sub);background:var(--teal-soft);border-radius:999px;padding:1px 10px;flex:none}
+@media(max-width:560px){.time{margin-left:0}}
 .chev{position:relative;background:var(--teal);color:#fff;font-weight:900;padding:6px 26px 6px 16px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);letter-spacing:.06em;flex:none}
 .chev big{font-size:24px;margin-left:6px;vertical-align:-2px}
-.task{font-weight:800;font-size:15px;flex:1;min-width:220px}
+.task{font-weight:800;font-size:15px;flex:1;min-width:220px;line-height:1.6}
 .task em{font-style:normal;color:var(--teal-d)}
-.panel{margin-top:10px;background:var(--panel);border:2px solid var(--panel-line);border-radius:16px;padding:14px 16px}
+.panel{margin-top:12px;background:var(--panel);border:2px solid var(--panel-line);border-radius:16px;padding:14px 16px}
 .pill{display:inline-block;border:2px solid var(--teal);color:var(--teal-d);background:var(--card);border-radius:999px;font-weight:900;font-size:13px;padding:0 12px;margin-bottom:8px}
-ol.kp{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:8px}
+ol.kp{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:12px}
 ol.kp li{font-weight:900;font-size:17px;line-height:1.45}
 ol.kp li span{display:block;font-weight:500;font-size:13px;color:var(--sub)}
-.talk{display:flex;flex-direction:column;gap:8px}
+.talk{display:flex;flex-direction:column;gap:10px}
 .ln{display:flex;gap:8px;align-items:flex-start}
 .who{flex:none;font-size:11px;font-weight:900;border-radius:6px;padding:1px 6px;margin-top:3px}
 .S .who{background:var(--teal);color:#fff}.G .who{background:var(--card);border:1.5px solid var(--panel-line);color:var(--sub)}
@@ -45,12 +57,12 @@ ol.kp li span{display:block;font-weight:500;font-size:13px;color:var(--sub)}
 .tog{font:inherit;font-size:12px;font-weight:800;color:var(--teal-d);background:none;border:1.5px solid var(--teal-line);border-radius:999px;padding:1px 10px;cursor:pointer;float:right}
 .memo{background:var(--card);border:2px solid var(--panel-line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
 .memo label{font-weight:900;font-size:14px;display:block}
-.memo input{width:100%;font:inherit;font-size:15px;border:none;border-bottom:2px solid var(--panel-line);background:transparent;color:var(--ink);padding:4px 2px}
-.memo input:focus{outline:none;border-bottom-color:var(--teal)}
+.memo textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;border:none;border-bottom:2px solid var(--panel-line);background:transparent;color:var(--ink);padding:4px 2px;resize:vertical;min-height:2.2em;field-sizing:content}
+.memo textarea:focus{outline:none;border-bottom-color:var(--teal)}
 .memo .hint{font-size:12px;color:var(--sub)}
 .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--teal);color:#fff;border-radius:12px;padding:13px 16px;font-weight:900;font-size:16px;text-decoration:none;min-height:50px}
 .go:hover{background:var(--teal-d)}
-.mini{font-size:12px;color:var(--sub);margin-top:4px;text-align:center}
+.mini{font-size:12px;color:var(--sub);margin-top:6px;text-align:center}
 .mini button{font:inherit;font-size:12px;color:var(--teal-d);background:none;border:none;text-decoration:underline;cursor:pointer;padding:0}
 .rev{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
 .rev .ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal-soft);border:2px solid var(--teal-line);display:flex;align-items:center;justify-content:center;font-size:18px}
@@ -67,22 +79,23 @@ ol.kp li span{display:block;font-weight:500;font-size:13px;color:var(--sub)}
 <div class="hd"><span class="day">金曜日</span><span class="cat">旅館 ⑤</span><h1>チェックアウトとお見送りをする</h1></div></header>
 <div class="intro"><div class="ibox"><span class="lab">☑ 場面設定</span><p>あなたは旅館のフロントスタッフです。お客さまがチェックアウトに来ました。<b>滞在の感想を聞き、荷物の預かりや交通手段の相談</b>にのって、お見送りしましょう。</p></div>
 <div class="ibox"><span class="lab">☑ 練習のポイント</span><p>このシーンでは、<b>最後まで気持ちのよい対応</b>を練習します。「感想を聞く → 困っていることを手伝う → お礼とお見送り」の流れで、<b>最後のあいさつは気持ちをこめてゆっくり</b>言うのがポイントです。</p></div></div>
+<div class="flow" aria-label="今日の流れ">今日の流れ（約30分）<span id="f1">STEP1 キーフレーズ</span><i>→</i><span id="f2">STEP2 モデル会話</span><i>→</i><span id="f3">STEP3 ロールプレイ</span></div>
 
-<section class="step"><div class="stephd"><span class="chev">STEP<big>1</big></span><span class="task">Task：以下のキーフレーズを<em>順番に発話</em>してください。（各3回）</span></div>
+<section class="step"><div class="stephd"><span class="chev">STEP<big>1</big></span><span class="task">Task：以下のキーフレーズを<em>順番に発話</em>してください。（各3回）</span><span class="time">約5分</span></div>
 <div class="panel"><span class="pill">キーフレーズ</span><ol class="kp"><li>Did you enjoy your stay?<span>ご滞在は楽しめましたか？</span></li><li>Shall I call a taxi for you?<span>タクシーをお呼びしましょうか？</span></li><li>Thank you for staying with us. Have a safe trip!<span>ご宿泊ありがとうございました。お気をつけて！</span></li></ol></div>
-<a class="go" data-k="p1" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">ボタンを押すと、AIへの指示文がコピーされてChatGPTが開きます。入力欄に貼りつけて送ってください。<button type="button" data-copy="p1">指示文をもう一度コピー</button></p><div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>Have a safe trip! は気持ちがこもって聞こえましたか？</li><li>お見送りで使える他の丁寧な表現を教えてください。</li></ul></div></div></section>
+<a class="go" data-k="p1" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">押すと指示文がコピーされます。ChatGPTの入力欄に貼りつけて送信　<button type="button" data-copy="p1">もう一度コピー</button></p><div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>Have a safe trip! は気持ちがこもって聞こえましたか？</li><li>お見送りで使える他の丁寧な表現を教えてください。</li></ul></div></div><label class="done"><input type="checkbox" data-d="1">STEP1 できた！</label></section>
 
-<section class="step"><div class="stephd"><span class="chev">STEP<big>2</big></span><span class="task">Task：以下のモデル会話を<em>ロールプレイ形式</em>で音読してください。AIは<em>宿泊客（Guest）役</em>、あなたは<em>スタッフ（Staff）役</em>です。</span></div>
+<section class="step"><div class="stephd"><span class="chev">STEP<big>2</big></span><span class="task">Task：以下のモデル会話を<em>ロールプレイ形式</em>で音読してください。AIは<em>宿泊客（Guest）役</em>、あなたは<em>スタッフ（Staff）役</em>です。</span><span class="time">約10分</span></div>
 <div class="panel" id="model"><button class="tog" type="button" id="tog">和訳を見る</button><span class="pill">モデル会話</span><div class="talk"><div class="ln S"><span class="who">Staff</span><div><div class="en">Good morning. Did you enjoy your stay?</div><div class="jp">おはようございます。ご滞在は楽しめましたか？</div></div></div><div class="ln G"><span class="who">Guest</span><div><div class="en">Yes! The hot spring was amazing. Can you keep my bags until 3 p.m.?</div><div class="jp">はい！温泉が最高でした。午後3時まで荷物を預かってもらえますか？</div></div></div><div class="ln S"><span class="who">Staff</span><div><div class="en">Sure. Where are you going next?</div><div class="jp">もちろんです。次はどちらへ行かれますか？</div></div></div><div class="ln G"><span class="who">Guest</span><div><div class="en">Kyoto. How can I get to the station?</div><div class="jp">京都です。駅へはどう行けばいいですか？</div></div></div><div class="ln S"><span class="who">Staff</span><div><div class="en">The bus stop is a five-minute walk from here. Shall I call a taxi for you?</div><div class="jp">バス停はここから歩いて5分です。タクシーをお呼びしましょうか？</div></div></div><div class="ln G"><span class="who">Guest</span><div><div class="en">Yes, please.</div><div class="jp">はい、お願いします。</div></div></div><div class="ln S"><span class="who">Staff</span><div><div class="en">Thank you for staying with us. Have a safe trip!</div><div class="jp">ご宿泊ありがとうございました。お気をつけて！</div></div></div></div></div>
-<a class="go" data-k="p2" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">ボタンを押すと、AIへの指示文がコピーされてChatGPTが開きます。入力欄に貼りつけて送ってください。<button type="button" data-copy="p2">指示文をもう一度コピー</button></p><div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>私の英語で、お客さまはまた来たいと思えそうですか？</li><li>交通案内で使える英語表現を教えてください。</li></ul></div></div></section>
+<a class="go" data-k="p2" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">押すと指示文がコピーされます。ChatGPTの入力欄に貼りつけて送信　<button type="button" data-copy="p2">もう一度コピー</button></p><div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>私の英語で、お客さまはまた来たいと思えそうですか？</li><li>交通案内で使える英語表現を教えてください。</li></ul></div></div><label class="done"><input type="checkbox" data-d="2">STEP2 できた！</label></section>
 
-<section class="step"><div class="stephd"><span class="chev">STEP<big>3</big></span><span class="task">Task：AIが<em>宿泊客（Guest）役</em>を担当します。あなたはスタッフとして対応してください。聞き取った内容と対応方法を<em>【対応記録メモ】</em>に書いてください。</span></div>
-<a class="go" data-k="p3" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">ボタンを押すと、AIへの指示文がコピーされてChatGPTが開きます。入力欄に貼りつけて送ってください。<button type="button" data-copy="p3">指示文をもう一度コピー</button></p>
-<div class="panel"><span class="pill">📝 対応記録メモ（聞き取った内容と対応方法を記入）</span><div class="memo"><div><label for="m0">お客さまの感想</label><input id="m0" data-m="0" autocomplete="off"></div><div><label for="m1">頼まれたこと</label><input id="m1" data-m="1" autocomplete="off"></div><div><label for="m2">次の行き先・交通手段</label><input id="m2" data-m="2" autocomplete="off"><div class="hint">keep your bags / call a taxi / bus stop / station</div></div></div>
+<section class="step"><div class="stephd"><span class="chev">STEP<big>3</big></span><span class="task">Task：AIが<em>宿泊客（Guest）役</em>を担当します。あなたはスタッフとして対応してください。聞き取った内容と対応方法を<em>【対応記録メモ】</em>に書いてください。</span><span class="time">約15分</span></div>
+<a class="go" data-k="p3" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">押すと指示文がコピーされます。ChatGPTの入力欄に貼りつけて送信　<button type="button" data-copy="p3">もう一度コピー</button></p>
+<div class="panel"><span class="pill">📝 対応記録メモ（聞き取った内容と対応方法を記入）</span><div class="memo"><div><label for="m0">お客さまの感想</label><textarea id="m0" data-m="0" rows="1" placeholder="ここに書く"></textarea></div><div><label for="m1">頼まれたこと</label><textarea id="m1" data-m="1" rows="1" placeholder="ここに書く"></textarea></div><div><label for="m2">次の行き先・交通手段</label><textarea id="m2" data-m="2" rows="1" placeholder="ここに書く"></textarea><div class="hint">ヒント：keep your bags / call a taxi / bus stop / station</div></div></div>
 <p class="mini">メモはこの端末に自動で保存されます。</p></div>
-<div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>私の対応は、最後まで丁寧で気持ちがこもっていましたか？</li></ul></div></div></section>
+<div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>私の対応は、最後まで丁寧で気持ちがこもっていましたか？</li></ul></div></div><label class="done"><input type="checkbox" data-d="3">STEP3 できた！</label></section>
 <p class="status" id="st" role="status"></p>
-<div class="how"><b>1日の流れ（約30分）</b>：STEP1（10分）→ STEP2（10分）→ STEP3（10分）。ChatGPTは音声モード（🎙）で話すのがおすすめです。</div>
+<div class="how"><b>ChatGPTの使い方</b>：「ChatGPTで練習する」を押すと、そのSTEP用の指示文がコピーされてChatGPTが開きます。入力欄に貼りつけて送ったら、音声モード（🎙）に切りかえて話すのがおすすめです。うまくコピーできないときは「もう一度コピー」を押してください。</div>
 <div class="nav"><a href="ryokan-scene4.html">← SCENE 4</a><a href="ryokan-scene6.html">SCENE 6 →</a></div>
 </div>
 <script>
@@ -95,5 +108,8 @@ document.querySelectorAll("a.go").forEach(function(a){a.addEventListener("click"
 document.querySelectorAll("button[data-copy]").forEach(function(b){b.addEventListener("click",function(){copyNow(PROMPTS[b.dataset.copy]).then(say)})});
 document.getElementById("tog").addEventListener("click",function(){var m=document.getElementById("model");m.classList.toggle("showjp");this.textContent=m.classList.contains("showjp")?"和訳をかくす":"和訳を見る"});
 var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-document.querySelectorAll("input[data-m]").forEach(function(i){i.value=saved[i.dataset.m]||"";i.addEventListener("input",function(){saved[i.dataset.m]=i.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}})});
+document.querySelectorAll("textarea[data-m]").forEach(function(i){i.value=saved[i.dataset.m]||"";i.addEventListener("input",function(){saved[i.dataset.m]=i.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}})});
+var DK=KEY+"-done",dn={};try{dn=JSON.parse(localStorage.getItem(DK)||"{}")}catch(e){}
+function mark(){[1,2,3].forEach(function(i){document.getElementById("f"+i).classList.toggle("ok",!!dn[i])})}
+document.querySelectorAll("input[data-d]").forEach(function(c){c.checked=!!dn[c.dataset.d];c.addEventListener("change",function(){dn[c.dataset.d]=c.checked;try{localStorage.setItem(DK,JSON.stringify(dn))}catch(e){};mark()})});mark();
 </script></body></html>
