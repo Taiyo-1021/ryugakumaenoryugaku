@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅館の接客英語 SCENE 02｜お部屋の案内をする</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap">
+<style>
+:root{--bg:#fff;--ink:#3f4648;--sub:#7a8386;--teal:#1f8a9c;--teal-d:#16707f;--teal-soft:#e6f4f6;--teal-line:#b9e0e6;--panel:#eef1f2;--panel-line:#d7dcde;--card:#fff;--star:#1f8a9c;
+--round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#17191a;--ink:#e3e8e9;--sub:#9aa4a7;--teal:#6cc6d4;--teal-d:#8fd6e0;--teal-soft:#1b2a2d;--teal-line:#2c4a50;--panel:#202425;--panel-line:#353b3d;--card:#1c1f20;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.75;font-weight:500}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 64px}
+header{display:flex;gap:16px;align-items:stretch;border:2.5px solid var(--teal-line);border-radius:18px;padding:14px 18px;background:var(--card)}
+.sc{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:16px;border-right:2.5px solid var(--teal-line);flex:none}
+.sc small{font-weight:900;letter-spacing:.12em;color:var(--teal);font-size:13px}
+.sc b{font-size:46px;line-height:1;font-weight:900;color:var(--teal);font-style:italic}
+.sc .lv{font-size:11px;color:var(--teal);font-weight:800;margin-top:4px;white-space:nowrap}
+.hd{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.cat{font-weight:900;color:var(--teal);font-size:14px}
+h1{margin:0;font-size:clamp(21px,5.6vw,30px);font-weight:900;line-height:1.3}
+.day{align-self:flex-start;background:var(--teal);color:#fff;font-weight:900;font-size:12px;border-radius:999px;padding:2px 12px;letter-spacing:.06em}
+.intro{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+@media(min-width:640px){.intro{grid-template-columns:1fr 1fr}}
+.ibox{border:2px solid var(--teal-line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.ibox .lab{display:inline-block;background:var(--teal);color:#fff;font-weight:900;font-size:13px;border-radius:6px;padding:1px 10px;margin-bottom:6px}
+.ibox p{margin:0;font-size:14px}
+.ibox b{color:var(--teal-d)}
+section.step{margin-top:26px}
+.stephd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chev{position:relative;background:var(--teal);color:#fff;font-weight:900;padding:6px 26px 6px 16px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);letter-spacing:.06em;flex:none}
+.chev big{font-size:24px;margin-left:6px;vertical-align:-2px}
+.task{font-weight:800;font-size:15px;flex:1;min-width:220px}
+.task em{font-style:normal;color:var(--teal-d)}
+.panel{margin-top:10px;background:var(--panel);border:2px solid var(--panel-line);border-radius:16px;padding:14px 16px}
+.pill{display:inline-block;border:2px solid var(--teal);color:var(--teal-d);background:var(--card);border-radius:999px;font-weight:900;font-size:13px;padding:0 12px;margin-bottom:8px}
+ol.kp{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:8px}
+ol.kp li{font-weight:900;font-size:17px;line-height:1.45}
+ol.kp li span{display:block;font-weight:500;font-size:13px;color:var(--sub)}
+.talk{display:flex;flex-direction:column;gap:8px}
+.ln{display:flex;gap:8px;align-items:flex-start}
+.who{flex:none;font-size:11px;font-weight:900;border-radius:6px;padding:1px 6px;margin-top:3px}
+.S .who{background:var(--teal);color:#fff}.G .who{background:var(--card);border:1.5px solid var(--panel-line);color:var(--sub)}
+.S .en{font-weight:900;font-size:16px}.G .en{font-size:14px;color:var(--sub)}
+.jp{display:none;font-size:12px;color:var(--sub)}
+.showjp .jp{display:block}
+.tog{font:inherit;font-size:12px;font-weight:800;color:var(--teal-d);background:none;border:1.5px solid var(--teal-line);border-radius:999px;padding:1px 10px;cursor:pointer;float:right}
+.memo{background:var(--card);border:2px solid var(--panel-line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.memo label{font-weight:900;font-size:14px;display:block}
+.memo input{width:100%;font:inherit;font-size:15px;border:none;border-bottom:2px solid var(--panel-line);background:transparent;color:var(--ink);padding:4px 2px}
+.memo input:focus{outline:none;border-bottom-color:var(--teal)}
+.memo .hint{font-size:12px;color:var(--sub)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--teal);color:#fff;border-radius:12px;padding:13px 16px;font-weight:900;font-size:16px;text-decoration:none;min-height:50px}
+.go:hover{background:var(--teal-d)}
+.mini{font-size:12px;color:var(--sub);margin-top:4px;text-align:center}
+.mini button{font:inherit;font-size:12px;color:var(--teal-d);background:none;border:none;text-decoration:underline;cursor:pointer;padding:0}
+.rev{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+.rev .ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal-soft);border:2px solid var(--teal-line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.rev .bub{flex:1;border:2px solid var(--teal-line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.rev .bub b{display:inline-block;background:var(--teal);color:#fff;font-size:12px;border-radius:6px;padding:0 8px;margin-bottom:4px}
+.rev ul{margin:0;padding:0;list-style:none;font-size:14px}
+.rev li::before{content:"▶ ";color:var(--teal)}
+.how{margin-top:28px;font-size:13px;color:var(--sub);border-top:2px dashed var(--panel-line);padding-top:12px}
+.nav{display:flex;justify-content:space-between;margin-top:16px;font-weight:800}
+.nav a{color:var(--teal-d)}
+.status{font-size:13px;color:var(--teal-d);font-weight:800;text-align:center;min-height:1.2em}
+</style></head><body><div class="wrap">
+<header><div class="sc"><small>SCENE</small><b>02</b><span class="lv">難易度 ★★☆</span></div>
+<div class="hd"><span class="day">火曜日</span><span class="cat">旅館 ②</span><h1>お部屋の案内をする</h1></div></header>
+<div class="intro"><div class="ibox"><span class="lab">☑ 場面設定</span><p>あなたは旅館の仲居（スタッフ）です。お客さまをお部屋に案内しました。<b>畳のお部屋の使い方、浴衣の着方、布団のこと</b>を説明しましょう。</p></div>
+<div class="ibox"><span class="lab">☑ 練習のポイント</span><p>このシーンでは、<b>お客さまが知らない日本の習慣</b>を説明する練習をします。「これは何か → どう使うか」の順で、<b>短い文で一つずつ</b>説明するのがポイントです。</p></div></div>
+
+<section class="step"><div class="stephd"><span class="chev">STEP<big>1</big></span><span class="task">Task：以下のキーフレーズを<em>順番に発話</em>してください。（各3回）</span></div>
+<div class="panel"><span class="pill">キーフレーズ</span><ol class="kp"><li>This is your room. Please make yourself at home.<span>こちらがお部屋です。どうぞおくつろぎください。</span></li><li>Here is your yukata. Put the left side over the right side.<span>こちらが浴衣です。左側を右側の上に重ねてください。</span></li><li>We&#x27;ll lay out your futon after dinner.<span>夕食のあとに布団をお敷きします。</span></li></ol></div>
+<a class="go" data-k="p1" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">ボタンを押すと、AIへの指示文がコピーされてChatGPTが開きます。入力欄に貼りつけて送ってください。<button type="button" data-copy="p1">指示文をもう一度コピー</button></p><div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>yukata や futon の発音は聞き取りやすかったですか？</li><li>和室の使い方を説明するときに使える他の表現を教えてください。</li></ul></div></div></section>
+
+<section class="step"><div class="stephd"><span class="chev">STEP<big>2</big></span><span class="task">Task：以下のモデル会話を<em>ロールプレイ形式</em>で音読してください。AIは<em>宿泊客（Guest）役</em>、あなたは<em>スタッフ（Staff）役</em>です。</span></div>
+<div class="panel" id="model"><button class="tog" type="button" id="tog">和訳を見る</button><span class="pill">モデル会話</span><div class="talk"><div class="ln S"><span class="who">Staff</span><div><div class="en">This is your room. Please make yourself at home.</div><div class="jp">こちらがお部屋です。どうぞおくつろぎください。</div></div></div><div class="ln G"><span class="who">Guest</span><div><div class="en">Wow, it&#x27;s beautiful. What is this?</div><div class="jp">わあ、きれい。これは何ですか？</div></div></div><div class="ln S"><span class="who">Staff</span><div><div class="en">Here is your yukata. You can wear it in the ryokan. Put the left side over the right side.</div><div class="jp">こちらが浴衣です。館内で着ていただけます。左側を右側の上に重ねてください。</div></div></div><div class="ln G"><span class="who">Guest</span><div><div class="en">I see. Where is the bed?</div><div class="jp">なるほど。ベッドはどこですか？</div></div></div><div class="ln S"><span class="who">Staff</span><div><div class="en">We&#x27;ll lay out your futon after dinner.</div><div class="jp">夕食のあとに布団をお敷きします。</div></div></div><div class="ln G"><span class="who">Guest</span><div><div class="en">Great, thank you!</div><div class="jp">いいですね、ありがとう！</div></div></div></div></div>
+<a class="go" data-k="p2" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">ボタンを押すと、AIへの指示文がコピーされてChatGPTが開きます。入力欄に貼りつけて送ってください。<button type="button" data-copy="p2">指示文をもう一度コピー</button></p><div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>私の説明は短く、わかりやすかったですか？</li><li>日本の習慣をていねいに説明する英語表現を教えてください。</li></ul></div></div></section>
+
+<section class="step"><div class="stephd"><span class="chev">STEP<big>3</big></span><span class="task">Task：AIが<em>宿泊客（Guest）役</em>を担当します。あなたはスタッフとして対応してください。聞き取った内容と対応方法を<em>【対応記録メモ】</em>に書いてください。</span></div>
+<a class="go" data-k="p3" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPTで練習する</a><p class="mini">ボタンを押すと、AIへの指示文がコピーされてChatGPTが開きます。入力欄に貼りつけて送ってください。<button type="button" data-copy="p3">指示文をもう一度コピー</button></p>
+<div class="panel"><span class="pill">📝 対応記録メモ（聞き取った内容と対応方法を記入）</span><div class="memo"><div><label for="m0">お客さまの質問</label><input id="m0" data-m="0" autocomplete="off"></div><div><label for="m1">説明したもの</label><input id="m1" data-m="1" autocomplete="off"></div><div><label for="m2">使えそうな表現</label><input id="m2" data-m="2" autocomplete="off"><div class="hint">yukata / futon / tatami / Wi-Fi password</div></div></div>
+<p class="mini">メモはこの端末に自動で保存されます。終わったらスクリーンショットを撮って提出してください。</p></div>
+<div class="rev"><div class="ico">🤖</div><div class="bub"><b>タスク完了後　AIと振り返ろう</b><ul><li>私は相手の質問に、正しく答えられていましたか？</li></ul></div></div></section>
+<p class="status" id="st" role="status"></p>
+<div class="how"><b>1日の流れ（約30分）</b>：STEP1（10分）→ STEP2（10分）→ STEP3（10分）。ChatGPTは音声モード（🎙）で話すのがおすすめです。<br>終わったら、STEP3の対応記録メモとAIのフィードバックのスクリーンショットを提出してください。</div>
+<div class="nav"><a href="ryokan-scene1.html">← SCENE 1</a><a href="ryokan-scene3.html">SCENE 3 →</a></div>
+</div>
+<script>
+var PROMPTS={"p1": "私は日本の旅館で働く練習をしている、英語初級の日本人です（中学レベルの文法を勉強中）。\nあなたの英語は、短く、やさしい単語で、ゆっくり話してください。説明やフィードバックは日本語でお願いします。\n\n【旅館の接客英語 SCENE 2「お部屋の案内をする」STEP1 キーフレーズ】\nあなたは英語の発音・話し方のコーチです。\nこれから下のキーフレーズを、1文ずつ声に出して（音声入力で）送ります。\n1文送るごとに、①正しく言えていたか ②聞き取りにくそうな単語 ③もっと丁寧・自然にするコツ を日本語で1〜2行で教えてください。\n最初は「1文目をどうぞ」とだけ言って、待ってください。\n\n■ キーフレーズ\n1. This is your room. Please make yourself at home.（こちらがお部屋です。どうぞおくつろぎください。）\n2. Here is your yukata. Put the left side over the right side.（こちらが浴衣です。左側を右側の上に重ねてください。）\n3. We'll lay out your futon after dinner.（夕食のあとに布団をお敷きします。）\n\n■ 3文とも終わったら、次の質問に答えてください\n- yukata や futon の発音は聞き取りやすかったですか？\n- 和室の使い方を説明するときに使える他の表現を教えてください。", "p2": "私は日本の旅館で働く練習をしている、英語初級の日本人です（中学レベルの文法を勉強中）。\nあなたの英語は、短く、やさしい単語で、ゆっくり話してください。説明やフィードバックは日本語でお願いします。\n\n【旅館の接客英語 SCENE 2「お部屋の案内をする」STEP2 モデル会話】\n下のモデル会話をロールプレイ形式で音読します。あなたは宿泊客（Guest）役、私はスタッフ（Staff）役です。\n- あなたは Guest のセリフだけを、1つずつ言ってください。\n- 私が Staff のセリフを言ったら、次の Guest のセリフを言ってください。\n- 私のセリフがモデルとちがっていたら、会話のあとでまとめて教えてください（途中では止めないでください）。\n- 最初は私が Staff のセリフを言うので、待ってください。準備ができたら「Ready!」とだけ言ってください。\n\n■ モデル会話\nStaff（私）: This is your room. Please make yourself at home.\nGuest（あなた）: Wow, it's beautiful. What is this?\nStaff（私）: Here is your yukata. You can wear it in the ryokan. Put the left side over the right side.\nGuest（あなた）: I see. Where is the bed?\nStaff（私）: We'll lay out your futon after dinner.\nGuest（あなた）: Great, thank you!\n\n■ 会話が終わったら、日本語で次の質問に答えてください\n- 私の説明は短く、わかりやすかったですか？\n- 日本の習慣をていねいに説明する英語表現を教えてください。", "p3": "私は日本の旅館で働く練習をしている、英語初級の日本人です（中学レベルの文法を勉強中）。\nあなたの英語は、短く、やさしい単語で、ゆっくり話してください。説明やフィードバックは日本語でお願いします。\n\n【旅館の接客英語 SCENE 2「お部屋の案内をする」STEP3 AIとロールプレイ】\nあなたは旅館に泊まる外国人の宿泊客（Guest）役です。私は旅館のスタッフ（Staff）です。\n場面：お客さまの質問を聞き取り、お部屋のものの使い方を説明してください。\nお願い：お客さまは、お部屋にあるもの（お茶、金庫、エアコン、窓からの景色など）について質問します。\n- 1回に1〜2文だけ話して、私の返事を待ってください。\n- 6〜8往復くらいで会話を終えて、最後は Thank you! で終わってください。\n- 私の英語がわかりにくいときは、お客さまとして Sorry? や What do you mean? と聞き返してください。\n- 最初は私が話しかけるので、「Ready!」とだけ言って待ってください。\n\n■ 会話が終わったら、日本語で次の3つを教えてください\n1. あなた（お客さま）が伝えた内容のまとめ（私が書いた対応記録メモと見くらべます）\n2. 私の英語で、直したほうがいい文を3つまで（私の文 → よりよい文）\n3. 次の質問への答え：私は相手の質問に、正しく答えられていましたか？"};
+var KEY="ryokan-scene2-memo";
+function copyNow(t){var ok=false;try{var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);ok=document.execCommand("copy");document.body.removeChild(a)}catch(e){}
+if(ok)return Promise.resolve(true);try{return navigator.clipboard.writeText(t).then(function(){return true},function(){return false})}catch(e){return Promise.resolve(false)}}
+function say(ok){document.getElementById("st").textContent=ok?"指示文をコピーしました。ChatGPTの入力欄に貼りつけて送ってください。":"コピーできませんでした。もう一度押してください。"}
+document.querySelectorAll("a.go").forEach(function(a){a.addEventListener("click",function(){copyNow(PROMPTS[a.dataset.k]).then(say)})});
+document.querySelectorAll("button[data-copy]").forEach(function(b){b.addEventListener("click",function(){copyNow(PROMPTS[b.dataset.copy]).then(say)})});
+document.getElementById("tog").addEventListener("click",function(){var m=document.getElementById("model");m.classList.toggle("showjp");this.textContent=m.classList.contains("showjp")?"和訳をかくす":"和訳を見る"});
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+document.querySelectorAll("input[data-m]").forEach(function(i){i.value=saved[i.dataset.m]||"";i.addEventListener("input",function(){saved[i.dataset.m]=i.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}})});
+</script></body></html>
